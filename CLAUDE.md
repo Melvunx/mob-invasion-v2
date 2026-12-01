@@ -1,0 +1,296 @@
+# CLAUDE.md — Mob Invasion !
+
+Ce fichier guide Claude (et tout contributeur) sur le projet. À lire avant toute modification.
+
+## Le projet en une phrase
+
+Mod Minecraft qui fait apparaître la nuit des **portails 3D animés** (GeckoLib) qui invoquent des **vagues de mobs hostiles** puis disparaissent ; le joueur peut aussi ouvrir un **portail rituel** avec une amulette d'invocation, où il doit vaincre chaque vague puis un boss.
+
+## Identité du mod
+
+| Clé | Valeur |
+|---|---|
+| Nom affiché | `Mob Invasion !` |
+| Mod ID | `mob-invasion` (namespace des ressources : `assets/mob-invasion/`, `data/mob-invasion/`) |
+| Package racine | `net.melvunx.mobinvasion` |
+| Minecraft | 1.21.1 |
+| Loader | Fabric (Fabric API) d'abord, NeoForge 1.21.1 ensuite (via Architectury) |
+| Java | 21 (`options.release = 21`) |
+| Mappings | **Yarn** (`Identifier`, `Registries`, `ServerWorld`, `DataTracker`, `Text`…). Ne jamais écrire de noms Mojang (`ResourceLocation`, `BuiltInRegistries`, `ServerLevel`, `Component`…). |
+| Animation 3D | GeckoLib 4.x pour Fabric 1.21.1 (modèles faits dans Blockbench + plugin GeckoLib) |
+| Licence | MIT (`"license": "MIT"` dans `fabric.mod.json`) |
+| Datagen | activée (entrypoint `fabric-datagen`, sortie dans `src/main/generated/`) |
+| Sources client | **un seul source set** (`src/main`), pas de `splitEnvironmentSourceSets` |
+
+## Commandes
+
+```bash
+./gradlew build        # compile + jar dans build/libs/
+./gradlew runClient    # lance le jeu pour tester
+./gradlew runServer    # lance un serveur dédié : À FAIRE avant chaque commit qui touche au client
+./gradlew runDatagen   # régénère src/main/generated/ (lang, modèles d'items, loot tables, tags…)
+```
+
+Ne jamais éditer à la main un fichier dans `src/main/generated/` : modifier le provider de datagen puis relancer `runDatagen`.
+
+## Règles de gameplay (référence)
+
+Ces règles sont des décisions de design : ne pas les changer sans demande explicite.
+
+**Apparition naturelle**
+- Un portail naturel n'apparaît **que la nuit** (temps du monde entre 13000 et 23000) et **rarement** (taux réglable dans la config).
+- Il peut apparaître en surface ou **dans une grotte** près d'un joueur sous terre (option de config, activée par défaut).
+- Boss sur un portail naturel : désactivable dans la config, **5 %** de chance par défaut.
+
+**Portail naturel : déroulé et fermeture**
+- Une vague est finie quand **tous ses mobs ont été invoqués** ; après une pause, la vague suivante commence. On n'attend pas que les mobs soient tués.
+- Le portail **disparaît dès que le dernier mob de la dernière vague est invoqué** (ou dès que le boss est sorti s'il y en a un), avec l'animation `close`.
+- **Au lever du jour, le portail disparaît**, même au milieu d'une vague.
+
+**Portail rituel (invoqué par le joueur)**
+- C'est un portail **visuellement différent** du portail naturel (son propre modèle, façon autel d'invocation de boss de RPG).
+- Objets :
+  - **Fragment de portail** (`portal_shard`) : ressource **rare**.
+    - **10 %** de chance qu'un mob invoqué par un portail (naturel ou rituel) lâche 1 fragment à sa mort.
+    - Présent dans les coffres de donjons / structures, comme la balise.
+    - Les **portails naturels ne lâchent jamais de fragment** eux-mêmes.
+    - Seule exception : un portail rituel fermé par l'aube avant le boss lâche 1 fragment (voir plus bas).
+  - **Balise dimensionnelle** (`dimensional_beacon`) : objet rare. Sources :
+    - coffres rares de structures vanilla (trial chambers, ancient city, bastion), via `LootTableEvents.MODIFY` ;
+    - récompense garantie quand on tue le boss d'un portail naturel (les 5 %) ;
+    - petite chance dans le coffre de récompense du portail rituel ;
+    - échange avec le Wandering Trader (émeraudes + fragments) ;
+    - plus tard : donjon custom « Ruine dimensionnelle » (autel gardé par des mobs de portail).
+  - **Amulette d'invocation** (`invocation_amulet`) : recette façonnée sur établi, consommée à l'activation.
+    ```
+    P F P      P = pépite d'or (minecraft:gold_nugget)
+    F B F      F = fragment de portail
+    F F F      B = balise dimensionnelle
+    ```
+- Activation : **clic droit avec l'amulette, la nuit uniquement, sur la face du dessus d'un bloc solide** (jamais dans le vide ni dans l'eau), avec assez de place libre au-dessus pour le modèle. Si une condition manque : message d'explication, l'amulette n'est pas consommée.
+- **Un seul portail rituel actif par joueur** : impossible d'en ouvrir un autre tant que l'invasion n'est pas terminée, **boss en vie compris** (décision validée). Le lien joueur → invasion est stocké dans un `PersistentState` (survit au redémarrage) et libéré quand le portail se ferme avant le boss, ou quand le boss meurt ou disparaît.
+- Vagues : la vague suivante n'apparaît que lorsque **tous les mobs de la vague en cours ont été tués**. Après la dernière vague : **boss obligatoire**.
+- **Quand le boss apparaît, le portail se ferme** (anim `boss_emerge` puis `close`). Le combat continue sans portail.
+- Boss tué : un **coffre de récompense** apparaît à l'emplacement du portail (loot table `mob-invasion:chests/ritual_reward`, avec une petite chance de balise). Compatibilité **Lootr** prévue plus tard pour que chaque joueur ait son propre loot en multijoueur : garder le coffre comme un simple coffre avec loot table, pour que Lootr puisse le reprendre facilement.
+- **Lever du jour avant la phase boss** : le portail se ferme et **lâche 1 fragment de portail** (la phase finale n'a pas été atteinte).
+- **Lever du jour pendant la phase boss** : le boss **disparaît avec une animation dédiée** (`vanish`), sans loot. Pas de fragment : la phase finale a été atteinte.
+- Mobs qui traînent (proposition par défaut, à ajuster) : après 30 s sans kill, les mobs restants de la vague reçoivent l'effet Glowing pour que le joueur les retrouve ; un mob qui disparaît du monde (despawn, chunk déchargé, autre cause) compte comme tué.
+
+**Mobs invoqués (tous portails)**
+- Ils restent dans le monde après la fermeture du portail et **brûlent au soleil** comme les mobs vanilla (pas de protection contre le soleil).
+
+## Objets dimensionnels (validés — recettes provisoires)
+
+Les ingrédients ci-dessous sont indicatifs : la forme exacte des recettes sera fixée plus tard. Ne pas écrire de recette définitive sans demande.
+
+**Règle « hors combat »** (pierres de rappel) : l'objet est refusé (message + son d'échec, objet non consommé) si le joueur a pris des dégâts dans les 10 dernières secondes **ou** si un mob hostile dans un rayon de 32 blocs le cible (`MobEntity#getTarget() == player`). Ces objets servent à l'exploration, pas à fuir un combat.
+
+**Instabilité dimensionnelle** (effet de statut custom, `dimensional_instability`) : bloque toute téléportation pendant sa durée — ender pearl, fruit de chorus, pierres de rappel, portails jumeaux, Allumeur du Nether, portail de point de mort.
+
+| Objet | Ingrédients (provisoires) | Règles |
+|---|---|---|
+| **Pierre de rappel** | balise dimensionnelle + ender pearl | Usage unique. Téléporte au point de spawn du joueur (lit, sinon spawn du monde). Règle hors combat. |
+| **Rappel lié** (mid game) | poudre lumineuse, lingot de fer, ender pearl, fragment de portail, balise dimensionnelle | Réutilisable. Sneak + clic droit : enregistre la position (dimension comprise). Clic droit : s'y téléporte en consommant des fragments de portail comme carburant (stockés dans l'objet via un data component). Règle hors combat. |
+| **Boussole dimensionnelle** | à définir | Pointe vers le portail jumeau actif le plus proche et vers le portail d'invasion le plus proche (sneak + clic droit pour changer de cible). |
+| **Balise dimensionnelle infernale** | balise dimensionnelle, poudre de blaze, 2 répéteurs de redstone | Ingrédient de l'Allumeur du Nether. |
+| **Allumeur du Nether** | balise infernale, fragments de portail, ender pearl, pépites d'or | Objet **réutilisable avec durabilité** (1 point par portail ouvert). Dans l'Overworld il ouvre un portail temporaire vers le Nether ; **dans le Nether, vers l'Overworld** (coordonnées ×8 / ÷8 comme le vanilla, sol sûr cherché à l'arrivée). Entité GeckoLib, sans obsidienne, sans toucher au portail vanilla. **Aller simple** : le portail se ferme 15 s après que le joueur l'a franchi et ne peut pas être repris. Recharge de 60 s (`ItemCooldownManager`), réduite par Efficacité dimensionnelle. Enchantable : Solidité, Raccommodage, Efficacité dimensionnelle. |
+| **Portail de point de mort** | fragments de portail, boussole de récupération, rappel lié | Ouvre un portail vers la dernière position de mort, de jour comme de nuit. Usage unique : le portail se ferme dès que le joueur l'a traversé. L'objet ne peut ouvrir le portail que **dans un délai maximum après la mort** (config, 10 min par défaut) ; au-delà, refus avec message. Après le passage : **10 min d'instabilité dimensionnelle**. |
+
+### Enchantement « Efficacité dimensionnelle »
+
+- Id `mob-invasion:dimensional_efficiency`, **niveaux I à III**.
+- En 1.21.1, les enchantements sont **data-driven** : fichier `data/mob-invasion/enchantment/dimensional_efficiency.json` (généré par datagen via `FabricDynamicRegistryProvider`) + tag d'items `mob-invasion:enchantable/dimensional_efficiency` qui liste l'Allumeur (le livre enchanté sert au Stabilisateur). Pas d'enregistrement Java ; le code lit le niveau avec `EnchantmentHelper.getLevel(entry, stack)`.
+- **Allumeur du Nether** : recharge réduite de 10 s par niveau (60 → 50 → 40 → 30 s).
+- **Stabilisateur** : chance de ne pas consommer de fragment, à chaque consommation : **10 % / 20 % / 30 %** pour les niveaux I / II / III. Le bloc lui-même n'est pas enchanté : l'enchantement vient du livre placé dans son interface (voir ci-dessous).
+
+### Stabilisateur
+
+- Bloc avec block entity et **interface** (`ScreenHandler` côté commun, `HandledScreen` dans `client/`, ouvert avec `ExtendedScreenHandlerFactory` de Fabric pour envoyer la position du bloc).
+- Deux emplacements :
+  - **Carburant** : n'accepte que des fragments de portail (une pile) ;
+  - **Enchantement** : n'accepte qu'un livre enchanté portant Efficacité dimensionnelle. Le livre **n'est pas consommé** : il reste dans l'emplacement, et le retirer annule le bonus.
+- Tant qu'il a du carburant, il empêche l'apparition des portails naturels dans un rayon défini (config). Il consomme un fragment à intervalle régulier, sauf si le tirage d'Efficacité dimensionnelle réussit.
+- L'interface affiche le carburant restant, le temps avant la prochaine consommation et la chance d'économie actuelle.
+- Le contenu (fragments + livre) est sauvegardé dans le block entity et lâché au sol quand le bloc est cassé.
+
+D'autres objets sont validés sans règles détaillées pour l'instant : Lanterne dimensionnelle (révèle les mobs invisibles), Brise-portail (ferme un portail naturel sans récompense), arme « Fendeuse » (dégâts bonus contre les mobs de portail), accord de l'amulette (choix du type de portail rituel), amulette corrompue (rituel Cauchemar), gabarit de forge « Dimensionnel », et à long terme la dimension « Entre-Monde ».
+
+### Portails jumeaux
+
+- Paire de portails reliés, d'un **modèle différent** des portails d'invasion. Ils apparaissent **de jour**, rarement, près d'un joueur en surface.
+- Le second portail est placé à **500 à 1 000 blocs** du premier (config : `twin_portal_min_distance` / `twin_portal_max_distance`, plafond dur 2 000), **dans un autre biome** que le premier.
+- Ils restent **3 jours Minecraft** (72 000 ticks), sont **fermés et inactifs la nuit**, puis disparaissent. Ils fonctionnent dans les deux sens.
+- Au plus **2 paires actives par monde** (config).
+- Pour limiter le lag :
+  - le choix de la destination interroge seulement la source de biomes (`BiomeSource` + `MultiNoiseUtil`), sans générer de chunk ;
+  - le portail de destination n'est créé (et ses chunks chargés) qu'au premier passage d'un joueur ;
+  - avant la téléportation, un ticket de chunk charge 3×3 chunks autour de la destination pendant l'animation d'entrée (~2 s), puis le sol est cherché avec la heightmap.
+
+## Configuration
+
+Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (déjà fourni par Minecraft, aucune dépendance), recréé avec les valeurs par défaut s'il manque. Représenté par un record `ModConfig` avec des valeurs par défaut ; une valeur invalide est remplacée par sa valeur par défaut avec un warning dans le log.
+
+```json
+{
+  "natural_portals_enabled": true,
+  "natural_portal_chance_per_night": 0.15,
+  "natural_boss_enabled": true,
+  "natural_boss_chance": 0.05,
+  "cave_portals_enabled": true,
+  "cave_portal_ratio": 0.3,
+  "twin_portals_enabled": true,
+  "twin_portal_chance_per_day": 0.05,
+  "twin_portal_min_distance": 500,
+  "twin_portal_max_distance": 1000,
+  "twin_portal_max_active_pairs": 2,
+  "death_portal_time_limit_minutes": 10,
+  "stabilizer_radius": 64,
+  "stabilizer_fuel_interval_minutes": 20
+}
+```
+
+Toute nouvelle option va dans ce fichier (pas de constante en dur pour un réglage d'équilibrage). Pas de bibliothèque de config propre à Fabric : ce format sera repris tel quel sur NeoForge. Un écran ModMenu pourra venir plus tard, en option.
+
+## Architecture cible
+
+```
+src/main/java/net/melvunx/mobinvasion/
+├── MobInvasion.java                 # ModInitializer : appelle les init des registres, rien d'autre
+├── config/ModConfig.java            # lecture/écriture de config/mob-invasion.json
+├── registry/                        # SEUL endroit où l'on enregistre des choses
+│   ├── ModEntities.java             # EntityType<PortalEntity>, boss…
+│   ├── ModItems.java                # portal_shard, dimensional_beacon, invocation_amulet…
+│   ├── ModSounds.java / ModParticles.java
+│   └── ModRegistries.java           # registre dynamique mob-invasion:portal_type
+├── portal/
+│   ├── PortalEntity.java            # VRAIE entité (extends Entity, implements GeoEntity)
+│   ├── PortalPhase.java             # enum OPENING, WAVE, BETWEEN_WAVES, BOSS, CLOSING
+│   ├── PortalOrigin.java            # enum NATURAL, RITUAL (RITUAL ⇒ vagues à tuer + boss obligatoire)
+│   ├── PortalType.java              # record + Codec, chargé depuis data/mob-invasion/portal_type/*.json
+│   ├── PortalActivationState.java   # PersistentState : UUID joueur → UUID portail activé
+│   ├── wave/
+│   │   ├── WaveDefinition.java      # record + Codec : min/max mobs, pool pondéré, délais
+│   │   ├── MobPoolEntry.java        # record (EntityType, weight) + Codec
+│   │   └── WaveController.java      # machine à états ; mode SUMMONED (naturel) ou KILL_ALL (rituel, suit les UUID)
+│   ├── difficulty/
+│   │   ├── InvasionDifficulty.java  # EASY, NORMAL, HARD, NIGHTMARE
+│   │   └── MobEquipper.java         # armures + effets selon la difficulté
+│   └── spawn/
+│       ├── NaturalPortalSpawner.java # apparition naturelle la nuit (ServerTickEvents)
+│       ├── SurfacePositionFinder.java
+│       └── CavePositionFinder.java  # poche d'air sombre sous la surface
+├── item/
+│   ├── InvocationAmuletItem.java    # ouvre un portail rituel (nuit, bloc solide, place libre, limite par joueur)
+│   ├── RecallStoneItem.java / BoundRecallItem.java   # règle hors combat partagée (CombatCheck)
+│   ├── DimensionalCompassItem.java
+│   ├── NetherIgniterItem.java / DeathPortalItem.java
+│   └── (portal_shard, dimensional_beacon, infernal_beacon : items simples enregistrés dans ModItems)
+├── travel/                          # portails jumeaux, portail Nether temporaire, portail de point de mort
+├── effect/DimensionalInstabilityEffect.java  # bloque les téléportations
+├── loot/                            # drop 10 % des fragments, injection dans les loot tables vanilla (LootTableEvents)
+├── reward/                          # coffre de récompense, loot tables
+├── command/InvasionCommand.java     # /invasion start <type> [difficulty], /invasion stop, /invasion list
+├── datagen/                         # MobInvasionDataGenerator + providers (lang en_us/fr_fr, loot, tags)
+└── client/                          # TOUT le code client, rien d'autre ici
+    ├── MobInvasionClient.java       # ClientModInitializer : enregistre les renderers
+    └── render/
+        ├── PortalModel.java         # GeoModel : chemins déduits de l'id du portal_type
+        └── PortalRenderer.java      # GeoEntityRenderer + AutoGlowingGeoLayer
+
+src/main/resources/
+├── fabric.mod.json
+├── assets/mob-invasion/
+│   ├── geo/portal/<type>.geo.json
+│   ├── animations/portal/<type>.animation.json
+│   ├── textures/entity/portal/<type>.png (+ <type>_glowmask.png)
+│   ├── sounds.json, sounds/
+│   └── lang/  (généré)
+└── data/mob-invasion/
+    ├── portal_type/<type>.json      # définition data-driven de chaque portail
+    ├── recipe/invocation_amulet.json # généré par datagen
+    └── loot_table/                  # coffre de récompense, drop des fragments (générés par datagen)
+```
+
+### Principe clé : un portail = un fichier JSON, pas une classe Java
+
+Ajouter un portail ne doit **pas** demander de nouvelle classe. On ajoute :
+
+1. `data/mob-invasion/portal_type/<type>.json` (vagues, mobs, poids, boss, récompense)
+2. `assets/mob-invasion/geo/portal/<type>.geo.json`, `animations/portal/<type>.animation.json`, `textures/entity/portal/<type>.png`
+3. Les entrées de traduction dans le provider de datagen
+
+Exemple de `portal_type` :
+
+```json
+{
+  "waves": [
+    { "min_mobs": 3, "max_mobs": 5,  "pool": [{ "entity": "minecraft:zombie", "weight": 100 }] },
+    { "min_mobs": 5, "max_mobs": 8,  "pool": [{ "entity": "minecraft:zombie", "weight": 70 }, { "entity": "minecraft:skeleton", "weight": 30 }] },
+    { "min_mobs": 8, "max_mobs": 12, "pool": [{ "entity": "minecraft:zombie", "weight": 50 }, { "entity": "minecraft:skeleton", "weight": 50 }] }
+  ],
+  "spawn_interval_ticks": 30,
+  "pause_between_waves_ticks": 100,
+  "boss": "mob-invasion:zombie_lord",
+  "can_spawn_in_caves": true,
+  "particle": "minecraft:soul",
+  "reward_loot_table": "mob-invasion:rewards/zombie_portal"
+}
+```
+
+`boss` est le boss utilisé quand il y en a un (portail rituel, ou tirage des 5 % sur un portail naturel) : sa présence dans le JSON ne veut pas dire qu'il apparaît à chaque fois.
+
+Une classe Java spécifique n'est justifiée que pour un comportement impossible à décrire en données (ex. portail Creeper qui fait exploser le terrain) : dans ce cas, prévoir un champ `"behavior"` qui pointe vers un comportement enregistré, plutôt qu'une sous-classe de `PortalEntity`.
+
+## Règles de code
+
+### Côté serveur / côté client
+- Toute la logique de jeu (vagues, spawn, état, boss, loot, limite par joueur) s'exécute **côté serveur** uniquement (`if (getWorld().isClient) return;`).
+- Le client ne fait que **afficher** : rendu GeckoLib, particules locales, sons d'animation.
+- **Aucun import `net.minecraft.client.*` ou `software.bernie.geckolib.renderer.*` hors du package `client/`.** Comme il n'y a pas de source set client séparé, rien ne vérifie ça à la compilation : un oubli fait crasher le serveur dédié. D'où `./gradlew runServer` avant chaque commit.
+- Les classes de `client/` ne sont référencées que depuis `MobInvasionClient`.
+
+### Entité portail
+- État synchronisé au client via le `DataTracker` (`TrackedData` : phase, type de portail, vague courante) — jamais un champ simple lu côté client.
+- État persistant via `writeCustomDataToNbt` / `readCustomDataFromNbt` : un portail doit survivre à un redémarrage du serveur (vague en cours, nombre de mobs invoqués, origine, joueur qui l'a activé).
+- Animations ponctuelles (ouverture, mob qui sort, début de vague, fermeture) via les **animations déclenchables** GeckoLib (`triggerableAnim` + `triggerAnim` côté serveur). L'idle tourne en boucle dans le controller.
+- La vérification « le jour se lève » se fait dans le tick du portail lui-même, pas dans une liste globale : pas de liste statique de portails actifs.
+- Fermer un portail passe toujours par une seule méthode (`beginClosing(reason)`) qui joue l'animation, libère le joueur dans `PortalActivationState` et retire l'entité à la fin de l'animation.
+- Mobs invoqués : `setPersistent()`, `addCommandTag("mob-invasion.portal")` pour les reconnaître, position de spawn vérifiée (pas dans un bloc).
+
+### Général
+- Aléatoire : `world.random` / `net.minecraft.util.math.random.Random`, jamais `Math.random()` ni `java.util.Random`.
+- Pas de nombre magique : les durées vont dans le JSON du portail, les réglages d'équilibrage dans `ModConfig`, le reste dans une constante nommée (`TICKS_PER_SECOND = 20`).
+- Pas de texte en dur dans le code : `Text.translatable("message.mob-invasion.…")` + entrée dans le provider de lang (`en_us` et `fr_fr`).
+- Pas de codes couleur `§` : utiliser `Formatting` / `Style`.
+- Pas de mixin sans nécessité réelle. Supprimer les mixins d'exemple du template.
+- Noms de classes, méthodes et variables en anglais ; commentaires et Javadoc en français acceptés.
+
+### Préparer le portage NeoForge
+- Le portage se fera avec **Architectury** (Architectury Loom accepte les mappings Yarn, ce qui évite de renommer tout le code).
+- Les appels à l'API Fabric (`Registry.register`, `ServerTickEvents`, `CommandRegistrationCallback`, `FabricDefaultAttributeRegistry`, renderers…) restent confinés à `registry/`, aux entrypoints et à `client/MobInvasionClient`.
+- Le reste (`portal/`, `wave/`, `difficulty/`, `reward/`, `config/`) n'importe que du Minecraft vanilla + GeckoLib : il ira tel quel dans le module commun.
+
+## Checklists
+
+**Nouveau portail**
+- [ ] `data/mob-invasion/portal_type/<type>.json` (dont `boss` et `can_spawn_in_caves`)
+- [ ] Modèle Blockbench exporté : `geo/portal/<type>.geo.json`, `animations/portal/<type>.animation.json`
+- [ ] Animations présentes : `idle` (boucle), `open`, `close`, `emit` (un mob sort), `wave_start`, `boss_emerge`
+- [ ] Le boss a une animation `vanish` (disparition au lever du jour)
+- [ ] Texture + glowmask
+- [ ] Traductions (nom du portail, messages)
+- [ ] Testé en solo (`runClient`) et sur serveur dédié (`runServer`), de nuit, en surface et en grotte
+
+**Nouvelle option de config** : champ dans `ModConfig` avec valeur par défaut, validation, mention dans le README.
+
+**Nouvelle entité / item / bloc** : enregistrement dans `registry/`, traduction, modèle/texture, loot table si besoin, `runDatagen`.
+
+## Git
+
+- Branche par fonctionnalité : `feature/<nom>`, `fix/<nom>`.
+- Messages au format Conventional Commits : `feat(portal): add wave controller`, `fix(render): …`, `docs: …`.
+- Ne jamais committer `run/`, `build/`, `.gradle/`.
+
+## Statut
+
+Refonte complète à partir d'un template Fabric neuf. L'ancien code (`melvunx.mobinvasion.net`, mappings Mojang) sert uniquement de référence : ne pas le copier tel quel.
