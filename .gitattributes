@@ -1,6 +1,9 @@
 #
 # https://help.github.com/articles/dealing-with-line-endings/
 #
+# Tout le dépôt en LF, même quand les fichiers sont édités sous Windows
+*               text=auto eol=lf
+
 # Linux start script should use lf
 /gradlew        text eol=lf
 

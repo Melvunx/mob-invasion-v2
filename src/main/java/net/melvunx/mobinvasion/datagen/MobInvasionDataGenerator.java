@@ -1,4 +1,4 @@
-package net.melvunx.mobinvasion;
+package net.melvunx.mobinvasion.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
