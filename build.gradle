@@ -4,11 +4,18 @@ plugins {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	// Maven officiel de GeckoLib (Loom ajoute déjà ceux de Minecraft et de Fabric)
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "GeckoLib"
+				url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+			}
+		}
+		filter {
+			includeGroupAndSubgroups("software.bernie.geckolib")
+		}
+	}
 }
 
 fabricApi {
@@ -26,6 +33,9 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// GeckoLib : modèles et animations 3D des portails
+	modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
 }
 
 processResources {
@@ -42,6 +52,9 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
+	// Compile et lance le jeu avec un JDK 21, même si Gradle tourne sur un JDK plus récent
+	toolchain.languageVersion = JavaLanguageVersion.of(21)
+
 	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
 	// if it is present.
 	// If you remove this line, sources will not be generated.

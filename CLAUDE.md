@@ -38,6 +38,7 @@ Ne jamais éditer à la main un fichier dans `src/main/generated/` : modifier le
 Ces règles sont des décisions de design : ne pas les changer sans demande explicite.
 
 **Apparition naturelle**
+- Le tirage `natural_portal_chance_per_night` est fait **une seule fois par nuit pour le monde entier**, pas par joueur. But : donner du challenge aux nuits et une raison de les farmer (fragments).
 - Un portail naturel n'apparaît **que la nuit** (temps du monde entre 13000 et 23000) et **rarement** (taux réglable dans la config).
 - Il peut apparaître en surface ou **dans une grotte** près d'un joueur sous terre (option de config, activée par défaut).
 - Boss sur un portail naturel : désactivable dans la config, **5 %** de chance par défaut.
@@ -49,6 +50,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 **Portail rituel (invoqué par le joueur)**
 - C'est un portail **visuellement différent** du portail naturel (son propre modèle, façon autel d'invocation de boss de RPG).
+- **Un seul modèle d'autel (`ritual_altar`) pour tous les portails rituels**, quel que soit le `portal_type`.
 - Objets :
   - **Fragment de portail** (`portal_shard`) : ressource **rare**.
     - **10 %** de chance qu'un mob invoqué par un portail (naturel ou rituel) lâche 1 fragment à sa mort.
@@ -133,7 +135,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
 ```json
 {
   "natural_portals_enabled": true,
-  "natural_portal_chance_per_night": 0.15,
+  "natural_portal_chance_per_night": 0.4,
   "natural_boss_enabled": true,
   "natural_boss_chance": 0.05,
   "cave_portals_enabled": true,
@@ -176,7 +178,7 @@ src/main/java/net/melvunx/mobinvasion/
 │   │   ├── InvasionDifficulty.java  # EASY, NORMAL, HARD, NIGHTMARE
 │   │   └── MobEquipper.java         # armures + effets selon la difficulté
 │   └── spawn/
-│       ├── NaturalPortalSpawner.java # apparition naturelle la nuit (ServerTickEvents)
+│       ├── NaturalPortalSpawner.java # apparition naturelle la nuit (tick(world), branché sur ServerTickEvents depuis registry/)
 │       ├── SurfacePositionFinder.java
 │       └── CavePositionFinder.java  # poche d'air sombre sous la surface
 ├── item/
@@ -194,7 +196,7 @@ src/main/java/net/melvunx/mobinvasion/
 └── client/                          # TOUT le code client, rien d'autre ici
     ├── MobInvasionClient.java       # ClientModInitializer : enregistre les renderers
     └── render/
-        ├── PortalModel.java         # GeoModel : chemins déduits de l'id du portal_type
+        ├── PortalModel.java         # GeoModel : chemins déduits de l'id du portal_type (origine RITUAL ⇒ ritual_altar)
         └── PortalRenderer.java      # GeoEntityRenderer + AutoGlowingGeoLayer
 
 src/main/resources/

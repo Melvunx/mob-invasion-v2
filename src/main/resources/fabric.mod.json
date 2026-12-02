@@ -2,16 +2,15 @@
 	"schemaVersion": 1,
 	"id": "mob-invasion",
 	"version": "${version}",
-	"name": "Mob Invasion",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Mob Invasion !",
+	"description": "Mob Invasion ! ajoute des portails interdimensionnels en 3D animés (GeckoLib) qui invoquent des vagues de mobs hostiles de plus en plus difficiles. Les portails sont pensés comme des défis optionnels et réglables, jouables en solo comme en multijoueur",
 	"authors": [
-		"Me!"
+		"Melvunx"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Melvunx/mob-invasion-v2"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/mob-invasion/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -19,16 +18,17 @@
 			"net.melvunx.mobinvasion.MobInvasion"
 		],
 		"fabric-datagen": [
-			"net.melvunx.mobinvasion.MobInvasionDataGenerator"
+			"net.melvunx.mobinvasion.datagen.MobInvasionDataGenerator"
+		],
+		"client": [
+			"net.melvunx.mobinvasion.client.MobInvasionClient"
 		]
 	},
-	"mixins": [
-		"mob-invasion.mixins.json"
-	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~1.21.1",
 		"java": ">=21",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"geckolib": ">=4.9.6"
 	}
 }

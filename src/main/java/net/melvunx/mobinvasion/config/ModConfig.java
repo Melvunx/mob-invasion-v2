@@ -1,0 +1,150 @@
+package net.melvunx.mobinvasion.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
+import net.melvunx.mobinvasion.MobInvasion;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.function.DoublePredicate;
+
+/**
+ * Réglages du mod, lus dans {@code config/mob-invasion.json}.
+ * Cette classe n'utilise que Java et Gson : elle ira telle quelle dans le module commun d'Architectury.
+ */
+public record ModConfig(
+		boolean naturalPortalsEnabled,
+		double naturalPortalChancePerNight,
+		boolean naturalBossEnabled,
+		double naturalBossChance,
+		boolean cavePortalsEnabled,
+		double cavePortalRatio,
+		boolean twinPortalsEnabled,
+		double twinPortalChancePerDay,
+		int twinPortalMinDistance,
+		int twinPortalMaxDistance,
+		int twinPortalMaxActivePairs,
+		int deathPortalTimeLimitMinutes,
+		int stabilizerRadius,
+		int stabilizerFuelIntervalMinutes
+) {
+	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
+	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
+	public static final int TWIN_PORTAL_DISTANCE_CAP = 2000;
+
+	public static final ModConfig DEFAULT = new ModConfig(
+			true, 0.4, true, 0.05, true, 0.3,
+			true, 0.05, 500, 1000, 2,
+			10, 64, 20);
+
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+	private static ModConfig current = DEFAULT;
+
+	public static ModConfig get() {
+		return current;
+	}
+
+	/** Charge le fichier de config, ou le crée avec les valeurs par défaut s'il manque. */
+	public static void load(Path configDir) {
+		Path file = configDir.resolve(FILE_NAME);
+		current = DEFAULT;
+		try {
+			if (Files.notExists(file)) {
+				Files.createDirectories(configDir);
+				Files.writeString(file, GSON.toJson(DEFAULT.toJson()), StandardCharsets.UTF_8);
+				return;
+			}
+			String content = Files.readString(file, StandardCharsets.UTF_8);
+			current = fromJson(JsonParser.parseString(content).getAsJsonObject());
+		} catch (IOException | JsonParseException | IllegalStateException e) {
+			// Fichier illisible : on ne l'écrase pas, pour que le joueur puisse corriger sa faute
+			MobInvasion.LOGGER.warn("Config illisible ({}), valeurs par défaut utilisées", file, e);
+		}
+	}
+
+	static ModConfig fromJson(JsonObject json) {
+		ModConfig d = DEFAULT;
+		int minDistance = readInt(json, "twin_portal_min_distance", d.twinPortalMinDistance, 1, TWIN_PORTAL_DISTANCE_CAP);
+		int maxDistance = readInt(json, "twin_portal_max_distance", d.twinPortalMaxDistance, 1, TWIN_PORTAL_DISTANCE_CAP);
+		if (minDistance > maxDistance) {
+			MobInvasion.LOGGER.warn("Config : twin_portal_min_distance ({}) dépasse twin_portal_max_distance ({}), valeurs par défaut utilisées",
+					minDistance, maxDistance);
+			minDistance = d.twinPortalMinDistance;
+			maxDistance = d.twinPortalMaxDistance;
+		}
+
+		return new ModConfig(
+				readBoolean(json, "natural_portals_enabled", d.naturalPortalsEnabled),
+				readChance(json, "natural_portal_chance_per_night", d.naturalPortalChancePerNight),
+				readBoolean(json, "natural_boss_enabled", d.naturalBossEnabled),
+				readChance(json, "natural_boss_chance", d.naturalBossChance),
+				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
+				readChance(json, "cave_portal_ratio", d.cavePortalRatio),
+				readBoolean(json, "twin_portals_enabled", d.twinPortalsEnabled),
+				readChance(json, "twin_portal_chance_per_day", d.twinPortalChancePerDay),
+				minDistance,
+				maxDistance,
+				readInt(json, "twin_portal_max_active_pairs", d.twinPortalMaxActivePairs, 0, Integer.MAX_VALUE),
+				readInt(json, "death_portal_time_limit_minutes", d.deathPortalTimeLimitMinutes, 1, Integer.MAX_VALUE),
+				readInt(json, "stabilizer_radius", d.stabilizerRadius, 1, Integer.MAX_VALUE),
+				readInt(json, "stabilizer_fuel_interval_minutes", d.stabilizerFuelIntervalMinutes, 1, Integer.MAX_VALUE));
+	}
+
+	JsonObject toJson() {
+		JsonObject json = new JsonObject();
+		json.addProperty("natural_portals_enabled", naturalPortalsEnabled);
+		json.addProperty("natural_portal_chance_per_night", naturalPortalChancePerNight);
+		json.addProperty("natural_boss_enabled", naturalBossEnabled);
+		json.addProperty("natural_boss_chance", naturalBossChance);
+		json.addProperty("cave_portals_enabled", cavePortalsEnabled);
+		json.addProperty("cave_portal_ratio", cavePortalRatio);
+		json.addProperty("twin_portals_enabled", twinPortalsEnabled);
+		json.addProperty("twin_portal_chance_per_day", twinPortalChancePerDay);
+		json.addProperty("twin_portal_min_distance", twinPortalMinDistance);
+		json.addProperty("twin_portal_max_distance", twinPortalMaxDistance);
+		json.addProperty("twin_portal_max_active_pairs", twinPortalMaxActivePairs);
+		json.addProperty("death_portal_time_limit_minutes", deathPortalTimeLimitMinutes);
+		json.addProperty("stabilizer_radius", stabilizerRadius);
+		json.addProperty("stabilizer_fuel_interval_minutes", stabilizerFuelIntervalMinutes);
+		return json;
+	}
+
+	private static boolean readBoolean(JsonObject json, String key, boolean fallback) {
+		JsonElement element = json.get(key);
+		if (element instanceof JsonPrimitive value && value.isBoolean()) {
+			return value.getAsBoolean();
+		}
+		warnInvalid(key, element, fallback);
+		return fallback;
+	}
+
+	private static double readChance(JsonObject json, String key, double fallback) {
+		return readNumber(json, key, fallback, value -> value >= 0 && value <= 1);
+	}
+
+	private static int readInt(JsonObject json, String key, int fallback, int min, int max) {
+		return (int) readNumber(json, key, fallback, value -> value == Math.rint(value) && value >= min && value <= max);
+	}
+
+	private static double readNumber(JsonObject json, String key, double fallback, DoublePredicate isValid) {
+		JsonElement element = json.get(key);
+		if (element instanceof JsonPrimitive value && value.isNumber() && isValid.test(value.getAsDouble())) {
+			return value.getAsDouble();
+		}
+		warnInvalid(key, element, fallback);
+		return fallback;
+	}
+
+	private static void warnInvalid(String key, JsonElement element, Object fallback) {
+		MobInvasion.LOGGER.warn("Config : valeur {} pour \"{}\", valeur par défaut utilisée : {}",
+				element == null ? "absente" : "invalide (" + element + ")", key, fallback);
+	}
+}
