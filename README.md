@@ -95,7 +95,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | Option | Défaut | Description |
 |---|---|---|
 | `natural_portals_enabled` | `true` | Active les portails naturels. |
-| `natural_portal_chance_per_night` | `0.15` | Chance d'apparition d'un portail naturel par nuit. |
+| `natural_portal_chance_per_night` | `0.4` | Chance d'apparition d'un portail naturel par nuit (un seul tirage pour tout le monde). |
 | `natural_boss_enabled` | `true` | Autorise un boss sur les portails naturels. |
 | `natural_boss_chance` | `0.05` | Chance de boss sur un portail naturel. |
 | `cave_portals_enabled` | `true` | Autorise les portails dans les grottes. |
@@ -114,7 +114,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 
 | Phase | Contenu | Statut |
 |---|---|---|
-| 0 | Fondations Fabric : template, GeckoLib, registres, datagen, CI | 🔄 En cours |
+| 0 | Fondations Fabric : template, GeckoLib, registres, datagen, CI | ✅ Terminé |
 | 1 | Portail 3D (MVP) : entité GeckoLib, animations, sauvegarde, commandes | ⏳ |
 | 2 | Vagues data-driven (JSON), boss bar, apparition naturelle | ⏳ |
 | 3 | Difficulté : Facile → Cauchemar, armures et effets de potion | ⏳ |
