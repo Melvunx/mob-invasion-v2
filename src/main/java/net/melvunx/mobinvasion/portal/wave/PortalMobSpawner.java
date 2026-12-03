@@ -1,10 +1,13 @@
 package net.melvunx.mobinvasion.portal.wave;
 
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityData;
 import net.minecraft.entity.SpawnReason;
+import net.minecraft.entity.attribute.EntityAttributeInstance;
+import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.ZombieEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -17,6 +20,9 @@ import java.util.Optional;
 public final class PortalMobSpawner {
 	/** Étiquette qui permet de reconnaître les mobs venus d'un portail. */
 	public static final String MOB_TAG = MobInvasion.MOD_ID + ".portal";
+
+	/** Étiquette des mobs qui doivent disparaître après l'aube. */
+	public static final String DESPAWNS_TAG = MOB_TAG + ".despawns";
 
 	private static final int ATTEMPTS = 8;
 	private static final double MIN_FORWARD = 1.0;
@@ -52,10 +58,22 @@ public final class PortalMobSpawner {
 		mob.setBodyYaw(yaw);
 		mob.setPersistent();
 		mob.addCommandTag(MOB_TAG);
+		if (entry.despawnsAfterDawn()) {
+			mob.addCommandTag(DESPAWNS_TAG);
+		}
+		extendFollowRange(mob);
 		Vec3d push = Vec3d.fromPolar(0, yaw).multiply(EXIT_SPEED);
 		mob.setVelocity(push.x, EXIT_LIFT, push.z);
 		world.spawnEntityAndPassengers(mob);
 		return true;
+	}
+
+	/** Pour que le mob garde sa cible de loin et calcule un chemin jusqu'à elle. */
+	private static void extendFollowRange(MobEntity mob) {
+		EntityAttributeInstance range = mob.getAttributeInstance(EntityAttributes.GENERIC_FOLLOW_RANGE);
+		if (range != null) {
+			range.setBaseValue(Math.max(range.getBaseValue(), ModConfig.get().portalMobTargetRange()));
+		}
 	}
 
 	private static Optional<Vec3d> findPosition(ServerWorld world, PortalEntity portal, MobEntity mob) {

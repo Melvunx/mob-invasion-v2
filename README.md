@@ -101,6 +101,8 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `natural_boss_chance` | `0.05` | Chance de boss sur un portail naturel. |
 | `portal_boss_bar_enabled` | `false` | Affiche une barre de progression aux joueurs proches d'un portail. |
 | `portal_boss_bar_radius` | `48` | Distance d'affichage de cette barre. |
+| `portal_mob_target_range` | `64` | Distance à laquelle les mobs de portail traquent les joueurs la nuit. |
+| `portal_mob_despawn_delay_seconds` | `30` | Délai sans cible avant la disparition des husks après l'aube. |
 | `cave_portals_enabled` | `true` | Autorise les portails dans les grottes. |
 | `cave_portal_ratio` | `0.3` | Part des portails naturels qui apparaissent en grotte. |
 | `twin_portals_enabled` | `true` | Active les portails jumeaux. |

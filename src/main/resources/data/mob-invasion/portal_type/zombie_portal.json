@@ -15,7 +15,7 @@
         { "entity": "minecraft:zombie", "weight": 55 },
         { "entity": "minecraft:zombie_villager", "weight": 20 },
         { "entity": "minecraft:zombie", "weight": 15, "baby": true },
-        { "entity": "minecraft:husk", "weight": 10 }
+        { "entity": "minecraft:husk", "weight": 10, "despawns_after_dawn": true }
       ]
     },
     {
@@ -25,7 +25,7 @@
         { "entity": "minecraft:zombie", "weight": 35 },
         { "entity": "minecraft:zombie_villager", "weight": 20 },
         { "entity": "minecraft:zombie", "weight": 20, "baby": true },
-        { "entity": "minecraft:husk", "weight": 25 }
+        { "entity": "minecraft:husk", "weight": 25, "despawns_after_dawn": true }
       ]
     }
   ],

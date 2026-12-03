@@ -27,6 +27,8 @@ public record ModConfig(
 		double naturalBossChance,
 		boolean portalBossBarEnabled,
 		int portalBossBarRadius,
+		int portalMobTargetRange,
+		int portalMobDespawnDelaySeconds,
 		boolean cavePortalsEnabled,
 		double cavePortalRatio,
 		boolean twinPortalsEnabled,
@@ -42,8 +44,11 @@ public record ModConfig(
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
 	public static final int TWIN_PORTAL_DISTANCE_CAP = 2000;
 
+	public static final int MIN_TARGET_RANGE = 16;
+	public static final int MAX_TARGET_RANGE = 128;
+
 	public static final ModConfig DEFAULT = new ModConfig(
-			true, 0.4, 3, true, 0.05, false, 48, true, 0.3,
+			true, 0.4, 3, true, 0.05, false, 48, 64, 30, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20);
 
@@ -92,6 +97,8 @@ public record ModConfig(
 				readChance(json, "natural_boss_chance", d.naturalBossChance),
 				readBoolean(json, "portal_boss_bar_enabled", d.portalBossBarEnabled),
 				readInt(json, "portal_boss_bar_radius", d.portalBossBarRadius, 1, Integer.MAX_VALUE),
+				readInt(json, "portal_mob_target_range", d.portalMobTargetRange, MIN_TARGET_RANGE, MAX_TARGET_RANGE),
+				readInt(json, "portal_mob_despawn_delay_seconds", d.portalMobDespawnDelaySeconds, 1, Integer.MAX_VALUE),
 				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
 				readChance(json, "cave_portal_ratio", d.cavePortalRatio),
 				readBoolean(json, "twin_portals_enabled", d.twinPortalsEnabled),
@@ -113,6 +120,8 @@ public record ModConfig(
 		json.addProperty("natural_boss_chance", naturalBossChance);
 		json.addProperty("portal_boss_bar_enabled", portalBossBarEnabled);
 		json.addProperty("portal_boss_bar_radius", portalBossBarRadius);
+		json.addProperty("portal_mob_target_range", portalMobTargetRange);
+		json.addProperty("portal_mob_despawn_delay_seconds", portalMobDespawnDelaySeconds);
 		json.addProperty("cave_portals_enabled", cavePortalsEnabled);
 		json.addProperty("cave_portal_ratio", cavePortalRatio);
 		json.addProperty("twin_portals_enabled", twinPortalsEnabled);

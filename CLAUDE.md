@@ -85,6 +85,8 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 **Mobs invoqués (tous portails)**
 - Ils restent dans le monde après la fermeture du portail et **brûlent au soleil** comme les mobs vanilla (pas de protection contre le soleil).
+- Ceux qui ne brûlent pas (husk, champ `despawns_after_dawn` du JSON) disparaissent après l'aube s'ils ne visent plus de joueur depuis 30 s (`portal_mob_despawn_delay_seconds`). Un mob renommé est épargné.
+- La nuit, ils prennent pour cible le joueur le plus proche à 64 blocs (`portal_mob_target_range`), même sans le voir (`PortalMobUpkeep`).
 
 ## Objets dimensionnels (validés — recettes provisoires)
 
@@ -146,6 +148,8 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "natural_boss_chance": 0.05,
   "portal_boss_bar_enabled": false,
   "portal_boss_bar_radius": 48,
+  "portal_mob_target_range": 64,
+  "portal_mob_despawn_delay_seconds": 30,
   "cave_portals_enabled": true,
   "cave_portal_ratio": 0.3,
   "twin_portals_enabled": true,
