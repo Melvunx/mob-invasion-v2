@@ -39,6 +39,8 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 **Apparition naturelle**
 - Le tirage `natural_portal_chance_per_night` est fait **une seule fois par nuit pour le monde entier**, pas par joueur. But : donner du challenge aux nuits et une raison de les farmer (fragments).
+- Aucun portail avant la nuit du **3e jour** (`natural_portal_first_day`). Cette première nuit, tous les joueurs reçoivent « Une force inconnue tente d'envahir votre monde ! ».
+- Si le tirage réussit, le portail s'ouvre à une **heure aléatoire** (entre 13000 et 21000), près d'un joueur de l'Overworld tiré au sort (hors créatif et spectateur). Dormir avant cette heure l'évite. Aucun portail en difficulté Paisible.
 - Un portail naturel n'apparaît **que la nuit** (temps du monde entre 13000 et 23000) et **rarement** (taux réglable dans la config).
 - Il peut apparaître en surface ou **dans une grotte** près d'un joueur sous terre (option de config, activée par défaut).
 - Boss sur un portail naturel : désactivable dans la config, **5 %** de chance par défaut.
@@ -47,6 +49,8 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 - Une vague est finie quand **tous ses mobs ont été invoqués** ; après une pause, la vague suivante commence. On n'attend pas que les mobs soient tués.
 - Le portail **disparaît dès que le dernier mob de la dernière vague est invoqué** (ou dès que le boss est sorti s'il y en a un), avec l'animation `close`.
 - **Au lever du jour, le portail disparaît**, même au milieu d'une vague.
+- Portail zombie : **uniquement des zombies** (zombie, zombie-villageois, bébé zombie, husk), 3 vagues de 3-5, 5-8 puis 8-12 mobs.
+- Barre de progression montrée aux joueurs proches : **option désactivée par défaut** (`portal_boss_bar_enabled`, `portal_boss_bar_radius`). Sans elle, c'est le portail qui gonfle qui prévient le joueur.
 
 **Portail rituel (invoqué par le joueur)**
 - C'est un portail **visuellement différent** du portail naturel (son propre modèle, façon autel d'invocation de boss de RPG).
@@ -136,8 +140,11 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
 {
   "natural_portals_enabled": true,
   "natural_portal_chance_per_night": 0.4,
+  "natural_portal_first_day": 3,
   "natural_boss_enabled": true,
   "natural_boss_chance": 0.05,
+  "portal_boss_bar_enabled": false,
+  "portal_boss_bar_radius": 48,
   "cave_portals_enabled": true,
   "cave_portal_ratio": 0.3,
   "twin_portals_enabled": true,
@@ -163,12 +170,13 @@ src/main/java/net/melvunx/mobinvasion/
 │   ├── ModEntities.java             # EntityType<PortalEntity>, boss…
 │   ├── ModItems.java                # portal_shard, dimensional_beacon, invocation_amulet…
 │   ├── ModSounds.java / ModParticles.java
-│   └── ModRegistries.java           # registre dynamique mob-invasion:portal_type
+│   ├── ModResources.java            # lecteurs de données (portal_type)
+│   └── ModEvents.java               # branchements sur les événements Fabric
 ├── portal/
 │   ├── PortalEntity.java            # VRAIE entité (extends Entity, implements GeoEntity)
 │   ├── PortalPhase.java             # enum OPENING, WAVE, BETWEEN_WAVES, BOSS, CLOSING
 │   ├── PortalOrigin.java            # enum NATURAL, RITUAL (RITUAL ⇒ vagues à tuer + boss obligatoire)
-│   ├── PortalType.java              # record + Codec, chargé depuis data/mob-invasion/portal_type/*.json
+│   ├── PortalType.java              # record + Codec ; PortalTypes charge data/*/portal_type/*.json (/reload)
 │   ├── PortalActivationState.java   # PersistentState : UUID joueur → UUID portail activé
 │   ├── wave/
 │   │   ├── WaveDefinition.java      # record + Codec : min/max mobs, pool pondéré, délais
@@ -227,8 +235,8 @@ Exemple de `portal_type` :
 {
   "waves": [
     { "min_mobs": 3, "max_mobs": 5,  "pool": [{ "entity": "minecraft:zombie", "weight": 100 }] },
-    { "min_mobs": 5, "max_mobs": 8,  "pool": [{ "entity": "minecraft:zombie", "weight": 70 }, { "entity": "minecraft:skeleton", "weight": 30 }] },
-    { "min_mobs": 8, "max_mobs": 12, "pool": [{ "entity": "minecraft:zombie", "weight": 50 }, { "entity": "minecraft:skeleton", "weight": 50 }] }
+    { "min_mobs": 5, "max_mobs": 8,  "pool": [{ "entity": "minecraft:zombie", "weight": 70 }, { "entity": "minecraft:zombie", "weight": 30, "baby": true }] },
+    { "min_mobs": 8, "max_mobs": 12, "pool": [{ "entity": "minecraft:zombie", "weight": 50 }, { "entity": "minecraft:husk", "weight": 50 }] }
   ],
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 100,
@@ -254,10 +262,48 @@ Une classe Java spécifique n'est justifiée que pour un comportement impossible
 ### Entité portail
 - État synchronisé au client via le `DataTracker` (`TrackedData` : phase, type de portail, vague courante) — jamais un champ simple lu côté client.
 - État persistant via `writeCustomDataToNbt` / `readCustomDataFromNbt` : un portail doit survivre à un redémarrage du serveur (vague en cours, nombre de mobs invoqués, origine, joueur qui l'a activé).
-- Animations ponctuelles (ouverture, mob qui sort, début de vague, fermeture) via les **animations déclenchables** GeckoLib (`triggerableAnim` + `triggerAnim` côté serveur). L'idle tourne en boucle dans le controller.
+- Ouverture, idle et fermeture sont choisies par le controller principal d'après la **phase synchronisée** (un joueur qui arrive en cours de route voit la bonne animation). Animations ponctuelles (mob qui sort, début de vague, boss) via les **animations déclenchables** GeckoLib (`triggerableAnim` + `triggerAnim` côté serveur).
+- Un portail est **invulnérable et traversable** : seuls l'aube, la fin des vagues, une commande ou un objet prévu pour ça le ferment.
+- **Variantes d'animation tirées au hasard** (décision validée) : quand une action a plusieurs animations, le **serveur** en choisit une avec `world.random` à chaque fois. Voir le cahier des charges ci-dessous.
 - La vérification « le jour se lève » se fait dans le tick du portail lui-même, pas dans une liste globale : pas de liste statique de portails actifs.
 - Fermer un portail passe toujours par une seule méthode (`beginClosing(reason)`) qui joue l'animation, libère le joueur dans `PortalActivationState` et retire l'entité à la fin de l'animation.
 - Mobs invoqués : `setPersistent()`, `addCommandTag("mob-invasion.portal")` pour les reconnaître, position de spawn vérifiée (pas dans un bloc).
+
+### Cahier des charges : intégrer le portail zombie (code fait, rendu à vérifier en jeu)
+
+Implémentation : variantes dans `data/mob-invasion/portal_type/zombie_portal.json`, `PortalEntity.playAction`, `client/render/`. Tant que `ritual_altar` n'est pas livré, `RITUAL_ALTAR_DELIVERED = false` : un rituel utilise le modèle et les animations de son type.
+
+**Fichiers livrés** dans `assets/mob-invasion/` (jamais testés en jeu) :
+- `geo/portal/zombie_portal.geo.json` (39 os, 30 cubes) ;
+- `animations/portal/zombie_portal.animation.json` ;
+- `textures/entity/portal/zombie_portal.png` : feuille animée 128×1024 (8 images de 128×128, `.png.mcmeta`) ;
+- `textures/entity/portal/zombie_portal_glowmask.png` (+ `.mcmeta`).
+
+Ne pas modifier ces fichiers à la main : la source est `Documents\projet-blockbench\mob_Invasion\portals\zombie_portal\zombie_portal.bbmodel`.
+
+**Animations** (préfixe `animation.zombie_portal.`) :
+
+| Action | Variantes et durées en ticks | Controller | Moment clé |
+|---|---|---|---|
+| `idle` | `idle` 80 (boucle) | principal | |
+| `open` | `open_a` 60 (pierre par pierre), `open_b` 50 (spirale) | principal | finit sur la première image de `idle` |
+| `close` | `close_a` 56 (pierre par pierre), `close_b` 44 (spirale) | principal | le vortex disparaît en dernier |
+| `emit` | `emit_a` 16, `emit_b` 16 | déclenchable | faire apparaître le mob au tick 6 |
+| `wave_start` | `wave_start_a` 40 (pics aux ticks 7 et 23), `wave_start_b` 50 (pic au tick 28) | déclenchable | premier mob après la fin |
+| `boss_emerge` | `boss_emerge` 80 | déclenchable | faire apparaître le boss au tick 50, fermer après la fin |
+
+**À faire dans le code**
+1. **Tirage des variantes côté serveur.** `PortalEntity` demande aujourd'hui `…open`, `…close`, `…emit` et `…wave_start`, qui n'existent pas sans suffixe.
+   - `open` / `close` : stocker la variante tirée dans un `TrackedData` (même animation pour tous les joueurs) et en NBT.
+   - `emit` / `wave_start` : enregistrer une `triggerableAnim` par variante, puis `triggerAnim` sur celle tirée.
+2. **Durées.** Remplacer `OPENING_TICKS` (60) et `CLOSING_TICKS` (40) par la durée de la variante tirée. La liste des variantes (nom, durée, moment clé) va dans le JSON du portail : le serveur ne lit pas les fichiers d'animation, et les autres portails (dont `ritual_altar`) n'auront pas forcément les mêmes.
+3. **Chevauchements.** Un `emit` encore en cours masquerait le début de `close` (portail naturel : fermeture au dernier mob) : attendre sa fin ou arrêter le controller déclenchable. Prévoir une courte transition (quelques ticks) pour éviter les sauts entre `idle` et les autres animations.
+4. **Rendu** (`client/`) : `PortalModel` (chemins ci-dessus) et `PortalRenderer` avec `AutoGlowingGeoLayer`, sans masquage des faces arrière (le vortex et les chairs sont des plans à une seule face).
+5. **Orientation.** La face avant du modèle est au nord. `GeoEntityRenderer` n'applique pas le yaw d'une entité non vivante (à vérifier) : tourner le rendu selon le yaw et orienter le portail vers le joueur à l'apparition.
+6. **Taille.** Modèle au repos : environ 4,7 blocs de large avec les racines (3,5 pour l'arche), 3,7 de haut, 1,5 de profondeur. Hitbox conseillée `3.5 × 3.75`. `boss_emerge` agrandit et écarte le modèle : élargir la boîte de visibilité pour qu'il ne disparaisse pas au bord de l'écran.
+7. **Ritual.** Les fichiers `ritual_altar` n'existent pas encore : prévoir un repli pour ne pas faire planter le rendu d'un portail rituel.
+
+**À vérifier en jeu** : texture animée et glowmask animé, faces des pierres (UV), interpolation `catmullrom`, apparition des pierres par changement d'échelle, sens des mouvements.
 
 ### Général
 - Aléatoire : `world.random` / `net.minecraft.util.math.random.Random`, jamais `Math.random()` ni `java.util.Random`.

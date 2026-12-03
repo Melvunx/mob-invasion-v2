@@ -96,8 +96,11 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 |---|---|---|
 | `natural_portals_enabled` | `true` | Active les portails naturels. |
 | `natural_portal_chance_per_night` | `0.4` | Chance d'apparition d'un portail naturel par nuit (un seul tirage pour tout le monde). |
+| `natural_portal_first_day` | `3` | Premier jour dont la nuit peut voir un portail. |
 | `natural_boss_enabled` | `true` | Autorise un boss sur les portails naturels. |
 | `natural_boss_chance` | `0.05` | Chance de boss sur un portail naturel. |
+| `portal_boss_bar_enabled` | `false` | Affiche une barre de progression aux joueurs proches d'un portail. |
+| `portal_boss_bar_radius` | `48` | Distance d'affichage de cette barre. |
 | `cave_portals_enabled` | `true` | Autorise les portails dans les grottes. |
 | `cave_portal_ratio` | `0.3` | Part des portails naturels qui apparaissent en grotte. |
 | `twin_portals_enabled` | `true` | Active les portails jumeaux. |
