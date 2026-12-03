@@ -8,7 +8,7 @@
   "message.mob-invasion.invasion.list": "Portails chargés : %s",
   "message.mob-invasion.invasion.list_entry": "- %s en %s %s %s (%s) : %s",
   "message.mob-invasion.invasion.nearby": "Un portail d'invasion s'ouvre non loin d'ici...",
-  "message.mob-invasion.invasion.no_space": "Pas assez de place pour ouvrir un portail ici",
+  "message.mob-invasion.invasion.no_space": "Aucun sol plat et dégagé pour ouvrir un portail ici",
   "message.mob-invasion.invasion.not_night": "Un portail ne peut s'ouvrir que la nuit",
   "message.mob-invasion.invasion.started": "%s ouvert en %s %s %s",
   "message.mob-invasion.invasion.stopped": "Fermeture de %s portail(s)",

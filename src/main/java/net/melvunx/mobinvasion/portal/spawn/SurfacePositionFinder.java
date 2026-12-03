@@ -1,8 +1,10 @@
 package net.melvunx.mobinvasion.portal.spawn;
 
+import net.melvunx.mobinvasion.portal.PortalType;
 import net.minecraft.entity.EntityType;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.Heightmap;
 
@@ -17,7 +19,8 @@ public final class SurfacePositionFinder {
 	private SurfacePositionFinder() {
 	}
 
-	public static Optional<BlockPos> find(ServerWorld world, EntityType<?> type, BlockPos center) {
+	public static Optional<PortalPlacement.Spot> find(ServerWorld world, EntityType<?> entityType, PortalType type,
+													   BlockPos center) {
 		for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
 			float angle = world.random.nextFloat() * MathHelper.TAU;
 			int distance = MathHelper.nextInt(world.random, MIN_DISTANCE, MAX_DISTANCE);
@@ -27,8 +30,9 @@ public final class SurfacePositionFinder {
 				continue;
 			}
 			BlockPos pos = new BlockPos(x, world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-			if (PortalPlacement.canPlace(world, type, pos)) {
-				return Optional.of(pos);
+			Direction facing = PortalPlacement.facingToward(pos, center);
+			if (PortalPlacement.canPlace(world, entityType, type, pos, facing)) {
+				return Optional.of(new PortalPlacement.Spot(pos, facing));
 			}
 		}
 		return Optional.empty();

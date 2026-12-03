@@ -29,7 +29,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(PortalPhase.CLOSING.translationKey(), "Closing");
 		translations.add("message.mob-invasion.invasion.unknown_type", "Unknown portal type: %s");
 		translations.add("message.mob-invasion.invasion.not_night", "Portals can only be opened at night");
-		translations.add("message.mob-invasion.invasion.no_space", "Not enough room to open a portal here");
+		translations.add("message.mob-invasion.invasion.no_space", "No flat, clear ground to open a portal here");
 		translations.add("message.mob-invasion.invasion.started", "%s opened at %s %s %s");
 		translations.add("message.mob-invasion.invasion.stopped", "Closing %s portal(s)");
 		translations.add("message.mob-invasion.invasion.list", "Loaded portals: %s");

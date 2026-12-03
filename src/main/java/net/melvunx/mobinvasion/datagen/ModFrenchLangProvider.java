@@ -29,7 +29,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(PortalPhase.CLOSING.translationKey(), "Fermeture");
 		translations.add("message.mob-invasion.invasion.unknown_type", "Type de portail inconnu : %s");
 		translations.add("message.mob-invasion.invasion.not_night", "Un portail ne peut s'ouvrir que la nuit");
-		translations.add("message.mob-invasion.invasion.no_space", "Pas assez de place pour ouvrir un portail ici");
+		translations.add("message.mob-invasion.invasion.no_space", "Aucun sol plat et dégagé pour ouvrir un portail ici");
 		translations.add("message.mob-invasion.invasion.started", "%s ouvert en %s %s %s");
 		translations.add("message.mob-invasion.invasion.stopped", "Fermeture de %s portail(s)");
 		translations.add("message.mob-invasion.invasion.list", "Portails chargés : %s");

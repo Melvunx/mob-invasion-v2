@@ -42,6 +42,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 - Aucun portail avant la nuit du **3e jour** (`natural_portal_first_day`). Cette première nuit, tous les joueurs reçoivent « Une force inconnue tente d'envahir votre monde ! ».
 - Si le tirage réussit, le portail s'ouvre à une **heure aléatoire** (entre 13000 et 21000), près d'un joueur de l'Overworld tiré au sort (hors créatif et spectateur). Dormir avant cette heure l'évite. Aucun portail en difficulté Paisible.
 - Un portail naturel n'apparaît **que la nuit** (temps du monde entre 13000 et 23000) et **rarement** (taux réglable dans la config).
+- Il lui faut un **sol plat de 5 × 3 blocs** (l'arche dépasse de 3 blocs de large) et il s'oriente selon les quatre points cardinaux (`ground_width` / `ground_depth` du `portal_type`).
 - Il peut apparaître en surface ou **dans une grotte** près d'un joueur sous terre (option de config, activée par défaut).
 - Boss sur un portail naturel : désactivable dans la config, **5 %** de chance par défaut.
 

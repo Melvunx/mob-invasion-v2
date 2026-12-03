@@ -1,8 +1,10 @@
 package net.melvunx.mobinvasion.portal.spawn;
 
+import net.melvunx.mobinvasion.portal.PortalType;
 import net.minecraft.entity.EntityType;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.LightType;
@@ -27,7 +29,8 @@ public final class CavePositionFinder {
 				&& pos.getY() < world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) - MIN_DEPTH;
 	}
 
-	public static Optional<BlockPos> find(ServerWorld world, EntityType<?> type, BlockPos center) {
+	public static Optional<PortalPlacement.Spot> find(ServerWorld world, EntityType<?> entityType, PortalType type,
+													   BlockPos center) {
 		for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
 			float angle = world.random.nextFloat() * MathHelper.TAU;
 			int distance = MathHelper.nextInt(world.random, MIN_DISTANCE, MAX_DISTANCE);
@@ -40,10 +43,11 @@ public final class CavePositionFinder {
 			int startY = center.getY() + MathHelper.nextInt(world.random, 0, VERTICAL_RANGE);
 			BlockPos.Mutable pos = new BlockPos.Mutable(x, startY, z);
 			for (int step = 0; step < VERTICAL_RANGE * 2; step++, pos.move(0, -1, 0)) {
+				Direction facing = PortalPlacement.facingToward(pos, center);
 				if (isUnderground(world, pos)
 						&& world.getLightLevel(LightType.BLOCK, pos) <= MAX_BLOCK_LIGHT
-						&& PortalPlacement.canPlace(world, type, pos)) {
-					return Optional.of(pos.toImmutable());
+						&& PortalPlacement.canPlace(world, entityType, type, pos, facing)) {
+					return Optional.of(new PortalPlacement.Spot(pos.toImmutable(), facing));
 				}
 			}
 		}

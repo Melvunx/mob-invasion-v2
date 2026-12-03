@@ -11,8 +11,10 @@ import net.melvunx.mobinvasion.portal.NightCycle;
 import net.melvunx.mobinvasion.portal.PortalAction;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.melvunx.mobinvasion.portal.PortalOrigin;
+import net.melvunx.mobinvasion.portal.PortalType;
 import net.melvunx.mobinvasion.portal.PortalTypes;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
+import net.melvunx.mobinvasion.portal.spawn.PortalPlacement;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.argument.IdentifierArgumentType;
@@ -26,6 +28,7 @@ import net.minecraft.util.math.Direction;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
@@ -33,7 +36,8 @@ import static net.minecraft.server.command.CommandManager.literal;
 /** {@code /invasion start <type> | natural | anim <action> | stop | list} (opérateurs uniquement). */
 public final class InvasionCommand {
 	private static final int PERMISSION_LEVEL = 2;
-	private static final int SPAWN_DISTANCE = 6;
+	private static final int[] SPAWN_DISTANCES = {6, 5, 7, 8};
+	private static final int[] HEIGHT_OFFSETS = {0, -1, 1, -2, 2, -3, 3};
 	private static final String PREFIX = "message.mob-invasion.invasion.";
 
 	private static final DynamicCommandExceptionType UNKNOWN_TYPE =
@@ -70,24 +74,31 @@ public final class InvasionCommand {
 		ServerCommandSource source = context.getSource();
 		ServerWorld world = source.getWorld();
 		Identifier type = IdentifierArgumentType.getIdentifier(context, "type");
-		if (PortalTypes.get(type).isEmpty()) {
-			throw UNKNOWN_TYPE.create(type.toString());
-		}
+		PortalType portalType = PortalTypes.get(type).orElseThrow(() -> UNKNOWN_TYPE.create(type.toString()));
 		requireNight(world);
 
-		// Le portail apparaît quelques blocs devant celui qui lance la commande, tourné vers lui
-		Direction facing = Direction.fromRotation(source.getRotation().y);
-		BlockPos pos = BlockPos.ofFloored(source.getPosition()).offset(facing, SPAWN_DISTANCE);
-		double x = pos.getX() + 0.5;
-		double y = pos.getY();
-		double z = pos.getZ() + 0.5;
-		if (!world.isSpaceEmpty(ModEntities.PORTAL.getDimensions().getBoxAt(x, y, z))) {
-			throw NO_SPACE.create();
-		}
-
-		PortalEntity.spawn(world, ModEntities.PORTAL, type, PortalOrigin.NATURAL, x, y, z, facing.getOpposite().asRotation());
+		PortalPlacement.Spot spot = findSpotAhead(source, portalType).orElseThrow(NO_SPACE::create);
+		BlockPos pos = spot.pos();
+		PortalEntity.spawn(world, ModEntities.PORTAL, type, PortalOrigin.NATURAL,
+				pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, spot.yaw());
 		sendOpened(source, type, pos);
 		return 1;
+	}
+
+	/** Cherche un sol plat quelques blocs devant celui qui lance la commande ; le portail lui fera face. */
+	private static Optional<PortalPlacement.Spot> findSpotAhead(ServerCommandSource source, PortalType type) {
+		Direction look = Direction.fromRotation(source.getRotation().y);
+		Direction facing = look.getOpposite();
+		BlockPos origin = BlockPos.ofFloored(source.getPosition());
+		for (int distance : SPAWN_DISTANCES) {
+			for (int dy : HEIGHT_OFFSETS) {
+				BlockPos pos = origin.offset(look, distance).up(dy);
+				if (PortalPlacement.canPlace(source.getWorld(), ModEntities.PORTAL, type, pos, facing)) {
+					return Optional.of(new PortalPlacement.Spot(pos, facing));
+				}
+			}
+		}
+		return Optional.empty();
 	}
 
 	/** Ouvre tout de suite un portail comme le ferait la nuit (emplacement aléatoire autour du joueur). */

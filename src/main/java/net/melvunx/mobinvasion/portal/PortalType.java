@@ -12,6 +12,7 @@ import java.util.Map;
 
 /** Définition d'un portail, lue dans {@code data/<namespace>/portal_type/<nom>.json}. */
 public record PortalType(List<WaveDefinition> waves, int spawnIntervalTicks, int pauseBetweenWavesTicks,
+						 int groundWidth, int groundDepth,
 						 boolean canSpawnInCaves, Map<PortalAction, List<AnimationVariant>> animations) {
 	private static final Codec<Map<PortalAction, List<AnimationVariant>>> ANIMATIONS_CODEC =
 			Codec.unboundedMap(StringIdentifiable.createCodec(PortalAction::values),
@@ -24,6 +25,9 @@ public record PortalType(List<WaveDefinition> waves, int spawnIntervalTicks, int
 			Codecs.nonEmptyList(WaveDefinition.CODEC.listOf()).fieldOf("waves").forGetter(PortalType::waves),
 			Codecs.POSITIVE_INT.fieldOf("spawn_interval_ticks").forGetter(PortalType::spawnIntervalTicks),
 			Codecs.NONNEGATIVE_INT.fieldOf("pause_between_waves_ticks").forGetter(PortalType::pauseBetweenWavesTicks),
+			// Emprise au sol qui doit être plate, en blocs (nombres impairs : le portail est centré)
+			Codecs.POSITIVE_INT.optionalFieldOf("ground_width", 5).forGetter(PortalType::groundWidth),
+			Codecs.POSITIVE_INT.optionalFieldOf("ground_depth", 3).forGetter(PortalType::groundDepth),
 			Codec.BOOL.optionalFieldOf("can_spawn_in_caves", true).forGetter(PortalType::canSpawnInCaves),
 			ANIMATIONS_CODEC.fieldOf("animations").forGetter(PortalType::animations)
 	).apply(instance, PortalType::new));

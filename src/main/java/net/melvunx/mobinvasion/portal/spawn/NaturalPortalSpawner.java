@@ -123,20 +123,19 @@ public final class NaturalPortalSpawner {
 				cavesAllowed(type) && CavePositionFinder.isUnderground(world, player.getBlockPos())));
 	}
 
-	private static Optional<PortalEntity> openNear(ServerWorld world, EntityType<PortalEntity> entityType, Identifier type,
+	private static Optional<PortalEntity> openNear(ServerWorld world, EntityType<PortalEntity> entityType, Identifier typeId,
 												   ServerPlayerEntity player, boolean inCave) {
-		Optional<BlockPos> found = inCave
-				? CavePositionFinder.find(world, entityType, player.getBlockPos())
-				: SurfacePositionFinder.find(world, entityType, player.getBlockPos());
-		return found.map(pos -> {
-			double x = pos.getX() + 0.5;
-			double z = pos.getZ() + 0.5;
-			// Face avant du portail tournée vers le joueur
-			float yaw = (float) (MathHelper.atan2(-(player.getX() - x), player.getZ() - z) * MathHelper.DEGREES_PER_RADIAN);
-			PortalEntity portal = PortalEntity.spawn(world, entityType, type, PortalOrigin.NATURAL, x, pos.getY(), z, yaw);
-			notifyNearbyPlayers(world, portal);
-			return portal;
-		});
+		return PortalTypes.get(typeId)
+				.flatMap(type -> inCave
+						? CavePositionFinder.find(world, entityType, type, player.getBlockPos())
+						: SurfacePositionFinder.find(world, entityType, type, player.getBlockPos()))
+				.map(spot -> {
+					BlockPos pos = spot.pos();
+					PortalEntity portal = PortalEntity.spawn(world, entityType, typeId, PortalOrigin.NATURAL,
+							pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, spot.yaw());
+					notifyNearbyPlayers(world, portal);
+					return portal;
+				});
 	}
 
 	private static void notifyNearbyPlayers(ServerWorld world, PortalEntity portal) {
