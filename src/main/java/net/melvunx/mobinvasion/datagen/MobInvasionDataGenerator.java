@@ -8,6 +8,7 @@ public class MobInvasionDataGenerator implements DataGeneratorEntrypoint {
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
 		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
 		pack.addProvider(ModModelProvider::new);
+		pack.addProvider(ModChestLootProvider::new);
 		pack.addProvider(ModEnglishLangProvider::new);
 		pack.addProvider(ModFrenchLangProvider::new);
 	}

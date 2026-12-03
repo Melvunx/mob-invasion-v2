@@ -29,6 +29,7 @@ public record ModConfig(
 		int portalBossBarRadius,
 		int portalMobTargetRange,
 		int portalMobDespawnDelaySeconds,
+		double portalShardDropChance,
 		boolean cavePortalsEnabled,
 		double cavePortalRatio,
 		boolean twinPortalsEnabled,
@@ -48,7 +49,7 @@ public record ModConfig(
 	public static final int MAX_TARGET_RANGE = 128;
 
 	public static final ModConfig DEFAULT = new ModConfig(
-			true, 0.4, 3, true, 0.05, false, 48, 64, 30, true, 0.3,
+			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20);
 
@@ -99,6 +100,7 @@ public record ModConfig(
 				readInt(json, "portal_boss_bar_radius", d.portalBossBarRadius, 1, Integer.MAX_VALUE),
 				readInt(json, "portal_mob_target_range", d.portalMobTargetRange, MIN_TARGET_RANGE, MAX_TARGET_RANGE),
 				readInt(json, "portal_mob_despawn_delay_seconds", d.portalMobDespawnDelaySeconds, 1, Integer.MAX_VALUE),
+				readChance(json, "portal_shard_drop_chance", d.portalShardDropChance),
 				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
 				readChance(json, "cave_portal_ratio", d.cavePortalRatio),
 				readBoolean(json, "twin_portals_enabled", d.twinPortalsEnabled),
@@ -122,6 +124,7 @@ public record ModConfig(
 		json.addProperty("portal_boss_bar_radius", portalBossBarRadius);
 		json.addProperty("portal_mob_target_range", portalMobTargetRange);
 		json.addProperty("portal_mob_despawn_delay_seconds", portalMobDespawnDelaySeconds);
+		json.addProperty("portal_shard_drop_chance", portalShardDropChance);
 		json.addProperty("cave_portals_enabled", cavePortalsEnabled);
 		json.addProperty("cave_portal_ratio", cavePortalRatio);
 		json.addProperty("twin_portals_enabled", twinPortalsEnabled);

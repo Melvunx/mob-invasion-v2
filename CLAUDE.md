@@ -58,7 +58,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 - **Un seul modèle d'autel (`ritual_altar`) pour tous les portails rituels**, quel que soit le `portal_type`.
 - Objets :
   - **Fragment de portail** (`portal_shard`) : ressource **rare**.
-    - **10 %** de chance qu'un mob invoqué par un portail (naturel ou rituel) lâche 1 fragment à sa mort.
+    - **10 %** de chance qu'un mob invoqué par un portail (naturel ou rituel) lâche 1 fragment **quand un joueur le tue** (blessé par un joueur dans les 5 dernières secondes, comme les bâtons de blaze). Une mort au soleil ne donne rien.
     - Présent dans les coffres de donjons / structures, comme la balise.
     - Les **portails naturels ne lâchent jamais de fragment** eux-mêmes.
     - Seule exception : un portail rituel fermé par l'aube avant le boss lâche 1 fragment (voir plus bas).
@@ -150,6 +150,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "portal_boss_bar_radius": 48,
   "portal_mob_target_range": 64,
   "portal_mob_despawn_delay_seconds": 30,
+  "portal_shard_drop_chance": 0.1,
   "cave_portals_enabled": true,
   "cave_portal_ratio": 0.3,
   "twin_portals_enabled": true,
