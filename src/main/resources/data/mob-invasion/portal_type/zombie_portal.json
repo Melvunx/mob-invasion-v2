@@ -1,0 +1,56 @@
+{
+  "waves": [
+    {
+      "min_mobs": 3,
+      "max_mobs": 5,
+      "pool": [
+        { "entity": "minecraft:zombie", "weight": 80 },
+        { "entity": "minecraft:zombie_villager", "weight": 20 }
+      ]
+    },
+    {
+      "min_mobs": 5,
+      "max_mobs": 8,
+      "pool": [
+        { "entity": "minecraft:zombie", "weight": 55 },
+        { "entity": "minecraft:zombie_villager", "weight": 20 },
+        { "entity": "minecraft:zombie", "weight": 15, "baby": true },
+        { "entity": "minecraft:husk", "weight": 10 }
+      ]
+    },
+    {
+      "min_mobs": 8,
+      "max_mobs": 12,
+      "pool": [
+        { "entity": "minecraft:zombie", "weight": 35 },
+        { "entity": "minecraft:zombie_villager", "weight": 20 },
+        { "entity": "minecraft:zombie", "weight": 20, "baby": true },
+        { "entity": "minecraft:husk", "weight": 25 }
+      ]
+    }
+  ],
+  "spawn_interval_ticks": 30,
+  "pause_between_waves_ticks": 100,
+  "can_spawn_in_caves": true,
+  "animations": {
+    "open": [
+      { "name": "open_a", "duration": 60 },
+      { "name": "open_b", "duration": 50 }
+    ],
+    "close": [
+      { "name": "close_a", "duration": 56 },
+      { "name": "close_b", "duration": 44 }
+    ],
+    "emit": [
+      { "name": "emit_a", "duration": 16, "key_ticks": [6] },
+      { "name": "emit_b", "duration": 16, "key_ticks": [6] }
+    ],
+    "wave_start": [
+      { "name": "wave_start_a", "duration": 40, "key_ticks": [7, 23] },
+      { "name": "wave_start_b", "duration": 50, "key_ticks": [28] }
+    ],
+    "boss_emerge": [
+      { "name": "boss_emerge", "duration": 80, "key_ticks": [50] }
+    ]
+  }
+}

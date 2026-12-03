@@ -22,8 +22,11 @@ import java.util.function.DoublePredicate;
 public record ModConfig(
 		boolean naturalPortalsEnabled,
 		double naturalPortalChancePerNight,
+		int naturalPortalFirstDay,
 		boolean naturalBossEnabled,
 		double naturalBossChance,
+		boolean portalBossBarEnabled,
+		int portalBossBarRadius,
 		boolean cavePortalsEnabled,
 		double cavePortalRatio,
 		boolean twinPortalsEnabled,
@@ -40,7 +43,7 @@ public record ModConfig(
 	public static final int TWIN_PORTAL_DISTANCE_CAP = 2000;
 
 	public static final ModConfig DEFAULT = new ModConfig(
-			true, 0.4, true, 0.05, true, 0.3,
+			true, 0.4, 3, true, 0.05, false, 48, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20);
 
@@ -84,8 +87,11 @@ public record ModConfig(
 		return new ModConfig(
 				readBoolean(json, "natural_portals_enabled", d.naturalPortalsEnabled),
 				readChance(json, "natural_portal_chance_per_night", d.naturalPortalChancePerNight),
+				readInt(json, "natural_portal_first_day", d.naturalPortalFirstDay, 1, Integer.MAX_VALUE),
 				readBoolean(json, "natural_boss_enabled", d.naturalBossEnabled),
 				readChance(json, "natural_boss_chance", d.naturalBossChance),
+				readBoolean(json, "portal_boss_bar_enabled", d.portalBossBarEnabled),
+				readInt(json, "portal_boss_bar_radius", d.portalBossBarRadius, 1, Integer.MAX_VALUE),
 				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
 				readChance(json, "cave_portal_ratio", d.cavePortalRatio),
 				readBoolean(json, "twin_portals_enabled", d.twinPortalsEnabled),
@@ -102,8 +108,11 @@ public record ModConfig(
 		JsonObject json = new JsonObject();
 		json.addProperty("natural_portals_enabled", naturalPortalsEnabled);
 		json.addProperty("natural_portal_chance_per_night", naturalPortalChancePerNight);
+		json.addProperty("natural_portal_first_day", naturalPortalFirstDay);
 		json.addProperty("natural_boss_enabled", naturalBossEnabled);
 		json.addProperty("natural_boss_chance", naturalBossChance);
+		json.addProperty("portal_boss_bar_enabled", portalBossBarEnabled);
+		json.addProperty("portal_boss_bar_radius", portalBossBarRadius);
 		json.addProperty("cave_portals_enabled", cavePortalsEnabled);
 		json.addProperty("cave_portal_ratio", cavePortalRatio);
 		json.addProperty("twin_portals_enabled", twinPortalsEnabled);

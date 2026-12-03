@@ -1,5 +1,23 @@
 {
+  "bossbar.mob-invasion.portal": "%s - Vague %s/%s",
+  "entity.mob-invasion.portal": "Portail d'invasion",
   "item.mob-invasion.dimensional_beacon": "Balise dimensionnelle",
   "item.mob-invasion.portal_shard": "Fragment de portail",
-  "itemGroup.mob-invasion": "Mob Invasion !"
+  "itemGroup.mob-invasion": "Mob Invasion !",
+  "message.mob-invasion.invasion.animated": "Animation %s jouée sur %s portail(s)",
+  "message.mob-invasion.invasion.list": "Portails chargés : %s",
+  "message.mob-invasion.invasion.list_entry": "- %s en %s %s %s (%s) : %s",
+  "message.mob-invasion.invasion.nearby": "Un portail d'invasion s'ouvre non loin d'ici...",
+  "message.mob-invasion.invasion.no_space": "Pas assez de place pour ouvrir un portail ici",
+  "message.mob-invasion.invasion.not_night": "Un portail ne peut s'ouvrir que la nuit",
+  "message.mob-invasion.invasion.started": "%s ouvert en %s %s %s",
+  "message.mob-invasion.invasion.stopped": "Fermeture de %s portail(s)",
+  "message.mob-invasion.invasion.unknown_type": "Type de portail inconnu : %s",
+  "message.mob-invasion.invasion.unlocked": "Une force inconnue tente d'envahir votre monde !",
+  "portal_phase.mob-invasion.between_waves": "Entre deux vagues",
+  "portal_phase.mob-invasion.boss": "Boss",
+  "portal_phase.mob-invasion.closing": "Fermeture",
+  "portal_phase.mob-invasion.opening": "Ouverture",
+  "portal_phase.mob-invasion.wave": "Vague en cours",
+  "portal_type.mob-invasion.zombie_portal": "Portail zombie"
 }

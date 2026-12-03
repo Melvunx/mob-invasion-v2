@@ -1,0 +1,458 @@
+package net.melvunx.mobinvasion.portal;
+
+import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.portal.wave.WaveController;
+import net.minecraft.block.piston.PistonBehavior;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.Box;
+import net.minecraft.world.World;
+import net.minecraft.world.explosion.Explosion;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+/**
+ * Portail d'invasion. Entité immobile, invulnérable et traversable.
+ * La logique tourne côté serveur ; le client ne reçoit que les valeurs du DataTracker.
+ */
+public class PortalEntity extends Entity implements GeoEntity {
+	public static final Identifier DEFAULT_TYPE = MobInvasion.id("zombie_portal");
+	public static final String RITUAL_ASSET_NAME = "ritual_altar";
+
+	// Fondus entre animations : le serveur les ajoute à ses durées pour ne pas couper la fin côté client
+	public static final int CLOSE_TRANSITION_TICKS = 5;
+	public static final int IDLE_TRANSITION_TICKS = 5;
+	public static final int ACTION_TRANSITION_TICKS = 3;
+	/** Durée utilisée si le type du portail a disparu des données (datapack retiré). */
+	private static final int FALLBACK_DURATION_TICKS = 40;
+
+	/** Passer à true quand les fichiers ritual_altar seront livrés ; d'ici là, un rituel utilise ceux de son type. */
+	private static final boolean RITUAL_ALTAR_DELIVERED = false;
+
+	private static final String ACTION_CONTROLLER = "action";
+	private static final String NAME_SEPARATOR = ",";
+	// boss_emerge agrandit et écarte le modèle bien au-delà de la hitbox
+	private static final double VISIBILITY_MARGIN = 3.0;
+
+	private static final TrackedData<Integer> PHASE = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
+	private static final TrackedData<Integer> ORIGIN = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
+	private static final TrackedData<Integer> WAVE = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
+	private static final TrackedData<String> PORTAL_TYPE = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+	/** Variante tirée pour l'ouverture ou la fermeture en cours : la même pour tous les joueurs. */
+	private static final TrackedData<String> PHASE_VARIANT = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+	/** Noms des animations déclenchables : le client n'a pas accès aux données du serveur. */
+	private static final TrackedData<String> TRIGGER_NAMES = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+
+	private static final String NBT_PHASE = "Phase";
+	private static final String NBT_PHASE_TICKS = "PhaseTicks";
+	private static final String NBT_ORIGIN = "Origin";
+	private static final String NBT_WAVE = "Wave";
+	private static final String NBT_PORTAL_TYPE = "PortalType";
+	private static final String NBT_SPAWNED_MOBS = "SpawnedMobs";
+	private static final String NBT_OPENED_DAY = "OpenedDay";
+	private static final String NBT_ACTIVATOR = "Activator";
+	private static final String NBT_PHASE_VARIANT = "PhaseVariant";
+	private static final String NBT_CLOSE_PENDING = "ClosePending";
+	private static final String NBT_WAVES = "Waves";
+
+	private static final long DAY_UNKNOWN = Long.MIN_VALUE;
+
+	private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
+
+	private final WaveController waves = new WaveController(this);
+	private final PortalBossBar bossBar = new PortalBossBar();
+
+	private int phaseTicks;
+	private int spawnedMobs;
+	/** Ticks restants de l'animation déclenchée en cours. */
+	private int actionTicks;
+	private boolean closePending;
+	private long openedDay = DAY_UNKNOWN;
+	@Nullable
+	private UUID activator;
+
+	public PortalEntity(EntityType<? extends PortalEntity> type, World world) {
+		super(type, world);
+		if (!world.isClient) {
+			refreshFromType();
+		}
+	}
+
+	/** Crée un portail et l'ajoute au monde, face avant tournée selon {@code yaw}. */
+	public static PortalEntity spawn(ServerWorld world, EntityType<PortalEntity> entityType, Identifier portalType,
+									 PortalOrigin origin, double x, double y, double z, float yaw) {
+		PortalEntity portal = new PortalEntity(entityType, world);
+		portal.setOrigin(origin);
+		portal.setPortalType(portalType);
+		portal.refreshPositionAndAngles(x, y, z, yaw, 0);
+		world.spawnEntity(portal);
+		return portal;
+	}
+
+	@Override
+	protected void initDataTracker(DataTracker.Builder builder) {
+		builder.add(PHASE, PortalPhase.OPENING.ordinal());
+		builder.add(ORIGIN, PortalOrigin.NATURAL.ordinal());
+		builder.add(WAVE, 0);
+		builder.add(PORTAL_TYPE, DEFAULT_TYPE.toString());
+		builder.add(PHASE_VARIANT, "");
+		builder.add(TRIGGER_NAMES, "");
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (getWorld().isClient) {
+			return;
+		}
+
+		if (openedDay == DAY_UNKNOWN) {
+			openedDay = NightCycle.dayNumber(getWorld());
+		}
+		if (!isClosing() && isDawnPassed()) {
+			beginClosing(CloseReason.DAYBREAK);
+		}
+
+		if (actionTicks > 0) {
+			actionTicks--;
+		}
+		if (closePending && actionTicks == 0) {
+			closePending = false;
+			setPhase(PortalPhase.CLOSING);
+		}
+
+		phaseTicks++;
+		if (getPhase() == PortalPhase.OPENING && phaseTicks >= phaseDuration(PortalAction.OPEN)) {
+			setPhase(PortalPhase.WAVE);
+		} else if (getPhase() == PortalPhase.CLOSING
+				&& phaseTicks >= phaseDuration(PortalAction.CLOSE) + CLOSE_TRANSITION_TICKS) {
+			discard();
+			return;
+		}
+		tickWaves((ServerWorld) getWorld());
+	}
+
+	private void tickWaves(ServerWorld world) {
+		PortalTypes.get(getPortalType()).ifPresent(type -> {
+			waves.tick(world, type);
+			if (isClosing()) {
+				bossBar.clear();
+			} else {
+				bossBar.tick(this, world, type, waves.progress(type));
+			}
+		});
+	}
+
+	@Override
+	public void remove(RemovalReason reason) {
+		bossBar.clear();
+		super.remove(reason);
+	}
+
+	public WaveController getWaveController() {
+		return waves;
+	}
+
+	/** Vrai s'il fait jour, ou si le jour a changé (portail resté dans un chunk déchargé). */
+	private boolean isDawnPassed() {
+		if (getWorld().getDimension().hasFixedTime()) {
+			return false;
+		}
+		return !NightCycle.isNight(getWorld()) || NightCycle.dayNumber(getWorld()) != openedDay;
+	}
+
+	/**
+	 * Seul point de fermeture d'un portail : l'entité disparaît à la fin de l'animation « close ».
+	 * Si une animation ponctuelle est en cours, la fermeture attend sa fin pour ne pas être masquée.
+	 */
+	public void beginClosing(CloseReason reason) {
+		if (getWorld().isClient || isClosing()) {
+			return;
+		}
+		MobInvasion.LOGGER.debug("Fermeture du portail {} : {}", getUuid(), reason);
+		if (actionTicks > 0) {
+			closePending = true;
+		} else {
+			setPhase(PortalPhase.CLOSING);
+		}
+	}
+
+	/** Fermeture en cours ou demandée. */
+	public boolean isClosing() {
+		return closePending || getPhase() == PortalPhase.CLOSING;
+	}
+
+	/**
+	 * Joue une animation ponctuelle, variante tirée au hasard.
+	 *
+	 * @return la variante jouée (pour synchroniser l'apparition d'un mob sur ses moments clés, en ajoutant
+	 * {@link #ACTION_TRANSITION_TICKS}), ou vide si le portail s'ouvre, se ferme ou a un type inconnu
+	 */
+	public Optional<AnimationVariant> playAction(PortalAction action) {
+		if (getWorld().isClient || !action.isTriggered() || isClosing() || getPhase() == PortalPhase.OPENING) {
+			return Optional.empty();
+		}
+		Optional<AnimationVariant> variant = pickVariant(action);
+		variant.ifPresent(chosen -> {
+			actionTicks = chosen.duration() + ACTION_TRANSITION_TICKS;
+			triggerAnim(ACTION_CONTROLLER, chosen.name());
+		});
+		return variant;
+	}
+
+	private Optional<AnimationVariant> pickVariant(PortalAction action) {
+		return PortalTypes.get(getPortalType()).map(type -> {
+			List<AnimationVariant> variants = type.variants(action);
+			return variants.get(getWorld().random.nextInt(variants.size()));
+		});
+	}
+
+	private int phaseDuration(PortalAction action) {
+		String name = getPhaseVariant();
+		return PortalTypes.get(getPortalType()).stream()
+				.flatMap(type -> type.variants(action).stream())
+				.filter(variant -> variant.name().equals(name))
+				.mapToInt(AnimationVariant::duration)
+				.findFirst()
+				.orElse(FALLBACK_DURATION_TICKS);
+	}
+
+	/** Recalcule côté serveur ce qui dépend du type : noms des animations ponctuelles et variante en cours. */
+	private void refreshFromType() {
+		dataTracker.set(TRIGGER_NAMES, PortalTypes.get(getPortalType()).stream()
+				.flatMap(type -> type.animations().entrySet().stream())
+				.filter(entry -> entry.getKey().isTriggered())
+				.flatMap(entry -> entry.getValue().stream())
+				.map(AnimationVariant::name)
+				.collect(Collectors.joining(NAME_SEPARATOR)));
+		pickPhaseVariant(getPhase());
+	}
+
+	private void pickPhaseVariant(PortalPhase phase) {
+		PortalAction action = switch (phase) {
+			case OPENING -> PortalAction.OPEN;
+			case CLOSING -> PortalAction.CLOSE;
+			default -> null;
+		};
+		if (action != null) {
+			pickVariant(action).ifPresent(variant -> dataTracker.set(PHASE_VARIANT, variant.name()));
+		}
+	}
+
+	// --- État synchronisé ---
+
+	public PortalPhase getPhase() {
+		return byOrdinal(PortalPhase.values(), dataTracker.get(PHASE));
+	}
+
+	public void setPhase(PortalPhase phase) {
+		pickPhaseVariant(phase);
+		dataTracker.set(PHASE, phase.ordinal());
+		phaseTicks = 0;
+	}
+
+	public String getPhaseVariant() {
+		return dataTracker.get(PHASE_VARIANT);
+	}
+
+	public PortalOrigin getOrigin() {
+		return byOrdinal(PortalOrigin.values(), dataTracker.get(ORIGIN));
+	}
+
+	public void setOrigin(PortalOrigin origin) {
+		dataTracker.set(ORIGIN, origin.ordinal());
+	}
+
+	public int getWave() {
+		return dataTracker.get(WAVE);
+	}
+
+	public void setWave(int wave) {
+		dataTracker.set(WAVE, wave);
+	}
+
+	public Identifier getPortalType() {
+		Identifier id = Identifier.tryParse(dataTracker.get(PORTAL_TYPE));
+		return id != null ? id : DEFAULT_TYPE;
+	}
+
+	public void setPortalType(Identifier portalType) {
+		dataTracker.set(PORTAL_TYPE, portalType.toString());
+		if (!getWorld().isClient) {
+			refreshFromType();
+		}
+	}
+
+	/** Nom commun au modèle, à la texture et aux animations. Tous les rituels partagent le même autel. */
+	public String getAssetName() {
+		return RITUAL_ALTAR_DELIVERED && getOrigin() == PortalOrigin.RITUAL ? RITUAL_ASSET_NAME : getPortalType().getPath();
+	}
+
+	// --- État serveur ---
+
+	public int getSpawnedMobs() {
+		return spawnedMobs;
+	}
+
+	public void setSpawnedMobs(int spawnedMobs) {
+		this.spawnedMobs = spawnedMobs;
+	}
+
+	@Nullable
+	public UUID getActivator() {
+		return activator;
+	}
+
+	public void setActivator(@Nullable UUID activator) {
+		this.activator = activator;
+	}
+
+	// --- Sauvegarde ---
+
+	@Override
+	protected void writeCustomDataToNbt(NbtCompound nbt) {
+		nbt.putString(NBT_PHASE, getPhase().name());
+		nbt.putInt(NBT_PHASE_TICKS, phaseTicks);
+		nbt.putString(NBT_ORIGIN, getOrigin().name());
+		nbt.putInt(NBT_WAVE, getWave());
+		nbt.putString(NBT_PORTAL_TYPE, getPortalType().toString());
+		nbt.putInt(NBT_SPAWNED_MOBS, spawnedMobs);
+		if (openedDay != DAY_UNKNOWN) {
+			nbt.putLong(NBT_OPENED_DAY, openedDay);
+		}
+		nbt.putString(NBT_PHASE_VARIANT, getPhaseVariant());
+		nbt.putBoolean(NBT_CLOSE_PENDING, closePending);
+		nbt.put(NBT_WAVES, waves.writeNbt());
+		if (activator != null) {
+			nbt.putUuid(NBT_ACTIVATOR, activator);
+		}
+	}
+
+	@Override
+	protected void readCustomDataFromNbt(NbtCompound nbt) {
+		setOrigin(byName(PortalOrigin.class, nbt.getString(NBT_ORIGIN), PortalOrigin.NATURAL));
+		setWave(nbt.getInt(NBT_WAVE));
+		Identifier type = Identifier.tryParse(nbt.getString(NBT_PORTAL_TYPE));
+		// Un type disparu des données n'aurait ni modèle ni animations : on retombe sur le type par défaut
+		setPortalType(type != null && PortalTypes.get(type).isPresent() ? type : DEFAULT_TYPE);
+		// setPhase remet le compteur à zéro et tire une variante : on restaure les deux juste après
+		setPhase(byName(PortalPhase.class, nbt.getString(NBT_PHASE), PortalPhase.OPENING));
+		phaseTicks = nbt.getInt(NBT_PHASE_TICKS);
+		if (!nbt.getString(NBT_PHASE_VARIANT).isEmpty()) {
+			dataTracker.set(PHASE_VARIANT, nbt.getString(NBT_PHASE_VARIANT));
+		}
+		closePending = nbt.getBoolean(NBT_CLOSE_PENDING);
+		waves.readNbt(nbt.getCompound(NBT_WAVES));
+		spawnedMobs = nbt.getInt(NBT_SPAWNED_MOBS);
+		openedDay = nbt.contains(NBT_OPENED_DAY) ? nbt.getLong(NBT_OPENED_DAY) : DAY_UNKNOWN;
+		activator = nbt.containsUuid(NBT_ACTIVATOR) ? nbt.getUuid(NBT_ACTIVATOR) : null;
+	}
+
+	private static <E extends Enum<E>> E byOrdinal(E[] values, int ordinal) {
+		return ordinal >= 0 && ordinal < values.length ? values[ordinal] : values[0];
+	}
+
+	private static <E extends Enum<E>> E byName(Class<E> type, String name, E fallback) {
+		for (E value : type.getEnumConstants()) {
+			if (value.name().equals(name)) {
+				return value;
+			}
+		}
+		return fallback;
+	}
+
+	// --- Invulnérable et traversable (canHit et isCollidable valent déjà false pour une Entity) ---
+
+	@Override
+	public boolean damage(DamageSource source, float amount) {
+		return false;
+	}
+
+	@Override
+	public boolean isImmuneToExplosion(Explosion explosion) {
+		return true;
+	}
+
+	@Override
+	public PistonBehavior getPistonBehavior() {
+		return PistonBehavior.IGNORE;
+	}
+
+	@Override
+	public boolean isPushedByFluids() {
+		return false;
+	}
+
+	@Override
+	public boolean canUsePortals(boolean allowVehicles) {
+		return false;
+	}
+
+	// --- Rendu ---
+
+	@Override
+	public Box getVisibilityBoundingBox() {
+		return getBoundingBox().expand(VISIBILITY_MARGIN);
+	}
+
+	// --- Animations GeckoLib ---
+
+	@Override
+	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		// Ouverture, repos et fermeture suivent la phase synchronisée : un joueur qui arrive en cours voit la bonne
+		controllers.add(new AnimationController<>(this, "main", 0, state -> {
+			// Pas de fondu à l'ouverture : on verrait le portail complet se replier avant de s'ouvrir
+			return switch (getPhase()) {
+				case OPENING -> {
+					state.getController().transitionLength(0);
+					yield state.setAndContinue(RawAnimation.begin().thenPlayAndHold(animationName(getPhaseVariant())));
+				}
+				case CLOSING -> {
+					state.getController().transitionLength(CLOSE_TRANSITION_TICKS);
+					yield state.setAndContinue(RawAnimation.begin().thenPlayAndHold(animationName(getPhaseVariant())));
+				}
+				default -> {
+					state.getController().transitionLength(IDLE_TRANSITION_TICKS);
+					yield state.setAndContinue(RawAnimation.begin().thenLoop(animationName("idle")));
+				}
+			};
+		}));
+
+		// Animations ponctuelles, déclenchées par le serveur avec triggerAnim
+		AnimationController<PortalEntity> action = new AnimationController<>(this, ACTION_CONTROLLER,
+				ACTION_TRANSITION_TICKS, state -> PlayState.STOP);
+		for (String name : dataTracker.get(TRIGGER_NAMES).split(NAME_SEPARATOR)) {
+			if (!name.isEmpty()) {
+				action.triggerableAnim(name, RawAnimation.begin().thenPlay(animationName(name)));
+			}
+		}
+		controllers.add(action);
+	}
+
+	private String animationName(String action) {
+		return "animation." + getAssetName() + "." + action;
+	}
+
+	@Override
+	public AnimatableInstanceCache getAnimatableInstanceCache() {
+		return animationCache;
+	}
+}

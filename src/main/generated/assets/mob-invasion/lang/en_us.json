@@ -1,5 +1,23 @@
 {
+  "bossbar.mob-invasion.portal": "%s - Wave %s/%s",
+  "entity.mob-invasion.portal": "Invasion Portal",
   "item.mob-invasion.dimensional_beacon": "Dimensional Beacon",
   "item.mob-invasion.portal_shard": "Portal Shard",
-  "itemGroup.mob-invasion": "Mob Invasion !"
+  "itemGroup.mob-invasion": "Mob Invasion !",
+  "message.mob-invasion.invasion.animated": "Animation %s played on %s portal(s)",
+  "message.mob-invasion.invasion.list": "Loaded portals: %s",
+  "message.mob-invasion.invasion.list_entry": "- %s at %s %s %s (%s): %s",
+  "message.mob-invasion.invasion.nearby": "An invasion portal is opening nearby...",
+  "message.mob-invasion.invasion.no_space": "Not enough room to open a portal here",
+  "message.mob-invasion.invasion.not_night": "Portals can only be opened at night",
+  "message.mob-invasion.invasion.started": "%s opened at %s %s %s",
+  "message.mob-invasion.invasion.stopped": "Closing %s portal(s)",
+  "message.mob-invasion.invasion.unknown_type": "Unknown portal type: %s",
+  "message.mob-invasion.invasion.unlocked": "An unknown force is trying to invade your world!",
+  "portal_phase.mob-invasion.between_waves": "Between waves",
+  "portal_phase.mob-invasion.boss": "Boss",
+  "portal_phase.mob-invasion.closing": "Closing",
+  "portal_phase.mob-invasion.opening": "Opening",
+  "portal_phase.mob-invasion.wave": "Wave in progress",
+  "portal_type.mob-invasion.zombie_portal": "Zombie Portal"
 }
