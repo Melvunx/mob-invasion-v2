@@ -50,7 +50,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 - Une vague est finie quand **tous ses mobs ont été invoqués** ; après une pause, la vague suivante commence. On n'attend pas que les mobs soient tués.
 - Le portail **disparaît dès que le dernier mob de la dernière vague est invoqué** (ou dès que le boss est sorti s'il y en a un), avec l'animation `close`.
 - **Au lever du jour, le portail disparaît**, même au milieu d'une vague.
-- Portail zombie : **uniquement des zombies** (zombie, zombie-villageois, bébé zombie, husk), 3 vagues de 3-5, 5-8 puis 8-12 mobs.
+- Portail zombie : **uniquement des zombies** (zombie, zombie-villageois, bébé zombie, husk), 3 vagues de 3-4, 4-6 puis 6-9 mobs.
 - Barre de progression montrée aux joueurs proches : **option désactivée par défaut** (`portal_boss_bar_enabled`, `portal_boss_bar_radius`). Sans elle, c'est le portail qui gonfle qui prévient le joueur.
 
 **Portail rituel (invoqué par le joueur)**

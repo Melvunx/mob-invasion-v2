@@ -2,15 +2,15 @@
   "waves": [
     {
       "min_mobs": 3,
-      "max_mobs": 5,
+      "max_mobs": 4,
       "pool": [
         { "entity": "minecraft:zombie", "weight": 80 },
         { "entity": "minecraft:zombie_villager", "weight": 20 }
       ]
     },
     {
-      "min_mobs": 5,
-      "max_mobs": 8,
+      "min_mobs": 4,
+      "max_mobs": 6,
       "pool": [
         { "entity": "minecraft:zombie", "weight": 55 },
         { "entity": "minecraft:zombie_villager", "weight": 20 },
@@ -19,8 +19,8 @@
       ]
     },
     {
-      "min_mobs": 8,
-      "max_mobs": 12,
+      "min_mobs": 6,
+      "max_mobs": 9,
       "pool": [
         { "entity": "minecraft:zombie", "weight": 35 },
         { "entity": "minecraft:zombie_villager", "weight": 20 },
@@ -30,7 +30,7 @@
     }
   ],
   "spawn_interval_ticks": 30,
-  "pause_between_waves_ticks": 100,
+  "pause_between_waves_ticks": 120,
   "ground_width": 5,
   "ground_depth": 3,
   "can_spawn_in_caves": true,
