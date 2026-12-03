@@ -164,7 +164,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
 }
 ```
 
-Toute nouvelle option va dans ce fichier (pas de constante en dur pour un réglage d'équilibrage). Pas de bibliothèque de config propre à Fabric : ce format sera repris tel quel sur NeoForge. Un écran ModMenu pourra venir plus tard, en option.
+Toute nouvelle option va dans ce fichier (pas de constante en dur pour un réglage d'équilibrage). Pas de bibliothèque de config propre à Fabric : ce format sera repris tel quel sur NeoForge. Écran de réglages en jeu via **Mod Menu** (facultatif, `client/screen/ModConfigScreen`, widgets vanilla) : y ajouter chaque nouvelle option qui a un effet.
 
 ## Architecture cible
 

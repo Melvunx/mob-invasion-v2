@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.melvunx.mobinvasion.client.screen.ModConfigScreen;
 import net.melvunx.mobinvasion.portal.PortalPhase;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
 import net.melvunx.mobinvasion.registry.ModEntities;
@@ -38,5 +39,29 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(NaturalPortalSpawner.OPENING_MESSAGE_KEY, "An invasion portal is opening nearby...");
 		translations.add("message.mob-invasion.invasion.animated", "Animation %s played on %s portal(s)");
 		translations.add("bossbar.mob-invasion.portal", "%s - Wave %s/%s");
+		translations.add(ModConfigScreen.TITLE_KEY, "Mob Invasion ! settings");
+		translations.add(ModConfigScreen.REMOTE_TITLE_KEY, "Mob Invasion ! (singleplayer worlds only)");
+		translations.add("config.mob-invasion.format.value", "%s");
+		translations.add("config.mob-invasion.format.percent", "%s %%");
+		translations.add(ModConfigScreen.PREFIX + "natural_portals_enabled", "Natural portals");
+		translations.add(ModConfigScreen.PREFIX + "natural_portals_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Portals can open at night");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_chance_per_night", "Chance per night");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_chance_per_night" + ModConfigScreen.TOOLTIP_SUFFIX, "One roll per night for the whole world");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_first_day", "First day");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_first_day" + ModConfigScreen.TOOLTIP_SUFFIX, "No portal before the night of this day");
+		translations.add(ModConfigScreen.PREFIX + "cave_portals_enabled", "Cave portals");
+		translations.add(ModConfigScreen.PREFIX + "cave_portals_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Portals can open near underground players");
+		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio", "Cave share");
+		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio" + ModConfigScreen.TOOLTIP_SUFFIX, "Used when players are both underground and on the surface");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "In blocks");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_target_range", "Mob target range");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_target_range" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance at which portal mobs hunt you at night, in blocks");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_despawn_delay_seconds", "Despawn delay");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_despawn_delay_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Seconds without a target before husks vanish after dawn");
+		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance", "Shard drop chance");
+		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance that a portal mob killed by a player drops a Portal Shard");
 	}
 }

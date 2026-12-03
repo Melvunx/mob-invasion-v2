@@ -90,7 +90,7 @@ D'autres objets sont prévus : Lanterne dimensionnelle, Brise-portail, arme « F
 
 ## 4. Configuration
 
-Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur :
+Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur. Avec [Mod Menu](https://modrinth.com/mod/modmenu) (facultatif), les principaux réglages se modifient aussi en jeu :
 
 | Option | Défaut | Description |
 |---|---|---|

@@ -1,0 +1,101 @@
+package net.melvunx.mobinvasion.client.screen;
+
+import com.google.gson.JsonObject;
+import net.melvunx.mobinvasion.config.ModConfig;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.option.GameOptionsScreen;
+import net.minecraft.client.option.GameOptions;
+import net.minecraft.client.option.SimpleOption;
+import net.minecraft.text.Text;
+import net.minecraft.util.math.MathHelper;
+
+import java.nio.file.Path;
+
+/**
+ * Écran de réglages, construit avec les widgets vanilla (aucune dépendance : réutilisable sur NeoForge).
+ * Seules les options qui ont déjà un effet en jeu sont affichées ; les autres restent dans le fichier.
+ */
+public class ModConfigScreen extends GameOptionsScreen {
+	public static final String TITLE_KEY = "config.mob-invasion.title";
+	public static final String REMOTE_TITLE_KEY = "config.mob-invasion.title_remote";
+	public static final String PREFIX = "config.mob-invasion.";
+	public static final String TOOLTIP_SUFFIX = ".tooltip";
+
+	private final Path configDir;
+	/** Copie modifiée par les widgets, écrite à la fermeture de l'écran. */
+	private final JsonObject draft;
+	private boolean changed;
+
+	public ModConfigScreen(Screen parent, Path configDir) {
+		super(parent, MinecraftClient.getInstance().options, title());
+		this.configDir = configDir;
+		ModConfig.load(configDir);
+		this.draft = ModConfig.get().toJson();
+	}
+
+	/** Sur un serveur distant, seul le fichier du serveur compte : on le signale dans le titre. */
+	private static Text title() {
+		MinecraftClient client = MinecraftClient.getInstance();
+		boolean remote = client.world != null && !client.isIntegratedServerRunning();
+		return Text.translatable(remote ? REMOTE_TITLE_KEY : TITLE_KEY);
+	}
+
+	@Override
+	protected void addOptions() {
+		body.addAll(new SimpleOption<?>[]{
+				toggle("natural_portals_enabled"),
+				percent("natural_portal_chance_per_night"),
+				slider("natural_portal_first_day", 1, 30),
+				toggle("cave_portals_enabled"),
+				percent("cave_portal_ratio"),
+				toggle("portal_boss_bar_enabled"),
+				slider("portal_boss_bar_radius", 16, 128),
+				slider("portal_mob_target_range", ModConfig.MIN_TARGET_RANGE, ModConfig.MAX_TARGET_RANGE),
+				slider("portal_mob_despawn_delay_seconds", 5, 300),
+				percent("portal_shard_drop_chance")
+		});
+	}
+
+	@Override
+	public void removed() {
+		super.removed();
+		if (changed) {
+			changed = false;
+			ModConfig.save(configDir, ModConfig.fromJson(draft));
+		}
+	}
+
+	private SimpleOption<Boolean> toggle(String key) {
+		return SimpleOption.ofBoolean(PREFIX + key, tooltip(key), draft.get(key).getAsBoolean(), value -> {
+			draft.addProperty(key, value);
+			changed = true;
+		});
+	}
+
+	private SimpleOption<Integer> slider(String key, int min, int max) {
+		return intOption(key, "value", min, max, draft.get(key).getAsInt(), value -> value);
+	}
+
+	/** Une probabilité entre 0 et 1, réglée en pourcentage. */
+	private SimpleOption<Integer> percent(String key) {
+		return intOption(key, "percent", 0, 100, (int) Math.round(draft.get(key).getAsDouble() * 100), value -> value / 100.0);
+	}
+
+	private SimpleOption<Integer> intOption(String key, String format, int min, int max, int current,
+											java.util.function.IntFunction<Number> toJson) {
+		return new SimpleOption<>(PREFIX + key, tooltip(key),
+				(label, value) -> GameOptions.getGenericValueText(label, Text.translatable(PREFIX + "format." + format, value)),
+				new SimpleOption.ValidatingIntSliderCallbacks(min, max),
+				// Une valeur du fichier hors du curseur n'est écrasée que si le joueur y touche
+				MathHelper.clamp(current, min, max),
+				value -> {
+					draft.addProperty(key, toJson.apply(value));
+					changed = true;
+				});
+	}
+
+	private static <T> SimpleOption.TooltipFactory<T> tooltip(String key) {
+		return SimpleOption.constantTooltip(Text.translatable(PREFIX + key + TOOLTIP_SUFFIX));
+	}
+}

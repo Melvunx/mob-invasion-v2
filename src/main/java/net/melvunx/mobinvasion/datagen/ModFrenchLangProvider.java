@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.melvunx.mobinvasion.client.screen.ModConfigScreen;
 import net.melvunx.mobinvasion.portal.PortalPhase;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
 import net.melvunx.mobinvasion.registry.ModEntities;
@@ -38,5 +39,29 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(NaturalPortalSpawner.OPENING_MESSAGE_KEY, "Un portail d'invasion s'ouvre non loin d'ici...");
 		translations.add("message.mob-invasion.invasion.animated", "Animation %s jouée sur %s portail(s)");
 		translations.add("bossbar.mob-invasion.portal", "%s - Vague %s/%s");
+		translations.add(ModConfigScreen.TITLE_KEY, "Réglages de Mob Invasion !");
+		translations.add(ModConfigScreen.REMOTE_TITLE_KEY, "Mob Invasion ! (mondes solo uniquement)");
+		translations.add("config.mob-invasion.format.value", "%s");
+		translations.add("config.mob-invasion.format.percent", "%s %%");
+		translations.add(ModConfigScreen.PREFIX + "natural_portals_enabled", "Portails naturels");
+		translations.add(ModConfigScreen.PREFIX + "natural_portals_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Des portails peuvent s'ouvrir la nuit");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_chance_per_night", "Chance par nuit");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_chance_per_night" + ModConfigScreen.TOOLTIP_SUFFIX, "Un seul tirage par nuit pour tout le monde");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_first_day", "Premier jour");
+		translations.add(ModConfigScreen.PREFIX + "natural_portal_first_day" + ModConfigScreen.TOOLTIP_SUFFIX, "Aucun portail avant la nuit de ce jour");
+		translations.add(ModConfigScreen.PREFIX + "cave_portals_enabled", "Portails en grotte");
+		translations.add(ModConfigScreen.PREFIX + "cave_portals_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Des portails peuvent s'ouvrir près des joueurs sous terre");
+		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio", "Part en grotte");
+		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio" + ModConfigScreen.TOOLTIP_SUFFIX, "Utilisée quand des joueurs sont sous terre et en surface");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");
+		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "En blocs");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_target_range", "Portée de ciblage");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_target_range" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance à laquelle les mobs de portail te traquent la nuit, en blocs");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_despawn_delay_seconds", "Délai de disparition");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_despawn_delay_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Secondes sans cible avant la disparition des husks après l'aube");
+		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance", "Chance de fragment");
+		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance qu'un mob de portail tué par un joueur lâche un fragment");
 	}
 }

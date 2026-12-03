@@ -55,10 +55,26 @@ public record ModConfig(
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-	private static ModConfig current = DEFAULT;
+	// volatile : l'écran de réglages (thread client) modifie ce que lit le serveur intégré
+	private static volatile ModConfig current = DEFAULT;
 
 	public static ModConfig get() {
 		return current;
+	}
+
+	/** Applique de nouveaux réglages et les écrit dans le fichier. */
+	public static void save(Path configDir, ModConfig config) {
+		current = config;
+		try {
+			write(configDir, config);
+		} catch (IOException e) {
+			MobInvasion.LOGGER.warn("Impossible d'écrire la config dans {}", configDir, e);
+		}
+	}
+
+	private static void write(Path configDir, ModConfig config) throws IOException {
+		Files.createDirectories(configDir);
+		Files.writeString(configDir.resolve(FILE_NAME), GSON.toJson(config.toJson()), StandardCharsets.UTF_8);
 	}
 
 	/** Charge le fichier de config, ou le crée avec les valeurs par défaut s'il manque. */
@@ -67,8 +83,7 @@ public record ModConfig(
 		current = DEFAULT;
 		try {
 			if (Files.notExists(file)) {
-				Files.createDirectories(configDir);
-				Files.writeString(file, GSON.toJson(DEFAULT.toJson()), StandardCharsets.UTF_8);
+				write(configDir, DEFAULT);
 				return;
 			}
 			String content = Files.readString(file, StandardCharsets.UTF_8);
@@ -79,7 +94,7 @@ public record ModConfig(
 		}
 	}
 
-	static ModConfig fromJson(JsonObject json) {
+	public static ModConfig fromJson(JsonObject json) {
 		ModConfig d = DEFAULT;
 		int minDistance = readInt(json, "twin_portal_min_distance", d.twinPortalMinDistance, 1, TWIN_PORTAL_DISTANCE_CAP);
 		int maxDistance = readInt(json, "twin_portal_max_distance", d.twinPortalMaxDistance, 1, TWIN_PORTAL_DISTANCE_CAP);
@@ -113,7 +128,7 @@ public record ModConfig(
 				readInt(json, "stabilizer_fuel_interval_minutes", d.stabilizerFuelIntervalMinutes, 1, Integer.MAX_VALUE));
 	}
 
-	JsonObject toJson() {
+	public JsonObject toJson() {
 		JsonObject json = new JsonObject();
 		json.addProperty("natural_portals_enabled", naturalPortalsEnabled);
 		json.addProperty("natural_portal_chance_per_night", naturalPortalChancePerNight);
