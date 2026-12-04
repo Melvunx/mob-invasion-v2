@@ -31,6 +31,7 @@
   ],
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 120,
+  "ritual_pause_between_waves_ticks": 30,
   "ground_width": 5,
   "ground_depth": 3,
   "can_spawn_in_caves": true,

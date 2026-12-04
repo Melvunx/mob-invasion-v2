@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.portal;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.portal.wave.WaveController;
+import net.melvunx.mobinvasion.registry.ModItems;
 import net.minecraft.block.piston.PistonBehavior;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -9,10 +10,12 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Box;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.explosion.Explosion;
 import org.jetbrains.annotations.Nullable;
@@ -130,6 +133,10 @@ public class PortalEntity extends Entity implements GeoEntity {
 		if (!isClosing() && isDawnPassed()) {
 			beginClosing(CloseReason.DAYBREAK);
 		}
+		// En Paisible les mobs disparaissent aussitôt : le rituel se gagnerait sans combattre
+		if (!isClosing() && getOrigin() == PortalOrigin.RITUAL && getWorld().getDifficulty() == Difficulty.PEACEFUL) {
+			beginClosing(CloseReason.PEACEFUL);
+		}
 
 		if (actionTicks > 0) {
 			actionTicks--;
@@ -164,7 +171,17 @@ public class PortalEntity extends Entity implements GeoEntity {
 	@Override
 	public void remove(RemovalReason reason) {
 		bossBar.clear();
+		// Destruction hors fermeture normale (/kill…) : le joueur ne doit pas rester bloqué
+		if (reason.shouldDestroy()) {
+			releaseActivator();
+		}
 		super.remove(reason);
+	}
+
+	private void releaseActivator() {
+		if (activator != null && getWorld() instanceof ServerWorld world) {
+			PortalActivationState.get(world.getServer()).release(activator, getUuid());
+		}
 	}
 
 	public WaveController getWaveController() {
@@ -188,6 +205,13 @@ public class PortalEntity extends Entity implements GeoEntity {
 			return;
 		}
 		MobInvasion.LOGGER.debug("Fermeture du portail {} : {}", getUuid(), reason);
+		if (getOrigin() == PortalOrigin.RITUAL) {
+			releaseActivator();
+			// Rattrapé par l'aube avant la fin : on rend un fragment
+			if (reason == CloseReason.DAYBREAK) {
+				dropStack(new ItemStack(ModItems.PORTAL_SHARD));
+			}
+		}
 		if (actionTicks > 0) {
 			closePending = true;
 		} else {

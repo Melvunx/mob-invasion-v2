@@ -30,6 +30,7 @@ public record ModConfig(
 		int portalMobTargetRange,
 		int portalMobDespawnDelaySeconds,
 		double portalShardDropChance,
+		int ritualMobGlowDelaySeconds,
 		int beaconTradeEmeralds,
 		int beaconTradeShards,
 		boolean cavePortalsEnabled,
@@ -53,7 +54,7 @@ public record ModConfig(
 	public static final int MAX_TRADE_COUNT = 64;
 
 	public static final ModConfig DEFAULT = new ModConfig(
-			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 32, 4, true, 0.3,
+			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20);
 
@@ -120,6 +121,7 @@ public record ModConfig(
 				readInt(json, "portal_mob_target_range", d.portalMobTargetRange, MIN_TARGET_RANGE, MAX_TARGET_RANGE),
 				readInt(json, "portal_mob_despawn_delay_seconds", d.portalMobDespawnDelaySeconds, 1, Integer.MAX_VALUE),
 				readChance(json, "portal_shard_drop_chance", d.portalShardDropChance),
+				readInt(json, "ritual_mob_glow_delay_seconds", d.ritualMobGlowDelaySeconds, 1, Integer.MAX_VALUE / 20),
 				readInt(json, "beacon_trade_emeralds", d.beaconTradeEmeralds, 1, MAX_TRADE_COUNT),
 				readInt(json, "beacon_trade_shards", d.beaconTradeShards, 1, MAX_TRADE_COUNT),
 				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
@@ -146,6 +148,7 @@ public record ModConfig(
 		json.addProperty("portal_mob_target_range", portalMobTargetRange);
 		json.addProperty("portal_mob_despawn_delay_seconds", portalMobDespawnDelaySeconds);
 		json.addProperty("portal_shard_drop_chance", portalShardDropChance);
+		json.addProperty("ritual_mob_glow_delay_seconds", ritualMobGlowDelaySeconds);
 		json.addProperty("beacon_trade_emeralds", beaconTradeEmeralds);
 		json.addProperty("beacon_trade_shards", beaconTradeShards);
 		json.addProperty("cave_portals_enabled", cavePortalsEnabled);

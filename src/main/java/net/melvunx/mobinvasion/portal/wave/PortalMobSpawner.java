@@ -15,6 +15,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /** Fait sortir un mob par la face avant d'un portail. */
 public final class PortalMobSpawner {
@@ -37,7 +38,8 @@ public final class PortalMobSpawner {
 	}
 
 	/** @return faux si aucun emplacement libre n'a été trouvé (portail muré) : il faudra réessayer */
-	public static boolean spawn(ServerWorld world, PortalEntity portal, MobPoolEntry entry) {
+	public static boolean spawn(ServerWorld world, PortalEntity portal, MobPoolEntry entry,
+								Consumer<MobEntity> onSpawn) {
 		Entity entity = entry.entity().create(world);
 		if (!(entity instanceof MobEntity mob)) {
 			MobInvasion.LOGGER.warn("Mob de vague ignoré, ce n'est pas un mob : {}", entry.entity());
@@ -65,6 +67,7 @@ public final class PortalMobSpawner {
 		Vec3d push = Vec3d.fromPolar(0, yaw).multiply(EXIT_SPEED);
 		mob.setVelocity(push.x, EXIT_LIFT, push.z);
 		world.spawnEntityAndPassengers(mob);
+		onSpawn.accept(mob);
 		return true;
 	}
 
