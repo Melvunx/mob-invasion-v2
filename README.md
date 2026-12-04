@@ -29,6 +29,22 @@
 
 Chaque type de portail a sa propre forme, ses animations et ses mobs : arche moussue pour les zombies, cage thoracique en os pour les squelettes, cadre de basalte et de lave pour le Nether…
 
+### L'histoire
+
+Il existe une dimension à la technologie très avancée : **l'Entre-Monde**. Elle est peuplée de parasites, et gouvernée par des zombies, des squelettes, des creepers et des endermen exilés là pour avoir voulu dominer toutes les dimensions, à commencer par l'Overworld.
+
+Après avoir épuisé les ressources de leur prison, les exilés ont mis leur intelligence, les mutations génétiques et le savoir des parasites au service d'un seul projet : les **balises dimensionnelles**, qui gardent en mémoire les coordonnées des mondes et permettent d'y ouvrir des portails.
+
+Il leur a fallu des milliers d'années. Ils viennent de réussir.
+
+Leurs souverains en veulent à tous les habitants des autres mondes. Vous n'êtes qu'un obstacle à leur plan, et pour eux, la fin justifie les moyens.
+
+Mais qui, des exilés ou des parasites, commande réellement l'invasion ?
+
+### Direction artistique
+
+Un style proche du Minecraft vanilla, avec des objets **futuristes et spatiaux**. Les outils et les balises sont en 3D.
+
 ---
 
 ## 2. Les portails d'invasion
@@ -104,6 +120,9 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `portal_mob_target_range` | `64` | Distance à laquelle les mobs de portail traquent les joueurs la nuit. |
 | `portal_mob_despawn_delay_seconds` | `30` | Délai sans cible avant la disparition des husks après l'aube. |
 | `portal_shard_drop_chance` | `0.1` | Chance qu'un mob de portail tué par un joueur lâche un fragment. |
+| `ritual_mob_glow_delay_seconds` | `30` | Délai sans mort avant que les mobs restants d'un rituel brillent. |
+| `beacon_trade_emeralds` | `32` | Émeraudes demandées par le marchand ambulant pour une balise. |
+| `beacon_trade_shards` | `4` | Fragments demandés pour cette même balise. |
 | `cave_portals_enabled` | `true` | Autorise les portails dans les grottes. |
 | `cave_portal_ratio` | `0.3` | Part des portails naturels qui apparaissent en grotte. |
 | `twin_portals_enabled` | `true` | Active les portails jumeaux. |
