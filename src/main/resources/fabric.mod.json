@@ -22,6 +22,9 @@
 		],
 		"client": [
 			"net.melvunx.mobinvasion.client.MobInvasionClient"
+		],
+		"modmenu": [
+			"net.melvunx.mobinvasion.client.ModMenuIntegration"
 		]
 	},
 	"depends": {
@@ -30,5 +33,8 @@
 		"java": ">=21",
 		"fabric-api": "*",
 		"geckolib": ">=4.9.6"
+	},
+	"suggests": {
+		"modmenu": "*"
 	}
 }

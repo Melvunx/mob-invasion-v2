@@ -4,7 +4,12 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.registry.ModCommands;
+import net.melvunx.mobinvasion.registry.ModEntities;
+import net.melvunx.mobinvasion.registry.ModEvents;
 import net.melvunx.mobinvasion.registry.ModItems;
+import net.melvunx.mobinvasion.registry.ModResources;
+import net.melvunx.mobinvasion.registry.ModTrades;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +21,11 @@ public class MobInvasion implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModItems.register();
+		ModEntities.register();
+		ModCommands.register();
+		ModResources.register();
+		ModEvents.register();
+		ModTrades.register();
 
 		// La config est relue à chaque démarrage de serveur (dédié ou intégré au solo)
 		ServerLifecycleEvents.SERVER_STARTING.register(server ->

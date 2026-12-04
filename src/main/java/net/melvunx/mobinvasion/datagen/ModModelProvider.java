@@ -10,10 +10,15 @@ import net.minecraft.data.client.Models;
 import net.minecraft.data.client.TextureMap;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.registry.Registries;
+import net.minecraft.util.Identifier;
 
 public class ModModelProvider extends FabricModelProvider {
+	private final FabricDataOutput output;
+
 	public ModModelProvider(FabricDataOutput output) {
 		super(output);
+		this.output = output;
 	}
 
 	@Override
@@ -22,12 +27,18 @@ public class ModModelProvider extends FabricModelProvider {
 
 	@Override
 	public void generateItemModels(ItemModelGenerator generator) {
-		// Textures vanilla provisoires, à remplacer par Models.GENERATED avec nos textures
-		placeholder(generator, ModItems.PORTAL_SHARD, Items.ECHO_SHARD);
-		placeholder(generator, ModItems.DIMENSIONAL_BEACON, Items.HEART_OF_THE_SEA);
+		item(generator, ModItems.PORTAL_SHARD, Items.ECHO_SHARD);
+		item(generator, ModItems.DIMENSIONAL_BEACON, Items.HEART_OF_THE_SEA);
+		item(generator, ModItems.INVOCATION_AMULET, Items.TOTEM_OF_UNDYING);
 	}
 
-	private static void placeholder(ItemModelGenerator generator, Item item, Item textureSource) {
-		Models.GENERATED.upload(ModelIds.getItemModelId(item), TextureMap.layer0(textureSource), generator.writer);
+	/** Utilise textures/item/<nom>.png dès qu'il existe, sinon la texture vanilla provisoire. */
+	private void item(ItemModelGenerator generator, Item item, Item placeholder) {
+		Identifier id = Registries.ITEM.getId(item);
+		boolean delivered = output.getModContainer()
+				.findPath("assets/" + id.getNamespace() + "/textures/item/" + id.getPath() + ".png")
+				.isPresent();
+		Models.GENERATED.upload(ModelIds.getItemModelId(item), TextureMap.layer0(delivered ? item : placeholder),
+				generator.writer);
 	}
 }

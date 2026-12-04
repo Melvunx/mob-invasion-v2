@@ -22,8 +22,17 @@ import java.util.function.DoublePredicate;
 public record ModConfig(
 		boolean naturalPortalsEnabled,
 		double naturalPortalChancePerNight,
+		int naturalPortalFirstDay,
 		boolean naturalBossEnabled,
 		double naturalBossChance,
+		boolean portalBossBarEnabled,
+		int portalBossBarRadius,
+		int portalMobTargetRange,
+		int portalMobDespawnDelaySeconds,
+		double portalShardDropChance,
+		int ritualMobGlowDelaySeconds,
+		int beaconTradeEmeralds,
+		int beaconTradeShards,
 		boolean cavePortalsEnabled,
 		double cavePortalRatio,
 		boolean twinPortalsEnabled,
@@ -39,17 +48,38 @@ public record ModConfig(
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
 	public static final int TWIN_PORTAL_DISTANCE_CAP = 2000;
 
+	public static final int MIN_TARGET_RANGE = 16;
+	public static final int MAX_TARGET_RANGE = 128;
+	/** Taille d'une pile : un échange ne peut pas demander plus. */
+	public static final int MAX_TRADE_COUNT = 64;
+
 	public static final ModConfig DEFAULT = new ModConfig(
-			true, 0.4, true, 0.05, true, 0.3,
+			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-	private static ModConfig current = DEFAULT;
+	// volatile : l'écran de réglages (thread client) modifie ce que lit le serveur intégré
+	private static volatile ModConfig current = DEFAULT;
 
 	public static ModConfig get() {
 		return current;
+	}
+
+	/** Applique de nouveaux réglages et les écrit dans le fichier. */
+	public static void save(Path configDir, ModConfig config) {
+		current = config;
+		try {
+			write(configDir, config);
+		} catch (IOException e) {
+			MobInvasion.LOGGER.warn("Impossible d'écrire la config dans {}", configDir, e);
+		}
+	}
+
+	private static void write(Path configDir, ModConfig config) throws IOException {
+		Files.createDirectories(configDir);
+		Files.writeString(configDir.resolve(FILE_NAME), GSON.toJson(config.toJson()), StandardCharsets.UTF_8);
 	}
 
 	/** Charge le fichier de config, ou le crée avec les valeurs par défaut s'il manque. */
@@ -58,8 +88,7 @@ public record ModConfig(
 		current = DEFAULT;
 		try {
 			if (Files.notExists(file)) {
-				Files.createDirectories(configDir);
-				Files.writeString(file, GSON.toJson(DEFAULT.toJson()), StandardCharsets.UTF_8);
+				write(configDir, DEFAULT);
 				return;
 			}
 			String content = Files.readString(file, StandardCharsets.UTF_8);
@@ -70,7 +99,7 @@ public record ModConfig(
 		}
 	}
 
-	static ModConfig fromJson(JsonObject json) {
+	public static ModConfig fromJson(JsonObject json) {
 		ModConfig d = DEFAULT;
 		int minDistance = readInt(json, "twin_portal_min_distance", d.twinPortalMinDistance, 1, TWIN_PORTAL_DISTANCE_CAP);
 		int maxDistance = readInt(json, "twin_portal_max_distance", d.twinPortalMaxDistance, 1, TWIN_PORTAL_DISTANCE_CAP);
@@ -84,8 +113,17 @@ public record ModConfig(
 		return new ModConfig(
 				readBoolean(json, "natural_portals_enabled", d.naturalPortalsEnabled),
 				readChance(json, "natural_portal_chance_per_night", d.naturalPortalChancePerNight),
+				readInt(json, "natural_portal_first_day", d.naturalPortalFirstDay, 1, Integer.MAX_VALUE),
 				readBoolean(json, "natural_boss_enabled", d.naturalBossEnabled),
 				readChance(json, "natural_boss_chance", d.naturalBossChance),
+				readBoolean(json, "portal_boss_bar_enabled", d.portalBossBarEnabled),
+				readInt(json, "portal_boss_bar_radius", d.portalBossBarRadius, 1, Integer.MAX_VALUE),
+				readInt(json, "portal_mob_target_range", d.portalMobTargetRange, MIN_TARGET_RANGE, MAX_TARGET_RANGE),
+				readInt(json, "portal_mob_despawn_delay_seconds", d.portalMobDespawnDelaySeconds, 1, Integer.MAX_VALUE),
+				readChance(json, "portal_shard_drop_chance", d.portalShardDropChance),
+				readInt(json, "ritual_mob_glow_delay_seconds", d.ritualMobGlowDelaySeconds, 1, Integer.MAX_VALUE / 20),
+				readInt(json, "beacon_trade_emeralds", d.beaconTradeEmeralds, 1, MAX_TRADE_COUNT),
+				readInt(json, "beacon_trade_shards", d.beaconTradeShards, 1, MAX_TRADE_COUNT),
 				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
 				readChance(json, "cave_portal_ratio", d.cavePortalRatio),
 				readBoolean(json, "twin_portals_enabled", d.twinPortalsEnabled),
@@ -98,12 +136,21 @@ public record ModConfig(
 				readInt(json, "stabilizer_fuel_interval_minutes", d.stabilizerFuelIntervalMinutes, 1, Integer.MAX_VALUE));
 	}
 
-	JsonObject toJson() {
+	public JsonObject toJson() {
 		JsonObject json = new JsonObject();
 		json.addProperty("natural_portals_enabled", naturalPortalsEnabled);
 		json.addProperty("natural_portal_chance_per_night", naturalPortalChancePerNight);
+		json.addProperty("natural_portal_first_day", naturalPortalFirstDay);
 		json.addProperty("natural_boss_enabled", naturalBossEnabled);
 		json.addProperty("natural_boss_chance", naturalBossChance);
+		json.addProperty("portal_boss_bar_enabled", portalBossBarEnabled);
+		json.addProperty("portal_boss_bar_radius", portalBossBarRadius);
+		json.addProperty("portal_mob_target_range", portalMobTargetRange);
+		json.addProperty("portal_mob_despawn_delay_seconds", portalMobDespawnDelaySeconds);
+		json.addProperty("portal_shard_drop_chance", portalShardDropChance);
+		json.addProperty("ritual_mob_glow_delay_seconds", ritualMobGlowDelaySeconds);
+		json.addProperty("beacon_trade_emeralds", beaconTradeEmeralds);
+		json.addProperty("beacon_trade_shards", beaconTradeShards);
 		json.addProperty("cave_portals_enabled", cavePortalsEnabled);
 		json.addProperty("cave_portal_ratio", cavePortalRatio);
 		json.addProperty("twin_portals_enabled", twinPortalsEnabled);

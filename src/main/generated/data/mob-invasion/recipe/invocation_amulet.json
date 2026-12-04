@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "mob-invasion:dimensional_beacon"
+    },
+    "F": {
+      "item": "mob-invasion:portal_shard"
+    },
+    "P": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "FBF",
+    "FFF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:invocation_amulet"
+  }
+}

@@ -6,6 +6,27 @@ Ce fichier guide Claude (et tout contributeur) sur le projet. À lire avant tout
 
 Mod Minecraft qui fait apparaître la nuit des **portails 3D animés** (GeckoLib) qui invoquent des **vagues de mobs hostiles** puis disparaissent ; le joueur peut aussi ouvrir un **portail rituel** avec une amulette d'invocation, où il doit vaincre chaque vague puis un boss.
 
+## Histoire (lore)
+
+**L'Entre-Monde** est une dimension très avancée technologiquement pour l'univers de Minecraft. Ses habitants d'origine sont des **parasites**. Ils sont gouvernés par des **zombies, des squelettes, des creepers et des endermen**, exilés dans ce monde parce qu'ils voulaient dominer toutes les dimensions de Minecraft, en particulier l'Overworld.
+
+Les exilés ont épuisé toutes les ressources de l'Entre-Monde. Grâce à leur intelligence, à des mutations génétiques et à l'aide des parasites, ils ont créé une technologie unique qui ouvre des portails : les **balises dimensionnelles**, dans lesquelles sont enregistrées les coordonnées des dimensions de Minecraft. Après des milliers d'années, ils ont enfin atteint ces mondes et sont prêts à tout envahir.
+
+**Les parasites sont les vrais instigateurs des invasions** : ils manipulent les quatre souverains, qui croient gouverner. Après les quatre boss (zombie, squelette, creeper, enderman), le **boss final** pourrait être un mélange des quatre, contrôlé par les parasites (idée à détailler).
+
+**Les souverains ignorent qu'ils sont manipulés** (décision validée) et ne doivent pas le découvrir. Ils sont furieux contre les habitants des autres mondes, joueur compris : le joueur n'est qu'un obstacle à leur plan, et pour eux la fin justifie les moyens.
+
+L'Entre-Monde pourrait avoir son **propre écosystème**, avec ses parasites et de nouvelles créatures natives (à détailler).
+
+**Priorités** : d'abord les portails et leurs fonctionnalités, comme nouveau danger pour le joueur. À long terme, le mod doit devenir un mod d'**invasion** (référence : *Fungal Infection: Spore*), avec une direction artistique plus science-fiction. Ne pas implémenter de mécanique d'invasion à long terme sans demande.
+
+## Direction artistique
+
+- Proche du vanilla (pixel art, textures en 16×16 pour les items), mais les **items sont futuristes, spatiaux, science-fiction**.
+- Les **items sont en 2D** ; les **outils** (ex. Allumeur du Nether) et les **balises** sont **en 3D, y compris dans l'inventaire**.
+- Les balises sont des sortes de cubes qui **lévitent** dans la main du joueur.
+- La session « Confection Item pour Mob Invasion » produit les textures et modèles des items (puis des blocs) ; la session de code les implémente.
+
 ## Identité du mod
 
 | Clé | Valeur |
@@ -39,7 +60,10 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 **Apparition naturelle**
 - Le tirage `natural_portal_chance_per_night` est fait **une seule fois par nuit pour le monde entier**, pas par joueur. But : donner du challenge aux nuits et une raison de les farmer (fragments).
+- Aucun portail avant la nuit du **3e jour** (`natural_portal_first_day`). Cette première nuit, tous les joueurs reçoivent « Une force inconnue tente d'envahir votre monde ! ».
+- Si le tirage réussit, le portail s'ouvre à une **heure aléatoire** (entre 13000 et 21000), près d'un joueur de l'Overworld tiré au sort (hors créatif et spectateur). Dormir avant cette heure l'évite. Aucun portail en difficulté Paisible.
 - Un portail naturel n'apparaît **que la nuit** (temps du monde entre 13000 et 23000) et **rarement** (taux réglable dans la config).
+- Il lui faut un **sol plat de 5 × 3 blocs** (l'arche dépasse de 3 blocs de large) et il s'oriente selon les quatre points cardinaux (`ground_width` / `ground_depth` du `portal_type`).
 - Il peut apparaître en surface ou **dans une grotte** près d'un joueur sous terre (option de config, activée par défaut).
 - Boss sur un portail naturel : désactivable dans la config, **5 %** de chance par défaut.
 
@@ -47,21 +71,23 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 - Une vague est finie quand **tous ses mobs ont été invoqués** ; après une pause, la vague suivante commence. On n'attend pas que les mobs soient tués.
 - Le portail **disparaît dès que le dernier mob de la dernière vague est invoqué** (ou dès que le boss est sorti s'il y en a un), avec l'animation `close`.
 - **Au lever du jour, le portail disparaît**, même au milieu d'une vague.
+- Portail zombie : **uniquement des zombies** (zombie, zombie-villageois, bébé zombie, husk), 3 vagues de 3-4, 4-6 puis 6-9 mobs.
+- Barre de progression montrée aux joueurs proches : **option désactivée par défaut** (`portal_boss_bar_enabled`, `portal_boss_bar_radius`). Sans elle, c'est le portail qui gonfle qui prévient le joueur.
 
 **Portail rituel (invoqué par le joueur)**
 - C'est un portail **visuellement différent** du portail naturel (son propre modèle, façon autel d'invocation de boss de RPG).
 - **Un seul modèle d'autel (`ritual_altar`) pour tous les portails rituels**, quel que soit le `portal_type`.
 - Objets :
   - **Fragment de portail** (`portal_shard`) : ressource **rare**.
-    - **10 %** de chance qu'un mob invoqué par un portail (naturel ou rituel) lâche 1 fragment à sa mort.
+    - **10 %** de chance qu'un mob invoqué par un portail (naturel ou rituel) lâche 1 fragment **quand un joueur le tue** (blessé par un joueur dans les 5 dernières secondes, comme les bâtons de blaze). Une mort au soleil ne donne rien.
     - Présent dans les coffres de donjons / structures, comme la balise.
     - Les **portails naturels ne lâchent jamais de fragment** eux-mêmes.
     - Seule exception : un portail rituel fermé par l'aube avant le boss lâche 1 fragment (voir plus bas).
   - **Balise dimensionnelle** (`dimensional_beacon`) : objet rare. Sources :
-    - coffres rares de structures vanilla (trial chambers, ancient city, bastion), via `LootTableEvents.MODIFY` ;
+    - coffres rares de structures vanilla via `LootTableEvents.MODIFY` : ancient city et trésor de bastion (15 %), récompense « unique » des coffres-forts de trial chambers (40 % de cette table) ;
     - récompense garantie quand on tue le boss d'un portail naturel (les 5 %) ;
     - petite chance dans le coffre de récompense du portail rituel ;
-    - échange avec le Wandering Trader (émeraudes + fragments) ;
+    - échange rare du Wandering Trader (32 émeraudes + 4 fragments par défaut, réglable) ;
     - plus tard : donjon custom « Ruine dimensionnelle » (autel gardé par des mobs de portail).
   - **Amulette d'invocation** (`invocation_amulet`) : recette façonnée sur établi, consommée à l'activation.
     ```
@@ -70,8 +96,10 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
     F F F      B = balise dimensionnelle
     ```
 - Activation : **clic droit avec l'amulette, la nuit uniquement, sur la face du dessus d'un bloc solide** (jamais dans le vide ni dans l'eau), avec assez de place libre au-dessus pour le modèle. Si une condition manque : message d'explication, l'amulette n'est pas consommée.
+- Il demande le même sol plat qu'un portail naturel, s'ouvre dans l'Overworld uniquement (jamais en Paisible, et se ferme si la difficulté y passe). Viser une herbe haute revient à viser le sol.
+- Tant que le boss n'est pas codé, le portail rituel se ferme après la dernière vague, sans récompense.
 - **Un seul portail rituel actif par joueur** : impossible d'en ouvrir un autre tant que l'invasion n'est pas terminée, **boss en vie compris** (décision validée). Le lien joueur → invasion est stocké dans un `PersistentState` (survit au redémarrage) et libéré quand le portail se ferme avant le boss, ou quand le boss meurt ou disparaît.
-- Vagues : la vague suivante n'apparaît que lorsque **tous les mobs de la vague en cours ont été tués**. Après la dernière vague : **boss obligatoire**.
+- Vagues : la vague suivante n'apparaît que lorsque **tous les mobs de la vague en cours ont été tués**, après une pause courte (`ritual_pause_between_waves_ticks` du `portal_type`, 30 ticks ; les portails naturels gardent `pause_between_waves_ticks`). Après la dernière vague : **boss obligatoire**.
 - **Quand le boss apparaît, le portail se ferme** (anim `boss_emerge` puis `close`). Le combat continue sans portail.
 - Boss tué : un **coffre de récompense** apparaît à l'emplacement du portail (loot table `mob-invasion:chests/ritual_reward`, avec une petite chance de balise). Compatibilité **Lootr** prévue plus tard pour que chaque joueur ait son propre loot en multijoueur : garder le coffre comme un simple coffre avec loot table, pour que Lootr puisse le reprendre facilement.
 - **Lever du jour avant la phase boss** : le portail se ferme et **lâche 1 fragment de portail** (la phase finale n'a pas été atteinte).
@@ -80,6 +108,8 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 **Mobs invoqués (tous portails)**
 - Ils restent dans le monde après la fermeture du portail et **brûlent au soleil** comme les mobs vanilla (pas de protection contre le soleil).
+- Ceux qui ne brûlent pas (husk, champ `despawns_after_dawn` du JSON) disparaissent après l'aube s'ils ne visent plus de joueur depuis 30 s (`portal_mob_despawn_delay_seconds`). Un mob renommé est épargné.
+- La nuit, ils prennent pour cible le joueur le plus proche à 64 blocs (`portal_mob_target_range`), même sans le voir (`PortalMobUpkeep`).
 
 ## Objets dimensionnels (validés — recettes provisoires)
 
@@ -136,8 +166,17 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
 {
   "natural_portals_enabled": true,
   "natural_portal_chance_per_night": 0.4,
+  "natural_portal_first_day": 3,
   "natural_boss_enabled": true,
   "natural_boss_chance": 0.05,
+  "portal_boss_bar_enabled": false,
+  "portal_boss_bar_radius": 48,
+  "portal_mob_target_range": 64,
+  "portal_mob_despawn_delay_seconds": 30,
+  "portal_shard_drop_chance": 0.1,
+  "ritual_mob_glow_delay_seconds": 30,
+  "beacon_trade_emeralds": 32,
+  "beacon_trade_shards": 4,
   "cave_portals_enabled": true,
   "cave_portal_ratio": 0.3,
   "twin_portals_enabled": true,
@@ -151,7 +190,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
 }
 ```
 
-Toute nouvelle option va dans ce fichier (pas de constante en dur pour un réglage d'équilibrage). Pas de bibliothèque de config propre à Fabric : ce format sera repris tel quel sur NeoForge. Un écran ModMenu pourra venir plus tard, en option.
+Toute nouvelle option va dans ce fichier (pas de constante en dur pour un réglage d'équilibrage). Pas de bibliothèque de config propre à Fabric : ce format sera repris tel quel sur NeoForge. Écran de réglages en jeu via **Mod Menu** (facultatif, `client/screen/ModConfigScreen`, widgets vanilla) : y ajouter chaque nouvelle option qui a un effet.
 
 ## Architecture cible
 
@@ -163,17 +202,20 @@ src/main/java/net/melvunx/mobinvasion/
 │   ├── ModEntities.java             # EntityType<PortalEntity>, boss…
 │   ├── ModItems.java                # portal_shard, dimensional_beacon, invocation_amulet…
 │   ├── ModSounds.java / ModParticles.java
-│   └── ModRegistries.java           # registre dynamique mob-invasion:portal_type
+│   ├── ModResources.java            # lecteurs de données (portal_type)
+│   └── ModEvents.java               # branchements sur les événements Fabric
 ├── portal/
 │   ├── PortalEntity.java            # VRAIE entité (extends Entity, implements GeoEntity)
 │   ├── PortalPhase.java             # enum OPENING, WAVE, BETWEEN_WAVES, BOSS, CLOSING
 │   ├── PortalOrigin.java            # enum NATURAL, RITUAL (RITUAL ⇒ vagues à tuer + boss obligatoire)
-│   ├── PortalType.java              # record + Codec, chargé depuis data/mob-invasion/portal_type/*.json
+│   ├── PortalType.java              # record + Codec ; PortalTypes charge data/*/portal_type/*.json (/reload)
 │   ├── PortalActivationState.java   # PersistentState : UUID joueur → UUID portail activé
+│   ├── RitualActivation.java        # conditions d'ouverture d'un portail rituel
 │   ├── wave/
 │   │   ├── WaveDefinition.java      # record + Codec : min/max mobs, pool pondéré, délais
 │   │   ├── MobPoolEntry.java        # record (EntityType, weight) + Codec
-│   │   └── WaveController.java      # machine à états ; mode SUMMONED (naturel) ou KILL_ALL (rituel, suit les UUID)
+│   │   ├── WaveController.java      # machine à états ; mode SUMMONED (naturel) ou KILL_ALL (rituel, suit les UUID)
+│   │   └── WaveTracker.java         # rituel : mobs vivants de la vague, effet Glowing
 │   ├── difficulty/
 │   │   ├── InvasionDifficulty.java  # EASY, NORMAL, HARD, NIGHTMARE
 │   │   └── MobEquipper.java         # armures + effets selon la difficulté
@@ -227,11 +269,12 @@ Exemple de `portal_type` :
 {
   "waves": [
     { "min_mobs": 3, "max_mobs": 5,  "pool": [{ "entity": "minecraft:zombie", "weight": 100 }] },
-    { "min_mobs": 5, "max_mobs": 8,  "pool": [{ "entity": "minecraft:zombie", "weight": 70 }, { "entity": "minecraft:skeleton", "weight": 30 }] },
-    { "min_mobs": 8, "max_mobs": 12, "pool": [{ "entity": "minecraft:zombie", "weight": 50 }, { "entity": "minecraft:skeleton", "weight": 50 }] }
+    { "min_mobs": 5, "max_mobs": 8,  "pool": [{ "entity": "minecraft:zombie", "weight": 70 }, { "entity": "minecraft:zombie", "weight": 30, "baby": true }] },
+    { "min_mobs": 8, "max_mobs": 12, "pool": [{ "entity": "minecraft:zombie", "weight": 50 }, { "entity": "minecraft:husk", "weight": 50 }] }
   ],
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 100,
+  "ritual_pause_between_waves_ticks": 30,
   "boss": "mob-invasion:zombie_lord",
   "can_spawn_in_caves": true,
   "particle": "minecraft:soul",
@@ -254,10 +297,48 @@ Une classe Java spécifique n'est justifiée que pour un comportement impossible
 ### Entité portail
 - État synchronisé au client via le `DataTracker` (`TrackedData` : phase, type de portail, vague courante) — jamais un champ simple lu côté client.
 - État persistant via `writeCustomDataToNbt` / `readCustomDataFromNbt` : un portail doit survivre à un redémarrage du serveur (vague en cours, nombre de mobs invoqués, origine, joueur qui l'a activé).
-- Animations ponctuelles (ouverture, mob qui sort, début de vague, fermeture) via les **animations déclenchables** GeckoLib (`triggerableAnim` + `triggerAnim` côté serveur). L'idle tourne en boucle dans le controller.
+- Ouverture, idle et fermeture sont choisies par le controller principal d'après la **phase synchronisée** (un joueur qui arrive en cours de route voit la bonne animation). Animations ponctuelles (mob qui sort, début de vague, boss) via les **animations déclenchables** GeckoLib (`triggerableAnim` + `triggerAnim` côté serveur).
+- Un portail est **invulnérable et traversable** : seuls l'aube, la fin des vagues, une commande ou un objet prévu pour ça le ferment.
+- **Variantes d'animation tirées au hasard** (décision validée) : quand une action a plusieurs animations, le **serveur** en choisit une avec `world.random` à chaque fois. Voir le cahier des charges ci-dessous.
 - La vérification « le jour se lève » se fait dans le tick du portail lui-même, pas dans une liste globale : pas de liste statique de portails actifs.
 - Fermer un portail passe toujours par une seule méthode (`beginClosing(reason)`) qui joue l'animation, libère le joueur dans `PortalActivationState` et retire l'entité à la fin de l'animation.
 - Mobs invoqués : `setPersistent()`, `addCommandTag("mob-invasion.portal")` pour les reconnaître, position de spawn vérifiée (pas dans un bloc).
+
+### Cahier des charges : intégrer le portail zombie (code fait, rendu à vérifier en jeu)
+
+Implémentation : variantes dans `data/mob-invasion/portal_type/zombie_portal.json`, `PortalEntity.playAction`, `client/render/`. Tant que `ritual_altar` n'est pas livré, `RITUAL_ALTAR_DELIVERED = false` : un rituel utilise le modèle et les animations de son type.
+
+**Fichiers livrés** dans `assets/mob-invasion/` (jamais testés en jeu) :
+- `geo/portal/zombie_portal.geo.json` (39 os, 30 cubes) ;
+- `animations/portal/zombie_portal.animation.json` ;
+- `textures/entity/portal/zombie_portal.png` : feuille animée 128×1024 (8 images de 128×128, `.png.mcmeta`) ;
+- `textures/entity/portal/zombie_portal_glowmask.png` (+ `.mcmeta`).
+
+Ne pas modifier ces fichiers à la main : la source est `Documents\projet-blockbench\mob_Invasion\portals\zombie_portal\zombie_portal.bbmodel`.
+
+**Animations** (préfixe `animation.zombie_portal.`) :
+
+| Action | Variantes et durées en ticks | Controller | Moment clé |
+|---|---|---|---|
+| `idle` | `idle` 80 (boucle) | principal | |
+| `open` | `open_a` 60 (pierre par pierre), `open_b` 50 (spirale) | principal | finit sur la première image de `idle` |
+| `close` | `close_a` 56 (pierre par pierre), `close_b` 44 (spirale) | principal | le vortex disparaît en dernier |
+| `emit` | `emit_a` 16, `emit_b` 16 | déclenchable | faire apparaître le mob au tick 6 |
+| `wave_start` | `wave_start_a` 40 (pics aux ticks 7 et 23), `wave_start_b` 50 (pic au tick 28) | déclenchable | premier mob après la fin |
+| `boss_emerge` | `boss_emerge` 80 | déclenchable | faire apparaître le boss au tick 50, fermer après la fin |
+
+**À faire dans le code**
+1. **Tirage des variantes côté serveur.** `PortalEntity` demande aujourd'hui `…open`, `…close`, `…emit` et `…wave_start`, qui n'existent pas sans suffixe.
+   - `open` / `close` : stocker la variante tirée dans un `TrackedData` (même animation pour tous les joueurs) et en NBT.
+   - `emit` / `wave_start` : enregistrer une `triggerableAnim` par variante, puis `triggerAnim` sur celle tirée.
+2. **Durées.** Remplacer `OPENING_TICKS` (60) et `CLOSING_TICKS` (40) par la durée de la variante tirée. La liste des variantes (nom, durée, moment clé) va dans le JSON du portail : le serveur ne lit pas les fichiers d'animation, et les autres portails (dont `ritual_altar`) n'auront pas forcément les mêmes.
+3. **Chevauchements.** Un `emit` encore en cours masquerait le début de `close` (portail naturel : fermeture au dernier mob) : attendre sa fin ou arrêter le controller déclenchable. Prévoir une courte transition (quelques ticks) pour éviter les sauts entre `idle` et les autres animations.
+4. **Rendu** (`client/`) : `PortalModel` (chemins ci-dessus) et `PortalRenderer` avec `AutoGlowingGeoLayer`, sans masquage des faces arrière (le vortex et les chairs sont des plans à une seule face).
+5. **Orientation.** La face avant du modèle est au nord. `GeoEntityRenderer` n'applique pas le yaw d'une entité non vivante (à vérifier) : tourner le rendu selon le yaw et orienter le portail vers le joueur à l'apparition.
+6. **Taille.** Modèle au repos : environ 4,7 blocs de large avec les racines (3,5 pour l'arche), 3,7 de haut, 1,5 de profondeur. Hitbox conseillée `3.5 × 3.75`. `boss_emerge` agrandit et écarte le modèle : élargir la boîte de visibilité pour qu'il ne disparaisse pas au bord de l'écran.
+7. **Ritual.** Les fichiers `ritual_altar` n'existent pas encore : prévoir un repli pour ne pas faire planter le rendu d'un portail rituel.
+
+**À vérifier en jeu** : texture animée et glowmask animé, faces des pierres (UV), interpolation `catmullrom`, apparition des pierres par changement d'échelle, sens des mouvements.
 
 ### Général
 - Aléatoire : `world.random` / `net.minecraft.util.math.random.Random`, jamais `Math.random()` ni `java.util.Random`.
@@ -271,6 +352,76 @@ Une classe Java spécifique n'est justifiée que pour un comportement impossible
 - Le portage se fera avec **Architectury** (Architectury Loom accepte les mappings Yarn, ce qui évite de renommer tout le code).
 - Les appels à l'API Fabric (`Registry.register`, `ServerTickEvents`, `CommandRegistrationCallback`, `FabricDefaultAttributeRegistry`, renderers…) restent confinés à `registry/`, aux entrypoints et à `client/MobInvasionClient`.
 - Le reste (`portal/`, `wave/`, `difficulty/`, `reward/`, `config/`) n'importe que du Minecraft vanilla + GeckoLib : il ira tel quel dans le module commun.
+
+## Cahier des charges : items (à implémenter par la session de code)
+
+État au 2026-12-04 : **livrées : les textures animées de `portal_shard` et `invocation_amulet`** (`textures/item/<id>.png` + `.mcmeta`, validées) ; `runDatagen` fait (les modèles pointent vers les textures du mod), il reste à vérifier en jeu. Aucun autre item livré. Les durées et noms d'os des modèles 3D seront ajoutés ici à leur livraison. Sources : `Documents\projet-blockbench\mob_Invasion\items\`.
+
+| Item | Rendu | Particularités |
+|---|---|---|
+| `portal_shard` | 2D animé | **livré** ; remplace la texture provisoire `echo_shard` ; feuille 16×192 + `.png.mcmeta` |
+| `invocation_amulet` | 2D animé | remplace la texture provisoire `totem_of_undying` ; feuille 16×384 + `.mcmeta`, **livré**. Variantes `invocation_amulet_<type>` (zombie, skeleton, creeper, drowned, nether, enderman) prêtes pour l'« accord de l'amulette » (règles à définir, ne pas coder ; violet = non accordée) |
+| Boussole dimensionnelle | 2D | textures et modèles à définir |
+| Pierre de rappel (`recall_stone`, id validé) | 2D animé | feuille 16×288 + `.mcmeta`, **en attente de validation, pas encore dans le mod** ; item pas encore codé |
+| Rappel lié, Lanterne dimensionnelle | **3D** (outils) | GeckoLib ou non : à définir |
+| `dimensional_beacon` | **3D GeckoLib** | remplace `heart_of_the_sea` ; cube qui lévite |
+| `infernal_beacon` | **3D GeckoLib** | même famille que la balise dimensionnelle |
+| Allumeur du Nether | **3D** (GeckoLib s'il est animé) | animations à définir |
+| Brise-portail, Fendeuse, portail de point de mort | à définir | |
+
+**Items 2D** : la texture arrive dans `assets/mob-invasion/textures/item/<id>.png` (+ `.png.mcmeta` si animée). Pour un item déjà déclaré dans `ModModelProvider`, aucun code : relancer `./gradlew runDatagen`. Pour un nouvel item, l'ajouter à `ModModelProvider`.
+
+**Items 3D GeckoLib** (à faire à la livraison de la première balise)
+
+Fichiers livrés dans `assets/mob-invasion/` :
+- `geo/item/<id>.geo.json`
+- `animations/item/<id>.animation.json` : au minimum `animation.<id>.idle` (boucle, lévitation)
+- `textures/item/<id>.png` (+ `<id>_glowmask.png`)
+- `models/item/<id>.json` : `"parent": "builtin/entity"` et réglages d'affichage (fichier écrit à la main, hors datagen)
+
+À faire dans le code :
+1. **Retirer l'item 3D de `ModModelProvider`.** Sinon le datagen voit `textures/item/<id>.png`, génère un modèle plat avec la texture UV et entre en conflit avec le modèle livré. Vérifier que l'ancien fichier de `src/main/generated/` a disparu.
+2. Classe d'item implémentant `GeoItem`, avec un controller qui joue `idle` en boucle, y compris dans l'inventaire.
+3. Renderer (`GeoItemRenderer` + modèle, `AutoGlowingGeoLayer` pour le glowmask) dans `client/` uniquement. La classe d'item ne doit importer aucune classe client : le fournisseur de rendu de `createGeoRenderer` est rempli depuis `MobInvasionClient` (API à vérifier dans GeckoLib 4.9.6).
+4. Un seul code pour toutes les balises : chemins déduits de l'id de l'item, pas une classe par balise.
+5. Tester avec `runClient` (inventaire, première et troisième personne, item au sol, cadre) et `runServer`.
+
+**Outil 3D sans animation** : simple `models/item/<id>.json` exporté de Blockbench, sans code de rendu ; seul le point 1 s'applique.
+
+## Cahier des charges : boss et créatures de l'Entre-Monde (session de modélisation, plus tard)
+
+Destiné à une session dédiée à la modélisation. **Rien ici n'est à coder ni à modéliser sans demande.** Hormis l'histoire (section « Histoire »), tout ce qui suit est une **proposition à discuter** avec Melvin.
+
+### Boss final : la chimère parasitée
+
+Validé comme idée : après les boss zombie, squelette, creeper et enderman, un boss final qui pourrait mélanger les quatre, contrôlé par les parasites.
+
+Proposition : **un hôte à la silhouette claire** (reconnaissable en ombre chinoise, pas quatre mobs collés), où le parasite active un pouvoir par phase.
+
+| Phase | Partie activée | Pouvoir | Animations à prévoir |
+|---|---|---|---|
+| 1 | chair de zombie | régénération, invocations | `summon`, `regenerate` |
+| 2 | os de squelette | tirs à distance | `shoot` |
+| 3 | noyau de creeper | explosions | `charge`, `explode` |
+| 4 | membres d'enderman | téléportation | `teleport_out`, `teleport_in` |
+| 5 | le parasite sort de l'hôte | vraie phase finale (forme à concevoir) | `emerge`, attaques à définir |
+
+Animations communes : `spawn`, `idle`, `walk`, `attack`, `phase_change`, `death`. Prévoir un os par partie activable et des textures ou glowmasks qui montrent la phase en cours.
+
+### Écosystème natif
+
+| Créature | Rôle | Idée visuelle à explorer |
+|---|---|---|
+| Larve parasite | transforme un mob de l'Overworld en hôte | petite, rapide, vrilles |
+| Brouteur | passif, mange la biomasse ; trace de l'ancien équilibre du monde | massif et lent |
+| Prédateur de parasites | allié possible du joueur | silhouette opposée à celle des parasites |
+
+### Cadre technique et artistique
+
+- GeckoLib 4.x, format « GeckoLib Animated Model », animations `animation.<mob>.<action>`.
+- Rangement : `Documents\projet-blockbench\mob_Invasion\dimension\{bosses,mobs}\<mob>\`.
+- Code visuel commun avec les items : **métal = technologie des exilés**, **vrilles et biomasse verte = parasites** (palette dans `items\_palette\`).
+- Questions ouvertes : les quatre souverains sont-ils les boss des portails (`zombie_lord`…) ou des boss distincts de la dimension ? Quelle forme a le parasite seul ?
 
 ## Checklists
 

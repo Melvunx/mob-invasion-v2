@@ -16,6 +16,18 @@ repositories {
 			includeGroupAndSubgroups("software.bernie.geckolib")
 		}
 	}
+	// Mod Menu
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "TerraformersMC"
+				url = "https://maven.terraformersmc.com/releases/"
+			}
+		}
+		filter {
+			includeGroup("com.terraformersmc")
+		}
+	}
 }
 
 fabricApi {
@@ -36,6 +48,10 @@ dependencies {
 
 	// GeckoLib : modèles et animations 3D des portails
 	modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
+
+	// Mod Menu : facultatif pour les joueurs, présent en développement pour tester l'écran de réglages
+	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	modLocalRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {
