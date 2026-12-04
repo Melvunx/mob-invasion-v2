@@ -9,6 +9,7 @@ import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModEvents;
 import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.registry.ModResources;
+import net.melvunx.mobinvasion.registry.ModTrades;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,6 +25,7 @@ public class MobInvasion implements ModInitializer {
 		ModCommands.register();
 		ModResources.register();
 		ModEvents.register();
+		ModTrades.register();
 
 		// La config est relue à chaque démarrage de serveur (dédié ou intégré au solo)
 		ServerLifecycleEvents.SERVER_STARTING.register(server ->

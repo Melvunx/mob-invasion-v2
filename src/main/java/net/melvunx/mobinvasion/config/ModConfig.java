@@ -30,6 +30,8 @@ public record ModConfig(
 		int portalMobTargetRange,
 		int portalMobDespawnDelaySeconds,
 		double portalShardDropChance,
+		int beaconTradeEmeralds,
+		int beaconTradeShards,
 		boolean cavePortalsEnabled,
 		double cavePortalRatio,
 		boolean twinPortalsEnabled,
@@ -47,9 +49,11 @@ public record ModConfig(
 
 	public static final int MIN_TARGET_RANGE = 16;
 	public static final int MAX_TARGET_RANGE = 128;
+	/** Taille d'une pile : un échange ne peut pas demander plus. */
+	public static final int MAX_TRADE_COUNT = 64;
 
 	public static final ModConfig DEFAULT = new ModConfig(
-			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, true, 0.3,
+			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 32, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20);
 
@@ -116,6 +120,8 @@ public record ModConfig(
 				readInt(json, "portal_mob_target_range", d.portalMobTargetRange, MIN_TARGET_RANGE, MAX_TARGET_RANGE),
 				readInt(json, "portal_mob_despawn_delay_seconds", d.portalMobDespawnDelaySeconds, 1, Integer.MAX_VALUE),
 				readChance(json, "portal_shard_drop_chance", d.portalShardDropChance),
+				readInt(json, "beacon_trade_emeralds", d.beaconTradeEmeralds, 1, MAX_TRADE_COUNT),
+				readInt(json, "beacon_trade_shards", d.beaconTradeShards, 1, MAX_TRADE_COUNT),
 				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
 				readChance(json, "cave_portal_ratio", d.cavePortalRatio),
 				readBoolean(json, "twin_portals_enabled", d.twinPortalsEnabled),
@@ -140,6 +146,8 @@ public record ModConfig(
 		json.addProperty("portal_mob_target_range", portalMobTargetRange);
 		json.addProperty("portal_mob_despawn_delay_seconds", portalMobDespawnDelaySeconds);
 		json.addProperty("portal_shard_drop_chance", portalShardDropChance);
+		json.addProperty("beacon_trade_emeralds", beaconTradeEmeralds);
+		json.addProperty("beacon_trade_shards", beaconTradeShards);
 		json.addProperty("cave_portals_enabled", cavePortalsEnabled);
 		json.addProperty("cave_portal_ratio", cavePortalRatio);
 		json.addProperty("twin_portals_enabled", twinPortalsEnabled);

@@ -53,7 +53,9 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("portal_boss_bar_radius", 16, 128),
 				slider("portal_mob_target_range", ModConfig.MIN_TARGET_RANGE, ModConfig.MAX_TARGET_RANGE),
 				slider("portal_mob_despawn_delay_seconds", 5, 300),
-				percent("portal_shard_drop_chance")
+				percent("portal_shard_drop_chance"),
+				slider("beacon_trade_emeralds", 1, ModConfig.MAX_TRADE_COUNT),
+				slider("beacon_trade_shards", 1, ModConfig.MAX_TRADE_COUNT)
 		});
 	}
 

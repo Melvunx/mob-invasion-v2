@@ -20,8 +20,8 @@ public final class ModEvents {
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> PortalShardDrops.onDeath(entity));
 		LootTableEvents.MODIFY.register((key, table, source, registries) -> {
 			// On ne touche pas aux tables remplacées par un datapack
-			if (source.isBuiltin() && ChestLoot.isTarget(key)) {
-				table.pool(ChestLoot.shardPool());
+			if (source.isBuiltin()) {
+				ChestLoot.poolsFor(key).forEach(table::pool);
 			}
 		});
 

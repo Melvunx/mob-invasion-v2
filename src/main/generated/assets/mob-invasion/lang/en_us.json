@@ -1,5 +1,9 @@
 {
   "bossbar.mob-invasion.portal": "%s - Wave %s/%s",
+  "config.mob-invasion.beacon_trade_emeralds": "Beacon price: emeralds",
+  "config.mob-invasion.beacon_trade_emeralds.tooltip": "Wandering Trader price for a Dimensional Beacon",
+  "config.mob-invasion.beacon_trade_shards": "Beacon price: shards",
+  "config.mob-invasion.beacon_trade_shards.tooltip": "Shards asked by the Wandering Trader",
   "config.mob-invasion.cave_portal_ratio": "Cave share",
   "config.mob-invasion.cave_portal_ratio.tooltip": "Used when players are both underground and on the surface",
   "config.mob-invasion.cave_portals_enabled": "Cave portals",

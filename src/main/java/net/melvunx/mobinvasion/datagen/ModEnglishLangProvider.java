@@ -63,5 +63,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "portal_mob_despawn_delay_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Seconds without a target before husks vanish after dawn");
 		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance", "Shard drop chance");
 		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance that a portal mob killed by a player drops a Portal Shard");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds", "Beacon price: emeralds");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds" + ModConfigScreen.TOOLTIP_SUFFIX, "Wandering Trader price for a Dimensional Beacon");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards", "Beacon price: shards");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards" + ModConfigScreen.TOOLTIP_SUFFIX, "Shards asked by the Wandering Trader");
 	}
 }

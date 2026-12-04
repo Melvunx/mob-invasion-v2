@@ -21,6 +21,8 @@ public class ModChestLootProvider extends SimpleFabricLootTableProvider {
 	private static final float SHARD_CHANCE = 0.2F;
 	private static final float MIN_SHARDS = 1;
 	private static final float MAX_SHARDS = 2;
+	private static final float BEACON_CHEST_CHANCE = 0.15F;
+	private static final float BEACON_VAULT_CHANCE = 0.4F;
 
 	public ModChestLootProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registries) {
 		super(output, registries, LootContextTypes.CHEST);
@@ -32,5 +34,13 @@ public class ModChestLootProvider extends SimpleFabricLootTableProvider {
 				.conditionally(RandomChanceLootCondition.builder(SHARD_CHANCE))
 				.with(ItemEntry.builder(ModItems.PORTAL_SHARD)
 						.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(MIN_SHARDS, MAX_SHARDS))))));
+		consumer.accept(ChestLoot.BEACON_CHEST, beacon(BEACON_CHEST_CHANCE));
+		consumer.accept(ChestLoot.BEACON_VAULT, beacon(BEACON_VAULT_CHANCE));
+	}
+
+	private static LootTable.Builder beacon(float chance) {
+		return LootTable.builder().pool(LootPool.builder()
+				.conditionally(RandomChanceLootCondition.builder(chance))
+				.with(ItemEntry.builder(ModItems.DIMENSIONAL_BEACON)));
 	}
 }

@@ -1,5 +1,9 @@
 {
   "bossbar.mob-invasion.portal": "%s - Vague %s/%s",
+  "config.mob-invasion.beacon_trade_emeralds": "Prix balise : émeraudes",
+  "config.mob-invasion.beacon_trade_emeralds.tooltip": "Prix d'une balise chez le marchand ambulant",
+  "config.mob-invasion.beacon_trade_shards": "Prix balise : fragments",
+  "config.mob-invasion.beacon_trade_shards.tooltip": "Fragments demandés par le marchand ambulant",
   "config.mob-invasion.cave_portal_ratio": "Part en grotte",
   "config.mob-invasion.cave_portal_ratio.tooltip": "Utilisée quand des joueurs sont sous terre et en surface",
   "config.mob-invasion.cave_portals_enabled": "Portails en grotte",

@@ -63,5 +63,9 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "portal_mob_despawn_delay_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Secondes sans cible avant la disparition des husks après l'aube");
 		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance", "Chance de fragment");
 		translations.add(ModConfigScreen.PREFIX + "portal_shard_drop_chance" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance qu'un mob de portail tué par un joueur lâche un fragment");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds", "Prix balise : émeraudes");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds" + ModConfigScreen.TOOLTIP_SUFFIX, "Prix d'une balise chez le marchand ambulant");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards", "Prix balise : fragments");
+		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards" + ModConfigScreen.TOOLTIP_SUFFIX, "Fragments demandés par le marchand ambulant");
 	}
 }
