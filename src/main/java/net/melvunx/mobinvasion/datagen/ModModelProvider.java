@@ -28,7 +28,7 @@ public class ModModelProvider extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerator generator) {
 		item(generator, ModItems.PORTAL_SHARD, Items.ECHO_SHARD);
-		item(generator, ModItems.DIMENSIONAL_BEACON, Items.HEART_OF_THE_SEA);
+		// Les balises sont en 3D : leur modèle models/item/<id>.json est fourni à la main
 		item(generator, ModItems.INVOCATION_AMULET, Items.TOTEM_OF_UNDYING);
 		item(generator, ModItems.RECALL_STONE, Items.ENDER_EYE);
 	}

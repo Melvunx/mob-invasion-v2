@@ -35,6 +35,8 @@ public record ModConfig(
 		int beaconTradeShards,
 		int recallCombatCooldownSeconds,
 		int recallCombatRadius,
+		int beaconInterferenceRadius,
+		int beaconInterferenceOpenRadius,
 		boolean cavePortalsEnabled,
 		double cavePortalRatio,
 		boolean twinPortalsEnabled,
@@ -56,7 +58,7 @@ public record ModConfig(
 	public static final int MAX_TRADE_COUNT = 64;
 
 	public static final ModConfig DEFAULT = new ModConfig(
-			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, 10, 32, true, 0.3,
+			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, 10, 32, 10, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20);
 
@@ -128,6 +130,8 @@ public record ModConfig(
 				readInt(json, "beacon_trade_shards", d.beaconTradeShards, 1, MAX_TRADE_COUNT),
 				readInt(json, "recall_combat_cooldown_seconds", d.recallCombatCooldownSeconds, 0, Integer.MAX_VALUE / 20),
 				readInt(json, "recall_combat_radius", d.recallCombatRadius, 0, 128),
+				readInt(json, "beacon_interference_radius", d.beaconInterferenceRadius, 1, 64),
+				readInt(json, "beacon_interference_open_radius", d.beaconInterferenceOpenRadius, 0, 64),
 				readBoolean(json, "cave_portals_enabled", d.cavePortalsEnabled),
 				readChance(json, "cave_portal_ratio", d.cavePortalRatio),
 				readBoolean(json, "twin_portals_enabled", d.twinPortalsEnabled),
@@ -157,6 +161,8 @@ public record ModConfig(
 		json.addProperty("beacon_trade_shards", beaconTradeShards);
 		json.addProperty("recall_combat_cooldown_seconds", recallCombatCooldownSeconds);
 		json.addProperty("recall_combat_radius", recallCombatRadius);
+		json.addProperty("beacon_interference_radius", beaconInterferenceRadius);
+		json.addProperty("beacon_interference_open_radius", beaconInterferenceOpenRadius);
 		json.addProperty("cave_portals_enabled", cavePortalsEnabled);
 		json.addProperty("cave_portal_ratio", cavePortalRatio);
 		json.addProperty("twin_portals_enabled", twinPortalsEnabled);

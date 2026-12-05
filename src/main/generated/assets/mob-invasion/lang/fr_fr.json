@@ -1,5 +1,9 @@
 {
   "bossbar.mob-invasion.portal": "%s - Vague %s/%s",
+  "config.mob-invasion.beacon_interference_open_radius": "Balise : ouverture",
+  "config.mob-invasion.beacon_interference_open_radius.tooltip": "Les balises s'ouvrent quand un portail est plus près",
+  "config.mob-invasion.beacon_interference_radius": "Balise : portée",
+  "config.mob-invasion.beacon_interference_radius.tooltip": "Les balises réagissent à un portail à cette distance",
   "config.mob-invasion.beacon_trade_emeralds": "Prix balise : émeraudes",
   "config.mob-invasion.beacon_trade_emeralds.tooltip": "Prix d'une balise chez le marchand ambulant",
   "config.mob-invasion.beacon_trade_shards": "Prix balise : fragments",

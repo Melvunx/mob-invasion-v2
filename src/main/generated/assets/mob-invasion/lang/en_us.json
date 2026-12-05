@@ -1,5 +1,9 @@
 {
   "bossbar.mob-invasion.portal": "%s - Wave %s/%s",
+  "config.mob-invasion.beacon_interference_open_radius": "Beacon: opening range",
+  "config.mob-invasion.beacon_interference_open_radius.tooltip": "Beacons open up when a portal is closer than this",
+  "config.mob-invasion.beacon_interference_radius": "Beacon: interference range",
+  "config.mob-invasion.beacon_interference_radius.tooltip": "Beacons react to a portal within this distance",
   "config.mob-invasion.beacon_trade_emeralds": "Beacon price: emeralds",
   "config.mob-invasion.beacon_trade_emeralds.tooltip": "Wandering Trader price for a Dimensional Beacon",
   "config.mob-invasion.beacon_trade_shards": "Beacon price: shards",

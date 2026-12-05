@@ -94,5 +94,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.RECALL_STONE, "Recall Stone");
 		translations.add(RecallStoneItem.TOOLTIP_KEY, "Single use: return to your spawn point, out of combat");
 		translations.add(Recall.MISSING_SPAWN_KEY, "Your bed or anchor is missing or obstructed: back to the world spawn");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Beacon: interference range");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons react to a portal within this distance");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Beacon: opening range");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons open up when a portal is closer than this");
 	}
 }

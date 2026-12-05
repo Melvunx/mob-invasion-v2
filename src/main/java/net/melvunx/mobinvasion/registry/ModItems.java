@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.registry;
 
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.minecraft.item.Item;
@@ -17,7 +18,7 @@ public final class ModItems {
 	public static final Item PORTAL_SHARD = register("portal_shard",
 			new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
 	public static final Item DIMENSIONAL_BEACON = register("dimensional_beacon",
-			new Item(new Item.Settings().rarity(Rarity.RARE)));
+			new BeaconItem(new Item.Settings().rarity(Rarity.RARE)));
 	public static final Item INVOCATION_AMULET = register("invocation_amulet",
 			new InvocationAmuletItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 

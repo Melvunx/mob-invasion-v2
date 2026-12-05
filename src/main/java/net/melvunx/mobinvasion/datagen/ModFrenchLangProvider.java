@@ -94,5 +94,9 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.RECALL_STONE, "Pierre de rappel");
 		translations.add(RecallStoneItem.TOOLTIP_KEY, "Usage unique : retour à ton point de réapparition, hors combat");
 		translations.add(Recall.MISSING_SPAWN_KEY, "Ton lit ou ton ancre est absent ou obstrué : retour au spawn du monde");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Balise : portée");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises réagissent à un portail à cette distance");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Balise : ouverture");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises s'ouvrent quand un portail est plus près");
 	}
 }
