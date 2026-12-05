@@ -1,5 +1,7 @@
 package net.melvunx.mobinvasion.portal.wave;
 
+import net.melvunx.mobinvasion.boss.PortalBoss;
+import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.portal.AnimationVariant;
 import net.melvunx.mobinvasion.portal.CloseReason;
 import net.melvunx.mobinvasion.portal.PortalAction;
@@ -15,7 +17,7 @@ import java.util.List;
 /**
  * Déroulé des vagues d'un portail. Portail naturel (mode « invoqué ») : une vague est finie quand tous ses mobs
  * sont sortis. Portail rituel (mode « tuer tout ») : il faut en plus qu'ils soient tous morts.
- * Le portail se ferme à la fin de la dernière vague.
+ * Après la dernière vague : boss (toujours pour un rituel, rarement pour un portail naturel), puis fermeture.
  * Le numéro de vague (à partir de 1, 0 = aucune) est porté par l'entité pour être synchronisé.
  */
 public class WaveController {
@@ -64,7 +66,7 @@ public class WaveController {
 
 	public void tick(ServerWorld world, PortalType type) {
 		PortalPhase phase = portal.getPhase();
-		if (phase != PortalPhase.WAVE && phase != PortalPhase.BETWEEN_WAVES) {
+		if (phase != PortalPhase.WAVE && phase != PortalPhase.BETWEEN_WAVES && phase != PortalPhase.BOSS) {
 			return;
 		}
 		if (portal.isClosing()) {
@@ -88,7 +90,11 @@ public class WaveController {
 			tracker.tick(world, mobsLeft == 0);
 		}
 
-		if (phase == PortalPhase.BETWEEN_WAVES) {
+		if (phase == PortalPhase.BOSS) {
+			if (delay == 0) {
+				releaseBoss(world, type);
+			}
+		} else if (phase == PortalPhase.BETWEEN_WAVES) {
 			if (delay == 0) {
 				startWave(world, type, portal.getWave() + 1);
 			}
@@ -155,11 +161,69 @@ public class WaveController {
 
 	private void finishWave(PortalType type) {
 		if (portal.getWave() >= type.waves().size()) {
-			portal.beginClosing(CloseReason.COMPLETED);
+			if (summonsBoss(type)) {
+				startBoss(type);
+			} else {
+				portal.beginClosing(CloseReason.COMPLETED);
+			}
 		} else {
 			portal.setPhase(PortalPhase.BETWEEN_WAVES);
 			delay = killAll() ? type.ritualPauseBetweenWavesTicks() : type.pauseBetweenWavesTicks();
 		}
+	}
+
+	private boolean summonsBoss(PortalType type) {
+		if (type.boss().isEmpty()) {
+			return false;
+		}
+		if (killAll()) {
+			return true;
+		}
+		ModConfig config = ModConfig.get();
+		return config.naturalBossEnabled()
+				&& portal.getWorld().random.nextDouble() < config.naturalBossChance();
+	}
+
+	/** Passe directement au boss (commande de test). @return faux si le portail ne s'y prête pas */
+	public boolean forceBoss(PortalType type) {
+		PortalPhase phase = portal.getPhase();
+		if (portal.isClosing() || type.boss().isEmpty()
+				|| (phase != PortalPhase.WAVE && phase != PortalPhase.BETWEEN_WAVES)) {
+			return false;
+		}
+		startBoss(type);
+		return true;
+	}
+
+	private void startBoss(PortalType type) {
+		mobsLeft = 0;
+		mobDelay = NO_MOB;
+		tracker.reset();
+		portal.setPhase(PortalPhase.BOSS);
+		delay = portal.playAction(PortalAction.BOSS_EMERGE)
+				.map(WaveController::keyTick)
+				.orElse(0);
+	}
+
+	/** Le boss sort au moment clé de l'animation, puis le portail se ferme. */
+	private void releaseBoss(ServerWorld world, PortalType type) {
+		if (type.boss().isEmpty()) {
+			portal.beginClosing(CloseReason.COMPLETED);
+			return;
+		}
+		boolean[] bound = {false};
+		boolean spawned = PortalMobSpawner.spawn(world, portal, new MobPoolEntry(type.boss().get(), 1, false, false), mob -> {
+			if (mob instanceof PortalBoss boss) {
+				boss.bind(portal, type.rewardLootTable().orElse(null));
+				bound[0] = true;
+			}
+		});
+		if (!spawned) {
+			delay = RETRY_TICKS;
+			return;
+		}
+		// Un « boss » ordinaire (datapack) ne saurait pas libérer le joueur : le portail s'en charge
+		portal.beginClosing(bound[0] ? CloseReason.BOSS_RELEASED : CloseReason.COMPLETED);
 	}
 
 	public NbtCompound writeNbt() {

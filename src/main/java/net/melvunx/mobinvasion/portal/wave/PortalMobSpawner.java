@@ -100,6 +100,7 @@ public final class PortalMobSpawner {
 	}
 
 	private static boolean fits(ServerWorld world, MobEntity mob, Vec3d pos) {
-		return world.isSpaceEmpty(mob.getType().getDimensions().getBoxAt(pos));
+		// Dimensions de l'entité et non du type : elles tiennent compte de l'échelle (boss)
+		return world.isSpaceEmpty(mob.getDimensions(mob.getPose()).getBoxAt(pos));
 	}
 }

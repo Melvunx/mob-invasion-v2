@@ -75,6 +75,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private static final String NBT_PHASE_VARIANT = "PhaseVariant";
 	private static final String NBT_CLOSE_PENDING = "ClosePending";
 	private static final String NBT_WAVES = "Waves";
+	private static final String NBT_BOSS_OUT = "BossOut";
 
 	private static final long DAY_UNKNOWN = Long.MIN_VALUE;
 
@@ -88,6 +89,8 @@ public class PortalEntity extends Entity implements GeoEntity {
 	/** Ticks restants de l'animation déclenchée en cours. */
 	private int actionTicks;
 	private boolean closePending;
+	/** Le boss est sorti : c'est désormais lui qui libérera le joueur. */
+	private boolean bossOut;
 	private long openedDay = DAY_UNKNOWN;
 	@Nullable
 	private UUID activator;
@@ -179,7 +182,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	}
 
 	private void releaseActivator() {
-		if (activator != null && getWorld() instanceof ServerWorld world) {
+		if (!bossOut && activator != null && getWorld() instanceof ServerWorld world) {
 			PortalActivationState.get(world.getServer()).release(activator, getUuid());
 		}
 	}
@@ -205,7 +208,9 @@ public class PortalEntity extends Entity implements GeoEntity {
 			return;
 		}
 		MobInvasion.LOGGER.debug("Fermeture du portail {} : {}", getUuid(), reason);
-		if (getOrigin() == PortalOrigin.RITUAL) {
+		if (reason == CloseReason.BOSS_RELEASED) {
+			bossOut = true;
+		} else if (getOrigin() == PortalOrigin.RITUAL) {
 			releaseActivator();
 			// Rattrapé par l'aube avant la fin : on rend un fragment
 			if (reason == CloseReason.DAYBREAK) {
@@ -364,6 +369,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 		}
 		nbt.putString(NBT_PHASE_VARIANT, getPhaseVariant());
 		nbt.putBoolean(NBT_CLOSE_PENDING, closePending);
+		nbt.putBoolean(NBT_BOSS_OUT, bossOut);
 		nbt.put(NBT_WAVES, waves.writeNbt());
 		if (activator != null) {
 			nbt.putUuid(NBT_ACTIVATOR, activator);
@@ -384,6 +390,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 			dataTracker.set(PHASE_VARIANT, nbt.getString(NBT_PHASE_VARIANT));
 		}
 		closePending = nbt.getBoolean(NBT_CLOSE_PENDING);
+		bossOut = nbt.getBoolean(NBT_BOSS_OUT);
 		waves.readNbt(nbt.getCompound(NBT_WAVES));
 		spawnedMobs = nbt.getInt(NBT_SPAWNED_MOBS);
 		openedDay = nbt.contains(NBT_OPENED_DAY) ? nbt.getLong(NBT_OPENED_DAY) : DAY_UNKNOWN;

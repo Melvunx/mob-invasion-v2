@@ -15,6 +15,7 @@ import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.travel.Recall;
 import net.melvunx.mobinvasion.item.compass.CompassMode;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
+import net.melvunx.mobinvasion.boss.BossBond;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -104,5 +105,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(DimensionalCompassItem.TOOLTIP_KEY, "Sneak + use to change target");
 		translations.add(CompassMode.INVASION.translationKey(), "Target: invasion portals");
 		translations.add(CompassMode.TWIN.translationKey(), "Target: twin portals");
+		translations.add(ModEntities.ZOMBIE_LORD, "Zombie Lord");
+		translations.add(BossBond.REWARD_KEY, "Victory! The reward chest appeared at %s %s %s");
+		translations.add(BossBond.VANISH_KEY, "%s vanishes with the dawn");
+		translations.add("message.mob-invasion.invasion.boss", "Boss summoned on %s portal(s)");
 	}
 }

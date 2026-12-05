@@ -97,7 +97,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
     ```
 - Activation : **clic droit avec l'amulette, la nuit uniquement, sur la face du dessus d'un bloc solide** (jamais dans le vide ni dans l'eau), avec assez de place libre au-dessus pour le modèle. Si une condition manque : message d'explication, l'amulette n'est pas consommée.
 - Il demande le même sol plat qu'un portail naturel, s'ouvre dans l'Overworld uniquement (jamais en Paisible, et se ferme si la difficulté y passe). Viser une herbe haute revient à viser le sol.
-- Tant que le boss n'est pas codé, le portail rituel se ferme après la dernière vague, sans récompense.
+- **Boss provisoire** (`boss/ZombieLordEntity`, `mob-invasion:zombie_lord`) : rendu d'un zombie agrandi à casque d'or, statistiques à revoir avec la session des créatures. Le champ `boss` du `portal_type` désigne le boss ; il doit implémenter `PortalBoss`. Disparition à l'aube en particules en attendant l'animation `vanish`. `/invasion boss` saute les vagues pour tester.
 - **Un seul portail rituel actif par joueur** : impossible d'en ouvrir un autre tant que l'invasion n'est pas terminée, **boss en vie compris** (décision validée). Le lien joueur → invasion est stocké dans un `PersistentState` (survit au redémarrage) et libéré quand le portail se ferme avant le boss, ou quand le boss meurt ou disparaît.
 - Vagues : la vague suivante n'apparaît que lorsque **tous les mobs de la vague en cours ont été tués**, après une pause courte (`ritual_pause_between_waves_ticks` du `portal_type`, 30 ticks ; les portails naturels gardent `pause_between_waves_ticks`). Après la dernière vague : **boss obligatoire**.
 - **Quand le boss apparaît, le portail se ferme** (anim `boss_emerge` puis `close`). Le combat continue sans portail.
@@ -236,7 +236,8 @@ src/main/java/net/melvunx/mobinvasion/
 ├── travel/                          # portails jumeaux, portail Nether temporaire, portail de point de mort
 ├── effect/DimensionalInstabilityEffect.java  # bloque les téléportations
 ├── loot/                            # drop 10 % des fragments, injection dans les loot tables vanilla (LootTableEvents)
-├── reward/                          # coffre de récompense, loot tables
+├── boss/                            # PortalBoss, BossBond, ZombieLordEntity (provisoire)
+├── reward/                          # RewardChest : coffre de récompense
 ├── command/InvasionCommand.java     # /invasion start <type> [difficulty], /invasion stop, /invasion list
 ├── datagen/                         # MobInvasionDataGenerator + providers (lang en_us/fr_fr, loot, tags)
 └── client/                          # TOUT le code client, rien d'autre ici
@@ -283,7 +284,7 @@ Exemple de `portal_type` :
   "can_spawn_in_caves": true,
   "compass": { "head": "minecraft:textures/entity/zombie/zombie.png" },
   "particle": "minecraft:soul",
-  "reward_loot_table": "mob-invasion:rewards/zombie_portal"
+  "reward_loot_table": "mob-invasion:chests/ritual_reward"
 }
 ```
 

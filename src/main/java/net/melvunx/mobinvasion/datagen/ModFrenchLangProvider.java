@@ -15,6 +15,7 @@ import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.travel.Recall;
 import net.melvunx.mobinvasion.item.compass.CompassMode;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
+import net.melvunx.mobinvasion.boss.BossBond;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -104,5 +105,9 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(DimensionalCompassItem.TOOLTIP_KEY, "Sneak + clic droit pour changer de cible");
 		translations.add(CompassMode.INVASION.translationKey(), "Cible : portails d'invasion");
 		translations.add(CompassMode.TWIN.translationKey(), "Cible : portails jumeaux");
+		translations.add(ModEntities.ZOMBIE_LORD, "Seigneur zombie");
+		translations.add(BossBond.REWARD_KEY, "Victoire ! Le coffre de récompense est apparu en %s %s %s");
+		translations.add(BossBond.VANISH_KEY, "%s s'évanouit avec l'aube");
+		translations.add("message.mob-invasion.invasion.boss", "Boss invoqué sur %s portail(s)");
 	}
 }
