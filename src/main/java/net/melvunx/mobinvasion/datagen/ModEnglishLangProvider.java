@@ -9,6 +9,8 @@ import net.melvunx.mobinvasion.portal.RitualActivation;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModItems;
+import net.melvunx.mobinvasion.registry.ModEffects;
+import net.melvunx.mobinvasion.travel.TeleportCheck;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -79,5 +81,13 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds" + ModConfigScreen.TOOLTIP_SUFFIX, "Wandering Trader price for a Dimensional Beacon");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards", "Beacon price: shards");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards" + ModConfigScreen.TOOLTIP_SUFFIX, "Shards asked by the Wandering Trader");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds", "Recall: damage delay");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Seconds after taking damage during which recall is refused");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius", "Recall: enemy radius");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "A mob targeting you within this distance blocks recall");
+		translations.add(ModEffects.DIMENSIONAL_INSTABILITY.value(), "Dimensional Instability");
+		translations.add(TeleportCheck.Result.UNSTABLE.translationKey(), "Dimensional instability prevents any teleportation");
+		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "You were hurt too recently");
+		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "A hostile creature is hunting you");
 	}
 }

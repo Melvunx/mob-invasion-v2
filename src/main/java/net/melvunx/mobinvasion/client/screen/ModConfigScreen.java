@@ -56,7 +56,9 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("portal_shard_drop_chance"),
 				slider("ritual_mob_glow_delay_seconds", 5, 300),
 				slider("beacon_trade_emeralds", 1, ModConfig.MAX_TRADE_COUNT),
-				slider("beacon_trade_shards", 1, ModConfig.MAX_TRADE_COUNT)
+				slider("beacon_trade_shards", 1, ModConfig.MAX_TRADE_COUNT),
+				slider("recall_combat_cooldown_seconds", 0, 60),
+				slider("recall_combat_radius", 0, 128)
 		});
 	}
 

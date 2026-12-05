@@ -9,6 +9,8 @@ import net.melvunx.mobinvasion.portal.RitualActivation;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModItems;
+import net.melvunx.mobinvasion.registry.ModEffects;
+import net.melvunx.mobinvasion.travel.TeleportCheck;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -79,5 +81,13 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds" + ModConfigScreen.TOOLTIP_SUFFIX, "Prix d'une balise chez le marchand ambulant");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards", "Prix balise : fragments");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards" + ModConfigScreen.TOOLTIP_SUFFIX, "Fragments demandés par le marchand ambulant");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds", "Rappel : délai après coup");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Secondes après des dégâts pendant lesquelles le rappel est refusé");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius", "Rappel : rayon ennemi");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Un mob qui te cible à cette distance bloque le rappel");
+		translations.add(ModEffects.DIMENSIONAL_INSTABILITY.value(), "Instabilité dimensionnelle");
+		translations.add(TeleportCheck.Result.UNSTABLE.translationKey(), "L'instabilité dimensionnelle empêche toute téléportation");
+		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "Tu as été blessé trop récemment");
+		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "Une créature hostile te traque");
 	}
 }
