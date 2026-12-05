@@ -35,6 +35,7 @@
   "ground_width": 5,
   "ground_depth": 3,
   "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/zombie/zombie.png" },
   "animations": {
     "open": [
       { "name": "open_a", "duration": 60 },

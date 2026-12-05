@@ -13,6 +13,8 @@ import net.melvunx.mobinvasion.registry.ModEffects;
 import net.melvunx.mobinvasion.travel.TeleportCheck;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.travel.Recall;
+import net.melvunx.mobinvasion.item.compass.CompassMode;
+import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -98,5 +100,9 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises réagissent à un portail à cette distance");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Balise : ouverture");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises s'ouvrent quand un portail est plus près");
+		translations.add(ModItems.DIMENSIONAL_COMPASS, "Boussole dimensionnelle");
+		translations.add(DimensionalCompassItem.TOOLTIP_KEY, "Sneak + clic droit pour changer de cible");
+		translations.add(CompassMode.INVASION.translationKey(), "Cible : portails d'invasion");
+		translations.add(CompassMode.TWIN.translationKey(), "Cible : portails jumeaux");
 	}
 }

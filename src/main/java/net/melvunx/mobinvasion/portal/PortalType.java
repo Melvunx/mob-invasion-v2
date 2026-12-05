@@ -14,7 +14,8 @@ import java.util.Map;
 public record PortalType(List<WaveDefinition> waves, int spawnIntervalTicks, int pauseBetweenWavesTicks,
 						 int ritualPauseBetweenWavesTicks,
 						 int groundWidth, int groundDepth,
-						 boolean canSpawnInCaves, Map<PortalAction, List<AnimationVariant>> animations) {
+						 boolean canSpawnInCaves, Map<PortalAction, List<AnimationVariant>> animations,
+						 CompassIcon compass) {
 	private static final Codec<Map<PortalAction, List<AnimationVariant>>> ANIMATIONS_CODEC =
 			Codec.unboundedMap(StringIdentifiable.createCodec(PortalAction::values),
 							Codecs.nonEmptyList(AnimationVariant.CODEC.listOf()))
@@ -33,7 +34,8 @@ public record PortalType(List<WaveDefinition> waves, int spawnIntervalTicks, int
 			Codecs.POSITIVE_INT.optionalFieldOf("ground_width", 5).forGetter(PortalType::groundWidth),
 			Codecs.POSITIVE_INT.optionalFieldOf("ground_depth", 3).forGetter(PortalType::groundDepth),
 			Codec.BOOL.optionalFieldOf("can_spawn_in_caves", true).forGetter(PortalType::canSpawnInCaves),
-			ANIMATIONS_CODEC.fieldOf("animations").forGetter(PortalType::animations)
+			ANIMATIONS_CODEC.fieldOf("animations").forGetter(PortalType::animations),
+			CompassIcon.CODEC.optionalFieldOf("compass", CompassIcon.UNKNOWN).forGetter(PortalType::compass)
 	).apply(instance, PortalType::new));
 
 	public List<AnimationVariant> variants(PortalAction action) {

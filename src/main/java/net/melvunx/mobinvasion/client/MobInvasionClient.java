@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.loader.api.FabricLoader;
+import net.melvunx.mobinvasion.client.compass.CompassClient;
 import net.melvunx.mobinvasion.client.render.BeaconRenderer;
 import net.melvunx.mobinvasion.client.render.PortalRenderer;
 import net.melvunx.mobinvasion.config.ModConfig;
@@ -20,6 +21,7 @@ public class MobInvasionClient implements ClientModInitializer {
 
 		EntityRendererRegistry.register(ModEntities.PORTAL, PortalRenderer::new);
 		registerBeacons();
+		CompassClient.register();
 	}
 
 	private static void registerBeacons() {

@@ -5,6 +5,7 @@ import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -25,6 +26,9 @@ public final class ModItems {
 	public static final Item RECALL_STONE = register("recall_stone",
 			new RecallStoneItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
+	public static final Item DIMENSIONAL_COMPASS = register("dimensional_compass",
+			new DimensionalCompassItem(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1)));
+
 	public static final String ITEM_GROUP_TRANSLATION_KEY = "itemGroup." + MobInvasion.MOD_ID;
 
 	public static final ItemGroup ITEM_GROUP = Registry.register(Registries.ITEM_GROUP, MobInvasion.id("main"),
@@ -36,6 +40,7 @@ public final class ModItems {
 						entries.add(DIMENSIONAL_BEACON);
 						entries.add(INVOCATION_AMULET);
 						entries.add(RECALL_STONE);
+						entries.add(DIMENSIONAL_COMPASS);
 					})
 					.build());
 
