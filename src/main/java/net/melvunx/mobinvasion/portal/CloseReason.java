@@ -7,5 +7,7 @@ public enum CloseReason {
 	DAYBREAK,
 	COMMAND,
 	/** Portail rituel et difficulté passée en Paisible. */
-	PEACEFUL
+	PEACEFUL,
+	/** Le boss est sorti : le portail disparaît mais l'invasion continue. */
+	BOSS_RELEASED
 }

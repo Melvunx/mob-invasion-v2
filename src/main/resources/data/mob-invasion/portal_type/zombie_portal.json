@@ -34,7 +34,10 @@
   "ritual_pause_between_waves_ticks": 30,
   "ground_width": 5,
   "ground_depth": 3,
+  "boss": "mob-invasion:zombie_lord",
+  "reward_loot_table": "mob-invasion:chests/ritual_reward",
   "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/zombie/zombie.png" },
   "animations": {
     "open": [
       { "name": "open_a", "duration": 60 },

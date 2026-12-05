@@ -1,7 +1,12 @@
 package net.melvunx.mobinvasion.datagen;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
+import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.item.compass.CompassNeedle;
+import net.melvunx.mobinvasion.item.compass.CompassTarget;
 import net.melvunx.mobinvasion.registry.ModItems;
 import net.minecraft.data.client.BlockStateModelGenerator;
 import net.minecraft.data.client.ItemModelGenerator;
@@ -12,6 +17,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
+
+import java.util.Locale;
 
 public class ModModelProvider extends FabricModelProvider {
 	private final FabricDataOutput output;
@@ -28,8 +35,40 @@ public class ModModelProvider extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerator generator) {
 		item(generator, ModItems.PORTAL_SHARD, Items.ECHO_SHARD);
-		item(generator, ModItems.DIMENSIONAL_BEACON, Items.HEART_OF_THE_SEA);
+		// Les balises sont en 3D : leur modèle models/item/<id>.json est fourni à la main
 		item(generator, ModItems.INVOCATION_AMULET, Items.TOTEM_OF_UNDYING);
+		item(generator, ModItems.RECALL_STONE, Items.ENDER_EYE);
+		compass(generator);
+	}
+
+	/** Boussole : un modèle par couleur et direction d'aiguille, choisi par le prédicat « needle ». */
+	private void compass(ItemModelGenerator generator) {
+		Identifier base = ModelIds.getItemModelId(ModItems.DIMENSIONAL_COMPASS);
+		JsonArray overrides = new JsonArray();
+		for (CompassTarget.Kind kind : CompassTarget.Kind.values()) {
+			for (int direction = 0; direction < CompassNeedle.DIRECTIONS; direction++) {
+				String suffix = String.format(Locale.ROOT, "_%s_%02d", kind.asString(), direction);
+				Identifier model = base.withSuffixedPath(suffix);
+				Models.GENERATED.upload(model, TextureMap.layer0(model), generator.writer);
+
+				JsonObject predicate = new JsonObject();
+				predicate.addProperty(MobInvasion.id("needle").toString(),
+						CompassNeedle.predicate(CompassNeedle.state(kind, direction)));
+				JsonObject override = new JsonObject();
+				override.add("predicate", predicate);
+				override.addProperty("model", model.toString());
+				overrides.add(override);
+			}
+		}
+		generator.writer.accept(base, () -> {
+			JsonObject textures = new JsonObject();
+			textures.addProperty("layer0", base.toString());
+			JsonObject json = new JsonObject();
+			json.addProperty("parent", "minecraft:item/generated");
+			json.add("textures", textures);
+			json.add("overrides", overrides);
+			return json;
+		});
 	}
 
 	/** Utilise textures/item/<nom>.png dès qu'il existe, sinon la texture vanilla provisoire. */

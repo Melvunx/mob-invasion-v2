@@ -9,6 +9,13 @@ import net.melvunx.mobinvasion.portal.RitualActivation;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModItems;
+import net.melvunx.mobinvasion.registry.ModEffects;
+import net.melvunx.mobinvasion.travel.TeleportCheck;
+import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.travel.Recall;
+import net.melvunx.mobinvasion.item.compass.CompassMode;
+import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
+import net.melvunx.mobinvasion.boss.BossBond;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -79,5 +86,28 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds" + ModConfigScreen.TOOLTIP_SUFFIX, "Wandering Trader price for a Dimensional Beacon");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards", "Beacon price: shards");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards" + ModConfigScreen.TOOLTIP_SUFFIX, "Shards asked by the Wandering Trader");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds", "Recall: damage delay");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Seconds after taking damage during which recall is refused");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius", "Recall: enemy radius");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "A mob targeting you within this distance blocks recall");
+		translations.add(ModEffects.DIMENSIONAL_INSTABILITY.value(), "Dimensional Instability");
+		translations.add(TeleportCheck.Result.UNSTABLE.translationKey(), "Dimensional instability prevents any teleportation");
+		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "You were hurt too recently");
+		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "A hostile creature is hunting you");
+		translations.add(ModItems.RECALL_STONE, "Recall Stone");
+		translations.add(RecallStoneItem.TOOLTIP_KEY, "Single use: return to your spawn point, out of combat");
+		translations.add(Recall.MISSING_SPAWN_KEY, "Your bed or anchor is missing or obstructed: back to the world spawn");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Beacon: interference range");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons react to a portal within this distance");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Beacon: opening range");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons open up when a portal is closer than this");
+		translations.add(ModItems.DIMENSIONAL_COMPASS, "Dimensional Compass");
+		translations.add(DimensionalCompassItem.TOOLTIP_KEY, "Sneak + use to change target");
+		translations.add(CompassMode.INVASION.translationKey(), "Target: invasion portals");
+		translations.add(CompassMode.TWIN.translationKey(), "Target: twin portals");
+		translations.add(ModEntities.ZOMBIE_LORD, "Zombie Lord");
+		translations.add(BossBond.REWARD_KEY, "Victory! The reward chest appeared at %s %s %s");
+		translations.add(BossBond.VANISH_KEY, "%s vanishes with the dawn");
+		translations.add("message.mob-invasion.invasion.boss", "Boss summoned on %s portal(s)");
 	}
 }

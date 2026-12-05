@@ -123,6 +123,10 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `ritual_mob_glow_delay_seconds` | `30` | Délai sans mort avant que les mobs restants d'un rituel brillent. |
 | `beacon_trade_emeralds` | `32` | Émeraudes demandées par le marchand ambulant pour une balise. |
 | `beacon_trade_shards` | `4` | Fragments demandés pour cette même balise. |
+| `recall_combat_cooldown_seconds` | `10` | Secondes après des dégâts pendant lesquelles les pierres de rappel sont refusées. |
+| `recall_combat_radius` | `32` | Rayon dans lequel un mob qui cible le joueur bloque les pierres de rappel. |
+| `beacon_interference_radius` | `10` | Distance à partir de laquelle les balises réagissent à un portail (affichage). |
+| `beacon_interference_open_radius` | `4` | Distance sous laquelle les balises s'ouvrent près d'un portail (affichage). |
 | `cave_portals_enabled` | `true` | Autorise les portails dans les grottes. |
 | `cave_portal_ratio` | `0.3` | Part des portails naturels qui apparaissent en grotte. |
 | `twin_portals_enabled` | `true` | Active les portails jumeaux. |

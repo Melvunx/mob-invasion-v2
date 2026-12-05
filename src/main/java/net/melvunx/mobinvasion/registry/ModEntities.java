@@ -1,6 +1,8 @@
 package net.melvunx.mobinvasion.registry;
 
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.boss.ZombieLordEntity;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
@@ -21,9 +23,19 @@ public final class ModEntities {
 					.trackingTickInterval(20)
 					.build("portal"));
 
+	public static final EntityType<ZombieLordEntity> ZOMBIE_LORD = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("zombie_lord"),
+			EntityType.Builder.<ZombieLordEntity>create(ZombieLordEntity::new, SpawnGroup.MONSTER)
+					// Dimensions d'un zombie : l'attribut d'échelle les agrandit
+					.dimensions(0.6F, 1.95F)
+					.eyeHeight(1.74F)
+					.maxTrackingRange(10)
+					.build("zombie_lord"));
+
 	private ModEntities() {
 	}
 
 	public static void register() {
+		FabricDefaultAttributeRegistry.register(ZOMBIE_LORD, ZombieLordEntity.createAttributes());
 	}
 }

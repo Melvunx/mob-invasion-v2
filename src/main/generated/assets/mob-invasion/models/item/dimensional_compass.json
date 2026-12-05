@@ -1,0 +1,584 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_00",
+      "predicate": {
+        "mob-invasion:needle": 0.0078125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_01",
+      "predicate": {
+        "mob-invasion:needle": 0.015625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_02",
+      "predicate": {
+        "mob-invasion:needle": 0.0234375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_03",
+      "predicate": {
+        "mob-invasion:needle": 0.03125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_04",
+      "predicate": {
+        "mob-invasion:needle": 0.0390625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_05",
+      "predicate": {
+        "mob-invasion:needle": 0.046875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_06",
+      "predicate": {
+        "mob-invasion:needle": 0.0546875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_07",
+      "predicate": {
+        "mob-invasion:needle": 0.0625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_08",
+      "predicate": {
+        "mob-invasion:needle": 0.0703125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_09",
+      "predicate": {
+        "mob-invasion:needle": 0.078125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_10",
+      "predicate": {
+        "mob-invasion:needle": 0.0859375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_11",
+      "predicate": {
+        "mob-invasion:needle": 0.09375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_12",
+      "predicate": {
+        "mob-invasion:needle": 0.1015625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_13",
+      "predicate": {
+        "mob-invasion:needle": 0.109375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_14",
+      "predicate": {
+        "mob-invasion:needle": 0.1171875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_15",
+      "predicate": {
+        "mob-invasion:needle": 0.125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_16",
+      "predicate": {
+        "mob-invasion:needle": 0.1328125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_17",
+      "predicate": {
+        "mob-invasion:needle": 0.140625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_18",
+      "predicate": {
+        "mob-invasion:needle": 0.1484375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_19",
+      "predicate": {
+        "mob-invasion:needle": 0.15625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_20",
+      "predicate": {
+        "mob-invasion:needle": 0.1640625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_21",
+      "predicate": {
+        "mob-invasion:needle": 0.171875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_22",
+      "predicate": {
+        "mob-invasion:needle": 0.1796875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_23",
+      "predicate": {
+        "mob-invasion:needle": 0.1875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_24",
+      "predicate": {
+        "mob-invasion:needle": 0.1953125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_25",
+      "predicate": {
+        "mob-invasion:needle": 0.203125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_26",
+      "predicate": {
+        "mob-invasion:needle": 0.2109375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_27",
+      "predicate": {
+        "mob-invasion:needle": 0.21875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_28",
+      "predicate": {
+        "mob-invasion:needle": 0.2265625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_29",
+      "predicate": {
+        "mob-invasion:needle": 0.234375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_30",
+      "predicate": {
+        "mob-invasion:needle": 0.2421875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_invasion_31",
+      "predicate": {
+        "mob-invasion:needle": 0.25
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_00",
+      "predicate": {
+        "mob-invasion:needle": 0.2578125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_01",
+      "predicate": {
+        "mob-invasion:needle": 0.265625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_02",
+      "predicate": {
+        "mob-invasion:needle": 0.2734375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_03",
+      "predicate": {
+        "mob-invasion:needle": 0.28125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_04",
+      "predicate": {
+        "mob-invasion:needle": 0.2890625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_05",
+      "predicate": {
+        "mob-invasion:needle": 0.296875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_06",
+      "predicate": {
+        "mob-invasion:needle": 0.3046875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_07",
+      "predicate": {
+        "mob-invasion:needle": 0.3125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_08",
+      "predicate": {
+        "mob-invasion:needle": 0.3203125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_09",
+      "predicate": {
+        "mob-invasion:needle": 0.328125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_10",
+      "predicate": {
+        "mob-invasion:needle": 0.3359375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_11",
+      "predicate": {
+        "mob-invasion:needle": 0.34375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_12",
+      "predicate": {
+        "mob-invasion:needle": 0.3515625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_13",
+      "predicate": {
+        "mob-invasion:needle": 0.359375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_14",
+      "predicate": {
+        "mob-invasion:needle": 0.3671875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_15",
+      "predicate": {
+        "mob-invasion:needle": 0.375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_16",
+      "predicate": {
+        "mob-invasion:needle": 0.3828125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_17",
+      "predicate": {
+        "mob-invasion:needle": 0.390625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_18",
+      "predicate": {
+        "mob-invasion:needle": 0.3984375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_19",
+      "predicate": {
+        "mob-invasion:needle": 0.40625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_20",
+      "predicate": {
+        "mob-invasion:needle": 0.4140625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_21",
+      "predicate": {
+        "mob-invasion:needle": 0.421875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_22",
+      "predicate": {
+        "mob-invasion:needle": 0.4296875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_23",
+      "predicate": {
+        "mob-invasion:needle": 0.4375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_24",
+      "predicate": {
+        "mob-invasion:needle": 0.4453125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_25",
+      "predicate": {
+        "mob-invasion:needle": 0.453125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_26",
+      "predicate": {
+        "mob-invasion:needle": 0.4609375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_27",
+      "predicate": {
+        "mob-invasion:needle": 0.46875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_28",
+      "predicate": {
+        "mob-invasion:needle": 0.4765625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_29",
+      "predicate": {
+        "mob-invasion:needle": 0.484375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_30",
+      "predicate": {
+        "mob-invasion:needle": 0.4921875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_ritual_31",
+      "predicate": {
+        "mob-invasion:needle": 0.5
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_00",
+      "predicate": {
+        "mob-invasion:needle": 0.5078125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_01",
+      "predicate": {
+        "mob-invasion:needle": 0.515625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_02",
+      "predicate": {
+        "mob-invasion:needle": 0.5234375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_03",
+      "predicate": {
+        "mob-invasion:needle": 0.53125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_04",
+      "predicate": {
+        "mob-invasion:needle": 0.5390625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_05",
+      "predicate": {
+        "mob-invasion:needle": 0.546875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_06",
+      "predicate": {
+        "mob-invasion:needle": 0.5546875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_07",
+      "predicate": {
+        "mob-invasion:needle": 0.5625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_08",
+      "predicate": {
+        "mob-invasion:needle": 0.5703125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_09",
+      "predicate": {
+        "mob-invasion:needle": 0.578125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_10",
+      "predicate": {
+        "mob-invasion:needle": 0.5859375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_11",
+      "predicate": {
+        "mob-invasion:needle": 0.59375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_12",
+      "predicate": {
+        "mob-invasion:needle": 0.6015625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_13",
+      "predicate": {
+        "mob-invasion:needle": 0.609375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_14",
+      "predicate": {
+        "mob-invasion:needle": 0.6171875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_15",
+      "predicate": {
+        "mob-invasion:needle": 0.625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_16",
+      "predicate": {
+        "mob-invasion:needle": 0.6328125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_17",
+      "predicate": {
+        "mob-invasion:needle": 0.640625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_18",
+      "predicate": {
+        "mob-invasion:needle": 0.6484375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_19",
+      "predicate": {
+        "mob-invasion:needle": 0.65625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_20",
+      "predicate": {
+        "mob-invasion:needle": 0.6640625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_21",
+      "predicate": {
+        "mob-invasion:needle": 0.671875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_22",
+      "predicate": {
+        "mob-invasion:needle": 0.6796875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_23",
+      "predicate": {
+        "mob-invasion:needle": 0.6875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_24",
+      "predicate": {
+        "mob-invasion:needle": 0.6953125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_25",
+      "predicate": {
+        "mob-invasion:needle": 0.703125
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_26",
+      "predicate": {
+        "mob-invasion:needle": 0.7109375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_27",
+      "predicate": {
+        "mob-invasion:needle": 0.71875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_28",
+      "predicate": {
+        "mob-invasion:needle": 0.7265625
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_29",
+      "predicate": {
+        "mob-invasion:needle": 0.734375
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_30",
+      "predicate": {
+        "mob-invasion:needle": 0.7421875
+      }
+    },
+    {
+      "model": "mob-invasion:item/dimensional_compass_twin_31",
+      "predicate": {
+        "mob-invasion:needle": 0.75
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "mob-invasion:item/dimensional_compass"
+  }
+}

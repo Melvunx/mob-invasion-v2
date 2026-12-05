@@ -9,6 +9,13 @@ import net.melvunx.mobinvasion.portal.RitualActivation;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModItems;
+import net.melvunx.mobinvasion.registry.ModEffects;
+import net.melvunx.mobinvasion.travel.TeleportCheck;
+import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.travel.Recall;
+import net.melvunx.mobinvasion.item.compass.CompassMode;
+import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
+import net.melvunx.mobinvasion.boss.BossBond;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -79,5 +86,28 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_emeralds" + ModConfigScreen.TOOLTIP_SUFFIX, "Prix d'une balise chez le marchand ambulant");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards", "Prix balise : fragments");
 		translations.add(ModConfigScreen.PREFIX + "beacon_trade_shards" + ModConfigScreen.TOOLTIP_SUFFIX, "Fragments demandés par le marchand ambulant");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds", "Rappel : délai après coup");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_cooldown_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Secondes après des dégâts pendant lesquelles le rappel est refusé");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius", "Rappel : rayon ennemi");
+		translations.add(ModConfigScreen.PREFIX + "recall_combat_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Un mob qui te cible à cette distance bloque le rappel");
+		translations.add(ModEffects.DIMENSIONAL_INSTABILITY.value(), "Instabilité dimensionnelle");
+		translations.add(TeleportCheck.Result.UNSTABLE.translationKey(), "L'instabilité dimensionnelle empêche toute téléportation");
+		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "Tu as été blessé trop récemment");
+		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "Une créature hostile te traque");
+		translations.add(ModItems.RECALL_STONE, "Pierre de rappel");
+		translations.add(RecallStoneItem.TOOLTIP_KEY, "Usage unique : retour à ton point de réapparition, hors combat");
+		translations.add(Recall.MISSING_SPAWN_KEY, "Ton lit ou ton ancre est absent ou obstrué : retour au spawn du monde");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Balise : portée");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises réagissent à un portail à cette distance");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Balise : ouverture");
+		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises s'ouvrent quand un portail est plus près");
+		translations.add(ModItems.DIMENSIONAL_COMPASS, "Boussole dimensionnelle");
+		translations.add(DimensionalCompassItem.TOOLTIP_KEY, "Sneak + clic droit pour changer de cible");
+		translations.add(CompassMode.INVASION.translationKey(), "Cible : portails d'invasion");
+		translations.add(CompassMode.TWIN.translationKey(), "Cible : portails jumeaux");
+		translations.add(ModEntities.ZOMBIE_LORD, "Seigneur zombie");
+		translations.add(BossBond.REWARD_KEY, "Victoire ! Le coffre de récompense est apparu en %s %s %s");
+		translations.add(BossBond.VANISH_KEY, "%s s'évanouit avec l'aube");
+		translations.add("message.mob-invasion.invasion.boss", "Boss invoqué sur %s portail(s)");
 	}
 }

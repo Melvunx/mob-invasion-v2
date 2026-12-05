@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mob-invasion:item/dimensional_compass_ritual_17"
+  }
+}

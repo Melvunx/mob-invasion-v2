@@ -66,6 +66,7 @@ public final class InvasionCommand {
 								.executes(InvasionCommand::start)))
 				.then(literal("natural").executes(InvasionCommand::natural))
 				.then(anim)
+				.then(literal("boss").executes(InvasionCommand::boss))
 				.then(literal("stop").executes(InvasionCommand::stop))
 				.then(literal("list").executes(InvasionCommand::list)));
 	}
@@ -122,6 +123,19 @@ public final class InvasionCommand {
 		int played = count;
 		context.getSource().sendFeedback(() -> Text.translatable(PREFIX + "animated", action.asString(), played), true);
 		return played;
+	}
+
+	/** Passe les portails chargés à leur phase de boss, pour tester sans enchaîner les vagues. */
+	private static int boss(CommandContext<ServerCommandSource> context) {
+		int count = 0;
+		for (PortalEntity portal : loadedPortals(context.getSource())) {
+			if (PortalTypes.get(portal.getPortalType()).map(portal.getWaveController()::forceBoss).orElse(false)) {
+				count++;
+			}
+		}
+		int forced = count;
+		context.getSource().sendFeedback(() -> Text.translatable(PREFIX + "boss", forced), true);
+		return forced;
 	}
 
 	private static int stop(CommandContext<ServerCommandSource> context) {
