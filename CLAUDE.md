@@ -22,8 +22,8 @@ L'Entre-Monde pourrait avoir son **propre écosystème**, avec ses parasites et 
 
 ## Direction artistique
 
-- Proche du vanilla (pixel art, textures en 16×16 pour les items), mais les **items sont futuristes, spatiaux, science-fiction**.
-- Les **items sont en 2D** ; les **outils** (ex. Allumeur du Nether) et les **balises** sont **en 3D, y compris dans l'inventaire**.
+- Proche du vanilla (pixel art, textures en **16×16** pour les items ; **seule exception validée : la boussole en 32×32**), mais les **items sont futuristes, spatiaux, science-fiction**.
+- Les **items sont en 2D** (dont le **rappel lié** et la boussole) ; les **outils** (ex. Allumeur du Nether) et les **balises** sont **en 3D, y compris dans l'inventaire**.
 - Les balises sont des sortes de cubes qui **lévitent** dans la main du joueur.
 - La session « Confection Item pour Mob Invasion » produit les textures et modèles des items (puis des blocs) ; la session de code les implémente.
 
@@ -115,7 +115,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 Les ingrédients ci-dessous sont indicatifs : la forme exacte des recettes sera fixée plus tard. Ne pas écrire de recette définitive sans demande.
 
-**Règle « hors combat »** (pierres de rappel) : l'objet est refusé (message + son d'échec, objet non consommé) si le joueur a pris des dégâts dans les 10 dernières secondes **ou** si un mob hostile dans un rayon de 32 blocs le cible (`MobEntity#getTarget() == player`). Ces objets servent à l'exploration, pas à fuir un combat.
+**Règle « hors combat »** (pierres de rappel, `travel/TeleportCheck`, réglages `recall_combat_*`) : l'objet est refusé (message + son d'échec, objet non consommé) si le joueur a pris des dégâts dans les 10 dernières secondes **ou** si un mob hostile dans un rayon de 32 blocs le cible (`MobEntity#getTarget() == player`). Ces objets servent à l'exploration, pas à fuir un combat.
 
 **Instabilité dimensionnelle** (effet de statut custom, `dimensional_instability`) : bloque toute téléportation pendant sa durée — ender pearl, fruit de chorus, pierres de rappel, portails jumeaux, Allumeur du Nether, portail de point de mort.
 
@@ -177,6 +177,10 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "ritual_mob_glow_delay_seconds": 30,
   "beacon_trade_emeralds": 32,
   "beacon_trade_shards": 4,
+  "recall_combat_cooldown_seconds": 10,
+  "recall_combat_radius": 32,
+  "beacon_interference_radius": 10,
+  "beacon_interference_open_radius": 4,
   "cave_portals_enabled": true,
   "cave_portal_ratio": 0.3,
   "twin_portals_enabled": true,
@@ -277,6 +281,7 @@ Exemple de `portal_type` :
   "ritual_pause_between_waves_ticks": 30,
   "boss": "mob-invasion:zombie_lord",
   "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/zombie/zombie.png" },
   "particle": "minecraft:soul",
   "reward_loot_table": "mob-invasion:rewards/zombie_portal"
 }
@@ -355,19 +360,30 @@ Ne pas modifier ces fichiers à la main : la source est `Documents\projet-blockb
 
 ## Cahier des charges : items (à implémenter par la session de code)
 
-État au 2026-12-04 : **livrées : les textures animées de `portal_shard` et `invocation_amulet`** (`textures/item/<id>.png` + `.mcmeta`, validées) ; `runDatagen` fait (les modèles pointent vers les textures du mod), il reste à vérifier en jeu. Aucun autre item livré. Les durées et noms d'os des modèles 3D seront ajoutés ici à leur livraison. Sources : `Documents\projet-blockbench\mob_Invasion\items\`.
+État au 2026-12-05 : **livrées : les textures animées de `portal_shard` et `invocation_amulet`** (`textures/item/<id>.png` + `.mcmeta`, validées) ; `runDatagen` fait et **vérifié en jeu**. **Livrée, à coder : la balise `dimensional_beacon` en 3D** (voir ci-dessous). Les durées et noms d'os des modèles 3D sont ajoutés ici à leur livraison. Sources : `Documents\projet-blockbench\mob_Invasion\items\`.
 
 | Item | Rendu | Particularités |
 |---|---|---|
 | `portal_shard` | 2D animé | **livré** ; remplace la texture provisoire `echo_shard` ; feuille 16×192 + `.png.mcmeta` |
 | `invocation_amulet` | 2D animé | remplace la texture provisoire `totem_of_undying` ; feuille 16×384 + `.mcmeta`, **livré**. Variantes `invocation_amulet_<type>` (zombie, skeleton, creeper, drowned, nether, enderman) prêtes pour l'« accord de l'amulette » (règles à définir, ne pas coder ; violet = non accordée) |
-| Boussole dimensionnelle | 2D | textures et modèles à définir |
-| Pierre de rappel (`recall_stone`, id validé) | 2D animé | feuille 16×288 + `.mcmeta`, **en attente de validation, pas encore dans le mod** ; item pas encore codé |
-| Rappel lié, Lanterne dimensionnelle | **3D** (outils) | GeckoLib ou non : à définir |
-| `dimensional_beacon` | **3D GeckoLib** | remplace `heart_of_the_sea` ; cube qui lévite |
+| Boussole dimensionnelle (`dimensional_compass`) | 2D | voir « Boussole dimensionnelle » ci-dessous ; **codée, à vérifier en jeu** |
+| Pierre de rappel (`recall_stone`, id validé) | 2D animé | **livrée et codée** (`RecallStoneItem`, pile de 16, pas encore de recette) ; feuille 16×288 + `.mcmeta` |
+| Rappel lié (`bound_recall`, id proposé) | **2D** | texture à définir ; item pas encore codé |
+| Lanterne dimensionnelle, portail de point de mort | **3D** (outils) | GeckoLib ou non : à définir |
+| `dimensional_beacon` | **3D GeckoLib** | cube qui lévite ; **livrée et codée** |
 | `infernal_beacon` | **3D GeckoLib** | même famille que la balise dimensionnelle |
 | Allumeur du Nether | **3D** (GeckoLib s'il est animé) | animations à définir |
-| Brise-portail, Fendeuse, portail de point de mort | à définir | |
+| Brise-portail, Fendeuse | à définir | |
+
+**Boussole dimensionnelle** (**design validé, en 32×32** ; **codée le 2026-12-05, à vérifier en jeu** (`item/compass/`, `client/compass/`). Pas de recette définie : test avec `/give`)
+- Boussole ronde ; **éteinte** sans cible (pas de rotation folle : aucune énergie à capter).
+- Aiguille **violette** pour les portails d'invasion, **jaune** pour les portails jumeaux, **cyan** pour les portails rituels. 32 directions par couleur : `00` = vers le haut, puis sens horaire par pas de 11,25° (convention différente de la boussole vanilla). **Textures en 32×32** (cadran 16×16 agrandi, aiguilles centrées).
+- Fichiers livrés : `textures/item/dimensional_compass.png` (éteinte), `dimensional_compass_{invasion,twin,ritual}_{00..31}.png` (96 fichiers), et sept cartouches 24×16 dans `textures/gui/` : `compass_invasion`, `compass_invasion_dark_head`, `compass_invasion_mixed`, `compass_invasion_off`, `compass_ritual`, `compass_twin`, `compass_twin_off`. Les modèles d'item (choix de l'aiguille par prédicat) sont à générer par la session de code. Les portails jumeaux n'étant pas codés, prévoir seulement leur place.
+- Cartouches : jumeaux = deux portails à vortex jaune ; invasion = **tête du mob selon le type du portail détecté** en (3, 4) + portail violet ; fond spécial `compass_invasion_dark_head` pour une tête sombre (enderman) ; `compass_invasion_mixed` (point d'interrogation) pour un portail mixte, sans révéler les mobs.
+- La tête n'est pas copiée dans le mod : le client la dessine depuis la texture vanilla (région 8×8 en u=8, v=8, plus une surcouche pour drowned et enderman). Texture, surcouche, fond et caractère mixte viennent des données du `portal_type` (pas de liste en dur) et doivent parvenir au client.
+- La boussole détecte aussi les **portails rituels** : cartouche cyan `compass_ritual` où le client dessine la **tête du joueur invocateur** (skin, couche chapeau comprise) en (3, 4) ; skin par défaut si le joueur est hors ligne. L'UUID de l'invocateur doit parvenir au client.
+- Décisions validées : cartouche grisée sans cible ; message court (et son) au changement de mode ; cartouche affichée **boussole en main seulement** ; les rituels **de tous les joueurs** sont détectés.
+- Implémentation : le serveur envoie la cible au joueur (paquet `compass_targets`, toutes les 10 ticks si changement) ; seuls les portails des chunks chargés de sa dimension sont connus. Une boussole au sol, dans un cadre ou tenue par un autre reste éteinte. L'icône d'un type vient du champ `compass` de son JSON (`head`, `overlay`, `texture_height`, `dark`, `mixed`).
 
 **Items 2D** : la texture arrive dans `assets/mob-invasion/textures/item/<id>.png` (+ `.png.mcmeta` si animée). Pour un item déjà déclaré dans `ModModelProvider`, aucun code : relancer `./gradlew runDatagen`. Pour un nouvel item, l'ajouter à `ModModelProvider`.
 
@@ -386,7 +402,38 @@ Fichiers livrés dans `assets/mob-invasion/` :
 4. Un seul code pour toutes les balises : chemins déduits de l'id de l'item, pas une classe par balise.
 5. Tester avec `runClient` (inventaire, première et troisième personne, item au sol, cadre) et `runServer`.
 
+**`dimensional_beacon`** (**livrée et codée le 2026-12-05, à vérifier en jeu** : `BeaconItem`, `client/render/Beacon*`, `client/BeaconSignalDetector`) : concept « cube éclaté ». Source : `Documents\projet-blockbench\mob_Invasion\items\beacons\dimensional_beacon\`. Ne pas modifier les fichiers livrés à la main.
+
+- Dans le mod : `geo/item/dimensional_beacon.geo.json` (12 os, 25 cubes), `animations/item/dimensional_beacon.animation.json`, `textures/item/dimensional_beacon.png` et `dimensional_beacon_glowmask.png` (32×32, non animées).
+- `models/item/dimensional_beacon.json` : copie du fichier source (réglages d'affichage validés dans Blockbench) ; l'item n'est plus dans `ModModelProvider`.
+- Os : `root` > `float` > `core` et `shell` > huit `corner_{top,bottom}_{nw,ne,sw,se}`. Le modèle est **centré sur y=0** (voulu : `GeoItemRenderer` place cette origine au centre de l'item).
+
+| Animation (`animation.dimensional_beacon.`) | Durée (boucle) | Quand |
+|---|---|---|
+| `idle` | 160 ticks | par défaut, inventaire compris |
+| `interference` | 60 ticks | portail d'invasion ou rituel à portée |
+| `interference_open` | 60 ticks | portail d'invasion ou rituel tout près (la balise s'ouvre) |
+| `interference_calm` | 80 ticks | portail jumeau **actif** à portée (résonance) ; rien quand il est fermé la nuit |
+
+**Paliers (validés)** : distance entre le joueur et le portail le plus proche.
+- plus de 10 blocs : `idle` ;
+- de 4 à 10 blocs : `interference` (ou `interference_calm` pour un jumeau, jusqu'au contact) ;
+- moins de 4 blocs, invasion ou rituel : `interference_open`.
+- Les deux distances vont dans `ModConfig` (noms proposés : `beacon_interference_radius` = 10, `beacon_interference_open_radius` = 4), avec Mod Menu et README.
+- Propositions : un portail d'invasion l'emporte sur un jumeau ; marge d'environ 1 bloc autour des seuils pour éviter le clignotement ; transition du controller d'environ 10 ticks (c'est elle qui donne l'ouverture progressive).
+- **Ne pas faire varier la vitesse d'animation en continu avec la distance** : dans GeckoLib 4.9.6, `AnimationController.adjustTick` calcule vitesse × (tick − offset), l'animation sauterait. L'intensification passe par les paliers.
+- Détection côté client (recherche de l'entité portail proche). Proposition simple : mesurer depuis le joueur local. À vérifier : sans identifiant d'instance GeckoLib, toutes les balises partagent le même état d'animation. Les portails jumeaux n'étant pas codés, prévoir seulement leur place.
+- `interference_open` dépasse d'environ 3 px de la case d'inventaire : **accepté**.
+
+**À vérifier en jeu** : hauteur et taille dans chaque contexte (inventaire, mains, sol, cadre, tête), glowmask, easing, coins qui s'écartent bien en diagonale, sens de rotation, transitions entre paliers.
+
 **Outil 3D sans animation** : simple `models/item/<id>.json` exporté de Blockbench, sans code de rendu ; seul le point 1 s'applique.
+
+## Sons (session dédiée, plus tard)
+
+Melvin consacrera une session aux sons des portails, des items, etc. **Rien à produire ni à coder avant.**
+
+Idée notée pour la balise dimensionnelle : un grésillement irrégulier pendant `interference` et `interference_open`, un bourdonnement régulier pendant `interference_calm`, pour percevoir le portail sans regarder l'objet.
 
 ## Cahier des charges : boss et créatures de l'Entre-Monde (session de modélisation, plus tard)
 
