@@ -11,6 +11,8 @@ import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.registry.ModEffects;
 import net.melvunx.mobinvasion.travel.TeleportCheck;
+import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.travel.Recall;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -89,5 +91,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(TeleportCheck.Result.UNSTABLE.translationKey(), "Dimensional instability prevents any teleportation");
 		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "You were hurt too recently");
 		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "A hostile creature is hunting you");
+		translations.add(ModItems.RECALL_STONE, "Recall Stone");
+		translations.add(RecallStoneItem.TOOLTIP_KEY, "Single use: return to your spawn point, out of combat");
+		translations.add(Recall.MISSING_SPAWN_KEY, "Your bed or anchor is missing or obstructed: back to the world spawn");
 	}
 }

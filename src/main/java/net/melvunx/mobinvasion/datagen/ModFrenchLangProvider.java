@@ -11,6 +11,8 @@ import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.registry.ModEffects;
 import net.melvunx.mobinvasion.travel.TeleportCheck;
+import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.travel.Recall;
 import net.minecraft.registry.RegistryWrapper;
 
 import java.util.concurrent.CompletableFuture;
@@ -89,5 +91,8 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(TeleportCheck.Result.UNSTABLE.translationKey(), "L'instabilité dimensionnelle empêche toute téléportation");
 		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "Tu as été blessé trop récemment");
 		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "Une créature hostile te traque");
+		translations.add(ModItems.RECALL_STONE, "Pierre de rappel");
+		translations.add(RecallStoneItem.TOOLTIP_KEY, "Usage unique : retour à ton point de réapparition, hors combat");
+		translations.add(Recall.MISSING_SPAWN_KEY, "Ton lit ou ton ancre est absent ou obstrué : retour au spawn du monde");
 	}
 }

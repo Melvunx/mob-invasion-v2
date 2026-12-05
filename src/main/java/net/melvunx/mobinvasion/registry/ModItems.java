@@ -3,6 +3,7 @@ package net.melvunx.mobinvasion.registry;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
+import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -20,6 +21,9 @@ public final class ModItems {
 	public static final Item INVOCATION_AMULET = register("invocation_amulet",
 			new InvocationAmuletItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
+	public static final Item RECALL_STONE = register("recall_stone",
+			new RecallStoneItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
+
 	public static final String ITEM_GROUP_TRANSLATION_KEY = "itemGroup." + MobInvasion.MOD_ID;
 
 	public static final ItemGroup ITEM_GROUP = Registry.register(Registries.ITEM_GROUP, MobInvasion.id("main"),
@@ -30,6 +34,7 @@ public final class ModItems {
 						entries.add(PORTAL_SHARD);
 						entries.add(DIMENSIONAL_BEACON);
 						entries.add(INVOCATION_AMULET);
+						entries.add(RECALL_STONE);
 					})
 					.build());
 

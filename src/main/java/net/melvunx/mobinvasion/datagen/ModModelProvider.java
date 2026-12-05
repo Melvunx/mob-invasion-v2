@@ -30,6 +30,7 @@ public class ModModelProvider extends FabricModelProvider {
 		item(generator, ModItems.PORTAL_SHARD, Items.ECHO_SHARD);
 		item(generator, ModItems.DIMENSIONAL_BEACON, Items.HEART_OF_THE_SEA);
 		item(generator, ModItems.INVOCATION_AMULET, Items.TOTEM_OF_UNDYING);
+		item(generator, ModItems.RECALL_STONE, Items.ENDER_EYE);
 	}
 
 	/** Utilise textures/item/<nom>.png dès qu'il existe, sinon la texture vanilla provisoire. */
