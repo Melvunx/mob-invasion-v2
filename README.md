@@ -138,6 +138,12 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `stabilizer_fuel_interval_minutes` | `20` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
 | `instability_milk_divisor` | `3` | Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (`1` = le lait ne change rien). |
+| `bound_recall_open_seconds` | `5` | Durée d'ouverture des portails du rappel lié, sans enchantement. |
+| `bound_recall_persistence_step_seconds` | `5` | Secondes ajoutées à l'ouverture par niveau de Persistance dimensionnelle. |
+| `bound_recall_cooldown_seconds` | `45` | Recharge du rappel lié après usage, sans enchantement. |
+| `bound_recall_efficiency_step_seconds` | `5` | Secondes retirées de la recharge du rappel lié par niveau d'Efficacité dimensionnelle. |
+| `bound_recall_fuel_capacity` | `16` | Fragments de portail que le rappel lié peut stocker, sans enchantement. |
+| `bound_recall_capacity_step` | `8` | Fragments ajoutés à la capacité par niveau de Capacité dimensionnelle. |
 
 ---
 

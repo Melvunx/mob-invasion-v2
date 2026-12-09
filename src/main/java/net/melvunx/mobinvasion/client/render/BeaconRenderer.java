@@ -6,7 +6,7 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 public class BeaconRenderer extends GeoItemRenderer<BeaconItem> {
 	public BeaconRenderer() {
-		super(new BeaconModel());
+		super(new ItemGeoModel<>());
 		// Ajoute la texture « _glowmask » en plein éclairage
 		addRenderLayer(new AutoGlowingGeoLayer<>(this));
 	}

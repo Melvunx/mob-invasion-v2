@@ -1,0 +1,88 @@
+package net.melvunx.mobinvasion.enchantment;
+
+import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.registry.ModItemTags;
+import net.minecraft.component.type.AttributeModifierSlot;
+import net.minecraft.component.type.ItemEnchantmentsComponent;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registerable;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.RegistryEntryLookup;
+import net.minecraft.world.World;
+
+import java.util.List;
+
+/**
+ * Enchantements du mod. En 1.21.1 ils sont data-driven : il n'y a rien à enregistrer en Java, seulement des
+ * clés et une définition que le datagen écrit dans {@code data/mob-invasion/enchantment/}. Les effets
+ * n'ont pas de composant : le code des objets lit simplement le niveau.
+ */
+public final class ModEnchantments {
+	public static final RegistryKey<Enchantment> DIMENSIONAL_PERSISTENCE = key("dimensional_persistence");
+	public static final RegistryKey<Enchantment> DIMENSIONAL_EFFICIENCY = key("dimensional_efficiency");
+	public static final RegistryKey<Enchantment> DIMENSIONAL_CAPACITY = key("dimensional_capacity");
+
+	/** Tous les enchantements du mod, dans l'ordre d'affichage. */
+	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
+			DIMENSIONAL_CAPACITY);
+
+	public static final int MAX_LEVEL = 3;
+	private static final int WEIGHT = 2;
+	private static final int ANVIL_COST = 4;
+
+	private ModEnchantments() {
+	}
+
+	private static RegistryKey<Enchantment> key(String name) {
+		return RegistryKey.of(RegistryKeys.ENCHANTMENT, MobInvasion.id(name));
+	}
+
+	/** Appelé par le datagen : écrit les définitions JSON. */
+	public static void bootstrap(Registerable<Enchantment> registerable) {
+		RegistryEntryLookup<Item> items = registerable.getRegistryLookup(RegistryKeys.ITEM);
+		register(registerable, DIMENSIONAL_PERSISTENCE, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DIMENSIONAL_PERSISTENCE), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(15, 10), Enchantment.leveledCost(45, 10), ANVIL_COST,
+				AttributeModifierSlot.ANY)));
+		register(registerable, DIMENSIONAL_EFFICIENCY, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DIMENSIONAL_EFFICIENCY), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(15, 10), Enchantment.leveledCost(45, 10), ANVIL_COST,
+				AttributeModifierSlot.ANY)));
+		register(registerable, DIMENSIONAL_CAPACITY, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DIMENSIONAL_CAPACITY), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(15, 10), Enchantment.leveledCost(45, 10), ANVIL_COST,
+				AttributeModifierSlot.ANY)));
+	}
+
+	private static void register(Registerable<Enchantment> registerable, RegistryKey<Enchantment> key,
+								 Enchantment.Builder builder) {
+		registerable.register(key, builder.build(key.getValue()));
+	}
+
+	/** Niveau d'un enchantement sur un objet, 0 s'il n'y est pas. Les enchantements viennent du registre du monde. */
+	public static int level(World world, RegistryKey<Enchantment> key, ItemStack stack) {
+		return world.getRegistryManager().getOptional(RegistryKeys.ENCHANTMENT)
+				.flatMap(registry -> registry.getEntry(key))
+				.map(entry -> EnchantmentHelper.getLevel(entry, stack))
+				.orElse(0);
+	}
+
+	/**
+	 * Même chose sans monde : utile pour une infobulle, qui n'a pas de {@code World}. On parcourt les
+	 * enchantements portés par l'objet et on compare leur clé.
+	 */
+	public static int level(RegistryKey<Enchantment> key, ItemStack stack) {
+		ItemEnchantmentsComponent enchantments = stack.getEnchantments();
+		for (RegistryEntry<Enchantment> entry : enchantments.getEnchantments()) {
+			if (entry.matchesKey(key)) {
+				return enchantments.getLevel(entry);
+			}
+		}
+		return 0;
+	}
+}

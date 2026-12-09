@@ -40,15 +40,15 @@ Neuf minerais validés au board Écosystème. Un bloc de minerai chacun (variant
 
 | Id | Minerai | Zones | Filon, outil minimal | Drop (item) | État | Phase |
 |---|---|---|---|---|---|---|
-| `scorie_ferree_ore` | Scorie ferrée | plaines, carrières, citadelles | filons 8–14, pierre | `scorie_ferree` | à faire | 4 |
-| `cuivre_nerf_ore` | Cuivre-nerf | forêt de câbles, marais, carrières | 6–10, pierre | `cuivre_nerf` | à faire | 4 |
-| `cristal_ancrage_ore` | Cristal d'ancrage | carrières, cimetière, forêt de câbles, citadelles | grappes 3–5, fer | `cristal_ancrage` | à faire | 4 |
-| `eclat_faille_ore` | Éclat de faille | ciel fracturé, cimetière, temple | 1–3, fer, Toucher de soie | `eclat_faille` | à faire | 4 |
-| `verre_portail_rate_ore` | Verre de portail raté | ciel fracturé, plateaux de verre | 4–8, diamant | `verre_portail_rate` | à faire | 4 |
-| `osseine_ore` | Osséine | cimetière, Second Foyer | 6–12, pierre | `osseine` | à faire | 4 |
-| `basaltine_ardente_ore` | Basaltine ardente | profondeurs (forges d'Ignar), lisières du Nid | 2–4, diamant | `basaltine_ardente` | à faire | 4 |
-| `amargent_ore` | Âmargent | Foyer des frères, Second Foyer | 2–4, diamant | `amargent` | à faire | 4 |
-| `givrine_ore` | Givrine | poches de froid, géodes du ciel fracturé | 1–2, diamant | `givrine` | à faire | 4 |
+| `ferrous_slag_ore` | Scorie ferrée | plaines, carrières, citadelles | filons 8–14, pierre | `ferrous_slag` | à faire | 4 |
+| `nerve_copper_ore` | Cuivre-nerf | forêt de câbles, marais, carrières | 6–10, pierre | `nerve_copper` | à faire | 4 |
+| `anchor_crystal_ore` | Cristal d'ancrage | carrières, cimetière, forêt de câbles, citadelles | grappes 3–5, fer | `anchor_crystal` | à faire | 4 |
+| `rift_shard_ore` | Éclat de faille | ciel fracturé, cimetière, temple | 1–3, fer, Toucher de soie | `rift_shard` | à faire | 4 |
+| `flawed_portal_glass_ore` | Verre de portail raté | ciel fracturé, plateaux de verre | 4–8, diamant | `flawed_portal_glass` | à faire | 4 |
+| `ossein_ore` | Osséine | cimetière, Second Foyer | 6–12, pierre | `ossein` | à faire | 4 |
+| `blazing_basaltine_ore` | Basaltine ardente | profondeurs (forges d'Ignar), lisières du Nid | 2–4, diamant | `blazing_basaltine` | à faire | 4 |
+| `soulsilver_ore` | Âmargent | Foyer des frères, Second Foyer | 2–4, diamant | `soulsilver` | à faire | 4 |
+| `frostine_ore` | Givrine | poches de froid, géodes du ciel fracturé | 1–2, diamant | `frostine` | à faire | 4 |
 
 Contrainte du lore : le cristal d'ancrage est la première gemme du joueur, dès les carrières ; la givrine repousse les parasites (éclairage anti-emprise).
 
@@ -75,9 +75,9 @@ Emprise : 40 % maximum hors citadelles (validé). Pas de refuge froid dans l'Ent
 
 | Id | Bloc | Origine | Usage | État | Phase |
 |---|---|---|---|---|---|
-| `cloche_fendue` | Cloche fendue | butin du Sonneur (5 %) | posée, sonne à l'approche d'un mob de portail (16 blocs) ; **item ou bloc : à classer** (proposé : bloc avec entité) | à faire | 3 |
-| `etendard_horde` | Étendard de la horde | butin de Morvak (25 %) | planté au centre de l'arène de Morvak ; bannière décorative | à faire | 6 |
-| `ferraille_blocks` | tas de ferraille, rebuts | décor des plaines de scories | décor (grues, foreuses mortes) | à faire | 4 |
+| `cracked_bell` | Cloche fendue | butin du Sonneur (5 %) | posée, sonne à l'approche d'un mob de portail (16 blocs) ; **item ou bloc : à classer** (proposé : bloc avec entité) | à faire | 3 |
+| `horde_standard` | Étendard de la horde | butin de Morvak (25 %) | planté au centre de l'arène de Morvak ; bannière décorative | à faire | 6 |
+| `scrap_blocks` | tas de ferraille, rebuts | décor des plaines de scories | décor (grues, foreuses mortes) | à faire | 4 |
 | `grave_stele`, `mausoleum` | stèles et mausolées | cimetière des anciens, citadelle de Morvak | décor, tombes piégées | à faire | 4 |
 
 Le **nodule** zombie n'existe pas : le nodule est un bloc parasite (§9).
@@ -90,7 +90,7 @@ Le **nodule** zombie n'existe pas : le nodule est un bloc parasite (§9).
 | `ossuary_cage` | Cage-ossuaire | butin de l'Ossuaire (3 %) | trophée à poser | à faire | 3 |
 | `bone_turret` | Tourelle d'os (portative et de l'Ossuaire) | butin de l'Ossuaire (6 %) | **entité** posée, durée limitée, tire des flèches à effet | à faire | 3 |
 | `bone_column` | colonnes d'os des portails | portail squelette | **entité séparée** | à faire | 3 |
-| `ramparts_shield` | Pavois à meurtrières | butin du Rempart (3 %) | bouclier lourd planté au sol (item qui devient entité/bloc temporaire) | à faire | 3 |
+| `loophole_shield` | Pavois à meurtrières | butin du Rempart (3 %) | bouclier lourd planté au sol (item qui devient entité/bloc temporaire) | à faire | 3 |
 | décor du Second Foyer | os, céramique, câbles de relais | `second_home` | décor, sous-zone unique | à faire | 4 |
 
 ## 6. Creepers
@@ -192,4 +192,3 @@ Demandes d'une session à une autre (changement d'id, info manquante, dépendanc
 | Date | De | Vers | Demande | Statut |
 |---|---|---|---|---|
 | | | | | |
-

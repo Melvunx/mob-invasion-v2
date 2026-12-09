@@ -4,6 +4,8 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.boss.ZombieLordEntity;
 import net.melvunx.mobinvasion.portal.PortalEntity;
+import net.melvunx.mobinvasion.travel.LinkedPortalEntity;
+import net.melvunx.mobinvasion.travel.NetherIgniterPortalEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
@@ -22,6 +24,28 @@ public final class ModEntities {
 					.maxTrackingRange(10)
 					.trackingTickInterval(20)
 					.build("portal"));
+
+	/** Moitié d'une paire de portails du rappel lié : temporaire, jamais sauvegardée. */
+	public static final EntityType<LinkedPortalEntity> LINKED_PORTAL = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("linked_portal"),
+			EntityType.Builder.<LinkedPortalEntity>create(LinkedPortalEntity::new, SpawnGroup.MISC)
+					.dimensions(LinkedPortalEntity.WIDTH, LinkedPortalEntity.HEIGHT)
+					.makeFireImmune()
+					.disableSaving()
+					.disableSummon()
+					.maxTrackingRange(8)
+					.build("linked_portal"));
+
+	/** Portail violet de l'Allumeur du Nether : temporaire, à sens unique, jamais sauvegardé. */
+	public static final EntityType<NetherIgniterPortalEntity> NETHER_IGNITER_PORTAL = Registry.register(
+			Registries.ENTITY_TYPE, MobInvasion.id("nether_igniter_portal"),
+			EntityType.Builder.<NetherIgniterPortalEntity>create(NetherIgniterPortalEntity::new, SpawnGroup.MISC)
+					.dimensions(NetherIgniterPortalEntity.WIDTH, NetherIgniterPortalEntity.HEIGHT)
+					.makeFireImmune()
+					.disableSaving()
+					.disableSummon()
+					.maxTrackingRange(8)
+					.build("nether_igniter_portal"));
 
 	public static final EntityType<ZombieLordEntity> ZOMBIE_LORD = Registry.register(Registries.ENTITY_TYPE,
 			MobInvasion.id("zombie_lord"),

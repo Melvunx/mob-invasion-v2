@@ -12,7 +12,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class PortalRenderer extends GeoEntityRenderer<PortalEntity> {
 	public PortalRenderer(EntityRendererFactory.Context context) {
 		super(context, new PortalModel());
-		addRenderLayer(new PortalGlowLayer(this));
+		addRenderLayer(new PortalGlowLayer<>(this));
 	}
 
 	@Override
