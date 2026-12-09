@@ -2,6 +2,39 @@
 
 Ce fichier guide Claude (et tout contributeur) sur le projet. À lire avant toute modification.
 
+## Organisation multi-sessions
+
+**Source de vérité du contenu** : `PORTAL.md`, `ITEM.md`, `BLOCK.md`, `MOB.md` à la racine du projet (ids, statuts fait/à faire, phases 0 à 7). Ce fichier (`CLAUDE.md`) garde les règles de design, de code et de format. Au début de chaque session : lire `CLAUDE.md`, puis le markdown de son rôle (tableau ci-dessous), et les autres en lecture seule si une dépendance apparaît. Les prompts de démarrage sont dans `SESSIONS.md`.
+
+| Session | Rôle | Markdown à lire et à tenir à jour |
+|---|---|---|
+| Confection mod Mob Invasion Part 2 | Écrit le code Java, les registres, le datagen, l'intégration. **Seule session qui fait des commits GitHub** | les 4 fichiers (lecture) ; passe les statuts à « fait » quand le code est intégré |
+| Confection Item pour Mob Invasion V2 | Crée les items : textures, modèles d'item, données | `ITEM.md` |
+| Confection Mob pour Mob Invasion | Crée les modèles de mobs (Blockbench, GeckoLib : `.geo.json`, `.animation.json`, textures, glowmask) | `MOB.md` |
+| Confection Bloc pour Mob Invasion | Crée les blocs : textures, blockstates, modèles, données | `BLOCK.md` |
+| Confection Model Portal | Crée les modèles et visuels de portail (cadre, vortex) | `PORTAL.md` |
+
+**Règles communes**
+- Les ids des markdowns sont la référence. Ne jamais inventer ni renommer un id : si un id doit changer, l'écrire dans « Demandes inter-sessions » du markdown concerné et attendre la validation de Melvin. Le préfixe est `mob-invasion:`.
+- Chaque session ne modifie que son markdown (colonne État et notes) et les assets de son domaine. **Seule la session code touche au Java, aux registres, aux mixins et fait les commits.**
+- À la fin d'un travail, la session passe l'état de « à faire » à « fait », ajoute une ligne dans « Journal de passation » (date, livré, chemins, ce que la session code doit brancher) et dit à Melvin quoi transmettre à la session code. La session code lit les journaux, intègre, passe l'état à « fait » et commite.
+- Information manquante (cadre de portail, stats, recette, danger, parade, vague…) : ne pas l'inventer. L'ajouter dans « Points incertains » du markdown et poser la question à Melvin.
+- Contradiction entre deux sources : la signaler, ne pas trancher seul.
+- Les phases des markdowns fixent l'ordre de travail : ne pas anticiper une phase sans accord.
+- Les recettes de ce fichier restent **provisoires** (voir « Objets dimensionnels ») : ne pas écrire de recette définitive sans demande.
+- Le portail zombie est déjà codé : décrire seulement ce qui reste à faire, ne pas le refaire.
+- Aucune mécanique d'invasion à long terme sans demande explicite. Le futur mode invasion (style *Fungal Infection: Spore*) est une note de vision, jamais une tâche.
+- Les 5 boards de mobs et le board Écosystème l'emportent sur l'ancien Modboard.
+
+### Décisions validées le 2026-12-09
+
+- **Namespace** : `mob-invasion` partout (ids `mob-invasion:<snake_case>`, `assets/mob-invasion/`, `data/mob-invasion/`). Les 4 markdowns ont été alignés.
+- **Blocs** : confiés à la session « Confection Bloc pour Mob Invasion » (pas à la session Item).
+- **Portail zombie, mobs vanilla et `zombie_lord`** : ce n'étaient que des tests, pour pouvoir ajouter ensuite les nouveaux zombies. Ils seront remplacés par les mobs custom de `MOB.md`. Quand tous les types de portail existeront, chaque type aura son boss.
+- **Natifs de l'Entre-Monde** : ceux des boards (`MOB.md`). La section « Écosystème natif » ci-dessous reste comme historique.
+- **Recettes** : toutes provisoires. Melvin les passe en revue et les valide une par une ; rien n'est définitif sans lui.
+- **Portail zombie** : testé en jeu par Melvin, il fonctionne.
+
 ## Le projet en une phrase
 
 Mod Minecraft qui fait apparaître la nuit des **portails 3D animés** (GeckoLib) qui invoquent des **vagues de mobs hostiles** puis disparaissent ; le joueur peut aussi ouvrir un **portail rituel** avec une amulette d'invocation, où il doit vaincre chaque vague puis un boss.
@@ -25,7 +58,7 @@ L'Entre-Monde pourrait avoir son **propre écosystème**, avec ses parasites et 
 - Proche du vanilla (pixel art, textures en **16×16** pour les items ; **seule exception validée : la boussole en 32×32**), mais les **items sont futuristes, spatiaux, science-fiction**.
 - Les **items sont en 2D** (dont le **rappel lié** et la boussole) ; les **outils** (ex. Allumeur du Nether) et les **balises** sont **en 3D, y compris dans l'inventaire**.
 - Les balises sont des sortes de cubes qui **lévitent** dans la main du joueur.
-- La session « Confection Item pour Mob Invasion » produit les textures et modèles des items (puis des blocs) ; la session de code les implémente.
+- La session « Confection Item pour Mob Invasion » produit les textures et modèles des items ; les **blocs sont confiés à la session dédiée « Confection Bloc pour Mob Invasion »** ; la session de code implémente le tout.
 
 ## Identité du mod
 
@@ -97,7 +130,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
     ```
 - Activation : **clic droit avec l'amulette, la nuit uniquement, sur la face du dessus d'un bloc solide** (jamais dans le vide ni dans l'eau), avec assez de place libre au-dessus pour le modèle. Si une condition manque : message d'explication, l'amulette n'est pas consommée.
 - Il demande le même sol plat qu'un portail naturel, s'ouvre dans l'Overworld uniquement (jamais en Paisible, et se ferme si la difficulté y passe). Viser une herbe haute revient à viser le sol.
-- **Boss provisoire** (`boss/ZombieLordEntity`, `mob-invasion:zombie_lord`) : rendu d'un zombie agrandi à casque d'or, statistiques à revoir avec la session des créatures. Le champ `boss` du `portal_type` désigne le boss ; il doit implémenter `PortalBoss`. Disparition à l'aube en particules en attendant l'animation `vanish`. `/invasion boss` saute les vagues pour tester.
+- **Boss provisoire, simple test** (chaque type de portail aura plus tard son propre boss) (`boss/ZombieLordEntity`, `mob-invasion:zombie_lord`) : rendu d'un zombie agrandi à casque d'or, statistiques à revoir avec la session des créatures. Le champ `boss` du `portal_type` désigne le boss ; il doit implémenter `PortalBoss`. Disparition à l'aube en particules en attendant l'animation `vanish`. `/invasion boss` saute les vagues pour tester.
 - **Un seul portail rituel actif par joueur** : impossible d'en ouvrir un autre tant que l'invasion n'est pas terminée, **boss en vie compris** (décision validée). Le lien joueur → invasion est stocké dans un `PersistentState` (survit au redémarrage) et libéré quand le portail se ferme avant le boss, ou quand le boss meurt ou disparaît.
 - Vagues : la vague suivante n'apparaît que lorsque **tous les mobs de la vague en cours ont été tués**, après une pause courte (`ritual_pause_between_waves_ticks` du `portal_type`, 30 ticks ; les portails naturels gardent `pause_between_waves_ticks`). Après la dernière vague : **boss obligatoire**.
 - **Quand le boss apparaît, le portail se ferme** (anim `boss_emerge` puis `close`). Le combat continue sans portail.
@@ -113,11 +146,11 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 ## Objets dimensionnels (validés — recettes provisoires)
 
-Les ingrédients ci-dessous sont indicatifs : la forme exacte des recettes sera fixée plus tard. Ne pas écrire de recette définitive sans demande.
+Les ingrédients ci-dessous sont indicatifs : la forme exacte des recettes sera fixée plus tard. Ne pas écrire de recette définitive sans demande. **Toutes les recettes du projet (ici et dans `ITEM.md`) sont provisoires** : Melvin les passe en revue et les valide une par une.
 
 **Règle « hors combat »** (pierres de rappel, `travel/TeleportCheck`, réglages `recall_combat_*`) : l'objet est refusé (message + son d'échec, objet non consommé) si le joueur a pris des dégâts dans les 10 dernières secondes **ou** si un mob hostile dans un rayon de 32 blocs le cible (`MobEntity#getTarget() == player`). Ces objets servent à l'exploration, pas à fuir un combat.
 
-**Instabilité dimensionnelle** (effet de statut custom, `dimensional_instability`) : bloque toute téléportation pendant sa durée — ender pearl, fruit de chorus, pierres de rappel, portails jumeaux, Allumeur du Nether, portail de point de mort.
+**Instabilité dimensionnelle** (effet de statut custom, `dimensional_instability`) : le lait **divise sa durée restante par `instability_milk_divisor`** (3 par défaut, mixin `MilkBucketItemMixin` ; totem et `/effect clear` l'effacent toujours) ; bloque toute téléportation pendant sa durée — ender pearl, fruit de chorus, pierres de rappel, portails jumeaux, Allumeur du Nether, portail de point de mort.
 
 | Objet | Ingrédients (provisoires) | Règles |
 |---|---|---|
@@ -190,7 +223,9 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "twin_portal_max_active_pairs": 2,
   "death_portal_time_limit_minutes": 10,
   "stabilizer_radius": 64,
-  "stabilizer_fuel_interval_minutes": 20
+  "stabilizer_fuel_interval_minutes": 20,
+  "compass_max_range": 1000,
+  "instability_milk_divisor": 3
 }
 ```
 
@@ -310,11 +345,13 @@ Une classe Java spécifique n'est justifiée que pour un comportement impossible
 - Fermer un portail passe toujours par une seule méthode (`beginClosing(reason)`) qui joue l'animation, libère le joueur dans `PortalActivationState` et retire l'entité à la fin de l'animation.
 - Mobs invoqués : `setPersistent()`, `addCommandTag("mob-invasion.portal")` pour les reconnaître, position de spawn vérifiée (pas dans un bloc).
 
-### Cahier des charges : intégrer le portail zombie (code fait, rendu à vérifier en jeu)
+## Cahier des charges : intégrer le portail zombie (code fait, testé en jeu : fonctionne)
+
+**Mise à jour du 2026-12-09 :** Melvin a testé le portail zombie en jeu, il fonctionne. Le portail, ses vagues de mobs vanilla et le boss `zombie_lord` servaient de test avant l'ajout des nouveaux zombies, qui les remplaceront. Les mentions « à vérifier en jeu » et « jamais testés » ci-dessous datent d'avant ce test.
 
 Implémentation : variantes dans `data/mob-invasion/portal_type/zombie_portal.json`, `PortalEntity.playAction`, `client/render/`. Tant que `ritual_altar` n'est pas livré, `RITUAL_ALTAR_DELIVERED = false` : un rituel utilise le modèle et les animations de son type.
 
-**Fichiers livrés** dans `assets/mob-invasion/` (jamais testés en jeu) :
+**Fichiers livrés** dans `assets/mob-invasion/` (testés en jeu depuis : fonctionnent) :
 - `geo/portal/zombie_portal.geo.json` (39 os, 30 cubes) ;
 - `animations/portal/zombie_portal.animation.json` ;
 - `textures/entity/portal/zombie_portal.png` : feuille animée 128×1024 (8 images de 128×128, `.png.mcmeta`) ;
@@ -384,7 +421,7 @@ Ne pas modifier ces fichiers à la main : la source est `Documents\projet-blockb
 - La tête n'est pas copiée dans le mod : le client la dessine depuis la texture vanilla (région 8×8 en u=8, v=8, plus une surcouche pour drowned et enderman). Texture, surcouche, fond et caractère mixte viennent des données du `portal_type` (pas de liste en dur) et doivent parvenir au client.
 - La boussole détecte aussi les **portails rituels** : cartouche cyan `compass_ritual` où le client dessine la **tête du joueur invocateur** (skin, couche chapeau comprise) en (3, 4) ; skin par défaut si le joueur est hors ligne. L'UUID de l'invocateur doit parvenir au client.
 - Décisions validées : cartouche grisée sans cible ; message court (et son) au changement de mode ; cartouche affichée **boussole en main seulement** ; les rituels **de tous les joueurs** sont détectés.
-- Implémentation : le serveur envoie la cible au joueur (paquet `compass_targets`, toutes les 10 ticks si changement) ; seuls les portails des chunks chargés de sa dimension sont connus. Une boussole au sol, dans un cadre ou tenue par un autre reste éteinte. L'icône d'un type vient du champ `compass` de son JSON (`head`, `overlay`, `texture_height`, `dark`, `mixed`).
+- Implémentation : le serveur envoie la cible au joueur (paquet `compass_targets`, toutes les 10 ticks si changement) ; les portails de sa dimension sont connus **même hors des chunks chargés**, grâce à `portal/PortalRegistryState` (annuaire persistant : position, type, invocateur, jour d'ouverture ; inscrit au premier tick du portail, retiré à la fermeture ou à la destruction). Un portail d'une nuit passée ou d'un jour en cours n'est plus montré. Portée limitée par `compass_max_range` (`0` = illimitée). Une boussole au sol, dans un cadre ou tenue par un autre reste éteinte. L'icône d'un type vient du champ `compass` de son JSON (`head`, `overlay`, `texture_height`, `dark`, `mixed`).
 
 **Items 2D** : la texture arrive dans `assets/mob-invasion/textures/item/<id>.png` (+ `.png.mcmeta` si animée). Pour un item déjà déclaré dans `ModModelProvider`, aucun code : relancer `./gradlew runDatagen`. Pour un nouvel item, l'ajouter à `ModModelProvider`.
 
@@ -458,6 +495,8 @@ Animations communes : `spawn`, `idle`, `walk`, `attack`, `phase_change`, `death`
 
 ### Écosystème natif
 
+*Historique : les natifs retenus sont ceux du board Écosystème (voir `MOB.md`). Les créatures ci-dessous sont des propositions antérieures.*
+
 | Créature | Rôle | Idée visuelle à explorer |
 |---|---|---|
 | Larve parasite | transforme un mob de l'Overworld en hôte | petite, rapide, vrilles |
@@ -487,6 +526,10 @@ Animations communes : `spawn`, `idle`, `walk`, `attack`, `phase_change`, `death`
 **Nouvelle entité / item / bloc** : enregistrement dans `registry/`, traduction, modèle/texture, loot table si besoin, `runDatagen`.
 
 ## Git
+
+**Référence : `~\home\melvunx\.claude\rules\git.md`**. Ce fichier contient toutes les règles Git du projet (branches, commits, etc.). Le lire et le suivre ; ne pas les redéfinir ici. En cas de divergence avec les lignes ci-dessous, c'est `git.md` qui fait foi : signaler la divergence à Melvin.
+
+Rappel minimal, déjà présent avant `git.md` :
 
 - Branche par fonctionnalité : `feature/<nom>`, `fix/<nom>`.
 - Messages au format Conventional Commits : `feat(portal): add wave controller`, `fix(render): …`, `docs: …`.
