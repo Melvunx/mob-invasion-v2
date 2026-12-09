@@ -6,9 +6,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.melvunx.mobinvasion.client.compass.CompassClient;
 import net.melvunx.mobinvasion.client.render.BeaconRenderer;
+import net.melvunx.mobinvasion.client.render.BoundRecallRenderer;
+import net.melvunx.mobinvasion.client.render.TemporaryPortalRenderer;
 import net.melvunx.mobinvasion.client.render.PortalRenderer;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.item.BeaconItem;
+import net.melvunx.mobinvasion.item.BoundRecallItem;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.minecraft.client.render.entity.ZombieEntityRenderer;
 import net.minecraft.client.render.item.BuiltinModelItemRenderer;
@@ -23,8 +26,26 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.PORTAL, PortalRenderer::new);
 		// Provisoire : le rendu d'un zombie, agrandi par l'attribut d'échelle
 		EntityRendererRegistry.register(ModEntities.ZOMBIE_LORD, ZombieEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.LINKED_PORTAL, TemporaryPortalRenderer::new);
+		EntityRendererRegistry.register(ModEntities.NETHER_IGNITER_PORTAL, TemporaryPortalRenderer::new);
 		registerBeacons();
+		registerBoundRecall();
 		CompassClient.register();
+	}
+
+	/** Rappel lié : modèle 3D statique, rendu par GeckoLib sans animation. */
+	private static void registerBoundRecall() {
+		BoundRecallItem.setClientRenderer((item, consumer) -> consumer.accept(new GeoRenderProvider() {
+			private BoundRecallRenderer renderer;
+
+			@Override
+			public BuiltinModelItemRenderer getGeoItemRenderer() {
+				if (renderer == null) {
+					renderer = new BoundRecallRenderer();
+				}
+				return renderer;
+			}
+		}));
 	}
 
 	private static void registerBeacons() {

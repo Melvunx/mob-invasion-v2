@@ -2,15 +2,22 @@ package net.melvunx.mobinvasion.registry;
 
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.item.BeaconItem;
+import net.melvunx.mobinvasion.item.BoundRecallItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentLevelEntry;
+import net.minecraft.item.EnchantedBookItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
 import net.minecraft.util.Rarity;
 
@@ -26,6 +33,9 @@ public final class ModItems {
 	public static final Item RECALL_STONE = register("recall_stone",
 			new RecallStoneItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
+	public static final Item BOUND_RECALL = register("bound_recall",
+			new BoundRecallItem(new Item.Settings().rarity(Rarity.RARE).maxDamage(BoundRecallItem.DURABILITY)));
+
 	public static final Item DIMENSIONAL_COMPASS = register("dimensional_compass",
 			new DimensionalCompassItem(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1)));
 
@@ -40,9 +50,24 @@ public final class ModItems {
 						entries.add(DIMENSIONAL_BEACON);
 						entries.add(INVOCATION_AMULET);
 						entries.add(RECALL_STONE);
+						entries.add(BOUND_RECALL);
 						entries.add(DIMENSIONAL_COMPASS);
+						addEnchantedBooks(context, entries);
 					})
 					.build());
+
+	/** Un livre par enchantement et par niveau, pour les tester sans table ni commande. */
+	private static void addEnchantedBooks(ItemGroup.DisplayContext context, ItemGroup.Entries entries) {
+		context.lookup().getOptionalWrapper(RegistryKeys.ENCHANTMENT).ifPresent(enchantments -> {
+			for (RegistryKey<Enchantment> key : ModEnchantments.ALL) {
+				enchantments.getOptional(key).ifPresent(entry -> {
+					for (int level = 1; level <= entry.value().getMaxLevel(); level++) {
+						entries.add(EnchantedBookItem.forEnchantment(new EnchantmentLevelEntry(entry, level)));
+					}
+				});
+			}
+		});
+	}
 
 	private ModItems() {
 	}

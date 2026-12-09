@@ -2,15 +2,28 @@ package net.melvunx.mobinvasion.registry;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.item.compass.CompassMode;
+import net.melvunx.mobinvasion.travel.BoundMark;
 import net.minecraft.component.ComponentType;
 import net.minecraft.registry.Registries;
+import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.registry.Registry;
+import net.minecraft.util.dynamic.Codecs;
 
 /** Données stockées dans les objets (« data components », depuis la 1.20.5). */
 public final class ModComponents {
 	public static final ComponentType<CompassMode> COMPASS_MODE = Registry.register(Registries.DATA_COMPONENT_TYPE,
 			MobInvasion.id("compass_mode"),
 			ComponentType.<CompassMode>builder().codec(CompassMode.CODEC).packetCodec(CompassMode.PACKET_CODEC).build());
+
+	/** Lieu enregistré du rappel lié. */
+	public static final ComponentType<BoundMark> BOUND_MARK = Registry.register(Registries.DATA_COMPONENT_TYPE,
+			MobInvasion.id("bound_mark"),
+			ComponentType.<BoundMark>builder().codec(BoundMark.CODEC).packetCodec(BoundMark.PACKET_CODEC).build());
+
+	/** Fragments de portail stockés dans le rappel lié : un par ouverture. */
+	public static final ComponentType<Integer> BOUND_FUEL = Registry.register(Registries.DATA_COMPONENT_TYPE,
+			MobInvasion.id("bound_fuel"),
+			ComponentType.<Integer>builder().codec(Codecs.NONNEGATIVE_INT).packetCodec(PacketCodecs.VAR_INT).build());
 
 	private ModComponents() {
 	}

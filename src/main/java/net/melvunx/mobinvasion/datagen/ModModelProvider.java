@@ -38,6 +38,7 @@ public class ModModelProvider extends FabricModelProvider {
 		// Les balises sont en 3D : leur modèle models/item/<id>.json est fourni à la main
 		item(generator, ModItems.INVOCATION_AMULET, Items.TOTEM_OF_UNDYING);
 		item(generator, ModItems.RECALL_STONE, Items.ENDER_EYE);
+		// Le rappel lié est en 3D : son modèle models/item/bound_recall.json est fourni à la main
 		compass(generator);
 	}
 

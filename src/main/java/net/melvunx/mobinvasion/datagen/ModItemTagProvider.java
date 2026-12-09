@@ -1,0 +1,28 @@
+package net.melvunx.mobinvasion.datagen;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.melvunx.mobinvasion.registry.ModItemTags;
+import net.melvunx.mobinvasion.registry.ModItems;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.item.Item;
+
+import java.util.concurrent.CompletableFuture;
+
+/** Objets enchantables par les enchantements du mod. */
+public class ModItemTagProvider extends FabricTagProvider<Item> {
+	public ModItemTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registries) {
+		super(output, RegistryKeys.ITEM, registries);
+	}
+
+	@Override
+	protected void configure(RegistryWrapper.WrapperLookup registries) {
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_PERSISTENCE).add(ModItems.BOUND_RECALL);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_EFFICIENCY).add(ModItems.BOUND_RECALL);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_CAPACITY).add(ModItems.BOUND_RECALL);
+		// Solidité et Raccommodage lisent cette étiquette vanilla : l'ajouter suffit à les accepter
+		getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.BOUND_RECALL);
+	}
+}

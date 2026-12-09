@@ -48,7 +48,13 @@ public record ModConfig(
 		int stabilizerRadius,
 		int stabilizerFuelIntervalMinutes,
 		int compassMaxRange,
-		int instabilityMilkDivisor
+		int instabilityMilkDivisor,
+		int boundRecallOpenSeconds,
+		int boundRecallPersistenceStepSeconds,
+		int boundRecallCooldownSeconds,
+		int boundRecallEfficiencyStepSeconds,
+		int boundRecallFuelCapacity,
+		int boundRecallCapacityStep
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -59,6 +65,11 @@ public record ModConfig(
 	/** Diviseur maximal de l'instabilité par le lait : au-delà, l'effet disparaît de toute façon. */
 	public static final int MAX_MILK_DIVISOR = 100;
 
+	/** Plafond des durées du rappel lié (ouverture, recharge, pas des enchantements) : 10 minutes. */
+	public static final int MAX_BOUND_RECALL_SECONDS = 600;
+	/** Plafond de la capacité en fragments du rappel lié (une pile de fragments en fait 64). */
+	public static final int MAX_BOUND_RECALL_FUEL = 1024;
+
 	public static final int MIN_TARGET_RANGE = 16;
 	public static final int MAX_TARGET_RANGE = 128;
 	/** Taille d'une pile : un échange ne peut pas demander plus. */
@@ -68,7 +79,9 @@ public record ModConfig(
 			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, 10, 32, 10, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
 			10, 64, 20,
-			1000, 3);
+			1000, 3,
+			5, 5, 45, 5,
+			16, 8);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -151,7 +164,13 @@ public record ModConfig(
 				readInt(json, "stabilizer_radius", d.stabilizerRadius, 1, Integer.MAX_VALUE),
 				readInt(json, "stabilizer_fuel_interval_minutes", d.stabilizerFuelIntervalMinutes, 1, Integer.MAX_VALUE),
 				readInt(json, "compass_max_range", d.compassMaxRange, 0, MAX_COMPASS_RANGE),
-				readInt(json, "instability_milk_divisor", d.instabilityMilkDivisor, 1, MAX_MILK_DIVISOR));
+				readInt(json, "instability_milk_divisor", d.instabilityMilkDivisor, 1, MAX_MILK_DIVISOR),
+				readInt(json, "bound_recall_open_seconds", d.boundRecallOpenSeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "bound_recall_persistence_step_seconds", d.boundRecallPersistenceStepSeconds, 0, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "bound_recall_cooldown_seconds", d.boundRecallCooldownSeconds, 0, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "bound_recall_efficiency_step_seconds", d.boundRecallEfficiencyStepSeconds, 0, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "bound_recall_fuel_capacity", d.boundRecallFuelCapacity, 1, MAX_BOUND_RECALL_FUEL),
+				readInt(json, "bound_recall_capacity_step", d.boundRecallCapacityStep, 0, MAX_BOUND_RECALL_FUEL));
 	}
 
 	public JsonObject toJson() {
@@ -185,6 +204,12 @@ public record ModConfig(
 		json.addProperty("stabilizer_fuel_interval_minutes", stabilizerFuelIntervalMinutes);
 		json.addProperty("compass_max_range", compassMaxRange);
 		json.addProperty("instability_milk_divisor", instabilityMilkDivisor);
+		json.addProperty("bound_recall_open_seconds", boundRecallOpenSeconds);
+		json.addProperty("bound_recall_persistence_step_seconds", boundRecallPersistenceStepSeconds);
+		json.addProperty("bound_recall_cooldown_seconds", boundRecallCooldownSeconds);
+		json.addProperty("bound_recall_efficiency_step_seconds", boundRecallEfficiencyStepSeconds);
+		json.addProperty("bound_recall_fuel_capacity", boundRecallFuelCapacity);
+		json.addProperty("bound_recall_capacity_step", boundRecallCapacityStep);
 		return json;
 	}
 

@@ -1,0 +1,27 @@
+package net.melvunx.mobinvasion.datagen;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.melvunx.mobinvasion.enchantment.ModEnchantments;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.registry.tag.EnchantmentTags;
+
+import java.util.concurrent.CompletableFuture;
+
+/** Étiquettes d'enchantements : celles qui décident ce que la table d'enchantement peut proposer. */
+public class ModEnchantmentTagProvider extends FabricTagProvider<Enchantment> {
+	public ModEnchantmentTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registries) {
+		super(output, RegistryKeys.ENCHANTMENT, registries);
+	}
+
+	@Override
+	protected void configure(RegistryWrapper.WrapperLookup registries) {
+		// Sans cette étiquette vanilla, un enchantement n'apparaît que par commande ou livre
+		getOrCreateTagBuilder(EnchantmentTags.IN_ENCHANTING_TABLE)
+				.add(ModEnchantments.DIMENSIONAL_PERSISTENCE)
+				.add(ModEnchantments.DIMENSIONAL_EFFICIENCY)
+				.add(ModEnchantments.DIMENSIONAL_CAPACITY);
+	}
+}
