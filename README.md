@@ -136,6 +136,8 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `death_portal_time_limit_minutes` | `10` | Délai maximum après la mort pour ouvrir le portail de point de mort. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `20` | Intervalle de consommation d'un fragment par le Stabilisateur. |
+| `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
+| `instability_milk_divisor` | `3` | Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (`1` = le lait ne change rien). |
 
 ---
 

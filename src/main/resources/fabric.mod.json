@@ -13,6 +13,9 @@
 	"license": "MIT",
 	"icon": "assets/mob-invasion/icon.png",
 	"environment": "*",
+	"mixins": [
+		"mob-invasion.mixins.json"
+	],
 	"entrypoints": {
 		"main": [
 			"net.melvunx.mobinvasion.MobInvasion"

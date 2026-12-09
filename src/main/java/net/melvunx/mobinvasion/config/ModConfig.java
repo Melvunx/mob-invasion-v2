@@ -46,11 +46,18 @@ public record ModConfig(
 		int twinPortalMaxActivePairs,
 		int deathPortalTimeLimitMinutes,
 		int stabilizerRadius,
-		int stabilizerFuelIntervalMinutes
+		int stabilizerFuelIntervalMinutes,
+		int compassMaxRange,
+		int instabilityMilkDivisor
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
 	public static final int TWIN_PORTAL_DISTANCE_CAP = 2000;
+
+	/** Portée maximale de la boussole : 0 = illimitée. */
+	public static final int MAX_COMPASS_RANGE = 100_000;
+	/** Diviseur maximal de l'instabilité par le lait : au-delà, l'effet disparaît de toute façon. */
+	public static final int MAX_MILK_DIVISOR = 100;
 
 	public static final int MIN_TARGET_RANGE = 16;
 	public static final int MAX_TARGET_RANGE = 128;
@@ -60,7 +67,8 @@ public record ModConfig(
 	public static final ModConfig DEFAULT = new ModConfig(
 			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, 10, 32, 10, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
-			10, 64, 20);
+			10, 64, 20,
+			1000, 3);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -141,7 +149,9 @@ public record ModConfig(
 				readInt(json, "twin_portal_max_active_pairs", d.twinPortalMaxActivePairs, 0, Integer.MAX_VALUE),
 				readInt(json, "death_portal_time_limit_minutes", d.deathPortalTimeLimitMinutes, 1, Integer.MAX_VALUE),
 				readInt(json, "stabilizer_radius", d.stabilizerRadius, 1, Integer.MAX_VALUE),
-				readInt(json, "stabilizer_fuel_interval_minutes", d.stabilizerFuelIntervalMinutes, 1, Integer.MAX_VALUE));
+				readInt(json, "stabilizer_fuel_interval_minutes", d.stabilizerFuelIntervalMinutes, 1, Integer.MAX_VALUE),
+				readInt(json, "compass_max_range", d.compassMaxRange, 0, MAX_COMPASS_RANGE),
+				readInt(json, "instability_milk_divisor", d.instabilityMilkDivisor, 1, MAX_MILK_DIVISOR));
 	}
 
 	public JsonObject toJson() {
@@ -173,6 +183,8 @@ public record ModConfig(
 		json.addProperty("death_portal_time_limit_minutes", deathPortalTimeLimitMinutes);
 		json.addProperty("stabilizer_radius", stabilizerRadius);
 		json.addProperty("stabilizer_fuel_interval_minutes", stabilizerFuelIntervalMinutes);
+		json.addProperty("compass_max_range", compassMaxRange);
+		json.addProperty("instability_milk_divisor", instabilityMilkDivisor);
 		return json;
 	}
 

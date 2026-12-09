@@ -94,6 +94,8 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private long openedDay = DAY_UNKNOWN;
 	@Nullable
 	private UUID activator;
+	/** Inscrit dans l'annuaire des portails pour cette instance (le chargement d'un chunk la recrée). */
+	private boolean registered;
 
 	public PortalEntity(EntityType<? extends PortalEntity> type, World world) {
 		super(type, world);
@@ -136,6 +138,12 @@ public class PortalEntity extends Entity implements GeoEntity {
 		if (!isClosing() && isDawnPassed()) {
 			beginClosing(CloseReason.DAYBREAK);
 		}
+		if (!registered && !isClosing()) {
+			registered = true;
+			PortalRegistryState.get(getWorld().getServer()).register(getUuid(), new PortalRegistryState.Entry(
+					getWorld().getRegistryKey().getValue(), getBlockPos(), getOrigin() == PortalOrigin.RITUAL,
+					getPortalType(), Optional.ofNullable(activator), openedDay));
+		}
 		// En Paisible les mobs disparaissent aussitôt : le rituel se gagnerait sans combattre
 		if (!isClosing() && getOrigin() == PortalOrigin.RITUAL && getWorld().getDifficulty() == Difficulty.PEACEFUL) {
 			beginClosing(CloseReason.PEACEFUL);
@@ -177,8 +185,16 @@ public class PortalEntity extends Entity implements GeoEntity {
 		// Destruction hors fermeture normale (/kill…) : le joueur ne doit pas rester bloqué
 		if (reason.shouldDestroy()) {
 			releaseActivator();
+			unregister();
 		}
 		super.remove(reason);
+	}
+
+	/** Un simple déchargement de chunk ne retire rien : c'est justement ce que l'annuaire sert à retrouver. */
+	private void unregister() {
+		if (getWorld() instanceof ServerWorld world) {
+			PortalRegistryState.get(world.getServer()).unregister(getUuid());
+		}
 	}
 
 	private void releaseActivator() {
@@ -208,6 +224,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 			return;
 		}
 		MobInvasion.LOGGER.debug("Fermeture du portail {} : {}", getUuid(), reason);
+		unregister();
 		if (reason == CloseReason.BOSS_RELEASED) {
 			bossOut = true;
 		} else if (getOrigin() == PortalOrigin.RITUAL) {

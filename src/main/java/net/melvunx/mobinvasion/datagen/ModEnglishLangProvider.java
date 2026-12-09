@@ -101,6 +101,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons react to a portal within this distance");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Beacon: opening range");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons open up when a portal is closer than this");
+		translations.add(ModConfigScreen.PREFIX + "compass_max_range", "Compass: maximum range");
+		translations.add(ModConfigScreen.PREFIX + "compass_max_range" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance in blocks beyond which the compass ignores portals (0 = unlimited)");
+		translations.add(ModConfigScreen.PREFIX + "instability_milk_divisor", "Milk: instability divisor");
+		translations.add(ModConfigScreen.PREFIX + "instability_milk_divisor" + ModConfigScreen.TOOLTIP_SUFFIX, "Drinking milk divides the remaining dimensional instability by this value (1 = no effect)");
 		translations.add(ModItems.DIMENSIONAL_COMPASS, "Dimensional Compass");
 		translations.add(DimensionalCompassItem.TOOLTIP_KEY, "Sneak + use to change target");
 		translations.add(CompassMode.INVASION.translationKey(), "Target: invasion portals");

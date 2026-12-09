@@ -101,6 +101,10 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises réagissent à un portail à cette distance");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Balise : ouverture");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises s'ouvrent quand un portail est plus près");
+		translations.add(ModConfigScreen.PREFIX + "compass_max_range", "Boussole : portée maximale");
+		translations.add(ModConfigScreen.PREFIX + "compass_max_range" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance en blocs au-delà de laquelle la boussole ignore les portails (0 = illimitée)");
+		translations.add(ModConfigScreen.PREFIX + "instability_milk_divisor", "Lait : diviseur d'instabilité");
+		translations.add(ModConfigScreen.PREFIX + "instability_milk_divisor" + ModConfigScreen.TOOLTIP_SUFFIX, "Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (1 = sans effet)");
 		translations.add(ModItems.DIMENSIONAL_COMPASS, "Boussole dimensionnelle");
 		translations.add(DimensionalCompassItem.TOOLTIP_KEY, "Sneak + clic droit pour changer de cible");
 		translations.add(CompassMode.INVASION.translationKey(), "Cible : portails d'invasion");

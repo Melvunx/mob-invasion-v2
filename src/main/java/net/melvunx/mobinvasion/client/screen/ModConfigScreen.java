@@ -60,7 +60,9 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("recall_combat_cooldown_seconds", 0, 60),
 				slider("recall_combat_radius", 0, 128),
 				slider("beacon_interference_radius", 1, 64),
-				slider("beacon_interference_open_radius", 0, 64)
+				slider("beacon_interference_open_radius", 0, 64),
+				slider("compass_max_range", 0, 5000),
+				slider("instability_milk_divisor", 1, 10)
 		});
 	}
 
