@@ -43,7 +43,7 @@ Cible technique : Fabric 1.21.1, mappings **Yarn** (validé), GeckoLib 4.9.6, pa
 | Nether (frères) | `mob-invasion:nether_portal` | à définir | désert, badlands, montagne, enneigés | lave, herses, soufflet | herse de dos, eau contre braises | à faire | 2 |
 | Enderman | `mob-invasion:enderman_portal` | à définir | partout | téléportations forcées | Pierre ancrée | à faire | 2 |
 | Corrompu | `mob-invasion:corrupted_portal` | cadre teinté de vert | partout | exilés verts | Brise-portail, froid | à faire | 3 |
-| Rituel | `mob-invasion:ritual_portal` | cadre + amulette | où le joueur le construit | un lieutenant 60/30/10 | préparer l'arène | à faire | 3 |
+| Rituel | `mob-invasion:ritual_portal` | cadre + amulette | où le joueur le construit | un lieutenant 60/30/10 | préparer l'arène | **modèle livré le 2026-12-10** (asset `ritual_altar`) ; reste : portal_type, danger, vagues | 3 |
 | Vers l'Entre-Monde | `mob-invasion:between_worlds_portal` | à définir | arrival_temple (côté arrivée) | événement « portails de l'Entre-Monde » | Pierre de rappel | à faire | 4 |
 | Portails des frères (Foyer) | `mob-invasion:brothers_hearth` | structure, voir `BLOCK.md` | brothers_depths | combat Ignar puis Ossignar | — | à faire | 6 |
 
@@ -159,6 +159,19 @@ Les parasites n'ont **pas de portail propre** et pas de grades D à S.
 - **Vers l'Entre-Monde** : portails de l'Entre-Monde, arrivée à `between_worlds:arrival_temple` (donjon type stronghold). Retour par la **Pierre de rappel**. Phase 4.
 - **Stabilisateur** (stabilise un portail ouvert) et **Brise-portail** (ferme ou détruit un portail) : voir `ITEM.md`.
 
+### Portails temporaires d'objets (rappel lié, Allumeur du Nether)
+
+Ce ne sont pas des portails d'invasion : ils sont ouverts par un objet, durent quelques secondes et se traversent. Ils doivent être **visuellement différents l'un de l'autre** pour marquer la différence entre les deux objets. Le code est fait avec des visuels provisoires (le rappel lié : cadre de particules jaunes ; l'Allumeur n'est pas encore codé).
+
+| Portail | Id | Couleur | Taille | Durée et sens | État |
+|---|---|---|---|---|---|
+| Portail du rappel lié | `mob-invasion:linked_portal` (entité codée) | **jaune** (comme les portails jumeaux : même dimension) | ouverture à la taille du joueur, 1,4 de large × 2 de haut | par paire (départ et arrivée), 5 s de base, jusqu'à 20 s avec l'enchantement ; traversée dans les deux sens | **modèle livré et branché le 2026-12-09** (rendu `TemporaryPortalRenderer`, cadre de particules retiré, à vérifier en jeu) |
+| Portail de l'Allumeur du Nether | `mob-invasion:nether_igniter_portal` (id et taille **2 × 3 blocs** validés par Melvin le 2026-12-09 ; entité `NetherIgniterPortalEntity` **codée**, sans traversée : elle viendra avec l'objet) | **violet**, comme le portail du Nether | 2 × 3 blocs | **aller simple**, se ferme 15 s après le passage du joueur ; passage Overworld ↔ Nether | **modèle livré et branché le 2026-12-09** (rendu `TemporaryPortalRenderer`, hitbox 2,0 × 3,0 ; à vérifier en jeu) |
+
+**Style retenu (validé 2026-12-09)** : sans cadre, énergie pure (ce sont des portails technologiques ouverts par un objet, pas des ruines). Les deux ont un vortex animé en plan unique, une couronne (halo) derrière lui et de petits cubes qui bougent seuls. Rappel lié : ovale jaune, spirale qui rentre vers le centre, 8 étincelles qui pulsent. Allumeur : rectangle violet à bord de braise, spirale à deux bras qui tourne, 16 braises qui montent le long du bord. Ils se distinguent par la couleur, la forme (ovale / rectangle) et le sens du mouvement (vers l'intérieur / rotation).
+
+À livrer pour chacun : `geo/portal/<id>.geo.json`, `animations/portal/<id>.animation.json` (au minimum `open`, `idle` en boucle, `close`), texture et glowmask. Le portail du rappel lié existe en **deux exemplaires simultanés** (départ et arrivée) : un seul modèle suffit, le code en place deux. Sa durée d'ouverture varie (config et enchantement) : `idle` doit boucler sans fin et `close` se jouer à la fermeture, quelle que soit la durée. Face avant du modèle au nord, comme le portail zombie (le code l'oriente). Ne pas inventer la taille de celui de l'Allumeur : la poser en question.
+
 ## 10. Faune et flore de l'Entre-Monde
 
 Aucun portail : les natifs (Veilleur, Glaneur, Porteur, Tisseur, Peuple des Braises) vivent dans la dimension. Le Peuple des Braises est hostile aux parasites et neutre envers le joueur. Aucune exigence de PortalType. Le détail des biomes est dans `BLOCK.md` et `MOB.md`. Phase 7.
@@ -170,6 +183,11 @@ Aucun portail : les natifs (Veilleur, Glaneur, Porteur, Tisseur, Peuple des Brai
 3. Taux 60/30/10 exacts pour les squelettes et les creepers : l'ordre courant/rare/très rare n'est pas transcrit au Modboard (seuls zombies, endermen et Nether sont explicites).
 4. Parades et vagues du portail zombie : dans le board Zombies, pas dans le Modboard.
 5. Biomes de portail « partout » : le Modboard ne fixe pas encore de biomes précis (tu l'as indiqué).
+6. Hitbox du portail de l'Allumeur : le modèle fait 2,5 × 3,5 blocs avec la couronne (le vortex seul : 2 × 3). À fixer à la création de l'entité (suggestion : 2,0 × 3,0, base posée au sol).
+7. Rappel lié : le vortex (2 blocs de haut) est **surélevé de 0,25 bloc** pour que la couronne ne s'enfonce pas dans le sol. Il dépasse donc de 0,25 bloc le haut de la hitbox 1,4 × 2,0. Dis-moi si tu préfères le poser au ras du sol (la couronne serait alors coupée par le sol).
+8. Durées d'ouverture et de fermeture des deux portails (voir journal) : elles sont proposées par le modèle, à valider par la session code selon le gameplay.
+9. **Id du rituel** : `PORTAL.md` listait `mob-invasion:ritual_portal` (id du portail), le code et `CLAUDE.md` lisent l'asset `ritual_altar`. Melvin a validé le 2026-12-10 : fichiers `ritual_altar.*` ; l'id `ritual_portal` du `portal_type` ne change pas.
+10. **Forme du rituel** : « cadre construit par le joueur » (tableau §2 et §9) ne décrit plus ce qui est livré : le portail rituel est un **autel complet** qui apparaît au clic de l'amulette (arche + socle + cristal), pas un cadre à construire. Melvin l'a validé le 2026-12-10 ; à corriger dans le tableau si tu confirmes.
 
 ## Journal de passation
 
@@ -177,7 +195,8 @@ Une ligne par livraison. La session qui livre la remplit, la session code la lit
 
 | Date | Session | Livré | Chemins | À brancher par la session code |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-09 | Model Portal | Modèles des deux portails temporaires d'objets : `linked_portal` (rappel lié, jaune, vortex ovale 1,4 × 2) et `nether_igniter_portal` (Allumeur du Nether, violet, rectangle 2 × 3). Chacun : 1 vortex plan, 1 couronne plan, des petits cubes animés ; 3 animations `idle` (boucle), `open`, `close`. Textures animées (8 images, `frametime` 2) + glowmask. **Rien n'a été testé en jeu** | Source Blockbench : `Documents\projet-blockbench\mob_Invasion\portals\<id>\` (`.bbmodel`, `.geo.json`, `animations/`, `textures/`). Dans le mod : `assets/mob-invasion/geo/portal/<id>.geo.json`, `animations/portal/<id>.animation.json`, `textures/entity/portal/<id>.png`, `.png.mcmeta`, `<id>_glowmask.png`, `<id>_glowmask.png.mcmeta` | **Rendu** : même `PortalModel`/`PortalRenderer` que le zombie avec `AutoGlowingGeoLayer`, **sans masquage des faces arrière** (vortex et couronne sont des plans à une seule face). **Animations** (`animation.<id>.<action>`) : `idle` boucle (`linked_portal` 2 s, `nether_igniter_portal` 3 s) ; `open` (0,5 s / 1,0 s) puis `idle` ; `close` (0,4 s / 0,8 s), qui reste figée sur sa dernière image : retirer l'entité à la fin. `open` finit sur la première image d'`idle`. `close` est lancé depuis n'importe quelle phase d'`idle` : prévoir une transition de quelques ticks. Pas de variantes aléatoires. **Rappel lié** : un seul modèle pour les deux exemplaires ; durée libre (`idle` boucle, `close` à la fermeture) ; vortex surélevé de 0,25 bloc (point 7 des incertains). **Allumeur** : entité à créer avec cet id ; hitbox à fixer (point 6). **Orientation** : face avant au nord, comme le zombie. Retirer le cadre de particules du rappel lié quand le rendu fonctionne (les particules du portail peuvent rester en complément). Boîtes de visibilité : 3 × 3 (rappel lié) et 4 × 4,5 (Allumeur) |
+| 2026-12-10 | Model Portal | Modèle du portail rituel, asset **`ritual_altar`** (un seul pour tous les types de rituel) : arche symétrique en pierre claire sur un socle à deux marches, filets et runes cyan émissifs, cristal-amulette qui flotte au-dessus de la clé de voûte, vortex cyan (anneaux qui s'élargissent). 16 os, 19 cubes, texture animée 128 × 1 024 (8 images, `frametime` 2) + glowmask. Animations : `idle` (boucle 4 s), `open` (2,2 s), `close` (1,6 s), `emit` (1,0 s), `wave_start` (2,0 s), `boss_emerge` (3,0 s). Aucune variante aléatoire. **Rien n'a été testé en jeu** | Source : `Documents\projet-blockbench\mob_Invasion\portals\ritual_altar\`. Dans le mod : `assets/mob-invasion/geo/portal/ritual_altar.geo.json`, `animations/portal/ritual_altar.animation.json`, `textures/entity/portal/ritual_altar.png`, `.png.mcmeta`, `ritual_altar_glowmask.png`, `ritual_altar_glowmask.png.mcmeta` | **Passer `RITUAL_ALTAR_DELIVERED` à `true`** dans `PortalEntity` (l'asset `ritual_altar` est déjà celui que le code lit). **Variantes** : une seule par action, **noms sans suffixe** (`open`, `close`, `emit`, `wave_start`, `boss_emerge`) : les déclarer ainsi dans la liste de variantes du JSON du portail rituel. **Durées et moments clés** (secondes → ticks) : `open` 2,2 s (44 ticks) ; `close` 1,6 s (32) ; `emit` 1,0 s (20), mob à 0,3 s (tick 6) ; `wave_start` 2,0 s (40), pic à 1,0 s (tick 20), premier mob après la fin ; `boss_emerge` 3,0 s (60), **pic à 2,0 s (tick 40) : faire apparaître le lieutenant ou le boss**, fermer après la fin. `open` finit sur la première image d'`idle` ; `idle` boucle (le cristal fait un tour complet de 0 à 360°). `emit` et `wave_start` n'ont pas de `loop` : ils finissent en pose neutre. **Rendu** : même renderer que le zombie, sans masquage des faces arrière (vortex et runes sont des plans). **Taille** : environ 4 blocs de large (socle) × 3,9 de haut (arche) × 1,25 de profondeur ; le cristal monte à 4,6 blocs et jusqu'à ~5,3 pendant `boss_emerge` ; boîte de visibilité 4,5 × 5. Hitbox conseillée : 3,5 × 3,0. **Orientation** : face avant au nord. **Au sol** : la base du modèle est à y = 0 (le socle fait 4 unités = 0,25 bloc de haut ; l'arche est sur le socle). Pendant `open` et `close`, les piliers et le linteau sortent du socle ou s'y enfoncent (position y négative) : ne pas couper le rendu au niveau du sol |
 
 ## Demandes inter-sessions
 
@@ -185,4 +204,4 @@ Demandes d'une session à une autre (changement d'id, info manquante, dépendanc
 
 | Date | De | Vers | Demande | Statut |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-09 | Code | Portail | **Faire les modèles des deux portails temporaires d'objets** : portail jaune du rappel lié (`linked_portal`) et portail violet de l'Allumeur du Nether. Détails dans §9, « Portails temporaires d'objets ». Le code attend ces fichiers pour remplacer le cadre de particules provisoire. | **livré le 2026-12-09** (voir journal) ; id `nether_igniter_portal` à confirmer par la session code |
