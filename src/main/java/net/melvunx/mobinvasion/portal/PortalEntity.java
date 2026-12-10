@@ -1,5 +1,8 @@
 package net.melvunx.mobinvasion.portal;
 
+import net.minecraft.block.Blocks;
+import net.minecraft.block.LightBlock;
+import net.minecraft.util.math.BlockPos;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.portal.wave.WaveController;
 import net.melvunx.mobinvasion.registry.ModItems;
@@ -47,8 +50,14 @@ public class PortalEntity extends Entity implements GeoEntity {
 	/** Durée utilisée si le type du portail a disparu des données (datapack retiré). */
 	private static final int FALLBACK_DURATION_TICKS = 40;
 
-	/** Passer à true quand les fichiers ritual_altar seront livrés ; d'ici là, un rituel utilise ceux de son type. */
-	private static final boolean RITUAL_ALTAR_DELIVERED = false;
+	/** Les fichiers ritual_altar sont livrés (2026-12-10). Mettre false pour qu'un rituel reprenne le modèle de son type. */
+	private static final boolean RITUAL_ALTAR_DELIVERED = true;
+
+	/** Lumière du portail rituel (demande de Melvin : 7 au moins). Les autres portails n'éclairent pas. */
+	private static final int RITUAL_LIGHT_LEVEL = 7;
+	/** Nombre de blocs au-dessus de la base où chercher de l'air pour poser la lumière. */
+	private static final int LIGHT_SEARCH_HEIGHT = 3;
+	private static final String NBT_LIGHT_POS = "LightPos";
 
 	private static final String ACTION_CONTROLLER = "action";
 	private static final String NAME_SEPARATOR = ",";
@@ -62,6 +71,8 @@ public class PortalEntity extends Entity implements GeoEntity {
 	/** Variante tirée pour l'ouverture ou la fermeture en cours : la même pour tous les joueurs. */
 	private static final TrackedData<String> PHASE_VARIANT = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
 	/** Noms des animations déclenchables : le client n'a pas accès aux données du serveur. */
+	/** Vrai si ce portail s'affiche avec l'autel rituel : décidé par le serveur, le client ne connaît pas les types. */
+	private static final TrackedData<Boolean> RITUAL_VIEW = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 	private static final TrackedData<String> TRIGGER_NAMES = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
 
 	private static final String NBT_PHASE = "Phase";
@@ -96,6 +107,9 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private UUID activator;
 	/** Inscrit dans l'annuaire des portails pour cette instance (le chargement d'un chunk la recrée). */
 	private boolean registered;
+	/** Bloc de lumière posé par ce portail, à retirer avec lui ; sauvegardé pour survivre à un redémarrage. */
+	@Nullable
+	private BlockPos lightPos;
 
 	public PortalEntity(EntityType<? extends PortalEntity> type, World world) {
 		super(type, world);
@@ -123,6 +137,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 		builder.add(PORTAL_TYPE, DEFAULT_TYPE.toString());
 		builder.add(PHASE_VARIANT, "");
 		builder.add(TRIGGER_NAMES, "");
+		builder.add(RITUAL_VIEW, false);
 	}
 
 	@Override
@@ -143,6 +158,9 @@ public class PortalEntity extends Entity implements GeoEntity {
 			PortalRegistryState.get(getWorld().getServer()).register(getUuid(), new PortalRegistryState.Entry(
 					getWorld().getRegistryKey().getValue(), getBlockPos(), getOrigin() == PortalOrigin.RITUAL,
 					getPortalType(), Optional.ofNullable(activator), openedDay));
+		}
+		if (lightPos == null && !isClosing() && getOrigin() == PortalOrigin.RITUAL) {
+			placeLight();
 		}
 		// En Paisible les mobs disparaissent aussitôt : le rituel se gagnerait sans combattre
 		if (!isClosing() && getOrigin() == PortalOrigin.RITUAL && getWorld().getDifficulty() == Difficulty.PEACEFUL) {
@@ -186,8 +204,29 @@ public class PortalEntity extends Entity implements GeoEntity {
 		if (reason.shouldDestroy()) {
 			releaseActivator();
 			unregister();
+			removeLight();
 		}
 		super.remove(reason);
+	}
+
+	/** Une entité n'émet pas de lumière : on pose un bloc {@code minecraft:light}, invisible, dans de l'air. */
+	private void placeLight() {
+		for (int up = 1; up <= LIGHT_SEARCH_HEIGHT; up++) {
+			BlockPos pos = getBlockPos().up(up);
+			if (getWorld().isAir(pos)) {
+				getWorld().setBlockState(pos, Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL_15, RITUAL_LIGHT_LEVEL));
+				lightPos = pos;
+				return;
+			}
+		}
+	}
+
+	private void removeLight() {
+		// Ne retire que notre type de bloc : le joueur a pu en poser un autre à la place
+		if (lightPos != null && !getWorld().isClient && getWorld().getBlockState(lightPos).isOf(Blocks.LIGHT)) {
+			getWorld().removeBlock(lightPos, false);
+		}
+		lightPos = null;
 	}
 
 	/** Un simple déchargement de chunk ne retire rien : c'est justement ce que l'annuaire sert à retrouver. */
@@ -266,7 +305,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	private Optional<AnimationVariant> pickVariant(PortalAction action) {
 		return PortalTypes.get(getPortalType()).map(type -> {
-			List<AnimationVariant> variants = type.variants(action);
+			List<AnimationVariant> variants = type.variants(action, isRitualView());
 			return variants.get(getWorld().random.nextInt(variants.size()));
 		});
 	}
@@ -274,7 +313,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private int phaseDuration(PortalAction action) {
 		String name = getPhaseVariant();
 		return PortalTypes.get(getPortalType()).stream()
-				.flatMap(type -> type.variants(action).stream())
+				.flatMap(type -> type.variants(action, isRitualView()).stream())
 				.filter(variant -> variant.name().equals(name))
 				.mapToInt(AnimationVariant::duration)
 				.findFirst()
@@ -283,8 +322,11 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	/** Recalcule côté serveur ce qui dépend du type : noms des animations ponctuelles et variante en cours. */
 	private void refreshFromType() {
+		// L'autel n'est utilisé que si le type déclare ses variantes : sans elles, on garderait des noms d'animation faux
+		dataTracker.set(RITUAL_VIEW, RITUAL_ALTAR_DELIVERED && getOrigin() == PortalOrigin.RITUAL
+				&& PortalTypes.get(getPortalType()).map(type -> type.ritualAnimations().isPresent()).orElse(false));
 		dataTracker.set(TRIGGER_NAMES, PortalTypes.get(getPortalType()).stream()
-				.flatMap(type -> type.animations().entrySet().stream())
+				.flatMap(type -> type.animations(isRitualView()).entrySet().stream())
 				.filter(entry -> entry.getKey().isTriggered())
 				.flatMap(entry -> entry.getValue().stream())
 				.map(AnimationVariant::name)
@@ -325,6 +367,13 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	public void setOrigin(PortalOrigin origin) {
 		dataTracker.set(ORIGIN, origin.ordinal());
+		if (!getWorld().isClient) {
+			refreshFromType();
+		}
+	}
+
+	public boolean isRitualView() {
+		return dataTracker.get(RITUAL_VIEW);
 	}
 
 	public int getWave() {
@@ -349,7 +398,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	/** Nom commun au modèle, à la texture et aux animations. Tous les rituels partagent le même autel. */
 	public String getAssetName() {
-		return RITUAL_ALTAR_DELIVERED && getOrigin() == PortalOrigin.RITUAL ? RITUAL_ASSET_NAME : getPortalType().getPath();
+		return isRitualView() ? RITUAL_ASSET_NAME : getPortalType().getPath();
 	}
 
 	// --- État serveur ---
@@ -387,6 +436,9 @@ public class PortalEntity extends Entity implements GeoEntity {
 		nbt.putString(NBT_PHASE_VARIANT, getPhaseVariant());
 		nbt.putBoolean(NBT_CLOSE_PENDING, closePending);
 		nbt.putBoolean(NBT_BOSS_OUT, bossOut);
+		if (lightPos != null) {
+			nbt.putLong(NBT_LIGHT_POS, lightPos.asLong());
+		}
 		nbt.put(NBT_WAVES, waves.writeNbt());
 		if (activator != null) {
 			nbt.putUuid(NBT_ACTIVATOR, activator);
@@ -408,6 +460,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 		}
 		closePending = nbt.getBoolean(NBT_CLOSE_PENDING);
 		bossOut = nbt.getBoolean(NBT_BOSS_OUT);
+		lightPos = nbt.contains(NBT_LIGHT_POS) ? BlockPos.fromLong(nbt.getLong(NBT_LIGHT_POS)) : null;
 		waves.readNbt(nbt.getCompound(NBT_WAVES));
 		spawnedMobs = nbt.getInt(NBT_SPAWNED_MOBS);
 		openedDay = nbt.contains(NBT_OPENED_DAY) ? nbt.getLong(NBT_OPENED_DAY) : DAY_UNKNOWN;

@@ -349,7 +349,7 @@ Une classe Java spécifique n'est justifiée que pour un comportement impossible
 
 **Mise à jour du 2026-12-09 :** Melvin a testé le portail zombie en jeu, il fonctionne. Le portail, ses vagues de mobs vanilla et le boss `zombie_lord` servaient de test avant l'ajout des nouveaux zombies, qui les remplaceront. Les mentions « à vérifier en jeu » et « jamais testés » ci-dessous datent d'avant ce test.
 
-Implémentation : variantes dans `data/mob-invasion/portal_type/zombie_portal.json`, `PortalEntity.playAction`, `client/render/`. Tant que `ritual_altar` n'est pas livré, `RITUAL_ALTAR_DELIVERED = false` : un rituel utilise le modèle et les animations de son type.
+Implémentation : variantes dans `data/mob-invasion/portal_type/zombie_portal.json`, `PortalEntity.playAction`, `client/render/`. `ritual_altar` est livré et branché (`RITUAL_ALTAR_DELIVERED = true`) : un rituel utilise l'autel si son `portal_type` déclare un bloc `ritual_animations` (mêmes cinq actions, sans suffixe `_a`/`_b`) ; sinon il garde le modèle et les animations de son type. Le serveur décide et synchronise le choix (`RITUAL_VIEW`).
 
 **Fichiers livrés** dans `assets/mob-invasion/` (testés en jeu depuis : fonctionnent) :
 - `geo/portal/zombie_portal.geo.json` (39 os, 30 cubes) ;
