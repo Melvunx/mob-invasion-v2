@@ -77,7 +77,8 @@ public final class ModEnchantments {
 	 * enchantements portés par l'objet et on compare leur clé.
 	 */
 	public static int level(RegistryKey<Enchantment> key, ItemStack stack) {
-		ItemEnchantmentsComponent enchantments = stack.getEnchantments();
+		// Gère aussi les livres enchantés, qui rangent leurs enchantements dans un autre composant
+		ItemEnchantmentsComponent enchantments = EnchantmentHelper.getEnchantments(stack);
 		for (RegistryEntry<Enchantment> entry : enchantments.getEnchantments()) {
 			if (entry.matchesKey(key)) {
 				return enchantments.getLevel(entry);

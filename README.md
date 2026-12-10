@@ -136,7 +136,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `twin_portal_max_active_pairs` | `2` | Nombre maximum de paires actives par monde. |
 | `death_portal_time_limit_minutes` | `10` | Délai maximum après la mort pour ouvrir le portail de point de mort. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
-| `stabilizer_fuel_interval_minutes` | `20` | Intervalle de consommation d'un fragment par le Stabilisateur. |
+| `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
 | `instability_milk_divisor` | `3` | Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (`1` = le lait ne change rien). |
 | `bound_recall_open_seconds` | `5` | Durée d'ouverture des portails du rappel lié, sans enchantement. |

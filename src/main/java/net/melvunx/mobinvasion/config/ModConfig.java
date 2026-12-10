@@ -79,7 +79,7 @@ public record ModConfig(
 	public static final ModConfig DEFAULT = new ModConfig(
 			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, 10, 32, 10, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
-			10, 64, 20,
+			10, 64, 10,
 			1000, 3,
 			5, 5, 45, 5,
 			16, 8,

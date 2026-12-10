@@ -9,10 +9,15 @@ import net.melvunx.mobinvasion.client.render.BeaconRenderer;
 import net.melvunx.mobinvasion.client.render.BoundRecallRenderer;
 import net.melvunx.mobinvasion.client.render.TemporaryPortalRenderer;
 import net.melvunx.mobinvasion.client.render.PortalRenderer;
+import net.melvunx.mobinvasion.client.render.StabilizerRenderer;
+import net.melvunx.mobinvasion.client.screen.StabilizerScreen;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
+import net.melvunx.mobinvasion.registry.ModBlocks;
 import net.melvunx.mobinvasion.registry.ModEntities;
+import net.minecraft.client.gui.screen.ingame.HandledScreens;
+import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.entity.CreeperEntityRenderer;
 import net.minecraft.client.render.entity.DrownedEntityRenderer;
 import net.minecraft.client.render.entity.EndermanEntityRenderer;
@@ -42,9 +47,16 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.PILLAGER_LORD, VindicatorEntityRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LINKED_PORTAL, TemporaryPortalRenderer::new);
 		EntityRendererRegistry.register(ModEntities.NETHER_IGNITER_PORTAL, TemporaryPortalRenderer::new);
+		registerStabilizer();
 		registerBeacons();
 		registerBoundRecall();
 		CompassClient.register();
+	}
+
+	/** Stabilisateur : cristal GeckoLib et interface. */
+	private static void registerStabilizer() {
+		BlockEntityRendererFactories.register(ModBlocks.STABILIZER_ENTITY, context -> new StabilizerRenderer());
+		HandledScreens.register(ModBlocks.STABILIZER_SCREEN_HANDLER, StabilizerScreen::new);
 	}
 
 	/** Rappel lié : modèle 3D statique, rendu par GeckoLib sans animation. */

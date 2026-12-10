@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "mob-invasion:block/stabilizer"
+    },
+    "lit=true": {
+      "model": "mob-invasion:block/stabilizer_lit"
+    }
+  }
+}

@@ -10,6 +10,7 @@ import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentLevelEntry;
+import net.minecraft.item.BlockItem;
 import net.minecraft.item.EnchantedBookItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
@@ -39,6 +40,9 @@ public final class ModItems {
 	public static final Item DIMENSIONAL_COMPASS = register("dimensional_compass",
 			new DimensionalCompassItem(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1)));
 
+	public static final Item STABILIZER = register("stabilizer",
+			new BlockItem(ModBlocks.STABILIZER, new Item.Settings().rarity(Rarity.UNCOMMON)));
+
 	public static final String ITEM_GROUP_TRANSLATION_KEY = "itemGroup." + MobInvasion.MOD_ID;
 
 	public static final ItemGroup ITEM_GROUP = Registry.register(Registries.ITEM_GROUP, MobInvasion.id("main"),
@@ -52,6 +56,7 @@ public final class ModItems {
 						entries.add(RECALL_STONE);
 						entries.add(BOUND_RECALL);
 						entries.add(DIMENSIONAL_COMPASS);
+						entries.add(STABILIZER);
 						addEnchantedBooks(context, entries);
 					})
 					.build());

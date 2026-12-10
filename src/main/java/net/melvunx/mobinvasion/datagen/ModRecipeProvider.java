@@ -28,5 +28,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 				// La recette apparaît dans le livre dès que le joueur a une balise
 				.criterion(hasItem(ModItems.DIMENSIONAL_BEACON), conditionsFromItem(ModItems.DIMENSIONAL_BEACON))
 				.offerTo(exporter);
+
+		ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, ModItems.STABILIZER)
+				.pattern(" A ")
+				.pattern("FBF")
+				.pattern("OIO")
+				.input('A', Items.AMETHYST_SHARD)
+				.input('F', ModItems.PORTAL_SHARD)
+				.input('B', ModItems.DIMENSIONAL_BEACON)
+				.input('O', Items.OBSIDIAN)
+				.input('I', Items.IRON_BLOCK)
+				.criterion(hasItem(ModItems.DIMENSIONAL_BEACON), conditionsFromItem(ModItems.DIMENSIONAL_BEACON))
+				.offerTo(exporter);
 	}
 }
