@@ -255,7 +255,7 @@ src/main/java/net/melvunx/mobinvasion/
 │   ├── wave/
 │   │   ├── WaveDefinition.java      # record + Codec : min/max mobs, pool pondéré, délais
 │   │   ├── MobPoolEntry.java        # record (EntityType, weight) + Codec
-│   │   ├── WaveController.java      # machine à états ; mode SUMMONED (naturel) ou KILL_ALL (rituel, suit les UUID)
+│   │   ├── WaveController.java      # machine à états ; mode CONTINUOUS (naturel) ou KILL_ALL (rituel, suit les UUID)
 │   │   └── WaveTracker.java         # rituel : mobs vivants de la vague, effet Glowing
 │   ├── difficulty/
 │   │   ├── InvasionDifficulty.java  # EASY, NORMAL, HARD, NIGHTMARE
@@ -299,7 +299,7 @@ src/main/resources/
 
 ### Principe clé : un portail = un fichier JSON, pas une classe Java
 
-Champs ajoutés le 2026-12-10 (voir `WAVES.md`) : `difficulties.easy/normal/hard.waves` (repli : `waves`), `wave_mode` (`summoned` / `kill_all`), `natural_weight` (tirage du portail naturel : 30 commun, 15 moyen, 5 rare), `guaranteed` par vague, `max` / `charged` / `mainhand` par mob. **Temporaires** : `visual_fallback` (emprunte modèle et animations d'un autre type, à la place de `animations`), boss `*_lord` de `boss/temp/`, pools de mobs vanilla, vagues communes au naturel et au rituel. Test : `/invasion start <type> [easy|normal|hard]`.
+Champs ajoutés le 2026-12-10 (voir `WAVES.md`) : `difficulties.easy/normal/hard.waves` (repli : `waves`), `wave_mode` (`continuous`, défaut, / `kill_all`, pillager seul ; un rituel est toujours en `kill_all`), `natural_weight` (tirage du portail naturel : 30 commun, 15 moyen, 5 rare), `guaranteed` par vague, `max` / `charged` / `mainhand` par mob. **Temporaires** : `visual_fallback` (emprunte modèle et animations d'un autre type, à la place de `animations`), boss `*_lord` de `boss/temp/`, pools de mobs vanilla, vagues communes au naturel et au rituel. Test : `/invasion start <type> [easy|normal|hard]`.
 
 Ajouter un portail ne doit **pas** demander de nouvelle classe. On ajoute :
 

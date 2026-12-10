@@ -57,6 +57,7 @@
       ]
     }
   },
+  "wave_mode": "continuous",
   "natural_weight": 5,
   "spawn_interval_ticks": 40,
   "pause_between_waves_ticks": 200,
