@@ -24,7 +24,7 @@ class PortalBossBar {
 		}
 		bar.setName(Text.translatable(TITLE_KEY,
 				Text.translatable(portal.getPortalType().toTranslationKey("portal_type")),
-				portal.getWave(), type.waves().size()));
+				portal.getWave(), type.waves(portal.getDifficulty()).size()));
 		bar.setPercent(progress);
 		if (portal.age % PLAYER_REFRESH_TICKS == 0 || bar.getPlayers().isEmpty()) {
 			updatePlayers(portal, world, config.portalBossBarRadius());
