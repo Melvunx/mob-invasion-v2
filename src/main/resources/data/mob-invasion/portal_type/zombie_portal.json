@@ -29,6 +29,162 @@
       ]
     }
   ],
+  "difficulties": {
+    "easy": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 80 },
+            { "entity": "minecraft:zombie_villager", "weight": 20 }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 65 },
+            { "entity": "minecraft:zombie_villager", "weight": 20 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 45 },
+            { "entity": "minecraft:zombie_villager", "weight": 15 },
+            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
+            { "entity": "minecraft:husk", "weight": 20, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 80 },
+            { "entity": "minecraft:zombie_villager", "weight": 20 }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 65 },
+            { "entity": "minecraft:zombie_villager", "weight": 20 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 55 },
+            { "entity": "minecraft:zombie_villager", "weight": 15 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true },
+            { "entity": "minecraft:husk", "weight": 15, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 40 },
+            { "entity": "minecraft:zombie_villager", "weight": 10 },
+            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
+            { "entity": "minecraft:husk", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 10,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 35 },
+            { "entity": "minecraft:zombie_villager", "weight": 10 },
+            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
+            { "entity": "minecraft:husk", "weight": 35, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 80 },
+            { "entity": "minecraft:zombie_villager", "weight": 20 }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 65 },
+            { "entity": "minecraft:zombie_villager", "weight": 20 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 55 },
+            { "entity": "minecraft:zombie_villager", "weight": 15 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true },
+            { "entity": "minecraft:husk", "weight": 15, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 45 },
+            { "entity": "minecraft:zombie_villager", "weight": 15 },
+            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
+            { "entity": "minecraft:husk", "weight": 20, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 40 },
+            { "entity": "minecraft:zombie_villager", "weight": 10 },
+            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
+            { "entity": "minecraft:husk", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 10,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 35 },
+            { "entity": "minecraft:zombie_villager", "weight": 10 },
+            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
+            { "entity": "minecraft:husk", "weight": 35, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 10,
+          "max_mobs": 12,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 30 },
+            { "entity": "minecraft:zombie_villager", "weight": 10 },
+            { "entity": "minecraft:zombie", "weight": 25, "baby": true },
+            { "entity": "minecraft:husk", "weight": 35, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    }
+  },
+  "natural_weight": 30,
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 120,
   "ritual_pause_between_waves_ticks": 30,

@@ -148,7 +148,22 @@ public final class NaturalPortalSpawner {
 
 	private static Optional<Identifier> randomType(ServerWorld world) {
 		List<Identifier> ids = PortalTypes.ids().stream().sorted().toList();
-		return ids.isEmpty() ? Optional.empty() : Optional.of(ids.get(world.random.nextInt(ids.size())));
+		int total = ids.stream().mapToInt(NaturalPortalSpawner::naturalWeight).sum();
+		if (total <= 0) {
+			return Optional.empty();
+		}
+		int roll = world.random.nextInt(total);
+		for (Identifier id : ids) {
+			roll -= naturalWeight(id);
+			if (roll < 0) {
+				return Optional.of(id);
+			}
+		}
+		return Optional.empty();
+	}
+
+	private static int naturalWeight(Identifier type) {
+		return PortalTypes.get(type).map(PortalType::naturalWeight).orElse(0);
 	}
 
 	private static boolean cavesAllowed(Identifier type) {

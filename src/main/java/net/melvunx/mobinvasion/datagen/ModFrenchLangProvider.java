@@ -33,6 +33,13 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Balise dimensionnelle");
 		translations.add(ModEntities.PORTAL, "Portail d'invasion");
 		translations.add("portal_type.mob-invasion.zombie_portal", "Portail zombie");
+		translations.add("portal_type.mob-invasion.skeleton_portal", "Portail squelette");
+		translations.add("portal_type.mob-invasion.creeper_portal", "Portail creeper");
+		translations.add("portal_type.mob-invasion.drowned_portal", "Portail des noyés");
+		translations.add("portal_type.mob-invasion.nether_portal", "Portail des frères du Nether");
+		translations.add("portal_type.mob-invasion.enderman_portal", "Portail enderman");
+		translations.add("portal_type.mob-invasion.mixed_portal", "Portail des factions");
+		translations.add("portal_type.mob-invasion.pillager_portal", "Portail pillard");
 		translations.add(PortalPhase.OPENING.translationKey(), "Ouverture");
 		translations.add(PortalPhase.WAVE.translationKey(), "Vague en cours");
 		translations.add(PortalPhase.BETWEEN_WAVES.translationKey(), "Entre deux vagues");
@@ -41,6 +48,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add("message.mob-invasion.invasion.unknown_type", "Type de portail inconnu : %s");
 		translations.add("message.mob-invasion.invasion.not_night", "Un portail ne peut s'ouvrir que la nuit");
 		translations.add("message.mob-invasion.invasion.no_space", "Aucun sol plat et dégagé pour ouvrir un portail ici");
+		translations.add("message.mob-invasion.invasion.peaceful", "Aucun portail ne peut s'ouvrir en difficulté Paisible");
 		translations.add("message.mob-invasion.invasion.started", "%s ouvert en %s %s %s");
 		translations.add("message.mob-invasion.invasion.stopped", "Fermeture de %s portail(s)");
 		translations.add("message.mob-invasion.invasion.list", "Portails chargés : %s");
@@ -63,6 +71,8 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "cave_portals_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Des portails peuvent s'ouvrir près des joueurs sous terre");
 		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio", "Part en grotte");
 		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio" + ModConfigScreen.TOOLTIP_SUFFIX, "Utilisée quand des joueurs sont sous terre et en surface");
+		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage", "Dégâts des creepers de portail");
+		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Les creepers sortis des portails détruisent les blocs en explosant");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");
@@ -140,6 +150,13 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(CompassMode.INVASION.translationKey(), "Cible : portails d'invasion");
 		translations.add(CompassMode.TWIN.translationKey(), "Cible : portails jumeaux");
 		translations.add(ModEntities.ZOMBIE_LORD, "Seigneur zombie");
+		translations.add(ModEntities.SKELETON_LORD, "Seigneur squelette");
+		translations.add(ModEntities.CREEPER_LORD, "Seigneur creeper");
+		translations.add(ModEntities.DROWNED_LORD, "Seigneur noyé");
+		translations.add(ModEntities.NETHER_LORD, "Seigneur du Nether");
+		translations.add(ModEntities.ENDERMAN_LORD, "Seigneur enderman");
+		translations.add(ModEntities.MIXED_LORD, "Seigneur des factions");
+		translations.add(ModEntities.PILLAGER_LORD, "Seigneur pillard");
 		translations.add(BossBond.REWARD_KEY, "Victoire ! Le coffre de récompense est apparu en %s %s %s");
 		translations.add(BossBond.VANISH_KEY, "%s s'évanouit avec l'aube");
 		translations.add("message.mob-invasion.invasion.boss", "Boss invoqué sur %s portail(s)");

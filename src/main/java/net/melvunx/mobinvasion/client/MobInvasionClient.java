@@ -13,6 +13,12 @@ import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
 import net.melvunx.mobinvasion.registry.ModEntities;
+import net.minecraft.client.render.entity.CreeperEntityRenderer;
+import net.minecraft.client.render.entity.DrownedEntityRenderer;
+import net.minecraft.client.render.entity.EndermanEntityRenderer;
+import net.minecraft.client.render.entity.StrayEntityRenderer;
+import net.minecraft.client.render.entity.VindicatorEntityRenderer;
+import net.minecraft.client.render.entity.WitherSkeletonEntityRenderer;
 import net.minecraft.client.render.entity.ZombieEntityRenderer;
 import net.minecraft.client.render.item.BuiltinModelItemRenderer;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
@@ -26,6 +32,14 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.PORTAL, PortalRenderer::new);
 		// Provisoire : le rendu d'un zombie, agrandi par l'attribut d'échelle
 		EntityRendererRegistry.register(ModEntities.ZOMBIE_LORD, ZombieEntityRenderer::new);
+		// TEMP : boss provisoires, rendus comme leur mob vanilla
+		EntityRendererRegistry.register(ModEntities.SKELETON_LORD, StrayEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CREEPER_LORD, CreeperEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.DROWNED_LORD, DrownedEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.NETHER_LORD, WitherSkeletonEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ENDERMAN_LORD, EndermanEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.MIXED_LORD, ZombieEntityRenderer::new);
+		EntityRendererRegistry.register(ModEntities.PILLAGER_LORD, VindicatorEntityRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LINKED_PORTAL, TemporaryPortalRenderer::new);
 		EntityRendererRegistry.register(ModEntities.NETHER_IGNITER_PORTAL, TemporaryPortalRenderer::new);
 		registerBeacons();

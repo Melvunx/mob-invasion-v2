@@ -49,6 +49,7 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("natural_portal_first_day", 1, 30),
 				toggle("cave_portals_enabled"),
 				percent("cave_portal_ratio"),
+				toggle("portal_creeper_block_damage"),
 				toggle("portal_boss_bar_enabled"),
 				slider("portal_boss_bar_radius", 16, 128),
 				slider("portal_mob_target_range", ModConfig.MIN_TARGET_RANGE, ModConfig.MAX_TARGET_RANGE),

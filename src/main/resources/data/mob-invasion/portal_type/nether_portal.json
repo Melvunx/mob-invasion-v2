@@ -1,0 +1,181 @@
+{
+  "difficulties": {
+    "easy": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 50 },
+            { "entity": "minecraft:wither_skeleton", "weight": 20, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 40 },
+            { "entity": "minecraft:wither_skeleton", "weight": 20, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 25, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 15, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 7,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 25 },
+            { "entity": "minecraft:wither_skeleton", "weight": 25, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 22, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 22, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:piglin_brute", "weight": 6, "max": 1, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 50 },
+            { "entity": "minecraft:wither_skeleton", "weight": 20, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 40 },
+            { "entity": "minecraft:wither_skeleton", "weight": 20, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 25, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 15, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 33 },
+            { "entity": "minecraft:wither_skeleton", "weight": 24, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 25, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 18, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 22 },
+            { "entity": "minecraft:wither_skeleton", "weight": 26, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 23, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 21, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:piglin_brute", "weight": 8, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 19 },
+            { "entity": "minecraft:wither_skeleton", "weight": 27, "max": 4, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 22, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 22, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:piglin_brute", "weight": 10, "max": 2, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 50 },
+            { "entity": "minecraft:wither_skeleton", "weight": 20, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 40 },
+            { "entity": "minecraft:wither_skeleton", "weight": 20, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 25, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 15, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 33 },
+            { "entity": "minecraft:wither_skeleton", "weight": 24, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 25, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 18, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 7,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 25 },
+            { "entity": "minecraft:wither_skeleton", "weight": 25, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 22, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 22, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:piglin_brute", "weight": 6, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 22 },
+            { "entity": "minecraft:wither_skeleton", "weight": 26, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 23, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 21, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:piglin_brute", "weight": 8, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 19 },
+            { "entity": "minecraft:wither_skeleton", "weight": 27, "max": 4, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 22, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 22, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:piglin_brute", "weight": 10, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 10,
+          "pool": [
+            { "entity": "minecraft:skeleton", "weight": 17 },
+            { "entity": "minecraft:wither_skeleton", "weight": 27, "max": 4, "despawns_after_dawn": true },
+            { "entity": "minecraft:zombified_piglin", "weight": 24, "despawns_after_dawn": true },
+            { "entity": "minecraft:blaze", "weight": 20, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:piglin_brute", "weight": 12, "max": 2, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    }
+  },
+  "natural_weight": 5,
+  "spawn_interval_ticks": 30,
+  "pause_between_waves_ticks": 120,
+  "ritual_pause_between_waves_ticks": 30,
+  "ground_width": 5,
+  "ground_depth": 3,
+  "boss": "mob-invasion:nether_lord",
+  "reward_loot_table": "mob-invasion:chests/ritual_reward",
+  "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/skeleton/wither_skeleton.png", "texture_height": 32 },
+  "visual_fallback": "mob-invasion:zombie_portal"
+}

@@ -2,7 +2,10 @@ package net.melvunx.mobinvasion.portal.wave;
 
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.portal.NightCycle;
+import net.minecraft.entity.ai.brain.MemoryModuleType;
+import net.minecraft.entity.mob.Angerable;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.PiglinBruteEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
@@ -20,6 +23,7 @@ public class PortalMobUpkeep {
 	private static final int INTERVAL_TICKS = 20;
 	private static final int TICKS_PER_SECOND = 20;
 	private static final int POOF_PARTICLES = 20;
+	private static final int ANGER_MEMORY_TICKS = 600;
 
 	/** Depuis quand un mob n'a plus de joueur pour cible. Non sauvegardé : le délai repart au redémarrage. */
 	private final Map<MobEntity, Long> lostSince = new WeakHashMap<>();
@@ -42,7 +46,7 @@ public class PortalMobUpkeep {
 	 * La détection vanilla des joueurs est figée à la création du mob (35 blocs pour un zombie) :
 	 * la portée du mod doit donc désigner la cible elle-même, et la retirer elle-même.
 	 */
-	private void updateTarget(ServerWorld world, MobEntity mob, boolean night) {
+	static void updateTarget(ServerWorld world, MobEntity mob, boolean night) {
 		double range = ModConfig.get().portalMobTargetRange();
 		if (mob.getTarget() instanceof PlayerEntity target) {
 			// De jour, on revient à un comportement normal : un joueur hors de vue est perdu
@@ -55,7 +59,24 @@ public class PortalMobUpkeep {
 					entity -> entity instanceof PlayerEntity player && isValidTarget(player));
 			if (nearest != null) {
 				mob.setTarget(nearest);
+				provoke(mob, nearest);
 			}
+		} else if (night && mob.getTarget() instanceof PlayerEntity target) {
+			provoke(mob, target);
+		}
+	}
+
+	/**
+	 * Les mobs neutres (piglin zombifié, enderman) oublient une cible sans colère, et le piglin brute choisit la
+	 * sienne avec son cerveau : {@code setTarget} ne leur suffit pas.
+	 */
+	private static void provoke(MobEntity mob, PlayerEntity target) {
+		if (mob instanceof Angerable angerable) {
+			angerable.setAngryAt(target.getUuid());
+			angerable.chooseRandomAngerTime();
+		}
+		if (mob instanceof PiglinBruteEntity brute) {
+			brute.getBrain().remember(MemoryModuleType.ANGRY_AT, target.getUuid(), ANGER_MEMORY_TICKS);
 		}
 	}
 

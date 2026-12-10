@@ -1,0 +1,174 @@
+{
+  "difficulties": {
+    "easy": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 70, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 60, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 40, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 7,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 40, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 12, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 13, "max": 1, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 70, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 60, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 40, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 45, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 30, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 15, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:evoker", "weight": 8, "max": 1, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 12, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 30, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:evoker", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 15, "max": 2, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 70, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 30, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 60, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 40, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 45, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 30, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 15, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 7,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 40, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 12, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 13, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:evoker", "weight": 8, "max": 1, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 12, "max": 1, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 30, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 35, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:evoker", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 15, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 11,
+          "pool": [
+            { "entity": "minecraft:pillager", "weight": 28, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 33, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 10, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:evoker", "weight": 11, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:ravager", "weight": 18, "max": 2, "despawns_after_dawn": true }
+          ],
+          "guaranteed": [
+            { "entity": "minecraft:illusioner", "count": 1, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    }
+  },
+  "natural_weight": 5,
+  "spawn_interval_ticks": 30,
+  "pause_between_waves_ticks": 160,
+  "ritual_pause_between_waves_ticks": 30,
+  "wave_mode": "kill_all",
+  "ground_width": 5,
+  "ground_depth": 3,
+  "boss": "mob-invasion:pillager_lord",
+  "reward_loot_table": "mob-invasion:chests/ritual_reward",
+  "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/illager/pillager.png" },
+  "visual_fallback": "mob-invasion:zombie_portal"
+}

@@ -25,6 +25,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.TypeFilter;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.world.Difficulty;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,7 @@ import java.util.Optional;
 import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
 
-/** {@code /invasion start <type> | natural | anim <action> | stop | list} (opérateurs uniquement). */
+/** {@code /invasion start <type> [easy|normal|hard] | natural | anim <action> | stop | list} (opérateurs uniquement). */
 public final class InvasionCommand {
 	private static final int PERMISSION_LEVEL = 2;
 	private static final int[] SPAWN_DISTANCES = {6, 5, 7, 8};
@@ -47,6 +48,9 @@ public final class InvasionCommand {
 	private static final SimpleCommandExceptionType NO_SPACE =
 			new SimpleCommandExceptionType(Text.translatable(PREFIX + "no_space"));
 
+	private static final SimpleCommandExceptionType PEACEFUL =
+			new SimpleCommandExceptionType(Text.translatable(PREFIX + "peaceful"));
+
 	private InvasionCommand() {
 	}
 
@@ -58,12 +62,16 @@ public final class InvasionCommand {
 			}
 		}
 
+		var type = argument("type", IdentifierArgumentType.identifier())
+				.suggests((context, builder) -> CommandSource.suggestIdentifiers(PortalTypes.ids(), builder))
+				.executes(context -> start(context, context.getSource().getWorld().getDifficulty()));
+		for (Difficulty difficulty : PortalType.WAVE_DIFFICULTIES) {
+			type.then(literal(difficulty.getName()).executes(context -> start(context, difficulty)));
+		}
+
 		dispatcher.register(literal("invasion")
 				.requires(source -> source.hasPermissionLevel(PERMISSION_LEVEL))
-				.then(literal("start")
-						.then(argument("type", IdentifierArgumentType.identifier())
-								.suggests((context, builder) -> CommandSource.suggestIdentifiers(PortalTypes.ids(), builder))
-								.executes(InvasionCommand::start)))
+				.then(literal("start").then(type))
 				.then(literal("natural").executes(InvasionCommand::natural))
 				.then(anim)
 				.then(literal("boss").executes(InvasionCommand::boss))
@@ -71,17 +79,21 @@ public final class InvasionCommand {
 				.then(literal("list").executes(InvasionCommand::list)));
 	}
 
-	private static int start(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {
+	private static int start(CommandContext<ServerCommandSource> context, Difficulty difficulty)
+			throws CommandSyntaxException {
 		ServerCommandSource source = context.getSource();
 		ServerWorld world = source.getWorld();
 		Identifier type = IdentifierArgumentType.getIdentifier(context, "type");
 		PortalType portalType = PortalTypes.get(type).orElseThrow(() -> UNKNOWN_TYPE.create(type.toString()));
 		requireNight(world);
+		if (world.getDifficulty() == Difficulty.PEACEFUL) {
+			throw PEACEFUL.create();
+		}
 
 		PortalPlacement.Spot spot = findSpotAhead(source, portalType).orElseThrow(NO_SPACE::create);
 		BlockPos pos = spot.pos();
 		PortalEntity.spawn(world, ModEntities.PORTAL, type, PortalOrigin.NATURAL,
-				pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, spot.yaw());
+				pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, spot.yaw(), difficulty);
 		sendOpened(source, type, pos);
 		return 1;
 	}

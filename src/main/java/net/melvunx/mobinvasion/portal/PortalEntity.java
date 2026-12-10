@@ -70,10 +70,14 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private static final TrackedData<String> PORTAL_TYPE = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
 	/** Variante tirée pour l'ouverture ou la fermeture en cours : la même pour tous les joueurs. */
 	private static final TrackedData<String> PHASE_VARIANT = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
-	/** Noms des animations déclenchables : le client n'a pas accès aux données du serveur. */
 	/** Vrai si ce portail s'affiche avec l'autel rituel : décidé par le serveur, le client ne connaît pas les types. */
 	private static final TrackedData<Boolean> RITUAL_VIEW = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+	/** Noms des animations déclenchables : le client n'a pas accès aux données du serveur. */
 	private static final TrackedData<String> TRIGGER_NAMES = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+	/** Nom du modèle à afficher : décidé par le serveur, qui seul connaît le « visual_fallback » du type. */
+	private static final TrackedData<String> ASSET = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+	/** Difficulté du monde à l'ouverture : elle fixe les vagues jusqu'à la fermeture. */
+	private static final TrackedData<Integer> DIFFICULTY = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
 	private static final String NBT_PHASE = "Phase";
 	private static final String NBT_PHASE_TICKS = "PhaseTicks";
@@ -87,6 +91,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private static final String NBT_CLOSE_PENDING = "ClosePending";
 	private static final String NBT_WAVES = "Waves";
 	private static final String NBT_BOSS_OUT = "BossOut";
+	private static final String NBT_DIFFICULTY = "Difficulty";
 
 	private static final long DAY_UNKNOWN = Long.MIN_VALUE;
 
@@ -114,6 +119,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	public PortalEntity(EntityType<? extends PortalEntity> type, World world) {
 		super(type, world);
 		if (!world.isClient) {
+			dataTracker.set(DIFFICULTY, world.getDifficulty().getId());
 			refreshFromType();
 		}
 	}
@@ -121,7 +127,15 @@ public class PortalEntity extends Entity implements GeoEntity {
 	/** Crée un portail et l'ajoute au monde, face avant tournée selon {@code yaw}. */
 	public static PortalEntity spawn(ServerWorld world, EntityType<PortalEntity> entityType, Identifier portalType,
 									 PortalOrigin origin, double x, double y, double z, float yaw) {
+		return spawn(world, entityType, portalType, origin, x, y, z, yaw, world.getDifficulty());
+	}
+
+	/** @param difficulty difficulté des vagues, qui peut différer de celle du monde (commande de test) */
+	public static PortalEntity spawn(ServerWorld world, EntityType<PortalEntity> entityType, Identifier portalType,
+									 PortalOrigin origin, double x, double y, double z, float yaw,
+									 Difficulty difficulty) {
 		PortalEntity portal = new PortalEntity(entityType, world);
+		portal.dataTracker.set(DIFFICULTY, difficulty.getId());
 		portal.setOrigin(origin);
 		portal.setPortalType(portalType);
 		portal.refreshPositionAndAngles(x, y, z, yaw, 0);
@@ -138,6 +152,8 @@ public class PortalEntity extends Entity implements GeoEntity {
 		builder.add(PHASE_VARIANT, "");
 		builder.add(TRIGGER_NAMES, "");
 		builder.add(RITUAL_VIEW, false);
+		builder.add(ASSET, "");
+		builder.add(DIFFICULTY, Difficulty.NORMAL.getId());
 	}
 
 	@Override
@@ -163,7 +179,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 			placeLight();
 		}
 		// En Paisible les mobs disparaissent aussitôt : le rituel se gagnerait sans combattre
-		if (!isClosing() && getOrigin() == PortalOrigin.RITUAL && getWorld().getDifficulty() == Difficulty.PEACEFUL) {
+		if (!isClosing() && getWorld().getDifficulty() == Difficulty.PEACEFUL) {
 			beginClosing(CloseReason.PEACEFUL);
 		}
 
@@ -305,15 +321,20 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	private Optional<AnimationVariant> pickVariant(PortalAction action) {
 		return PortalTypes.get(getPortalType()).map(type -> {
-			List<AnimationVariant> variants = type.variants(action, isRitualView());
-			return variants.get(getWorld().random.nextInt(variants.size()));
+			List<AnimationVariant> variants = visual(type).variants(action, isRitualView());
+			return variants.isEmpty() ? null : variants.get(getWorld().random.nextInt(variants.size()));
 		});
+	}
+
+	/** Le type qui fournit le modèle et les animations (celui du portail, sauf « visual_fallback »). */
+	private static PortalType visual(PortalType type) {
+		return type.visualFallback().flatMap(PortalTypes::get).orElse(type);
 	}
 
 	private int phaseDuration(PortalAction action) {
 		String name = getPhaseVariant();
 		return PortalTypes.get(getPortalType()).stream()
-				.flatMap(type -> type.variants(action, isRitualView()).stream())
+				.flatMap(type -> visual(type).variants(action, isRitualView()).stream())
 				.filter(variant -> variant.name().equals(name))
 				.mapToInt(AnimationVariant::duration)
 				.findFirst()
@@ -324,9 +345,14 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private void refreshFromType() {
 		// L'autel n'est utilisé que si le type déclare ses variantes : sans elles, on garderait des noms d'animation faux
 		dataTracker.set(RITUAL_VIEW, RITUAL_ALTAR_DELIVERED && getOrigin() == PortalOrigin.RITUAL
-				&& PortalTypes.get(getPortalType()).map(type -> type.ritualAnimations().isPresent()).orElse(false));
+				&& PortalTypes.get(getPortalType()).map(type -> visual(type).ritualAnimations().isPresent()).orElse(false));
+		dataTracker.set(ASSET, isRitualView() ? RITUAL_ASSET_NAME : PortalTypes.get(getPortalType())
+				// TEMP : les portails sans modèle empruntent celui d'un autre
+				.flatMap(PortalType::visualFallback)
+				.orElse(getPortalType())
+				.getPath());
 		dataTracker.set(TRIGGER_NAMES, PortalTypes.get(getPortalType()).stream()
-				.flatMap(type -> type.animations(isRitualView()).entrySet().stream())
+				.flatMap(type -> visual(type).animations(isRitualView()).entrySet().stream())
 				.filter(entry -> entry.getKey().isTriggered())
 				.flatMap(entry -> entry.getValue().stream())
 				.map(AnimationVariant::name)
@@ -372,6 +398,10 @@ public class PortalEntity extends Entity implements GeoEntity {
 		}
 	}
 
+	public Difficulty getDifficulty() {
+		return Difficulty.byId(dataTracker.get(DIFFICULTY));
+	}
+
 	public boolean isRitualView() {
 		return dataTracker.get(RITUAL_VIEW);
 	}
@@ -398,7 +428,8 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	/** Nom commun au modèle, à la texture et aux animations. Tous les rituels partagent le même autel. */
 	public String getAssetName() {
-		return isRitualView() ? RITUAL_ASSET_NAME : getPortalType().getPath();
+		String asset = dataTracker.get(ASSET);
+		return asset.isEmpty() ? getPortalType().getPath() : asset;
 	}
 
 	// --- État serveur ---
@@ -436,6 +467,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 		nbt.putString(NBT_PHASE_VARIANT, getPhaseVariant());
 		nbt.putBoolean(NBT_CLOSE_PENDING, closePending);
 		nbt.putBoolean(NBT_BOSS_OUT, bossOut);
+		nbt.putInt(NBT_DIFFICULTY, getDifficulty().getId());
 		if (lightPos != null) {
 			nbt.putLong(NBT_LIGHT_POS, lightPos.asLong());
 		}
@@ -449,6 +481,10 @@ public class PortalEntity extends Entity implements GeoEntity {
 	protected void readCustomDataFromNbt(NbtCompound nbt) {
 		setOrigin(byName(PortalOrigin.class, nbt.getString(NBT_ORIGIN), PortalOrigin.NATURAL));
 		setWave(nbt.getInt(NBT_WAVE));
+		// Absent des portails sauvegardés avant les vagues par difficulté : on garde celle du monde
+		if (nbt.contains(NBT_DIFFICULTY)) {
+			dataTracker.set(DIFFICULTY, nbt.getInt(NBT_DIFFICULTY));
+		}
 		Identifier type = Identifier.tryParse(nbt.getString(NBT_PORTAL_TYPE));
 		// Un type disparu des données n'aurait ni modèle ni animations : on retombe sur le type par défaut
 		setPortalType(type != null && PortalTypes.get(type).isPresent() ? type : DEFAULT_TYPE);
