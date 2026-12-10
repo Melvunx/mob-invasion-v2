@@ -38,7 +38,7 @@ Cible technique : Fabric 1.21.1, mappings **Yarn** (validé), GeckoLib 4.9.6, pa
 |---|---|---|---|---|---|---|---|
 | Zombie | `mob-invasion:zombie_portal` (id existant, testé en jeu : fonctionne) | déjà codé | déjà codé | troupes zombies | à décrire | **fait** (vagues par difficulté codées le 2026-12-10 ; reste : parades, variantes) | 1 |
 | Squelette | `mob-invasion:skeleton_portal` | à définir | partout | Arpenteur, Givreur, tourelles | viser les réservoirs, tuer le Relayeur | à faire (vagues et boss provisoires codés le 2026-12-10, modèle branché, à vérifier en jeu) | 2 |
-| Creeper | `mob-invasion:creeper_portal` | à définir | partout | explosions, réacteurs | voir board Creepers | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
+| Creeper | `mob-invasion:creeper_portal` | anneau à cuves | partout | explosions, réacteurs | voir board Creepers | **modèle livré le 2026-12-10** (à brancher et vérifier en jeu) ; vagues et boss provisoires codés ; reste : danger, parade | 2 |
 | Drowned | `mob-invasion:drowned_portal` | à définir | partout | Plongeur, eau, vortex | à définir | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
 | Nether (frères) | `mob-invasion:nether_portal` | à définir | désert, badlands, montagne, enneigés | lave, herses, soufflet | herse de dos, eau contre braises | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
 | Pillager (mini-raid) | `mob-invasion:pillager_portal` | à définir | partout | raid (toute la vague à tuer avant la suivante) : pillagers, vindicators, sorcières, evokers, ravageurs (provisoire, voir `WAVES.md`) | à définir | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
@@ -101,14 +101,14 @@ Note lore : les troupes d'Ossyra voient le joueur comme une menace mais sont aus
 | Élément | Contenu |
 |---|---|
 | Id | `mob-invasion:creeper_portal` |
-| Cadre | à définir (orange fusion dans le verre et le métal) |
+| Cadre | **anneau à cuves** (concept A + chenillard, validé le 2026-12-10) : anneau riveté en 12 segments sur un berceau, 4 cuves de fusion, 2 soupapes, un voyant par segment ; orange fusion ; apparition par assemblage mécanique |
 | Biomes | partout |
 | Pool | D : Pétard, Lampion ; C : Colleur, Semeur ; B : Bastion, Bobineur ; lieutenants : Artificier, Sapeur, Réacteur |
 | Danger | explosions, réacteurs (blast, vent de soupape), charges collantes, traînée de poudre |
 | Parade | voir board Creepers |
 | Vague | à définir |
 | Règle | le D qui explose seul ne laisse rien : le tuer avant la mèche |
-| État / phase | à faire / 2 |
+| État / phase | modèle livré ; danger et parade à définir / 2 |
 
 ## 6. Endermen
 
@@ -193,6 +193,7 @@ Aucun portail : les natifs (Veilleur, Glaneur, Porteur, Tisseur, Peuple des Brai
 11. **Lumière** (décisions de Melvin, 2026-12-10) : portail rituel **niveau 7** au moins ; **portails naturels niveau 5** (pour les repérer de loin la nuit et accompagner les textures émissives). Remplace la décision « rituel seul » du même jour. Non concernés : portails d'objets (rappel lié, Allumeur), sauf demande.
 12. **Squelette** : hitbox et sol requis du portail (suggestion : hitbox 3,5 × 3,75, sol 5 × 3 comme le zombie ; le modèle fait environ 4,4 × 3,8 × 2 blocs). Danger, parade et vague restent à définir avec Melvin.
 13. **Sérum d'anti-zombification** (nom provisoire, lore des frères) : immunise les piglins brutes de la faction contre la zombification dans l'Overworld. Pour l'instant, seulement une explication de lore ; objet, recette ou enchantement à décider par Melvin. Ne rien créer avant sa décision.
+14. **Creeper** : hitbox et sol requis (suggestion : hitbox 3,5 × 3,75, sol 5 × 3 ; le modèle fait environ 4,9 × 4,1 × 1,25 blocs, soupapes jusqu'à 4,3).
 
 ## Journal de passation
 
@@ -206,6 +207,7 @@ Une ligne par livraison. La session qui livre la remplit, la session code la lit
 | 2026-12-10 | Model Portal | Modèle du portail squelette `skeleton_portal` (cage de forge) : 38 os, 54 cubes, texture 128 × 128 (8 images) + glowmask, 11 animations. **Pas testé en jeu** | `assets/mob-invasion/geo/portal/skeleton_portal.geo.json`, `animations/portal/skeleton_portal.animation.json`, `textures/entity/portal/skeleton_portal*` (source : `portals\skeleton_portal\`) | Bloc `animations` du futur `portal_type` (durées en ticks) : `open_a` 60, `open_b` 50 ; `close_a` 48, `close_b` 40 ; `emit_a`, `emit_b` 16, `key_ticks` [6] ; `wave_start_a` 40, [20] ; `wave_start_b` 48, [28] ; `boss_emerge_a`, `boss_emerge_b` 80, [50]. `idle` boucle 80. Renderer actuel sans changement. Boîte de visibilité 5,5 × 5,5. Le `portal_type` attend le danger et les vagues |
 | 2026-12-10 | Code | **Vagues par difficulté** (facile, normal, difficile) pour les 8 `portal_type` de `WAVES.md`, difficulté lue à l'ouverture ; `max`, `charged`, `mainhand`, `guaranteed`, `wave_mode`, `visual_fallback` ; creepers de portail sans dégâts de blocs (mixin, option `portal_creeper_block_damage`) ; 7 boss provisoires dans `boss/temp/`. Vérifié sur serveur sans joueur ; **pas vérifié en jeu** (rendu, ciblage des joueurs) | `data/mob-invasion/portal_type/`, `portal/`, `boss/temp/`, `mixin/CreeperEntityMixin` | **Au Model Portal** : un portail dont le modèle est prêt remplace `visual_fallback` par son bloc `animations` dans son `portal_type`. Modèle `skeleton_portal` **branché** (à vérifier en jeu) ; poids d'apparition `natural_weight` (30 / 15 / 5). Le portail Nether apparaît **partout** pour l'instant (la règle de biomes du §1 viendra avec les mobs du mod). Reste à décider : zone d'eau du portail Drowned |
 | 2026-12-10 | Code | Retours de test : barre de progression qui affichait « vague 5/0 » corrigée ; mode `summoned` renommé `continuous` et écrit dans les 8 fichiers (`kill_all` : pillager seul) ; **une vague de moins en normal et difficile** (sauf creeper, déjà à 2) | `data/mob-invasion/portal_type/`, `portal/PortalBossBar`, `WAVES.md` | Effectifs et délais : réglés par Melvin dans les JSON (`/reload`) |
+| 2026-12-10 | Model Portal | Modèle du portail creeper `creeper_portal` (anneau à cuves et chenillard) : 46 os, 68 cubes, texture 128 × 128 (8 images) + glowmask, 11 animations. **Pas testé en jeu** | `assets/mob-invasion/geo/portal/creeper_portal.geo.json`, `animations/portal/creeper_portal.animation.json`, `textures/entity/portal/creeper_portal*` (source : `portals\creeper_portal\`) | Dans `creeper_portal.json` : **retirer `visual_fallback`** et ajouter le bloc `animations` (mêmes noms et durées que `skeleton_portal.json`) : `open_a` 60, `open_b` 50 ; `close_a` 48, `close_b` 40 ; `emit_a`, `emit_b` 16, `key_ticks` [6] ; `wave_start_a` 40, [20] ; `wave_start_b` 48, [28] ; `boss_emerge_a`, `boss_emerge_b` 80, [50]. `idle` boucle 80. Boîte de visibilité 6 × 6. Lumière : niveau 5 (portail naturel) |
 
 ## Demandes inter-sessions
 
@@ -216,4 +218,4 @@ Demandes d'une session à une autre (changement d'id, info manquante, dépendanc
 | 2026-12-09 | Code | Portail | **Faire les modèles des deux portails temporaires d'objets** : portail jaune du rappel lié (`linked_portal`) et portail violet de l'Allumeur du Nether. Détails dans §9, « Portails temporaires d'objets ». Le code attend ces fichiers pour remplacer le cadre de particules provisoire. | **livré le 2026-12-09** (voir journal) ; id `nether_igniter_portal` à confirmer par la session code |
 | 2026-12-10 | Portail | Code | **Bug : les nuages se dessinent par-dessus le vortex** (capture `portals\ritual_altar\bug\`). Cause probable : `PortalGlowLayer` utilise `getEntityTranslucentEmissive`, qui n'écrit pas la profondeur (`COLOR_MASK`), et GeckoLib retire les pixels lumineux de la texture de base. Piste : un `RenderLayer` émissif qui écrit la profondeur, par exemple `getEntityCutoutNoCull` sur la texture émissive (les textures de portail n'ont que des alphas 0 ou 255). Touche aussi les autres portails (même calque). | **codé le 2026-12-10, à vérifier en jeu** |
 | 2026-12-10 | Portail | Code | **Lumière du portail rituel : niveau 7 au moins** (demande de Melvin). Une entité n'émet pas de lumière : piste, un bloc `minecraft:light[level=7]` posé par le serveur dans de l'air et retiré à la fermeture, à la destruction de l'entité, y compris après un redémarrage (position en NBT). Voir point incertain 11. | **codé le 2026-12-10, à vérifier en jeu** |
-| 2026-12-10 | Portail | Code | **Lumière des portails naturels : niveau 5** (demande de Melvin) : on les repère mal de loin la nuit, et les textures émissives sans lumière sur le décor font bizarre. Même mécanisme que la lumière 7 du rituel (ligne ci-dessus). Tous les portails apparus naturellement, quel que soit le type. Voir point 11. | à faire |
+| 2026-12-10 | Portail | Code | **Lumière des portails naturels : niveau 5** (demande de Melvin) : on les repère mal de loin la nuit, et les textures émissives sans lumière sur le décor font bizarre. Même mécanisme que la lumière 7 du rituel (ligne ci-dessus). Tous les portails apparus naturellement, quel que soit le type. Voir point 11. | **codé le 2026-12-10, à vérifier en jeu** |
