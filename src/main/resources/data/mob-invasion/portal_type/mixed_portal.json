@@ -1,0 +1,226 @@
+{
+  "difficulties": {
+    "easy": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 45 },
+            { "entity": "minecraft:skeleton", "weight": 40 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 35 },
+            { "entity": "minecraft:skeleton", "weight": 30 },
+            { "entity": "minecraft:zombie", "weight": 10, "baby": true },
+            { "entity": "minecraft:husk", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:pillager", "weight": 15, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 20 },
+            { "entity": "minecraft:skeleton", "weight": 20 },
+            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
+            { "entity": "minecraft:stray", "weight": 7 },
+            { "entity": "minecraft:pillager", "weight": 12, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 5, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 6, "max": 2, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 45 },
+            { "entity": "minecraft:skeleton", "weight": 40 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 35 },
+            { "entity": "minecraft:skeleton", "weight": 30 },
+            { "entity": "minecraft:zombie", "weight": 10, "baby": true },
+            { "entity": "minecraft:husk", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:pillager", "weight": 15, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 25 },
+            { "entity": "minecraft:skeleton", "weight": 25 },
+            { "entity": "minecraft:zombie", "weight": 5, "baby": true },
+            { "entity": "minecraft:husk", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:pillager", "weight": 15, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 10, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 17 },
+            { "entity": "minecraft:skeleton", "weight": 17 },
+            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
+            { "entity": "minecraft:stray", "weight": 6 },
+            { "entity": "minecraft:pillager", "weight": 12, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:enderman", "weight": 5, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 7, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 6, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 10,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 15 },
+            { "entity": "minecraft:skeleton", "weight": 15 },
+            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
+            { "entity": "minecraft:stray", "weight": 7 },
+            { "entity": "minecraft:bogged", "weight": 3 },
+            { "entity": "minecraft:pillager", "weight": 11, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:enderman", "weight": 7, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 7, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 5, "max": 2, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 45 },
+            { "entity": "minecraft:skeleton", "weight": 40 },
+            { "entity": "minecraft:zombie", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 35 },
+            { "entity": "minecraft:skeleton", "weight": 30 },
+            { "entity": "minecraft:zombie", "weight": 10, "baby": true },
+            { "entity": "minecraft:husk", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:pillager", "weight": 15, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 25 },
+            { "entity": "minecraft:skeleton", "weight": 25 },
+            { "entity": "minecraft:zombie", "weight": 5, "baby": true },
+            { "entity": "minecraft:husk", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:pillager", "weight": 15, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 10, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 20 },
+            { "entity": "minecraft:skeleton", "weight": 20 },
+            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
+            { "entity": "minecraft:stray", "weight": 7 },
+            { "entity": "minecraft:pillager", "weight": 12, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 5, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 6, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 17 },
+            { "entity": "minecraft:skeleton", "weight": 17 },
+            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
+            { "entity": "minecraft:stray", "weight": 6 },
+            { "entity": "minecraft:pillager", "weight": 12, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:enderman", "weight": 5, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 7, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 6, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 10,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 15 },
+            { "entity": "minecraft:skeleton", "weight": 15 },
+            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
+            { "entity": "minecraft:stray", "weight": 7 },
+            { "entity": "minecraft:bogged", "weight": 3 },
+            { "entity": "minecraft:pillager", "weight": 11, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:enderman", "weight": 7, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 7, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 5, "max": 2, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 10,
+          "max_mobs": 12,
+          "pool": [
+            { "entity": "minecraft:zombie", "weight": 13 },
+            { "entity": "minecraft:skeleton", "weight": 13 },
+            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
+            { "entity": "minecraft:stray", "weight": 7 },
+            { "entity": "minecraft:bogged", "weight": 5 },
+            { "entity": "minecraft:pillager", "weight": 11, "despawns_after_dawn": true },
+            { "entity": "minecraft:vindicator", "weight": 11, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
+            { "entity": "minecraft:enderman", "weight": 8, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:witch", "weight": 7, "max": 2, "despawns_after_dawn": true },
+            { "entity": "minecraft:slime", "weight": 5, "max": 2, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    }
+  },
+  "natural_weight": 15,
+  "spawn_interval_ticks": 30,
+  "pause_between_waves_ticks": 120,
+  "ritual_pause_between_waves_ticks": 30,
+  "ground_width": 5,
+  "ground_depth": 3,
+  "boss": "mob-invasion:mixed_lord",
+  "reward_loot_table": "mob-invasion:chests/ritual_reward",
+  "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/zombie/zombie.png", "mixed": true },
+  "visual_fallback": "mob-invasion:zombie_portal"
+}

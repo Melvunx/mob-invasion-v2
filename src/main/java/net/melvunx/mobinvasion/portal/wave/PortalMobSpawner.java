@@ -1,15 +1,24 @@
 package net.melvunx.mobinvasion.portal.wave;
 
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.boss.PortalBoss;
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.portal.NightCycle;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityData;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.mob.AbstractPiglinEntity;
+import net.minecraft.entity.mob.CreeperEntity;
+import net.minecraft.entity.mob.DrownedEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.ZombieEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -58,6 +67,7 @@ public final class PortalMobSpawner {
 		mob.initialize(world, world.getLocalDifficulty(mob.getBlockPos()), SpawnReason.EVENT, data);
 		mob.setHeadYaw(yaw);
 		mob.setBodyYaw(yaw);
+		equip(mob, entry);
 		mob.setPersistent();
 		mob.addCommandTag(MOB_TAG);
 		if (entry.despawnsAfterDawn()) {
@@ -67,8 +77,34 @@ public final class PortalMobSpawner {
 		Vec3d push = Vec3d.fromPolar(0, yaw).multiply(EXIT_SPEED);
 		mob.setVelocity(push.x, EXIT_LIFT, push.z);
 		world.spawnEntityAndPassengers(mob);
+		// Cible désignée dès la sortie, sans attendre le prochain passage du suivi
+		PortalMobUpkeep.updateTarget(world, mob, NightCycle.isNight(world));
 		onSpawn.accept(mob);
 		return true;
+	}
+
+	/** Applique ce que l'entrée du pool ajoute au tirage vanilla. */
+	private static void equip(MobEntity mob, MobPoolEntry entry) {
+		entry.mainhand().ifPresent(item -> mob.equipStack(EquipmentSlot.MAINHAND, new ItemStack(item)));
+		// Le vanilla donne parfois un trident à un noyé : seul le JSON en décide, sinon le plafond serait faux
+		if (entry.mainhand().isEmpty() && !(mob instanceof PortalBoss)
+				&& mob instanceof DrownedEntity && mob.getMainHandStack().isOf(Items.TRIDENT)) {
+			mob.equipStack(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+		}
+		if (entry.charged() && mob instanceof CreeperEntity creeper) {
+			charge(creeper);
+		}
+		// Lore : les piglins des frères portent un sérum d'anti-zombification
+		if (mob instanceof AbstractPiglinEntity piglin) {
+			piglin.setImmuneToZombification(true);
+		}
+	}
+
+	/** Pas de setter public pour l'état chargé : on passe par la sauvegarde de l'entité. */
+	public static void charge(CreeperEntity creeper) {
+		NbtCompound nbt = creeper.writeNbt(new NbtCompound());
+		nbt.putBoolean("powered", true);
+		creeper.readNbt(nbt);
 	}
 
 	/** Pour que le mob garde sa cible de loin et calcule un chemin jusqu'à elle. */

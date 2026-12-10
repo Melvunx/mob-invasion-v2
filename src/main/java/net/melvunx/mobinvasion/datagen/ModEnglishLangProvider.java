@@ -33,6 +33,13 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Dimensional Beacon");
 		translations.add(ModEntities.PORTAL, "Invasion Portal");
 		translations.add("portal_type.mob-invasion.zombie_portal", "Zombie Portal");
+		translations.add("portal_type.mob-invasion.skeleton_portal", "Skeleton Portal");
+		translations.add("portal_type.mob-invasion.creeper_portal", "Creeper Portal");
+		translations.add("portal_type.mob-invasion.drowned_portal", "Drowned Portal");
+		translations.add("portal_type.mob-invasion.nether_portal", "Nether Portal");
+		translations.add("portal_type.mob-invasion.enderman_portal", "Enderman Portal");
+		translations.add("portal_type.mob-invasion.mixed_portal", "Mixed Portal");
+		translations.add("portal_type.mob-invasion.pillager_portal", "Pillager Portal");
 		translations.add(PortalPhase.OPENING.translationKey(), "Opening");
 		translations.add(PortalPhase.WAVE.translationKey(), "Wave in progress");
 		translations.add(PortalPhase.BETWEEN_WAVES.translationKey(), "Between waves");
@@ -41,6 +48,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add("message.mob-invasion.invasion.unknown_type", "Unknown portal type: %s");
 		translations.add("message.mob-invasion.invasion.not_night", "Portals can only be opened at night");
 		translations.add("message.mob-invasion.invasion.no_space", "No flat, clear ground to open a portal here");
+		translations.add("message.mob-invasion.invasion.peaceful", "No portal can open in Peaceful difficulty");
 		translations.add("message.mob-invasion.invasion.started", "%s opened at %s %s %s");
 		translations.add("message.mob-invasion.invasion.stopped", "Closing %s portal(s)");
 		translations.add("message.mob-invasion.invasion.list", "Loaded portals: %s");
@@ -63,6 +71,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "cave_portals_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Portals can open near underground players");
 		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio", "Cave share");
 		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio" + ModConfigScreen.TOOLTIP_SUFFIX, "Used when players are both underground and on the surface");
+		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage", "Portal creeper griefing");
+		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Creepers from portals destroy blocks when they explode");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");
@@ -140,6 +150,13 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(CompassMode.INVASION.translationKey(), "Target: invasion portals");
 		translations.add(CompassMode.TWIN.translationKey(), "Target: twin portals");
 		translations.add(ModEntities.ZOMBIE_LORD, "Zombie Lord");
+		translations.add(ModEntities.SKELETON_LORD, "Skeleton Lord");
+		translations.add(ModEntities.CREEPER_LORD, "Creeper Lord");
+		translations.add(ModEntities.DROWNED_LORD, "Drowned Lord");
+		translations.add(ModEntities.NETHER_LORD, "Nether Lord");
+		translations.add(ModEntities.ENDERMAN_LORD, "Enderman Lord");
+		translations.add(ModEntities.MIXED_LORD, "Mixed Lord");
+		translations.add(ModEntities.PILLAGER_LORD, "Pillager Lord");
 		translations.add(BossBond.REWARD_KEY, "Victory! The reward chest appeared at %s %s %s");
 		translations.add(BossBond.VANISH_KEY, "%s vanishes with the dawn");
 		translations.add("message.mob-invasion.invasion.boss", "Boss summoned on %s portal(s)");

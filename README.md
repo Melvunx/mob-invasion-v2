@@ -115,6 +115,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `natural_portal_first_day` | `3` | Premier jour dont la nuit peut voir un portail. |
 | `natural_boss_enabled` | `true` | Autorise un boss sur les portails naturels. |
 | `natural_boss_chance` | `0.05` | Chance de boss sur un portail naturel. |
+| `portal_creeper_block_damage` | `false` | Les creepers sortis d'un portail détruisent les blocs en explosant. |
 | `portal_boss_bar_enabled` | `false` | Affiche une barre de progression aux joueurs proches d'un portail. |
 | `portal_boss_bar_radius` | `48` | Distance d'affichage de cette barre. |
 | `portal_mob_target_range` | `64` | Distance à laquelle les mobs de portail traquent les joueurs la nuit. |

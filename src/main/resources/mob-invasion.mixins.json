@@ -4,6 +4,7 @@
 	"package": "net.melvunx.mobinvasion.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"CreeperEntityMixin",
 		"MilkBucketItemMixin"
 	],
 	"injectors": {

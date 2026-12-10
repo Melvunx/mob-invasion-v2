@@ -3,9 +3,17 @@ package net.melvunx.mobinvasion.registry;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.boss.ZombieLordEntity;
+import net.melvunx.mobinvasion.boss.temp.SkeletonLordEntity;
+import net.melvunx.mobinvasion.boss.temp.CreeperLordEntity;
+import net.melvunx.mobinvasion.boss.temp.DrownedLordEntity;
+import net.melvunx.mobinvasion.boss.temp.NetherLordEntity;
+import net.melvunx.mobinvasion.boss.temp.EndermanLordEntity;
+import net.melvunx.mobinvasion.boss.temp.MixedLordEntity;
+import net.melvunx.mobinvasion.boss.temp.PillagerLordEntity;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.melvunx.mobinvasion.travel.LinkedPortalEntity;
 import net.melvunx.mobinvasion.travel.NetherIgniterPortalEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registries;
@@ -56,10 +64,57 @@ public final class ModEntities {
 					.maxTrackingRange(10)
 					.build("zombie_lord"));
 
+	// TEMP : boss provisoires, dimensions de leur mob vanilla (l'attribut d'échelle les agrandit)
+
+	public static final EntityType<SkeletonLordEntity> SKELETON_LORD = boss("skeleton_lord",
+			EntityType.Builder.<SkeletonLordEntity>create(SkeletonLordEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 1.99F)
+					.eyeHeight(1.74F));
+
+	public static final EntityType<CreeperLordEntity> CREEPER_LORD = boss("creeper_lord",
+			EntityType.Builder.<CreeperLordEntity>create(CreeperLordEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 1.7F));
+
+	public static final EntityType<DrownedLordEntity> DROWNED_LORD = boss("drowned_lord",
+			EntityType.Builder.<DrownedLordEntity>create(DrownedLordEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 1.95F)
+					.eyeHeight(1.74F));
+
+	public static final EntityType<NetherLordEntity> NETHER_LORD = boss("nether_lord",
+			EntityType.Builder.<NetherLordEntity>create(NetherLordEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.7F, 2.4F)
+					.eyeHeight(2.1F)
+					.makeFireImmune());
+
+	public static final EntityType<EndermanLordEntity> ENDERMAN_LORD = boss("enderman_lord",
+			EntityType.Builder.<EndermanLordEntity>create(EndermanLordEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 2.9F)
+					.eyeHeight(2.55F));
+
+	public static final EntityType<MixedLordEntity> MIXED_LORD = boss("mixed_lord",
+			EntityType.Builder.<MixedLordEntity>create(MixedLordEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 1.95F)
+					.eyeHeight(1.74F));
+
+	public static final EntityType<PillagerLordEntity> PILLAGER_LORD = boss("pillager_lord",
+			EntityType.Builder.<PillagerLordEntity>create(PillagerLordEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 1.95F));
+
 	private ModEntities() {
+	}
+
+	private static <T extends Entity> EntityType<T> boss(String name, EntityType.Builder<T> builder) {
+		return Registry.register(Registries.ENTITY_TYPE, MobInvasion.id(name), builder.maxTrackingRange(10).build(name));
 	}
 
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(ZOMBIE_LORD, ZombieLordEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SKELETON_LORD, SkeletonLordEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(CREEPER_LORD, CreeperLordEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(DROWNED_LORD, DrownedLordEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(NETHER_LORD, NetherLordEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ENDERMAN_LORD, EndermanLordEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(MIXED_LORD, MixedLordEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(PILLAGER_LORD, PillagerLordEntity.createAttributes());
 	}
 }

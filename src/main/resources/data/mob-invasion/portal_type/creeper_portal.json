@@ -1,0 +1,71 @@
+{
+  "difficulties": {
+    "easy": {
+      "waves": [
+        {
+          "min_mobs": 2,
+          "max_mobs": 3,
+          "pool": [
+            { "entity": "minecraft:creeper", "weight": 100, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:creeper", "weight": 100, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:creeper", "weight": 100, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:creeper", "weight": 85, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 15, "charged": true, "max": 3, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "waves": [
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:creeper", "weight": 100, "despawns_after_dawn": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:creeper", "weight": 70, "despawns_after_dawn": true },
+            { "entity": "minecraft:creeper", "weight": 30, "charged": true, "max": 3, "despawns_after_dawn": true }
+          ]
+        }
+      ]
+    }
+  },
+  "natural_weight": 5,
+  "spawn_interval_ticks": 40,
+  "pause_between_waves_ticks": 200,
+  "ritual_pause_between_waves_ticks": 30,
+  "ground_width": 5,
+  "ground_depth": 3,
+  "boss": "mob-invasion:creeper_lord",
+  "reward_loot_table": "mob-invasion:chests/ritual_reward",
+  "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/creeper/creeper.png", "texture_height": 32 },
+  "visual_fallback": "mob-invasion:zombie_portal"
+}

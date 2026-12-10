@@ -16,6 +16,6 @@ public class PortalGlowLayer<T extends GeoAnimatable> extends AutoGlowingGeoLaye
 
 	@Override
 	protected RenderLayer getRenderType(T portal, @Nullable VertexConsumerProvider vertexConsumers) {
-		return RenderLayer.getEntityTranslucentEmissive(AutoGlowingTexture.getEmissiveResource(getTextureResource(portal)));
+		return PortalRenderLayers.emissive(AutoGlowingTexture.getEmissiveResource(getTextureResource(portal)));
 	}
 }

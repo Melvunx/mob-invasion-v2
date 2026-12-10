@@ -1,0 +1,153 @@
+{
+  "difficulties": {
+    "easy": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 100 }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 85 },
+            { "entity": "minecraft:drowned", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 55 },
+            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 25, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 100 }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 85 },
+            { "entity": "minecraft:drowned", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 65 },
+            { "entity": "minecraft:drowned", "weight": 15, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 20, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 50 },
+            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 30, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 10,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 45 },
+            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 35, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "waves": [
+        {
+          "min_mobs": 3,
+          "max_mobs": 4,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 100 }
+          ]
+        },
+        {
+          "min_mobs": 4,
+          "max_mobs": 5,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 85 },
+            { "entity": "minecraft:drowned", "weight": 15, "baby": true }
+          ]
+        },
+        {
+          "min_mobs": 5,
+          "max_mobs": 6,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 65 },
+            { "entity": "minecraft:drowned", "weight": 15, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 20, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        },
+        {
+          "min_mobs": 6,
+          "max_mobs": 8,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 55 },
+            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 25, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        },
+        {
+          "min_mobs": 7,
+          "max_mobs": 9,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 50 },
+            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 30, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        },
+        {
+          "min_mobs": 8,
+          "max_mobs": 10,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 45 },
+            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 35, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        },
+        {
+          "min_mobs": 9,
+          "max_mobs": 11,
+          "pool": [
+            { "entity": "minecraft:drowned", "weight": 40 },
+            { "entity": "minecraft:drowned", "weight": 25, "baby": true },
+            { "entity": "minecraft:drowned", "weight": 35, "mainhand": "minecraft:trident", "max": 2 }
+          ]
+        }
+      ]
+    }
+  },
+  "natural_weight": 15,
+  "spawn_interval_ticks": 30,
+  "pause_between_waves_ticks": 120,
+  "ritual_pause_between_waves_ticks": 30,
+  "ground_width": 5,
+  "ground_depth": 3,
+  "boss": "mob-invasion:drowned_lord",
+  "reward_loot_table": "mob-invasion:chests/ritual_reward",
+  "can_spawn_in_caves": true,
+  "compass": { "head": "minecraft:textures/entity/zombie/drowned.png", "overlay": "minecraft:textures/entity/zombie/drowned_outer_layer.png" },
+  "visual_fallback": "mob-invasion:zombie_portal"
+}

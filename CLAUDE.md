@@ -20,6 +20,7 @@ Ce fichier guide Claude (et tout contributeur) sur le projet. À lire avant tout
 - À la fin d'un travail, la session passe l'état de « à faire » à « fait », ajoute une ligne dans « Journal de passation » (date, livré, chemins, ce que la session code doit brancher) et dit à Melvin quoi transmettre à la session code. La session code lit les journaux, intègre, passe l'état à « fait » et commite.
 - Information manquante (cadre de portail, stats, recette, danger, parade, vague…) : ne pas l'inventer. L'ajouter dans « Points incertains » du markdown et poser la question à Melvin.
 - Contradiction entre deux sources : la signaler, ne pas trancher seul.
+- `WAVES.md` (+ un fichier JSON par portail dans `data/mob-invasion/portal_type/`) : vagues provisoires des portails par difficulté, avec mobs vanilla. Tenu avec `PORTAL.md` ; le portail zombie reçoit seulement un bloc `difficulties` en plus de son fichier existant.
 - Les phases des markdowns fixent l'ordre de travail : ne pas anticiper une phase sans accord.
 - Les recettes de ce fichier restent **provisoires** (voir « Objets dimensionnels ») : ne pas écrire de recette définitive sans demande.
 - Le portail zombie est déjà codé : décrire seulement ce qui reste à faire, ne pas le refaire.
@@ -202,6 +203,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "natural_portal_first_day": 3,
   "natural_boss_enabled": true,
   "natural_boss_chance": 0.05,
+  "portal_creeper_block_damage": false,
   "portal_boss_bar_enabled": false,
   "portal_boss_bar_radius": 48,
   "portal_mob_target_range": 64,
@@ -297,6 +299,8 @@ src/main/resources/
 
 ### Principe clé : un portail = un fichier JSON, pas une classe Java
 
+Champs ajoutés le 2026-12-10 (voir `WAVES.md`) : `difficulties.easy/normal/hard.waves` (repli : `waves`), `wave_mode` (`summoned` / `kill_all`), `natural_weight` (tirage du portail naturel : 30 commun, 15 moyen, 5 rare), `guaranteed` par vague, `max` / `charged` / `mainhand` par mob. **Temporaires** : `visual_fallback` (emprunte modèle et animations d'un autre type, à la place de `animations`), boss `*_lord` de `boss/temp/`, pools de mobs vanilla, vagues communes au naturel et au rituel. Test : `/invasion start <type> [easy|normal|hard]`.
+
 Ajouter un portail ne doit **pas** demander de nouvelle classe. On ajoute :
 
 1. `data/mob-invasion/portal_type/<type>.json` (vagues, mobs, poids, boss, récompense)
@@ -349,7 +353,7 @@ Une classe Java spécifique n'est justifiée que pour un comportement impossible
 
 **Mise à jour du 2026-12-09 :** Melvin a testé le portail zombie en jeu, il fonctionne. Le portail, ses vagues de mobs vanilla et le boss `zombie_lord` servaient de test avant l'ajout des nouveaux zombies, qui les remplaceront. Les mentions « à vérifier en jeu » et « jamais testés » ci-dessous datent d'avant ce test.
 
-Implémentation : variantes dans `data/mob-invasion/portal_type/zombie_portal.json`, `PortalEntity.playAction`, `client/render/`. Tant que `ritual_altar` n'est pas livré, `RITUAL_ALTAR_DELIVERED = false` : un rituel utilise le modèle et les animations de son type.
+Implémentation : variantes dans `data/mob-invasion/portal_type/zombie_portal.json`, `PortalEntity.playAction`, `client/render/`. `ritual_altar` est livré et branché (`RITUAL_ALTAR_DELIVERED = true`) : un rituel utilise l'autel si son `portal_type` déclare un bloc `ritual_animations` (mêmes cinq actions, sans suffixe `_a`/`_b`) ; sinon il garde le modèle et les animations de son type. Le serveur décide et synchronise le choix (`RITUAL_VIEW`).
 
 **Fichiers livrés** dans `assets/mob-invasion/` (testés en jeu depuis : fonctionnent) :
 - `geo/portal/zombie_portal.geo.json` (39 os, 30 cubes) ;

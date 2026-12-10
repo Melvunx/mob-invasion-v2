@@ -1,5 +1,8 @@
 package net.melvunx.mobinvasion.portal;
 
+import net.minecraft.block.Blocks;
+import net.minecraft.block.LightBlock;
+import net.minecraft.util.math.BlockPos;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.portal.wave.WaveController;
 import net.melvunx.mobinvasion.registry.ModItems;
@@ -47,8 +50,14 @@ public class PortalEntity extends Entity implements GeoEntity {
 	/** Durée utilisée si le type du portail a disparu des données (datapack retiré). */
 	private static final int FALLBACK_DURATION_TICKS = 40;
 
-	/** Passer à true quand les fichiers ritual_altar seront livrés ; d'ici là, un rituel utilise ceux de son type. */
-	private static final boolean RITUAL_ALTAR_DELIVERED = false;
+	/** Les fichiers ritual_altar sont livrés (2026-12-10). Mettre false pour qu'un rituel reprenne le modèle de son type. */
+	private static final boolean RITUAL_ALTAR_DELIVERED = true;
+
+	/** Lumière du portail rituel (demande de Melvin : 7 au moins). Les autres portails n'éclairent pas. */
+	private static final int RITUAL_LIGHT_LEVEL = 7;
+	/** Nombre de blocs au-dessus de la base où chercher de l'air pour poser la lumière. */
+	private static final int LIGHT_SEARCH_HEIGHT = 3;
+	private static final String NBT_LIGHT_POS = "LightPos";
 
 	private static final String ACTION_CONTROLLER = "action";
 	private static final String NAME_SEPARATOR = ",";
@@ -61,8 +70,14 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private static final TrackedData<String> PORTAL_TYPE = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
 	/** Variante tirée pour l'ouverture ou la fermeture en cours : la même pour tous les joueurs. */
 	private static final TrackedData<String> PHASE_VARIANT = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+	/** Vrai si ce portail s'affiche avec l'autel rituel : décidé par le serveur, le client ne connaît pas les types. */
+	private static final TrackedData<Boolean> RITUAL_VIEW = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 	/** Noms des animations déclenchables : le client n'a pas accès aux données du serveur. */
 	private static final TrackedData<String> TRIGGER_NAMES = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+	/** Nom du modèle à afficher : décidé par le serveur, qui seul connaît le « visual_fallback » du type. */
+	private static final TrackedData<String> ASSET = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.STRING);
+	/** Difficulté du monde à l'ouverture : elle fixe les vagues jusqu'à la fermeture. */
+	private static final TrackedData<Integer> DIFFICULTY = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
 	private static final String NBT_PHASE = "Phase";
 	private static final String NBT_PHASE_TICKS = "PhaseTicks";
@@ -76,6 +91,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private static final String NBT_CLOSE_PENDING = "ClosePending";
 	private static final String NBT_WAVES = "Waves";
 	private static final String NBT_BOSS_OUT = "BossOut";
+	private static final String NBT_DIFFICULTY = "Difficulty";
 
 	private static final long DAY_UNKNOWN = Long.MIN_VALUE;
 
@@ -96,10 +112,14 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private UUID activator;
 	/** Inscrit dans l'annuaire des portails pour cette instance (le chargement d'un chunk la recrée). */
 	private boolean registered;
+	/** Bloc de lumière posé par ce portail, à retirer avec lui ; sauvegardé pour survivre à un redémarrage. */
+	@Nullable
+	private BlockPos lightPos;
 
 	public PortalEntity(EntityType<? extends PortalEntity> type, World world) {
 		super(type, world);
 		if (!world.isClient) {
+			dataTracker.set(DIFFICULTY, world.getDifficulty().getId());
 			refreshFromType();
 		}
 	}
@@ -107,7 +127,15 @@ public class PortalEntity extends Entity implements GeoEntity {
 	/** Crée un portail et l'ajoute au monde, face avant tournée selon {@code yaw}. */
 	public static PortalEntity spawn(ServerWorld world, EntityType<PortalEntity> entityType, Identifier portalType,
 									 PortalOrigin origin, double x, double y, double z, float yaw) {
+		return spawn(world, entityType, portalType, origin, x, y, z, yaw, world.getDifficulty());
+	}
+
+	/** @param difficulty difficulté des vagues, qui peut différer de celle du monde (commande de test) */
+	public static PortalEntity spawn(ServerWorld world, EntityType<PortalEntity> entityType, Identifier portalType,
+									 PortalOrigin origin, double x, double y, double z, float yaw,
+									 Difficulty difficulty) {
 		PortalEntity portal = new PortalEntity(entityType, world);
+		portal.dataTracker.set(DIFFICULTY, difficulty.getId());
 		portal.setOrigin(origin);
 		portal.setPortalType(portalType);
 		portal.refreshPositionAndAngles(x, y, z, yaw, 0);
@@ -123,6 +151,9 @@ public class PortalEntity extends Entity implements GeoEntity {
 		builder.add(PORTAL_TYPE, DEFAULT_TYPE.toString());
 		builder.add(PHASE_VARIANT, "");
 		builder.add(TRIGGER_NAMES, "");
+		builder.add(RITUAL_VIEW, false);
+		builder.add(ASSET, "");
+		builder.add(DIFFICULTY, Difficulty.NORMAL.getId());
 	}
 
 	@Override
@@ -144,8 +175,11 @@ public class PortalEntity extends Entity implements GeoEntity {
 					getWorld().getRegistryKey().getValue(), getBlockPos(), getOrigin() == PortalOrigin.RITUAL,
 					getPortalType(), Optional.ofNullable(activator), openedDay));
 		}
+		if (lightPos == null && !isClosing() && getOrigin() == PortalOrigin.RITUAL) {
+			placeLight();
+		}
 		// En Paisible les mobs disparaissent aussitôt : le rituel se gagnerait sans combattre
-		if (!isClosing() && getOrigin() == PortalOrigin.RITUAL && getWorld().getDifficulty() == Difficulty.PEACEFUL) {
+		if (!isClosing() && getWorld().getDifficulty() == Difficulty.PEACEFUL) {
 			beginClosing(CloseReason.PEACEFUL);
 		}
 
@@ -186,8 +220,29 @@ public class PortalEntity extends Entity implements GeoEntity {
 		if (reason.shouldDestroy()) {
 			releaseActivator();
 			unregister();
+			removeLight();
 		}
 		super.remove(reason);
+	}
+
+	/** Une entité n'émet pas de lumière : on pose un bloc {@code minecraft:light}, invisible, dans de l'air. */
+	private void placeLight() {
+		for (int up = 1; up <= LIGHT_SEARCH_HEIGHT; up++) {
+			BlockPos pos = getBlockPos().up(up);
+			if (getWorld().isAir(pos)) {
+				getWorld().setBlockState(pos, Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL_15, RITUAL_LIGHT_LEVEL));
+				lightPos = pos;
+				return;
+			}
+		}
+	}
+
+	private void removeLight() {
+		// Ne retire que notre type de bloc : le joueur a pu en poser un autre à la place
+		if (lightPos != null && !getWorld().isClient && getWorld().getBlockState(lightPos).isOf(Blocks.LIGHT)) {
+			getWorld().removeBlock(lightPos, false);
+		}
+		lightPos = null;
 	}
 
 	/** Un simple déchargement de chunk ne retire rien : c'est justement ce que l'annuaire sert à retrouver. */
@@ -266,15 +321,20 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	private Optional<AnimationVariant> pickVariant(PortalAction action) {
 		return PortalTypes.get(getPortalType()).map(type -> {
-			List<AnimationVariant> variants = type.variants(action);
-			return variants.get(getWorld().random.nextInt(variants.size()));
+			List<AnimationVariant> variants = visual(type).variants(action, isRitualView());
+			return variants.isEmpty() ? null : variants.get(getWorld().random.nextInt(variants.size()));
 		});
+	}
+
+	/** Le type qui fournit le modèle et les animations (celui du portail, sauf « visual_fallback »). */
+	private static PortalType visual(PortalType type) {
+		return type.visualFallback().flatMap(PortalTypes::get).orElse(type);
 	}
 
 	private int phaseDuration(PortalAction action) {
 		String name = getPhaseVariant();
 		return PortalTypes.get(getPortalType()).stream()
-				.flatMap(type -> type.variants(action).stream())
+				.flatMap(type -> visual(type).variants(action, isRitualView()).stream())
 				.filter(variant -> variant.name().equals(name))
 				.mapToInt(AnimationVariant::duration)
 				.findFirst()
@@ -283,8 +343,16 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	/** Recalcule côté serveur ce qui dépend du type : noms des animations ponctuelles et variante en cours. */
 	private void refreshFromType() {
+		// L'autel n'est utilisé que si le type déclare ses variantes : sans elles, on garderait des noms d'animation faux
+		dataTracker.set(RITUAL_VIEW, RITUAL_ALTAR_DELIVERED && getOrigin() == PortalOrigin.RITUAL
+				&& PortalTypes.get(getPortalType()).map(type -> visual(type).ritualAnimations().isPresent()).orElse(false));
+		dataTracker.set(ASSET, isRitualView() ? RITUAL_ASSET_NAME : PortalTypes.get(getPortalType())
+				// TEMP : les portails sans modèle empruntent celui d'un autre
+				.flatMap(PortalType::visualFallback)
+				.orElse(getPortalType())
+				.getPath());
 		dataTracker.set(TRIGGER_NAMES, PortalTypes.get(getPortalType()).stream()
-				.flatMap(type -> type.animations().entrySet().stream())
+				.flatMap(type -> visual(type).animations(isRitualView()).entrySet().stream())
 				.filter(entry -> entry.getKey().isTriggered())
 				.flatMap(entry -> entry.getValue().stream())
 				.map(AnimationVariant::name)
@@ -325,6 +393,17 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	public void setOrigin(PortalOrigin origin) {
 		dataTracker.set(ORIGIN, origin.ordinal());
+		if (!getWorld().isClient) {
+			refreshFromType();
+		}
+	}
+
+	public Difficulty getDifficulty() {
+		return Difficulty.byId(dataTracker.get(DIFFICULTY));
+	}
+
+	public boolean isRitualView() {
+		return dataTracker.get(RITUAL_VIEW);
 	}
 
 	public int getWave() {
@@ -349,7 +428,8 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	/** Nom commun au modèle, à la texture et aux animations. Tous les rituels partagent le même autel. */
 	public String getAssetName() {
-		return RITUAL_ALTAR_DELIVERED && getOrigin() == PortalOrigin.RITUAL ? RITUAL_ASSET_NAME : getPortalType().getPath();
+		String asset = dataTracker.get(ASSET);
+		return asset.isEmpty() ? getPortalType().getPath() : asset;
 	}
 
 	// --- État serveur ---
@@ -387,6 +467,10 @@ public class PortalEntity extends Entity implements GeoEntity {
 		nbt.putString(NBT_PHASE_VARIANT, getPhaseVariant());
 		nbt.putBoolean(NBT_CLOSE_PENDING, closePending);
 		nbt.putBoolean(NBT_BOSS_OUT, bossOut);
+		nbt.putInt(NBT_DIFFICULTY, getDifficulty().getId());
+		if (lightPos != null) {
+			nbt.putLong(NBT_LIGHT_POS, lightPos.asLong());
+		}
 		nbt.put(NBT_WAVES, waves.writeNbt());
 		if (activator != null) {
 			nbt.putUuid(NBT_ACTIVATOR, activator);
@@ -397,6 +481,10 @@ public class PortalEntity extends Entity implements GeoEntity {
 	protected void readCustomDataFromNbt(NbtCompound nbt) {
 		setOrigin(byName(PortalOrigin.class, nbt.getString(NBT_ORIGIN), PortalOrigin.NATURAL));
 		setWave(nbt.getInt(NBT_WAVE));
+		// Absent des portails sauvegardés avant les vagues par difficulté : on garde celle du monde
+		if (nbt.contains(NBT_DIFFICULTY)) {
+			dataTracker.set(DIFFICULTY, nbt.getInt(NBT_DIFFICULTY));
+		}
 		Identifier type = Identifier.tryParse(nbt.getString(NBT_PORTAL_TYPE));
 		// Un type disparu des données n'aurait ni modèle ni animations : on retombe sur le type par défaut
 		setPortalType(type != null && PortalTypes.get(type).isPresent() ? type : DEFAULT_TYPE);
@@ -408,6 +496,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 		}
 		closePending = nbt.getBoolean(NBT_CLOSE_PENDING);
 		bossOut = nbt.getBoolean(NBT_BOSS_OUT);
+		lightPos = nbt.contains(NBT_LIGHT_POS) ? BlockPos.fromLong(nbt.getLong(NBT_LIGHT_POS)) : null;
 		waves.readNbt(nbt.getCompound(NBT_WAVES));
 		spawnedMobs = nbt.getInt(NBT_SPAWNED_MOBS);
 		openedDay = nbt.contains(NBT_OPENED_DAY) ? nbt.getLong(NBT_OPENED_DAY) : DAY_UNKNOWN;

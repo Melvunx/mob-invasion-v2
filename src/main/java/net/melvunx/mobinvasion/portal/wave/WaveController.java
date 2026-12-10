@@ -9,14 +9,16 @@ import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.melvunx.mobinvasion.portal.PortalOrigin;
 import net.melvunx.mobinvasion.portal.PortalPhase;
 import net.melvunx.mobinvasion.portal.PortalType;
+import net.melvunx.mobinvasion.portal.WaveMode;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Déroulé des vagues d'un portail. Portail naturel (mode « invoqué ») : une vague est finie quand tous ses mobs
- * sont sortis. Portail rituel (mode « tuer tout ») : il faut en plus qu'ils soient tous morts.
+ * Déroulé des vagues d'un portail. Mode « invoqué » : une vague est finie quand tous ses mobs sont sortis.
+ * Mode « tuer tout » (rituel, ou {@code wave_mode} du type) : il faut en plus qu'ils soient tous morts.
  * Après la dernière vague : boss (toujours pour un rituel, rarement pour un portail naturel), puis fermeture.
  * Le numéro de vague (à partir de 1, 0 = aucune) est porté par l'entité pour être synchronisé.
  */
@@ -24,7 +26,10 @@ public class WaveController {
 	private static final int NO_MOB = -1;
 	private static final int RETRY_TICKS = 20;
 
+	/** Ancien format de sauvegarde, encore lu. */
 	private static final String NBT_MOBS_LEFT = "MobsLeft";
+	private static final String NBT_QUEUE = "Queue";
+	private static final int INVALID_INDEX = -1;
 	private static final String NBT_WAVE_SIZE = "WaveSize";
 	private static final String NBT_DELAY = "Delay";
 	private static final String NBT_MOB_DELAY = "MobDelay";
@@ -33,8 +38,8 @@ public class WaveController {
 	private final PortalEntity portal;
 	/** Mobs vivants de la vague, suivis uniquement sur un portail rituel. */
 	private final WaveTracker tracker = new WaveTracker();
-	/** Mobs de la vague qui ne sont pas encore sortis. */
-	private int mobsLeft;
+	/** Mobs de la vague qui ne sont pas encore sortis, désignés par leur indice dans la vague. */
+	private final List<Integer> queue = new ArrayList<>();
 	private int waveSize;
 	/** Ticks avant la prochaine animation « emit » ou la prochaine vague. */
 	private int delay;
@@ -46,7 +51,7 @@ public class WaveController {
 	}
 
 	public int getMobsLeft() {
-		return mobsLeft;
+		return queue.size();
 	}
 
 	public int getWaveSize() {
@@ -60,8 +65,8 @@ public class WaveController {
 			return 0;
 		}
 		// Rituel : la barre avance avec les mobs tués, pas avec les mobs sortis
-		float inWave = (float) (waveSize - mobsLeft - tracker.alive()) / waveSize;
-		return Math.clamp((wave - 1 + inWave) / type.waves().size(), 0.0F, 1.0F);
+		float inWave = (float) (waveSize - queue.size() - tracker.alive()) / waveSize;
+		return Math.clamp((wave - 1 + inWave) / Math.max(1, waves(type).size()), 0.0F, 1.0F);
 	}
 
 	public void tick(ServerWorld world, PortalType type) {
@@ -73,7 +78,11 @@ public class WaveController {
 			mobDelay = NO_MOB;
 			return;
 		}
-		List<WaveDefinition> waves = type.waves();
+		List<WaveDefinition> waves = waves(type);
+		if (waves.isEmpty()) {
+			portal.beginClosing(CloseReason.COMPLETED);
+			return;
+		}
 		if (portal.getWave() == 0) {
 			startWave(world, type, 1);
 			return;
@@ -86,8 +95,8 @@ public class WaveController {
 		if (delay > 0) {
 			delay--;
 		}
-		if (killAll() && phase == PortalPhase.WAVE) {
-			tracker.tick(world, mobsLeft == 0);
+		if (killAll(type) && phase == PortalPhase.WAVE) {
+			tracker.tick(world, queue.isEmpty());
 		}
 
 		if (phase == PortalPhase.BOSS) {
@@ -102,7 +111,7 @@ public class WaveController {
 			mobDelay--;
 		} else if (mobDelay == 0) {
 			releaseMob(world, type);
-		} else if (mobsLeft == 0) {
+		} else if (queue.isEmpty()) {
 			if (tracker.alive() == 0) {
 				finishWave(type);
 			}
@@ -112,8 +121,9 @@ public class WaveController {
 	}
 
 	private void startWave(ServerWorld world, PortalType type, int wave) {
-		waveSize = type.waves().get(wave - 1).rollSize(world.random);
-		mobsLeft = waveSize;
+		queue.clear();
+		queue.addAll(waves(type).get(wave - 1).roll(world.random));
+		waveSize = queue.size();
 		mobDelay = NO_MOB;
 		tracker.reset();
 		portal.setWave(wave);
@@ -139,28 +149,44 @@ public class WaveController {
 
 	private void releaseMob(ServerWorld world, PortalType type) {
 		mobDelay = NO_MOB;
-		WaveDefinition wave = type.waves().get(portal.getWave() - 1);
-		if (!PortalMobSpawner.spawn(world, portal, wave.pick(world.random), mob -> {
-			if (killAll()) {
+		WaveDefinition wave = waves(type).get(portal.getWave() - 1);
+		if (queue.isEmpty()) {
+			return;
+		}
+		// Données modifiées depuis le tirage : on retire ce qui n'existe plus
+		if (!wave.has(queue.getFirst())) {
+			queue.set(0, wave.pick(world.random, 1).getFirst());
+		}
+		if (!PortalMobSpawner.spawn(world, portal, wave.entry(queue.getFirst()), mob -> {
+			if (killAll(type)) {
 				tracker.add(mob.getUuid());
 			}
 		})) {
 			delay = RETRY_TICKS;
 			return;
 		}
-		mobsLeft--;
+		queue.removeFirst();
 		portal.setSpawnedMobs(portal.getSpawnedMobs() + 1);
-		if (mobsLeft == 0 && !killAll()) {
+		if (queue.isEmpty() && !killAll(type)) {
 			finishWave(type);
 		}
 	}
 
-	private boolean killAll() {
+	private List<WaveDefinition> waves(PortalType type) {
+		return type.waves(portal.getDifficulty());
+	}
+
+	private boolean isRitual() {
 		return portal.getOrigin() == PortalOrigin.RITUAL;
 	}
 
+	/** La vague suivante attend-elle la mort de toute la vague ? */
+	private boolean killAll(PortalType type) {
+		return isRitual() || type.waveMode() == WaveMode.KILL_ALL;
+	}
+
 	private void finishWave(PortalType type) {
-		if (portal.getWave() >= type.waves().size()) {
+		if (portal.getWave() >= waves(type).size()) {
 			if (summonsBoss(type)) {
 				startBoss(type);
 			} else {
@@ -168,7 +194,7 @@ public class WaveController {
 			}
 		} else {
 			portal.setPhase(PortalPhase.BETWEEN_WAVES);
-			delay = killAll() ? type.ritualPauseBetweenWavesTicks() : type.pauseBetweenWavesTicks();
+			delay = isRitual() ? type.ritualPauseBetweenWavesTicks() : type.pauseBetweenWavesTicks();
 		}
 	}
 
@@ -176,7 +202,7 @@ public class WaveController {
 		if (type.boss().isEmpty()) {
 			return false;
 		}
-		if (killAll()) {
+		if (isRitual()) {
 			return true;
 		}
 		ModConfig config = ModConfig.get();
@@ -196,7 +222,7 @@ public class WaveController {
 	}
 
 	private void startBoss(PortalType type) {
-		mobsLeft = 0;
+		queue.clear();
 		mobDelay = NO_MOB;
 		tracker.reset();
 		portal.setPhase(PortalPhase.BOSS);
@@ -212,7 +238,7 @@ public class WaveController {
 			return;
 		}
 		boolean[] bound = {false};
-		boolean spawned = PortalMobSpawner.spawn(world, portal, new MobPoolEntry(type.boss().get(), 1, false, false), mob -> {
+		boolean spawned = PortalMobSpawner.spawn(world, portal, MobPoolEntry.of(type.boss().get()), mob -> {
 			if (mob instanceof PortalBoss boss) {
 				boss.bind(portal, type.rewardLootTable().orElse(null));
 				bound[0] = true;
@@ -228,7 +254,7 @@ public class WaveController {
 
 	public NbtCompound writeNbt() {
 		NbtCompound nbt = new NbtCompound();
-		nbt.putInt(NBT_MOBS_LEFT, mobsLeft);
+		nbt.putIntArray(NBT_QUEUE, queue.stream().mapToInt(Integer::intValue).toArray());
 		nbt.putInt(NBT_WAVE_SIZE, waveSize);
 		nbt.putInt(NBT_DELAY, delay);
 		nbt.putInt(NBT_MOB_DELAY, mobDelay);
@@ -237,7 +263,14 @@ public class WaveController {
 	}
 
 	public void readNbt(NbtCompound nbt) {
-		mobsLeft = nbt.getInt(NBT_MOBS_LEFT);
+		queue.clear();
+		for (int index : nbt.getIntArray(NBT_QUEUE)) {
+			queue.add(index);
+		}
+		// Ancienne sauvegarde : seul le nombre était connu, les indices invalides seront retirés à la sortie
+		for (int i = queue.size(); i < nbt.getInt(NBT_MOBS_LEFT); i++) {
+			queue.add(INVALID_INDEX);
+		}
 		waveSize = nbt.getInt(NBT_WAVE_SIZE);
 		delay = nbt.getInt(NBT_DELAY);
 		tracker.readNbt(nbt.getCompound(NBT_TRACKER));
