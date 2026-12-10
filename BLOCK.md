@@ -176,6 +176,9 @@ La flore est détaillée **par biome** dans le board Écosystème (non transcrit
 4. Flore par biome : seulement dans le board Écosystème, non relue en détail ici.
 5. Variantes de roche hôte des minerais et hardness/résistance : à décider au datagen.
 6. Palette des blocs de sol et de décor : seules les couleurs d'ambiance sont fixées.
+7. **Phase en cours** (relevé le 2026-12-10) : ce fichier n'en indique aucune. À fixer par Melvin avant toute création.
+8. **Stabilisateur absent de ce fichier** : `CLAUDE.md` le décrit comme un bloc à interface (carburant + livre, bloque les portails naturels dans un rayon) ; `ITEM.md` §1 liste `stabilizer` comme un objet qui « stabilise un portail ouvert » (cœur : Cellule instable, phase 3, usage encore proposé), formulation reprise par `PORTAL.md`. Les deux rôles se contredisent : à trancher, ainsi que l'id du bloc (`stabilizer` ?) et sa phase.
+9. **Cadres et vortex (§1)** : les portails livrés (zombie, squelette, autel rituel) sont des entités GeckoLib complètes, faites par la session « Model Portal », et le code n'enregistre aucun bloc. Les lignes `<faction>_portal_frame` / `_vortex`, `corrupted_portal_frame`, `ritual_portal_frame` et `between_worlds_portal` semblent dépassées (voir `PORTAL.md`, points 9 et 10) ; la ligne « blocs du portail zombie : fait » ne correspond à aucun bloc. À confirmer avant de les retirer.
 
 ## Journal de passation
 
