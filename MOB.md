@@ -1,228 +1,244 @@
-# ITEM.md — Objets de Mob Invasion !
+# MOB.md — Mobs de Mob Invasion !
 
-> **Toutes les recettes de ce fichier sont provisoires** : Melvin les valide une par une.
+> **Rappel permanent.** Aucune mécanique d'invasion à long terme sans demande explicite. Le futur mode invasion (style Fungal Infection: Spore) est une **note de vision**, jamais une tâche. L'emprise des parasites reste locale à l'Entre-Monde.
 
-> **Rappel permanent.** Aucune mécanique d'invasion à long terme sans demande explicite. Le futur mode invasion (style Fungal Infection: Spore) est une **note de vision**, jamais une tâche.
-
-Cible : Fabric 1.21.1, Yarn, namespace `mob-invasion` (ids `mob-invasion:<snake_case>`, sans accent). Statuts : **fait** / **à faire**, avec la phase du Modboard (1 objets de base, 3 lieutenants et rituel, 6 souverains et boss, 7 équilibrage). « Sprite fait » = texture d'item faite, logique à coder. Les objets vanilla réutilisés (`minecraft:bone`, `minecraft:arrow`, `minecraft:gunpowder`, `minecraft:ender_pearl`, `minecraft:rotten_flesh`) sont signalés.
+Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animation.json`), package `net.melvunx.mobinvasion`, namespace `mob-invasion` (`mob-invasion:<snake_case>`, sans accent). Statuts **fait** / **à faire** avec la phase (2 troupes D et C, 3 lieutenants B et A et rituel, 5 parasites, 6 souverains et boss, 7 faune). **Aucun mob n'est codé à ce jour** ; seul le portail zombie est fait (voir `PORTAL.md`).
 
 ## Sommaire
 
-1. [Règles communes de butin](#1-règles-communes-de-butin)
-2. [Objets du joueur et technologie](#2-objets-du-joueur-et-technologie)
-3. [Zombies](#3-zombies)
-4. [Squelettes](#4-squelettes)
-5. [Creepers](#5-creepers)
-6. [Endermen](#6-endermen)
-7. [Nether (Ignar, Ossignar)](#7-nether-ignar-ossignar)
-8. [Parasites](#8-parasites)
-9. [Faune et flore de l'Entre-Monde, minerais et ressources](#9-faune-flore-minerais-et-ressources)
-10. [Points incertains](#10-points-incertains)
+1. [Conventions communes](#1-conventions-communes)
+2. [Zombies — horde de Morvak](#2-zombies)
+3. [Squelettes — les Rallumés d'Ossyra](#3-squelettes)
+4. [Creepers — les démolisseurs de Pyrrax](#4-creepers)
+5. [Endermen — les Portiers de Vaëth](#5-endermen)
+6. [Nether — les Rallumés d'Ignar, Ossignar](#6-nether)
+7. [Parasites](#7-parasites)
+8. [Faune et flore natives de l'Entre-Monde](#8-faune-et-flore-natives)
+9. [Entités annexes](#9-entités-annexes)
+10. [Tableau d'état](#10-tableau-détat)
+11. [Points incertains](#11-points-incertains)
 
 ---
 
-## 1. Règles communes de butin
+## 1. Conventions communes
 
-- **Fragment de portail** : 10 % sur tous les mobs de portail D à S (portail exclu). Cumulé avec les taux propres : creepers A 25 à 35 %, Pyrrax 60 %, Ossignar ×1 à 2. Pas de fragment pour les mobs de l'Entre-Monde.
-- **Pillage** (règle unique validée) : +1 au maximum des quantités, +5 points sur les chances par niveau, **armes uniques exclues**.
-- **Armes uniques de boss** : une seule fois par joueur (Épée d'Ignar, plans de la Fendeuse, Marteau).
-- **Marteau du Forgeron déchu** : 1 chance sur 3 jusqu'au premier exemplaire, puis plus jamais.
-- **Nodule de greffe** : 100 % à la Fendeuse sur tous les A et S greffés (zombies, creepers, endermen). Sans Fendeuse, il ne tombe pas.
-- **Insignes du Foyer** : os-relais **garanti** sur chaque lieutenant A squelette ; braise-sceau **garantie** sur chaque A du Nether (validé).
-- Le D creeper qui explose seul ne laisse rien. Pas de disque de musique.
-- Les équipements rares sont **jouables** mais plus faibles que l'original (jamais au-dessus du fer ou du diamant). Les taux sont des bases à régler au test.
-- Les pièces jouables ont recharge et durabilité ; Raccommodage et réparation à l'enclume possibles, enchantements spéciaux envisagés (à définir).
-- Les posables (Cloche fendue, Cage-ossuaire, Mât-phare, Pavois, Étendard, Tourelle d'os, Rouet à relais) sont **à classer item ou bloc** : voir `BLOCK.md`.
-
-## 2. Objets du joueur et technologie
-
-| Id | Nom | Usage | Origine | État | Phase |
-|---|---|---|---|---|---|
-| `dimensional_beacon` | Balise dimensionnelle | Repère les coordonnées d'autres dimensions | craft ; méthode des forgerons ; 10 % sur Morvak | sprite fait | 1 |
-| `dimensional_compass` | Boussole dimensionnelle | Indique le portail ou la balise | craft (fil de cuivre-nerf) | sprite fait | 1 |
-| `portal_shard` | Fragment de portail | Clé de portail | drops, coffres (coffre de test validé) | sprite fait | 1 |
-| `recall_stone` | Pierre de rappel | Retour à l'Overworld | craft | sprite fait | 1 |
-| `invocation_amulet` | Amulette d'invocation | Allume rituels et Foyer des frères ; consommée | craft | sprite fait | 3 |
-| `stabilizer` | Stabilisateur | Stabilise un portail ouvert ; cœur : Cellule instable de Pyrrax | craft (voir board lore) | à faire | 3 |
-| `portal_breaker` | Brise-portail | Ferme ou détruit un portail ; Cellule instable, Bobine de charge, Vérin d'onde de choc (version renforcée) | craft | à faire | 3 |
-| `dimensional_lantern` | Lanterne dimensionnelle | **Révèle le camouflage** (validé) ; craft avec Lampe cyan éteinte (zombies) et Cellule-lanterne (creepers). La Lentille frontale d'enderman n'y entre pas | craft | à faire | 7 |
-| `splitter` | Fendeuse | Lame froid et feu qui sectionne la greffe de nuque sans tuer le porteur | plans d'Ossignar ; basaltine ardente et givrine | à faire | 6 |
-| `anchored_stone` | Pierre ancrée | Annule les téléportations forcées (Voleur, Échangeur, Vaëth) | Ancre du vide | à faire | 6 |
-| `twin_portals` | Portails jumeaux (objet) | Nom réservé à l'objet du Modboard | craft | à faire | 3 |
-| `corrupted_amulet` | Amulette corrompue | Rituel Cauchemar, meilleur loot : Cœur de horde + amulette + lingot de netherite | craft | à faire | 3 |
-| `dimensional_template` | Gabarit de forge « Dimensionnel » | Gabarit de forge (composants de la horde) ; recette à définir | craft | à faire | 3 |
-
-Contrainte : usages de Boussole, Pierre de rappel, Stabilisateur et Brise-portail encore proposés (jaune au Modboard).
+- **Hiérarchie d'os** : `root > body > head, left_arm, right_arm, left_leg, right_leg` + **un os par pièce d'équipement**, en `snake_case`, pour animer chaque pièce seule. Les listes ci-dessous donnent les os **en plus** de ces 5 membres, sauf mention.
+- **Creepers** : `root, body, head, leg_front_left, leg_front_right, leg_back_left, leg_back_right` : **4 pattes, aucun bras**. Tout se monte sur harnais, dos, museau ou pattes.
+- **Lumineux** : calque `_glowmask` (auto-lumière GeckoLib, à confirmer dans sa doc). Marque `(glow)`.
+- **Textures** : 64×64 (D, C), 128×128 (B, A), 256×256 (S et boss) + glowmask.
+- **Taille** (grade) : D ≈ zombie normal (1,95 bloc) ; C et B un peu plus massifs ; A grands ; S très grand ; hitbox proportionnelle. Les hauteurs et noms d'os sont des bases à régler dans Blockbench.
+- **Animations de base** : `idle, walk, attack, hurt, death` + capacités propres du mob. Une téléportation enderman = particules + `blink_out` puis `blink_in`.
+- **Grades** : D troupe, C spécialiste, B élite d'escorte, A lieutenant (tiré au rituel), S souverain/boss.
+- **Couleurs** : cyan = technologie ; vert #7FA82E / #C8E65A = parasites uniquement (nodule, greffe, portail corrompu) ; orange fusion #FF7A18 = creepers (verre et métal) ; braise #D9782D / #F0B060 = Nether ; bleu d'âme #4D86C9 / #A8C8F0 = Ossyra et Rallumés ; noir et éclats pâles = Vaëth. Jamais de vert hors parasites (un exilé de portail corrompu fait exception).
+- **Lieutenants** : tirage 60 % courant / 30 % rare / 10 % très rare à chaque rituel ; la Reine-ruche en est exclue.
+- **Marqueur A/S** : greffe de nuque pour zombies, creepers, endermen ; os-relais bleu d'âme (squelettes) et braise-sceau (Nether) pour les Rallumés, libres et sans greffe.
+- Butin de chaque mob : voir `ITEM.md`.
 
 ---
 
-## 3. Zombies
+## 2. Zombies
 
-Matériaux de la horde : Ferraille rouillée (D), Câble de carrière (C), Bobine cyan (C à S), Plaque de scories (B à A). Ils servent de composants à la Fendeuse, au Brise-portail, à la Lanterne et au gabarit « Dimensionnel » ; recettes à définir.
+**Faction** : horde de Morvak, ouvriers de carrière et de chantier. Matériel de ferraille arrachée aux foreuses mortes ; plus le grade monte, plus la machine est greffée. B, C et D n'ont pas de vert, sauf s'ils sortent d'un portail corrompu.
 
-| Id | Nom | Type | Source (taux) | Usage | État | Phase |
+| Id | Nom | Gr. | Taille | Os en plus | Animations clés | Tex. | Lieutenant | État | Phase |
+|---|---|---|---|---|---|---|---|---|---|
+| `morvak` | Morvak, Maître de la Horde | S | 4,5 (large 2,2) | chest_core (glow), neck_graft (vert), crane_shoulder, crane_upper, crane_fore, claw_1 à 3 | idle, walk, summon (relève les morts), slam (onde de choc), phase_2, death | 256+glow | — | à faire | 6 |
+| `gravedigger` | Le Fossoyeur | A | 2,5 | hod, shovel, hook | idle, walk, dig, unearth, hurt, death | 128 | 60 % courant | à faire | 3 |
+| `nurse` | La Nourrice | A | 2,4 | harness, baby_1 à 3, bottle, gauge (glow) | idle (berce), walk, release, rage, death | 128 | 30 % rare | à faire | 3 |
+| `grafted_colossus` | Le Colosse greffé | A | 3,2 | giant_arm, piston (glow), plate | idle, walk lent, windup, slam, death | 128 | 10 % très rare | à faire | 3 |
+| `gatekeeper` | Le Garde-porte | B | 2,2 | door_shield, crack (glow) | idle, walk, shield_bash, shield_break, death | 128 | — | à faire | 3 |
+| `bellringer` | Le Sonneur | B | 2,1 | bell_frame, bell, clapper, ring_glow | idle, walk, ring (relève un mort), death | 128 | — | à faire | 3 |
+| `shoveler` | Le Pelleteur | C | 2,1 | drill_pick, drill_bit, coil (glow) | idle, walk, mine, drill_spin, death | 64 | — | à faire | 2 |
+| `diver` | Le Plongeur | C | 2,0 | diving_helmet, porthole (glow), hose_l_1 à 3, hose_r_1 à 3 | idle, walk, suck, panic, death | 64 | — | à faire | 2 |
+| `castoff` | Le Rebut | D | 1,95 | shoulder_plate, lamp, rags | idle, walk (traînant), attack, death | 64 | — | à faire | 2 |
+| `woodlouse` | Le Cloporte | D | 0,95 (bébé) | bucket_helmet, strap | idle, run (penché), attack (saute), death | 64 | — | à faire | 2 |
+
+Comportements et silhouettes (source board Zombies) :
+
+- **Morvak** : torse énorme et voûté, bras gauche de zombie, **bras droit remplacé par un bras-grue** plus grand que le corps, greffe vive à la nuque (il ne la voit pas). Phase 1 : il relève ses morts autour de l'arène ; phase 2 : le bras-grue frappe le sol et la greffe de nuque s'allume, la **Fendeuse** peut l'y sectionner.
+- **Fossoyeur** : plante sa pelle et déterre des D autour du joueur, puis se couvre derrière les tas de terre.
+- **Nourrice** : lâche ses bébés en grappe ; si on les tue, elle entre en **rage**.
+- **Colosse greffé** : avance lentement, frappe le sol, le vérin s'allume en cyan avant l'onde de choc.
+- **Garde-porte** : marche en tête, bouclier levé ; faible dans le dos et au feu ; bouclier brisé, il charge.
+- **Sonneur** : reste derrière la troupe, chaque coup de cloche relève un zombie tombé (anneau cyan) : à tuer en premier.
+- **Pelleteur** : fore les blocs de la défense du joueur ; son outil crisse avant chaque coup.
+- **Plongeur** : vient des portails Drowned ; son tuyau aspire le joueur vers le vortex ; casque brisé = panique.
+- **Rebut** : lent, en troupeau ; la plaque absorbe le premier coup.
+- **Cloporte** : rapide et fragile, sort des portails zombie en grappes (et de la Nourrice).
+
+Pool de portail : D Rebut, Cloporte ; C Pelleteur (et Plongeur au portail Drowned) ; B Garde-porte, Sonneur.
+
+---
+
+## 3. Squelettes
+
+**Faction** : les Rallumés (ex-Veilleurs de Cendre), squelettes et piglins forgerons du Nether, libres, sans greffe ; vert jamais. Base squelette : membres fins de 2 px de section, torse étroit, **crâne à part** pour animer la mâchoire (`jaw`).
+
+| Id | Nom | Gr. | Taille | Os en plus | Animations clés | Tex. | État | Phase |
+|---|---|---|---|---|---|---|---|---|
+| `ossyra` | Ossyra, l'Archiviste des mondes | S | 4,6 (large 1,6) | soul_node (glow bleu d'âme), jaw, bow, bow_string, antenna_root, antenna_1 à 7 (glow), memory_bone | idle (antennes oscillent), walk, aim (salve guidée), summon_turret, soul_flame, phase_2 (fusion), hurt, death | 256+glow cyan et bleu d'âme | à faire | 6 |
+| `lookout` | Le Guetteur | A | 2,6 | neck, long_bow, bow_string, spyglass, spyglass_lens (glow) | idle (scrute), walk, draw, snipe, retreat, death | 128 | à faire | 3 |
+| `scribe` | La Scribe | A | 2,3 | quill, ledger, ledger_glyph (glow), scrolls | idle (écrit), walk, write (marque le joueur), turn_page, hurt, death | 128 | à faire | 3 |
+| `ossuary` | L'Ossuaire | A | 3,0 (large 1,8) | cage, skull_1 à 3, cage_core (glow), cable_l, cable_r | idle (cage cliquette), walk lent, plant_turret, reel_cable, rage, death | 128 | à faire | 3 |
+| `rampart` | Le Rempart | B | 2,3 | armor_chest, armor_shoulder_l, armor_shoulder_r, shield, slit_glow (glow), shield_spike | idle, walk, plant_shield, brace, shield_break, death | 128 | à faire | 3 |
+| `relayer` | Le Relayeur | B | 2,2 (2,8 avec le mât) | mast, dish, pulse_ring_1 à 3 (glow) | idle (parabole tourne), walk, pulse, panic, death | 128 | à faire | 3 |
+| `surveyor` | L'Arpenteur | C | 2,1 | tripod, mortar, dial (glow), sight (glow), ruler | idle, walk, deploy, measure, fire (cloche), death | 64 | à faire | 2 |
+| `froster` | Le Givreur | C | 2,0 | tank, gauge (glow), hose_1 à 3, nozzle | idle, run, spray (cône de givre), tank_break, death | 64 | à faire | 2 |
+| `cadet` | Le Cadet | D | 1,95 | jaw, short_bow, quiver | idle, walk, shoot (volée), dodge, death | 64 | à faire | 2 |
+| `picker` | Le Ramasseur | D | 1,2 | basket, arrows, tag (glow), strap | idle, run (penché), pickup, flee, death | 64 | à faire | 2 |
+
+Comportements (Modboard et board Squelettes) :
+
+- **Ossyra** : très haut et fin, gerbe de 7 antennes d'os, os-relais à la nuque, arc-lecteur plus haut que l'épaule. Aux combats, soutient Ignar du fond de l'arène (flammes d'âme, tourelles d'os) ; fusion avec Ignar sous 50 % de vie d'Ignar.
+- **Ossuaire** : plante des **tourelles d'os** (entités séparées), alterne lenteur, faiblesse, fatigue minière (une pointe colorée par effet).
+- **Relayeur** : accélère les tirs des alliés ; à tuer en premier. **Arpenteur** : mortier en cloche. **Givreur** : cône de givre ; les parasites craignent le froid.
+- **Ramasseur** : ne combat pas, ravitaille ; ramasse les flèches tombées et les rend aux archers. **Cadet** : tire des volées, flèches à effet léger (lenteur ou faiblesse, 4 s).
+- **Guetteur** : tir unique après l'allumage de sa longue-vue ; la lueur rend le joueur visible aux autres archers.
+
+---
+
+## 4. Creepers
+
+**Faction** : les démolisseurs de Pyrrax. Peau de mousse sombre noircie de suie (#44503A, ombres #2F3A2B) ; orange fusion #FF7A18 / #FF8A1F, cœur #FFE2B0 **seulement dans le verre et le métal, avec pulsation**. Vert vif seulement sur le nodule des A et S ou sur un portail corrompu. D : une explosion puis il disparaît ; C et B : le matériel est leur arme, ils survivent ; A et S : réacteur qui se recharge (explosions répétées et annoncées). Le D qui explose seul ne laisse rien.
+
+Les 4 pattes (`leg_front_left`, `leg_front_right`, `leg_back_left`, `leg_back_right`) remplacent bras et jambes dans toutes les lignes.
+
+| Id | Nom | Gr. | Taille | Os en plus | Animations clés | Tex. | État | Phase |
+|---|---|---|---|---|---|---|---|---|
+| `pyrrax` | Pyrrax | S | 5 (large 3) | plate_1 à 3, reactor_core (glow), neck_graft (vert), snout_cell (glow) | idle, walk, charge (pulse), blast (anneau), cooldown (plaques ouvertes), phase_2, death | 256+glow | à faire | 6 |
+| `artificer` | L'Artificier | A | 3 | cannon, cell_l, cell_r (glow), mouth_charge, neck_graft | idle, walk, aim, lob (cloche), reload, death | 128 | à faire | 3 |
+| `sapper` | Le Sapeur | A | 3 | helmet, lamp (glow), drill_l, drill_r, neck_graft | idle, walk, drill_spin, burrow, emerge, death | 128 | à faire | 3 |
+| `reactor` | Le Réacteur | A | 3,2 | plate, reactor_core (glow), antenna_1 à 4, radiator, valve_1 à 3, neck_graft | idle (pulse), walk, charge, blast, vent, death | 128 | à faire | 3 |
+| `bastion` | Le Bastion | B | 2,3 | front_plate, back_plate_1, back_plate_2, seam (glow) | idle, walk, brace, shield_bash, shatter, death | 128 | à faire | 3 |
+| `winder` | Le Bobineur | B | 2,3 | coil, winding (glow), terminal_l, terminal_r, cable (glow) | idle, walk, link (câble vers un A), recharge, death | 128 | à faire | 3 |
+| `sticker` | Le Colleur | C | 2,2 | rack, charge_1 à 4 (glow) | idle, walk, stick (colle une charge), death | 64 | à faire | 2 |
+| `sower` | Le Semeur | C | 2,2 | satchel, powder_trail (particules) | idle, run_zigzag, sow, death | 64 | à faire | 2 |
+| `firecracker` | Le Pétard | D | 1,95 | belt, cell_1 à 3 (glow) | idle, walk, fuse (siffle), explode, death | 64 | à faire | 2 |
+| `lantern` | Le Lampion | D | 1,95 | lantern_handle, lantern, lantern_cell (glow) | idle, walk, beacon (lueur), explode, death | 64 | à faire | 2 |
+
+---
+
+## 5. Endermen
+
+**Faction** : les Portiers de Vaëth (nom validé), anciens passeurs des cités. **Tous les endermen D à S sont agressifs en permanence** (validé). Base : enderman vanilla mis à l'échelle du grade. Cyan = `_glowmask` ; vert seulement sur le nodule de Vaëth et des A. Seul le **Déménageur** prend encore des blocs. Proposé (validé par défaut) : l'eau blesse les D et C ; B, A, S seulement ralentis.
+
+| Id | Nom | Gr. | Taille | Os en plus | Animations clés | Tex. | Lieutenant | État | Phase |
+|---|---|---|---|---|---|---|---|---|---|
+| `vaeth` | Vaëth, Seigneur des portes | S | 5,5 (large 3,4) | halo, halo_arc_1 à 3, bracer_l, bracer_r, thread_1 à 4, anchor, neck_graft (vert) ; membres enfants de root (flottants) | idle_float, walk, blink_out, blink_in, halo_close, bracers_strike, swap_cast, hurt, death | 256+glow | — | à faire | 6 |
+| `ferryman` | Le Passeur | A | 2,8 | ring, tags_1 à 5, neck_graft | idle, walk, ring_charge, blink_out, blink_in, strike | 128 | 60 % | à faire | 3 |
+| `thief` | Le Voleur | A | 2,6 | winch, hook, cable_1 à 3, neck_graft | idle, walk, hook_throw, reel_in, cable_cut | 128 | 30 % | à faire | 3 |
+| `mirror` | Le Miroir | A | 3,0 | lens, plate_1 à 3, neck_graft | idle, walk, plates_orbit, clone_split, plate_break | 128 | 10 % | à faire | 3 |
+| `frame_guard` | Le Garde-cadre | B | 2,2 | frame, glass, shoulder_l, shoulder_r | idle, walk, shield_up, absorb, glass_break, charge | 128 | — | à faire | 3 |
+| `lighthouse` | Le Phare | B | 2,1 | mast, lens, strap | idle, walk, beam_on, beam_off, lens_break | 128 | — | à faire | 3 |
+| `mover` | Le Déménageur | C | 2,1 | claw_jaw_l, claw_jaw_r, piston, coil | idle, walk, claw_snap, grab_block, carry | 64 | — | à faire | 2 |
+| `swapper` | L'Échangeur | C | 2,0 | key_a, key_b, thread | idle, walk, mark, swap_cast, blink_out, blink_in | 64 | — | à faire | 2 |
+| `shard` | Le Tesson | D | 1,95 | shard, rags | idle, walk, blink_out, blink_in, stab, retreat | 64 | — | à faire | 2 |
+| `minnow` | Le Fretin | D | 0,95 | jar | idle, zigzag_blink, dodge, jar_flicker | 64 | — | à faire | 2 |
+
+Danger : téléportations forcées (Voleur, Échangeur, Vaëth). Parade : **Pierre ancrée**. Phase 2 de Vaëth : échange la place du joueur avec un mob.
+
+---
+
+## 6. Nether
+
+**Faction** : les Rallumés d'Ignar, piglins et piglins bruts forgerons de la faction d'Ossyra, libres, sans greffe ; **braise-sceau à la nuque** (rappelle l'origine Nether). Braise #D9782D / #F0B060, bleu d'âme #4D86C9 / #A8C8F0, **jamais de vert**. Base du peuple de la forge : épaules larges, membres de 4 px, tête carrée aux courtes défenses, torse en tonneau. Les listes d'os utilisent la hiérarchie commune (`left_arm`, `right_arm`, `left_leg`, `right_leg`) à la place de « bras, jambes » du board.
+
+| Id | Nom | Gr. | Taille | Os en plus | Animations clés | Tex. | Lieutenant | État | Phase |
+|---|---|---|---|---|---|---|---|---|---|
+| `ignar` | Ignar, le Roi brisé | S | 4,2 (large 2,4) | crown, sword, back_plates, seal, glowmask | idle, walk, frappe d'épée, appel, rage | 256+glow | — | à faire | 6 |
+| `ossignar` | Ossignar (fusion) | S | 6,0 (large 3,2) | sword, bow_arm, antennas ×7, core, glowmask | naissance, épée, salve guidée, colonnes, mort | 256 | — | à faire | 6 |
+| `keeper` | Le Gardien | A | 2,8 | halberd, bell, glowmask | idle, walk, coup de hast, sonnerie | 128 | courant | à faire | 3 |
+| `brazier` | La Braisière | A | 2,4 | censer, chain, beads, glowmask | idle, walk, balancement, soin | 128 | rare | à faire | 3 |
+| `fallen_smith` | Le Forgeron déchu | A | 3,1 (large 2,0) | hammer, anvil, tongs, glowmask | idle, walk, frappe, forge | 128 | très rare | à faire | 3 |
+| `bastion_guard` | Le Bastionnaire | B | 2,4 | portcullis, spikes | idle, walk, plantage, charge | 128 | — | à faire | 3 |
+| `blower` | Le Souffleur | B | 2,3 | bellows, nozzle, hose | idle, walk, soufflage, effondrement | 128 | — | à faire | 3 |
+| `smelter` | Le Fondeur | C | 2,1 | ladle, crucible | idle, walk, lancer, remplissage | 64 | — | à faire | 2 |
+| `breaker` | Le Briseur | C | 2,2 | pick | idle, course, frappe, pic coincé | 64 | — | à faire | 2 |
+| `torchbearer` | Le Brandonnier | D | 1,95 | torch, buckler, glowmask | idle, marche, charge, brandon lâché | 64 | — | à faire | 2 |
+| `stoker` | Le Chauffeur | D | 1,2 | hod, poker | idle, trot, rechargement, fuite | 64 | — | à faire | 2 |
+
+Comportements (source board Ignar) :
+
+- **Ignar** : colosse bas sur jambes, couronne brisée, plastron fendu de braise, épée légendaire (inspirée de l'épée de Surtur, forgée par le Forgeron déchu). Coulées de lave, onde de feu, appel de sa faction. Phase 1 (corps à corps), fusion sous 50 % de vie.
+- **Ossignar** (boss optionnel, nom validé) : bas massif d'Ignar, haut élancé d'Ossyra, couronne de 7 antennes, cœur-mémoire dans le plastron. Épée d'une main, salves guidées enflammées, colonnes de basalte, vagues de flammes d'âme. **Faiblesse** : briser une antenne désactive une salve guidée ; toutes brisées ouvrent le cœur-mémoire. Activation par le Foyer (voir `PORTAL.md`).
+- **Gardien** : barre le passage, sonne sa cloche (les troupes proches accourent, armes enflammées) ; un tir sur la corde l'en empêche.
+- **Braisière** : encensoir qui tournoie, anneau de braises au sol, allume les alliés ; l'eau éteint l'anneau.
+- **Forgeron déchu** : plante son enclume, forge une coulée de lave en ligne droite, frappe le sol en onde ; l'enclume brisée, il perd son rythme.
+- **Bastionnaire** : plante sa herse, charge en poussant ; fragile de dos. **Souffleur** : souffle sur les alliés (coups plus brûlants) ; à tuer en premier ; **Fondeur** : lance des louches de fonte ; **Briseur** : perce les murs en deux coups, étourdi quand son pic reste coincé.
+- **Brandonnier** : charge en groupe, enflamme à chaque coup. **Chauffeur** : nourrit les braises, fuit si on l'approche.
+
+---
+
+## 7. Parasites
+
+Un seul organisme réparti en colonie, d'origine inconnue, technologie avancée. **Pas de grades D à S** : seulement Reine-ruche (A+) et Hôte (S+). Vert #7FA82E (veines, larves) et #C8E65A (lueurs, spores). Faibles au **froid** (veines et greffes se rétractent, larves ralenties) ; **feu** : dégâts doublés. La Fendeuse détache la greffe sans tuer le porteur.
+
+| Id | Nom | Gr. | Description | Taille / os / animations | État | Phase |
 |---|---|---|---|---|---|---|
-| `minecraft:rotten_flesh` | Chair putréfiée | matériau (vanilla supposé) | tous (×0 à 4 selon grade) | nourriture | à vérifier | 3 |
-| `rusty_scrap` | Ferraille rouillée | matériau | Rebut 40 %, Cloporte 25 %, Morvak ×8–12 | composant de base | à faire | 2 |
-| `quarry_cable` | Câble de carrière | matériau | Pelleteur ×1–2, Plongeur 30 % | composant | à faire | 2 |
-| `cyan_coil` | Bobine cyan | matériau | C à S (Garde-porte 25 %, Sonneur 25 %, Pelleteur 20 %, Morvak ×3–5) | composant technologique | à faire | 3 |
-| `slag_plate` | Plaque de scories | matériau | B à A (×1–3) | composant | à faire | 3 |
-| `air_pipe` | Tuyau d'air | matériau | Plongeur ×1–2 | ingrédient du Casque de plongée | à faire | 2 |
-| `horde_heart` | Cœur de horde | trophée / ingrédient (**validé**) | Morvak ×1 | Amulette corrompue | à faire | 6 |
-| `horde_standard` | Étendard de la horde | bannière / posable | Morvak 25 % | décoratif | à faire | 6 |
-| `morvak_graft` | Greffe de Morvak | objet de lore | Morvak, 100 % si sectionnée à la Fendeuse en phase 2 | preuve et page de lore | à faire | 6 |
-| `graft_nodule` | Nodule de greffe | objet de lore (commun à toutes les factions) | A greffés, 100 % à la Fendeuse | étude de la greffe ; réactif qui révèle les mobs parasités ; trop longtemps en main : faim | à faire | 5 |
-| `gravedigger_shovel` | Pelle du Fossoyeur | outil | Fossoyeur 6 % | creuse vite terre, sable, gravier ; durabilité moyenne | à faire | 3 |
-| `cyan_serum` | Sérum cyan | consommable | Nourrice ×1–2 | régénération courte | à faire | 3 |
-| `pressure_bottle` | Biberon à pression | outil | Nourrice 10 % | flacon rechargeable, 3 doses de sérum | à faire | 3 |
-| `shockwave_piston` | Vérin d'onde de choc | composant | Colosse 15 % | version renforcée du Brise-portail | à faire | 3 |
-| `door_shield` | Bouclier-porte | bouclier | Garde-porte 5 % | bouclier lourd, ralentit son porteur | à faire | 3 |
-| `cracked_bell` | Cloche fendue | posable (item ou bloc, à classer) | Sonneur 5 % | sonne quand un mob de portail approche, portée 16 blocs | à faire | 3 |
-| `drill_pickaxe` | Pioche-foreuse | outil | Pelleteur 3 % | très rapide, s'use vite | à faire | 3 |
-| `diving_helmet` | Casque de plongée | armure | Plongeur 5 % | respiration sous l'eau, résiste à l'aspiration du vortex Drowned | à faire | 3 |
-| `unlit_cyan_lamp` | Lampe cyan éteinte | ingrédient | Rebut 3 % | ingrédient de la Lanterne dimensionnelle | à faire | 7 |
-| `bucket_helmet` | Casque-seau | casque cosmétique | Cloporte 3 % | protection de cuir | à faire | 3 |
+| `larva` | Larve | — | 4 PV, taille d'un bloc ; pondue par la Reine-ruche, attaque la nuque d'un porteur isolé ; visible dès les carrières | à définir | à faire | 5 |
+| `grafted_worker` | Ouvrier greffé | — | exilé porteur d'une greffe : obéit à la Reine-ruche, repère les intrus, nuque verte | modèle de la faction d'origine + `neck_graft` | à faire | 5 |
+| `hive_queen` | Reine-ruche | A+ | poche de ponte vivante, **seule lieutenante de l'Hôte**, hors tirage ; invoque des larves ; faible au feu, ancrée au sol | à définir | à faire | 5 |
+| `host` | L'Hôte | S+ | boss final cousu des trois souverains tombés (Morvak, Pyrrax, Vaëth) ; phases liées aux souverains vaincus ; utile contre lui : Ossignar | à définir | à faire | 6 |
+| `parasite_core` (bloc/entité) | Noyau | — | cerveau de la colonie au cœur du Nid, distinct du cœur de l'Hôte ; faible au froid et à la Fendeuse ; le détruire finit l'invasion locale | à définir | à faire | 5 |
 
-## 4. Squelettes
+Étapes de la greffe : larve → nodule (bloc, voir `BLOCK.md`) → greffe nucale → Reine-ruche → Hôte → Noyau. À la chute d'un souverain, son corps est recousu pour l'Hôte. Arène : `between_worlds:the_nest`.
 
-| Id | Nom | Type | Source (taux) | Usage | État | Phase |
-|---|---|---|---|---|---|---|
-| `minecraft:bone`, `minecraft:arrow` | Os, Flèches | vanilla | tous | munitions, craft | fait (vanilla) | — |
-| `relay_bone` | Os-relais | insigne bleu d'âme | A squelettes, **garanti** | active Ossignar au Foyer ; insigne d'Ossyra | à faire | 3 |
-| `relay_wire` | Fil de relais | matériau | Relayeur 60 %, Cadet 10 % | crafts cyan, Panier, flèches de relais | à faire | 3 |
-| `ceramic_plate` | Plaque de céramique | matériau | Rempart 60 %, Arpenteur 40 % | armure de céramique | à faire | 3 |
-| `frost_crystal` | Cristal de givre | matériau | Givreur 50 % | armes givrées (les parasites craignent le froid) | à faire | 3 |
-| `archive_scroll` | Parchemin d'archive | lore | Scribe 60 % | page d'histoire ou de bestiaire | à faire | 3 |
-| `named_skull` | Crâne nommé | trophée | Ossuaire 50 % | trophée au nom gravé | à faire | 3 |
-| `ceramic_tag` | Étiquette de céramique | trophée de troc | Ramasseur 8 % | troc plus tard | à faire | 3 |
-| `lookout_longbow` | Arc long du Guetteur | arme | Guetteur 8 % | longue portée, tir tendu | à faire | 3 |
-| `lookout_spyglass` | Longue-vue du Guetteur | outil | Guetteur 10 % | surligne les ennemis lointains | à faire | 3 |
-| `clasp_ledger` | Registre à fermoir | outil de lore | Scribe 6 % | liste les mobs déjà rencontrés | à faire | 3 |
-| `portable_bone_turret` | Tourelle d'os portative | posable | Ossuaire 6 % | tire sur les ennemis proches, durée limitée | à faire | 3 |
-| `ossuary_cage` | Cage-ossuaire | trophée posable | Ossuaire 3 % | décoratif | à faire | 3 |
-| `loophole_shield` | Pavois à meurtrières | bouclier lourd planté | Rempart 3 % | les flèches du joueur passent par les meurtrières | à faire | 3 |
-| `relay_ring` | Anneau de relais | accessoire | Relayeur 6 % | accélère le tir ; à équilibrer | à faire | 3 |
-| `surveyor_dial` | Cadran d'arpenteur | outil | Arpenteur 5 % | aiguille cyan vers le portail le plus proche | à faire | 3 |
-| `frost_canister` | Bonbonne de givre | lancé | Givreur 8 % | gèle une zone | à faire | 3 |
-| `relay_arrow` | Flèche de relais | munition à effet de potion | Cadet 5 % ; craft | empennage cyan, pointe teintée ; effet d'une potion normale ; 4 flèches par potion | à faire | 3 |
-| `cable_basket` | Panier de câbles | carquois-sac | Ramasseur 3 % ; craft : 3 fil de relais + 1 cuir (proposé) | jusqu'à 128 flèches de types mélangés, tir direct depuis l'inventaire ou la main secondaire, touche pour changer de type ; bundle vanilla absent par défaut en 1.21.1, à coder | à faire | 3 |
+---
 
-**Flèches de relais** : fabriquées au Rouet à relais (voir `BLOCK.md`) avec 1 flèche + 1 potion normale + 1 fil de relais. Effets des mobs : lenteur, faiblesse, poison court, lueur, fatigue minière, **jamais de dégâts instantanés**. Bonus contre les parasites (lenteur, poison). Cadet : lenteur ou faiblesse 4 s ; Guetteur : lueur ou poison court ; tourelle de l'Ossuaire : alterne lenteur, faiblesse, fatigue minière ; Ramasseur : ne tire pas, rend les flèches tombées.
+## 8. Faune et flore natives
 
-## 5. Creepers
+Natifs de `between_worlds`, **sans grades**, modèles à faire en phase 7, textures 64, animations `idle, walk, hurt, death`.
 
-| Id | Nom | Type | Source (taux) | Usage | État | Phase |
-|---|---|---|---|---|---|---|
-| `minecraft:gunpowder` | Poudre | vanilla | tous | | fait (vanilla) | — |
-| `scrap` | Ferraille | matériau | Pyrrax ×6–10, A, B | composant (distinct de la Ferraille rouillée, à confirmer) | à faire | 3 |
-| `unstable_cell` | Cellule instable | cœur technologique (**validé**) | Pyrrax ×1 garanti | cœur du Stabilisateur et du Brise-portail ; un exemplaire par boss | à faire | 6 |
-| `spent_cell` | Cellule usée | combustible | Pétard 8 %, A 40–60 % | recyclable en poudre ; munition du Lance-cellules | à faire | 3 |
-| `shrapnel_plate` | Plaque pare-éclats | matériau d'armure | Pyrrax ×2–3, Bastion 50 % | armure de plaques, résiste aux explosions | à faire | 3 |
-| `charge_coil` | Bobine de charge | composant | Bobineur 35 % | Brise-portail, Stabilisateur | à faire | 3 |
-| `sticky_charge` | Charge collante | projectile | Colleur 50 % | se colle à un bloc ou un mob, explose après 3 s | à faire | 3 |
-| `powder_pouch` | Sacoche à poudre | accessoire | Semeur 8 % | stocke la poudre, ramassage auto dans un petit rayon | à faire | 3 |
-| `lantern_cell` | Cellule-lanterne | ingrédient | Lampion 10 % | Lanterne dimensionnelle | à faire | 7 |
-| `cell_launcher` | Lance-cellules | arme à distance | Artificier 12 % | tire en cloche, explosion faible qui abîme peu les blocs | à faire | 3 |
-| `sapper_drill` | Foret du Sapeur | outil | Sapeur 12 % | pioche à foret, mine rapide, ligne de 3 blocs ; inutile au combat | à faire | 3 |
-| `valve_radiator` | Radiateur à soupapes | module de plastron | Réacteur 15 % | −30 % de dégâts d'explosion, souffle de vapeur quand on est touché | à faire | 3 |
-
-`portal_shard` : A 25 à 35 % (Artificier 25, Sapeur 25, Réacteur 35), Pyrrax ×1–2 à 60 %.
-
-## 6. Endermen
-
-| Id | Nom | Type | Source (taux) | Usage | État | Phase |
-|---|---|---|---|---|---|---|
-| `glass_shard` | Éclat de verre | matériau | Tesson ×0–2, Fretin ×0–1 | base des fragments | à faire | 3 |
-| `cyan_wire` | Fil cyan | matériau | Voleur ×2–3, Déménageur ×1–2, Échangeur ×1 | conducteur des fragments et de la balise | à faire | 3 |
-| `portal_glass` | Verre de portail | matériau | Garde-cadre ×1–2 | vitres, craft (distinct de Verre de portail raté) | à faire | 3 |
-| `cyan_lens` | Lentille cyan | matériau | Phare ×1 | cœur de la balise | à faire | 3 |
-| `mirror_shard` | Éclat de miroir | matériau | Miroir ×2–4 | amulette | à faire | 3 |
-| `coordinates_tablet` | Plaquette de coordonnées | matériau | Passeur ×1–2 | marque le point de l'Anneau | à faire | 3 |
-| `halo_shard` | Éclat de halo | matériau | Vaëth ×3–5 | amulette | à faire | 6 |
-| `void_anchor` | Ancre du vide | clé de forge | Vaëth ×1 | forge la Pierre ancrée | à faire | 6 |
-| `live_graft_nodule` | Nodule de greffe vif | objet de lore | Vaëth 25 % (à la Fendeuse selon la règle commune) | étude de la greffe | à faire | 6 |
-| `ferryman_ring` | Anneau du Passeur | équipement | Passeur 15 % | téléporte à un point marqué, longue recharge | à faire | 3 |
-| `thief_grapple` | Grappin du Voleur | équipement | Voleur 15 % | tire le joueur vers un bloc visé, portée limitée | à faire | 3 |
-| `front_lens` | Lentille frontale | équipement | Miroir 12 % | porté au front, fait briller le vrai ennemi parmi ses doubles | à faire | 3 |
-| `frame_shield` | Cadre-bouclier | bouclier lourd | Garde-cadre 8 % | la vitre avale un projectile puis se brise après quelques absorptions | à faire | 3 |
-| `lighthouse_mast` | Mât-phare | posable | Phare 8 % | marque les ennemis proches ; coordination possible avec la tourelle d'os (à définir) | à faire | 3 |
-| `crane_claw` | Pince-grue | équipement | Déménageur 10 % | arrache un bloc à distance et le repose ailleurs, recharge de quelques secondes | à faire | 3 |
-| `twin_key` | Clé jumelle | équipement | Échangeur 10 % | échange la place du joueur avec un mob visé, longue recharge | à faire | 3 |
-| `chipped_shard` | Tesson ébréché | arme à usage unique | Tesson 4 % | coup de tesson avec petit saut en avant | à faire | 3 |
-| `glow_jar` | Bocal à lueur | lampe | Fretin 5 % | lampe cyan portable sans torche ; s'éteint à la pluie | à faire | 3 |
-| `minecraft:ender_pearl` | Perle d'Ender | vanilla | D et C seulement (×0–1) | B, A, S l'ont remplacée par du verre de portail | validé par défaut | 3 |
-
-## 7. Nether (Ignar, Ossignar)
-
-| Id | Nom | Type | Source (taux) | Usage | État | Phase |
-|---|---|---|---|---|---|---|
-| `forge_ember` | Braise de forge | combustible | presque tous | brûle plus longtemps que le charbon ; recettes de forge | à faire | 3 |
-| `blackstone_shard` | Éclat de blackstone | matériau | Brandonnier, Briseur, Bastionnaire | construction, forge | à faire | 3 |
-| `black_cast_iron` | Fonte noire | lingot | C à S | outils et armures des bâtisseurs | à faire | 3 |
-| `basalt_plate` | Plaque de basalte | matériau | Briseur 30 %, Bastionnaire 60 %, A | armures et boucliers | à faire | 3 |
-| `blackened_leather` | Cuir noirci | matériau | Souffleur 60 % | sangles, tabliers, soufflets | à faire | 3 |
-| `ashes` | Cendres | matériau | Chauffeur ×0–2 | teinture grise, éteint un foyer | à faire | 3 |
-| `ember_core` | Noyau de braise | matériau rare | Braisière 25 %, Ossignar ×2–4 | alimente chapelet et encensoir | à faire | 3 |
-| `seal_ember` | Braise-sceau | insigne (**garanti** sur A) | A du Nether | insigne d'activation du Foyer ; rappelle l'origine Nether | à faire | 3 |
-| `pitch_torch` | Brandon de poix | torche | Brandonnier 40 % | brûle longtemps, résiste à la pluie | à faire | 3 |
-| `basalt_buckler` | Rondache de basalte | bouclier | Brandonnier 3 % | | à faire | 3 |
-| `poker` | Tisonnier | arme | Chauffeur 8 % | | à faire | 3 |
-| `ember_hood` | Hotte à braises | accessoire | Chauffeur 3 % | | à faire | 3 |
-| `cracked_crucible` | Creuset fêlé | matériau | Fondeur 25 % | | à faire | 3 |
-| `crucible_ladle` | Louche-creuset | outil | Fondeur 4 % | | à faire | 3 |
-| `basalt_pick` | Pic de basalte | outil | Briseur 4 % | | à faire | 3 |
-| `portcullis_shield` | Herse-bouclier | bouclier | Bastionnaire 3 % | | à faire | 3 |
-| `back_bellows` | Soufflet dorsal | équipement | Souffleur 3 % | | à faire | 3 |
-| `alarm_bell` | Cloche d'alarme | posable | Gardien 15 % | | à faire | 3 |
-| `keeper_halberd` | Hallebarde du Gardien | arme | Gardien 3 % | | à faire | 3 |
-| `ember_rosary` | Chapelet de braises | accessoire | Braisière 8 % | alimenté par le Noyau de braise | à faire | 3 |
-| `ember_censer` | Encensoir de braises | arme / outil | Braisière 3 % | alimenté par le Noyau de braise | à faire | 3 |
-| `tongs` | Tenailles | outil | Forgeron déchu 12 % | | à faire | 3 |
-| `fallen_smith_hammer` | Marteau du Forgeron déchu | arme unique | Forgeron déchu : 1/3 puis jamais, une fois par joueur | le vrai Marteau, outil de forge | à faire | 3 |
-| `ignar_sword` | Épée d'Ignar | arme légendaire unique | Ossignar, une fois par joueur | inspirée de l'épée de Surtur | à faire | 6 |
-| `blade_shard` | Éclat de lame | matériau rare | Ossignar ×1–2, après la première victoire | répare l'Épée avec de la Fonte noire | à faire | 6 |
-| `outcast_seal` | Sceau du banni | clé (âmargent) | Ossignar 100 % | laissez-passer des frères ; porté, il calme les soldats libres de leur faction dans les profondeurs | à faire | 6 |
-| `bone_memory` | Mémoire d'os | objet de lore | Ossignar 100 % | livre vivant qui révèle des indices sur les parasites ; réservée à Ossignar | à faire | 6 |
-| `splitter_plans` | Plans de la Fendeuse | plans | Ossignar, une fois par joueur | permet de forger la Fendeuse ; usage détaillé à reprendre du lore | à faire | 6 |
-
-Ossignar est le **seul butin** du combat des frères (Ignar ne meurt pas seul). L'arc d'Ossyra se brise et tombe au sol, brisé, comme symbole de la défaite : décor, pas un objet jouable.
-
-## 8. Parasites
-
-| Id | Nom | Source | Usage | État | Phase |
+| Id | Nom | Biomes | Comportement | Drops | État |
 |---|---|---|---|---|---|
-| `graft_resin` | Résine de greffe | drop de la greffe / nodule | indice de lore, ingrédient | à faire | 5 |
-| (déjà listé §3) | Nodule de greffe | voir §3 | étude de la greffe | à faire | 5 |
-| butin Reine-ruche, Hôte, Noyau | — | — | **à définir** | à faire | 6 |
+| `watcher` | Veilleur | temple, ciel fracturé, cimetière | sentinelle de pierre et de verre, neutre, alerte les mobs voisins | éclat de faille, poussière de verre | à faire |
+| `gleaner` | Glaneur | carrières, plaines, citadelles | petit charognard voleur, signale les gisements de cristal d'ancrage | ferraille, gemmes brutes | à faire |
+| `bearer` | Porteur | plaines, citadelles | bête de somme massive, neutre | cuir de scorie, gravats | à faire |
+| `weaver` | Tisseur | marais, forêt de câbles | arthropode qui tend des fils-pièges (lenteur), hostile s'il est dérangé | fil conducteur, cuivre-nerf | à faire |
+| `ember_folk` | Peuple des Braises | profondeurs, Second Foyer | forgerons et gardiens alliés, neutres, troc de minerais contre plans, hostiles aux parasites | aucun | à faire (valider en phase 7) |
 
-## 9. Faune, flore, minerais et ressources
+Mobs exilés présents par biome : temple (creepers D, zombies D) ; ciel fracturé (endermen B à S, creepers C) ; plaines (creepers D à A, zombies) ; carrières (zombies C et B, creepers C) ; marais (zombies D à B, creepers D) ; forêt de câbles (endermen C à A, squelettes C) ; cimetière (zombies D à A, squelettes B) ; citadelles (troupes C à S, tirage 60/30/10) ; profondeurs (faction d'Ignar C à S) ; Nid (Hôte, Reine-ruche, larves, ouvriers).
 
-**Drops des natifs** : Veilleur (éclat de faille, poussière de verre), Glaneur (ferraille, gemmes brutes), Porteur (cuir de scorie, gravats), Tisseur (fil conducteur, cuivre-nerf). Peuple des Braises : aucun drop.
+Le **Sceau du banni** calme les soldats libres de la faction des frères dans les profondeurs.
 
-| Id | Nom | Zones | Rareté et outil | Usage |
+## 9. Entités annexes
+
+| Entité | Origine | État | Phase |
+|---|---|---|---|
+| Tourelles d'os, colonnes d'os | Ossuaire, portail squelette | à faire | 3 |
+| Gouttes de lave, herses | portail Nether, combats | à faire | 3 |
+| Halo, ancre | Vaëth | à faire | 6 |
+| Foyer des frères, colonnes de basalte | Ossignar | à faire | 6 |
+| Charges collantes | Colleur | à faire | 3 |
+
+## 10. Tableau d'état
+
+| Groupe | Mobs | Fait | À faire | Phase |
 |---|---|---|---|---|
-| `ferrous_slag` | Scorie ferrée | plaines, carrières, citadelles | commune, filons 8–14, pioche en pierre | ferraille des outils ; base du Stabilisateur |
-| `nerve_copper` | Cuivre-nerf | forêt de câbles, marais, carrières | commune, 6–10, pierre | conducteur : fils de Boussole et de Balise |
-| `anchor_crystal` | Cristal d'ancrage | carrières, cimetière, forêt de câbles, citadelles | peu commune, grappes 3–5, fer | gemme des balises, Pierre ancrée ; première gemme |
-| `rift_shard` | Éclat de faille | ciel fracturé, cimetière, temple | rare, 1–3, fer, Toucher de soie | fragment de portail, noyau du Brise-portail |
-| `flawed_portal_glass` | Verre de portail raté | ciel fracturé, plateaux de verre | peu commune, 4–8, diamant | verre des lanternes et balises ; poudre du Brise-portail |
-| `ossein` | Osséine | cimetière, Second Foyer | commune, 6–12, pierre | poudre d'os : amulettes, équipement des squelettes |
-| `blazing_basaltine` | Basaltine ardente | profondeurs, lisières du Nid | rare, 2–4, diamant | métal de forge ; chauffe la Fendeuse |
-| `soulsilver` | Âmargent | Foyer des frères, Second Foyer | rare, 2–4, diamant | Sceau du banni, anneaux d'Amulette |
-| `frostine` | Givrine | poches de froid, géodes du ciel fracturé | très rare, 1–2, diamant | repousse les parasites : lame de la Fendeuse, éclairage anti-emprise |
+| Zombies | 10 | — | 10 | 2 à 6 |
+| Squelettes | 10 | — | 10 | 2 à 6 |
+| Creepers | 10 | — | 10 | 2 à 6 |
+| Endermen | 10 | — | 10 | 2 à 6 |
+| Nether | 10 + Ossignar | — | 11 | 2 à 6 |
+| Parasites | 5 | — | 5 | 5 à 6 |
+| Natifs | 5 | — | 5 | 7 |
+| Souverains S (Morvak, Ossyra, Pyrrax, Vaëth, Ignar) | 5 | — | 5 | 6 |
+| Boss (Ossignar, Hôte) | 2 | — | 2 | 6 |
 
-Ressources non minées : câbles (hache), ferraille, gravats, boue de rebut (seau), gemmes brutes, résine de greffe. Blocs des minerais : voir `BLOCK.md`. État : tout **à faire**, phase 4.
+## 11. Points incertains
 
-## 10. Points incertains
-
-1. `rotten_flesh` : « Chair putréfiée » est supposée être la chair de zombie vanilla ; à confirmer (sinon item mod).
-2. `scrap` (creepers, « déjà au lore ») et `rusty_scrap` (zombies) : deux objets distincts ou un seul ?
-3. `portal_glass` (item butin enderman) et `flawed_portal_glass` (minerai) : distincts ou fusionnés ?
-4. Usages encore « proposés » : Boussole, Pierre de rappel, Stabilisateur, Brise-portail.
-5. Recettes (Fendeuse, Brise-portail, Lanterne, gabarit « Dimensionnel », Amulette corrompue) : à définir ; usage détaillé des plans de la Fendeuse à reprendre du board du lore.
-6. Butin de la Reine-ruche et de l'Hôte : non défini.
-7. Taux et quantités de tous les butins : bases à régler au test, ainsi que les statistiques des équipements jouables.
-8. Nodule de greffe de Vaëth : taux 25 % du board enderman contre règle commune « 100 % à la Fendeuse » : la règle commune l'emporte (validé), le 25 % reste en doublon à supprimer.
+1. Comportements détaillés des squelettes, creepers et endermen : seules les animations et rôles du Modboard sont transcrits ; les fiches complètes sont dans leurs boards sources.
+2. Lieutenants des squelettes et des creepers : l'ordre courant/rare/très rare (60/30/10) n'est pas transcrit.
+3. Stats (PV, dégâts, vitesse), IA précise et sons : non définis.
+4. Parasites, Noyau, natifs et Hôte : modèles, os et animations à définir.
+5. Os des mobs Nether : le board écrit « bras, jambes » ; interprété comme la hiérarchie commune.
+6. Taille du Rebut = 1,95 (zombie vanilla) : à confirmer à l'échelle Blockbench.
+7. `_glowmask` : nommage de l'auto-lumière GeckoLib à confirmer dans sa documentation.
+8. Vert parasite sur les creepers : peau sombre (mousse noircie) pour ne pas confondre avec le vert vif parasite ; à valider visuellement.
+9. Aucune « phase en cours » n'est indiquée dans ce fichier : Melvin a lancé le travail par le `rebut` (phase 2) le 2026-12-10.
+10. `rebut` : `hurt` est **validé** (2026-12-10) alors que sa ligne et le board ne listent que `idle, walk, attack, death`.
+11. `rebut` (**tranché le 2026-12-10**) : lampe éteinte sur le bras gauche, donc pas de glowmask ; au premier coup la plaque d'épaule tombe (os `shoulder_plate`).
+12. Hiérarchie : les jambes sont sous `root` et non sous `body`, pour que le torse puisse pencher sans les entraîner.
 
 ## Journal de passation
 
@@ -230,7 +246,7 @@ Une ligne par livraison. La session qui livre la remplit, la session code la lit
 
 | Date | Session | Livré | Chemins | À brancher par la session code |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-10 | Mob | **En cours, rien à intégrer** : `rebut`, étape 1/3 (modèle 10 os / 14 cubes, UV 64×64, texture provisoire). Restent la texture puis les animations `idle`, `walk`, `attack`, `hurt`, `death` | source : `Documents\projet-blockbench\mob_Invasion\mobs\zombies\rebut\` ; aucun fichier dans le mod | Rien pour l'instant. À prévoir lors de l'intégration : masquer l'os `shoulder_plate` après le premier coup absorbé |
 
 ## Demandes inter-sessions
 
@@ -238,4 +254,4 @@ Demandes d'une session à une autre (changement d'id, info manquante, dépendanc
 
 | Date | De | Vers | Demande | Statut |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-10 | Mob | Code | `MOB.md` avait été écrasé par une copie d'`ITEM.md` dans `97c780e` (restauré depuis `0c622dc`, à committer). Vérifier les autres markdowns touchés par ce commit | à traiter |
