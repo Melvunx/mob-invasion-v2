@@ -62,7 +62,7 @@ Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animati
 | `grafted_colossus` | Le Colosse greffé | A | 3,2 | giant_arm, piston (glow), plate | idle, walk lent, windup, slam, death | 128 | 10 % très rare | à faire | 3 |
 | `gatekeeper` | Le Garde-porte | B | 2,2 | door_shield, crack (glow) | idle, walk, shield_bash, shield_break, death | 128 | — | à faire | 3 |
 | `bellringer` | Le Sonneur | B | 2,1 | bell_frame, bell, clapper, ring_glow | idle, walk, ring (relève un mort), death | 128 | — | à faire | 3 |
-| `shoveler` | Le Pelleteur | C | 2,1 | drill_pick, drill_bit, coil (glow) | idle, walk, mine, drill_spin, death | 64 | — | à faire | 2 |
+| `shoveler` | Le Pelleteur | C | 2,1 | drill_pick, drill_bit, coil (glow) | idle, walk, attack, hurt, mine, drill_spin, death | 64 | — | fait (codé le 2026-12-11) | 2 |
 | `diver` | Le Plongeur | C | 2,0 | diving_helmet, porthole (glow), hose_l_1 à 3, hose_r_1 à 3 | idle, walk, suck, panic, death | 64 | — | à faire | 2 |
 | `castoff` | Le Rebut | D | 1,95 | shoulder_plate, lamp, rags | idle, walk (traînant), attack, death | 64 | — | fait | 2 |
 | `woodlouse` | Le Cloporte | D | 0,95 (bébé) | bucket_helmet, strap | idle, run (penché), attack (saute), death | 64 | — | fait | 2 |
@@ -325,7 +325,7 @@ Le **Sceau du banni** calme les soldats libres de la faction des frères dans le
 
 | Groupe | Mobs | Fait | À faire | Phase |
 |---|---|---|---|---|
-| Zombies | 10 | 1 | 9 | 2 à 6 |
+| Zombies | 10 | 3 | 7 | 2 à 6 |
 | Squelettes | 10 | — | 10 | 2 à 6 |
 | Creepers | 10 | — | 10 | 2 à 6 |
 | Endermen | 10 | — | 10 | 2 à 6 |
@@ -356,6 +356,7 @@ Le **Sceau du banni** calme les soldats libres de la faction des frères dans le
 17. Hiérarchie : les jambes sont sous `root` et non sous `body`, pour que le torse puisse pencher sans les entraîner.
 18. `castoff` : vitesse de déplacement non définie. Les trois `walk_*` sont calées sur une marche lente d'environ 0,6 bloc/s (estimation) ; plus vite, les pieds glisseront.
 19. `woodlouse` : vitesse non chiffrée (« bébé rapide ») ; proposition : celle d'un bébé zombie vanilla. `hurt` ajouté et validé le 2026-12-11 alors que sa ligne ne le liste pas.
+20. `shoveler` : vitesse non définie (walk calé sur une marche lente, comme le `castoff`). `attack` et `hurt` ajoutés et validés le 2026-12-11 alors que sa ligne ne les listait pas. Un glowmask par texture (3 fichiers). `death_b` : la pointe du foret passe brièvement sous le sol à l'impact (~0,1 s) ; `death_a` : la bobine s'enfonce d'environ 2 px.
 
 ## Journal de passation
 
@@ -368,6 +369,8 @@ Une ligne par livraison. La session qui livre la remplit, la session code la lit
 | 2026-12-11 | Mob | `castoff` : 2 textures de plus (non testées en jeu) | `assets/mob-invasion/textures/entity/castoff_b.png`, `castoff_c.png` (mêmes UV que `castoff.png`) | Tirer 1 des 3 textures au spawn côté serveur, la synchroniser (`DataTracker`) et la sauvegarder en NBT |
 | 2026-12-11 | Mob | `woodlouse` (Le Cloporte) **livré, validé par Melvin dans Blockbench** (non testé en jeu) : modèle 9 os / 14 cubes, 3 textures 64×64 sans glowmask, 13 animations : `idle` (2 s) et `_a`/`_b`/`_c` de `run` (0,4 s, boucle), `attack` (0,8 s, saut, coup à 0,4 s), `hurt` (0,5 s), `death` (1,5 s, reste au sol, le seau tombe) | `assets/mob-invasion/geo/entity/woodlouse.geo.json`, `animations/entity/woodlouse.animation.json`, `textures/entity/woodlouse.png`, `woodlouse_b.png`, `woodlouse_c.png` | Id `mob-invasion:woodlouse`, préfixe `animation.woodlouse.`, rendu cutout. Le déplacement utilise `run_*` (pas de `walk`). `run` et texture tirés au spawn ; `attack`, `hurt`, `death` à chaque fois. 1) Mort : `getDeathMaxRotation` à 0, retrait après 30 ticks. 2) Dégâts au tick 8. 3) Le saut est **déjà dans l'animation** (+6 px de haut) : une impulsion du code s'additionnerait. 4) Suivi du regard : ajouter à la rotation de `head`, ne pas remplacer. 5) Hitbox proposée 0,5 × 0,95. 6) À vérifier : le seau finit jusqu'à ~1,2 bloc de l'entité (élargir la boîte de rendu s'il disparaît en bord d'écran). Stats et butin : tableau §2 |
 | 2026-12-11 | Code | `woodlouse` intégré (12 PV, 3 dégâts, 0 armure, vitesse 0,345, chair putréfiée ×0–1) et les 3 textures du `castoff` branchées. Base commune `ModZombieEntity` pour les prochains zombies. Vérifié sur serveur dédié ; rendu testé en jeu par Melvin le 2026-12-11 | `mob/`, `client/render/ZombieMob*` | Après le test de Melvin |
+| 2026-12-11 | Mob | `shoveler` (Le Pelleteur) **livré, validé par Melvin dans Blockbench** (non testé en jeu) : modèle 10 os / 18 cubes (`drill_pick` > `drill_bit` et `coil`, sous `right_arm`), 3 textures 64×64 (palette « Carrière ») avec **un glowmask par texture** (bobine seule), 19 animations : `idle` (3 s, boucle) ; `_a`/`_b`/`_c` de `walk` (1,4 s, boucle), `attack` (0,8 s, coup à 0,4 s), `hurt` (0,5 s), `death` (1,5 / 1,5 / 1,8 s, reste au sol, petit rebond à l'impact), `mine` (1 s, boucle), `drill_spin` (1 s, une fois : le foret s'emballe et la bobine pulse) | `assets/mob-invasion/geo/entity/shoveler.geo.json`, `animations/entity/shoveler.animation.json`, `textures/entity/shoveler.png`, `shoveler_b.png`, `shoveler_c.png` et `shoveler_glowmask.png`, `shoveler_b_glowmask.png`, `shoveler_c_glowmask.png` | Id `mob-invasion:shoveler`, préfixe `animation.shoveler.`, rendu cutout + `AutoGlowingGeoLayer` (GeckoLib cherche `<texture>_glowmask.png` : un fichier par texture). `walk` et texture tirés au spawn ; `attack`, `hurt`, `death`, `mine`, `drill_spin` à chaque fois. 1) Dégâts au tick 8. 2) `drill_spin` sert de **préavis** (1 s, bobine qui pulse) avant l'attaque ; `mine` en boucle quand il creuse. 3) Mort : `getDeathMaxRotation` à 0, retrait après **36 ticks** (`death_c` dure 1,8 s : le foret se détache et tombe à droite). 4) Suivi du regard : ajouter à la rotation de `head`, ne pas remplacer. 5) Hitbox proposée 0,6 × 2,1 ; boîte de rendu élargie (bobine et foret dépassent, le foret tombe jusqu'à ~1 bloc de côté). 6) Les jambes sont sous `root`. Stats et butin : tableau §2 (`quarry_cable`, `cyan_coil`, `drill_pickaxe`) |
+| 2026-12-11 | Code | `shoveler` intégré (30 PV, armure 2, dégâts 5, vitesse 0,18 provisoire, hitbox 0,6 × 2,1, mort `c` retirée à 36 ticks, un glowmask par texture) sur la base `ModZombieEntity`. Butin : chair putréfiée ×1, `quarry_cable` ×1–2, `cyan_coil` 20 % ; le Rebut et le Cloporte lâchent aussi `rusty_scrap` (40 % / 25 %). Vérifié sur serveur dédié (invocation, butin) ; **rendu pas vérifié en jeu**. `mine` et `drill_spin` livrées mais **non utilisées** : préavis et creusement à décider avec Melvin | `mob/ShovelerEntity`, `registry/ModEntities`, `datagen/ModEntityLootProvider` | Test de Melvin |
 
 ## Demandes inter-sessions
 
@@ -376,3 +379,4 @@ Demandes d'une session à une autre (changement d'id, info manquante, dépendanc
 | Date | De | Vers | Demande | Statut |
 |---|---|---|---|---|
 | 2026-12-10 | Mob | Code | `MOB.md` avait été écrasé par une copie d'`ITEM.md` dans `97c780e` (restauré depuis `0c622dc`, à committer). Vérifier les autres markdowns touchés par ce commit | fait (restauration committée dans `5004c7d`) |
+| 2026-12-11 | Mob | Item | **Créer les items liés à `castoff`, `woodlouse` et `shoveler`** (demande de Melvin ; ids et taux : `ITEM.md` §3). Équipements : `bucket_helmet` (reprendre le seau du Cloporte : mêmes forme et couleurs, `textures/entity/woodlouse.png`), `unlit_cyan_lamp` (la lampe éteinte du bras gauche du Rebut, `textures/entity/castoff.png`), `drill_pickaxe` (silhouette du Pelleteur validée le 2026-12-11 : reprendre le foret de `mobs\zombies\shoveler\shoveler.bbmodel`). Matériaux lâchés par ces mobs : `rusty_scrap`, `quarry_cable`, `cyan_coil`. Certains sont marqués phase 3 ou 7 : Melvin les demande dès maintenant. Sources des modèles : `Documents\projet-blockbench\mob_Invasion\mobs\zombies\`. À voir avec Melvin : le casque-seau porté a-t-il un modèle 3D sur la tête du joueur ? | à faire |

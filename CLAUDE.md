@@ -160,7 +160,7 @@ Les ingrédients ci-dessous sont indicatifs : la forme exacte des recettes sera 
 | **Boussole dimensionnelle** | à définir | Pointe vers le portail jumeau actif le plus proche et vers le portail d'invasion le plus proche (sneak + clic droit pour changer de cible). |
 | **Balise dimensionnelle infernale** | balise dimensionnelle, poudre de blaze, 2 répéteurs de redstone | Ingrédient de l'Allumeur du Nether. |
 | **Allumeur du Nether** | balise infernale, fragments de portail, ender pearl, pépites d'or | Objet **réutilisable avec durabilité** (1 point par portail ouvert). Dans l'Overworld il ouvre un portail temporaire vers le Nether ; **dans le Nether, vers l'Overworld** (coordonnées ×8 / ÷8 comme le vanilla, sol sûr cherché à l'arrivée). Entité GeckoLib, sans obsidienne, sans toucher au portail vanilla. **Aller simple** : le portail (**violet**, comme celui du Nether, modèle distinct de celui du rappel lié) se ferme 15 s après le premier passage et ne peut pas être repris ; d'autres joueurs peuvent suivre pendant ce délai. Un **portail de sortie**, non traversable, apparaît à l'arrivée en même temps que l'entrée et se ferme avec elle. Recharge de 60 s (`ItemCooldownManager`), réduite par Efficacité dimensionnelle. Enchantable : Solidité, Raccommodage, Efficacité dimensionnelle. |
-| **Portail de point de mort** | fragments de portail, boussole de récupération, rappel lié | Ouvre un portail vers la dernière position de mort, de jour comme de nuit. Usage unique : le portail se ferme dès que le joueur l'a traversé. L'objet ne peut ouvrir le portail que **dans un délai maximum après la mort** (config, 10 min par défaut) ; au-delà, refus avec message. Après le passage : **10 min d'instabilité dimensionnelle**. |
+| **Portail de point de mort** | fragments de portail, boussole de récupération, rappel lié | Ouvre un portail vers la dernière position de mort, de jour comme de nuit. Usage unique : le portail se ferme dès que le joueur l'a traversé. L'objet ne peut ouvrir le portail que **dans un délai maximum après la mort** (config, 10 min par défaut) ; au-delà, refus avec message. Après le passage : **10 min d'instabilité dimensionnelle**. | **Codé le 2026-12-11** : portail et sortie violets (modèle de l'Allumeur, en attendant le sien), réservé au joueur qui l'ouvre, arrivée cherchée dans un rayon de 8 blocs autour du point de mort (eau permise), instabilité et temps d'ouverture dans la config. Le portail s'ouvre à 0,5 s et l'objet est consommé à 1,2 s, à la fin de l'animation.
 
 ### Enchantement « Efficacité dimensionnelle »
 
@@ -233,7 +233,10 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "nether_igniter_cooldown_seconds": 60,
   "nether_igniter_efficiency_step_seconds": 10,
   "nether_igniter_close_delay_seconds": 15,
-  "nether_igniter_unused_seconds": 60
+  "nether_igniter_unused_seconds": 60,
+  "death_portal_instability_minutes": 10,
+  "death_portal_urgent_seconds": 120,
+  "death_portal_open_seconds": 60
 }
 ```
 

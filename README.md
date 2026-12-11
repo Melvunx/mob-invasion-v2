@@ -57,7 +57,7 @@ Un style proche du Minecraft vanilla, avec des objets **futuristes et spatiaux**
 | Squelette | squelettes et variantes | propre |
 | Creeper | creepers, parfois chargés | propre |
 | Drowned | noyés, parfois armés d'un trident | propre |
-| Nether | mobs du Nether | emprunté au portail zombie |
+| Nether | mobs du Nether | propre |
 | Enderman | endermen | emprunté au portail zombie |
 | Mixte | plusieurs familles | emprunté au portail zombie |
 | Pillager | mini-raid d'illagers | emprunté au portail zombie |
@@ -122,7 +122,8 @@ Réservées aux opérateurs :
 | **Balise infernale** | Variante du Nether, futur ingrédient. | Créatif seulement pour l'instant. |
 | **Amulette d'invocation** | Ouvre un portail rituel. | Fabrication : 6 fragments, 1 balise, 2 pépites d'or. |
 | **Pierre de rappel** | Retour au point de spawn **de la dimension où tu es** (jamais de changement de dimension), usage unique, refusée en combat. | Créatif seulement pour l'instant. |
-| **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. | Créatif seulement pour l'instant. |
+| **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. Le cristal montre son état : éteint sans lieu ou sans fragment, il brille quand un lieu est enregistré, vacille si ce lieu est dans une autre dimension, et pulse à l'ouverture. | Créatif seulement pour l'instant. |
+| **Portail de point de mort** | Une montre qui ouvre un portail à sens unique vers ton dernier lieu de mort, dans les 10 minutes qui suivent. Usage unique, réservé à celui qui l'ouvre ; le portail se ferme dès que tu le franchis, puis 10 minutes d'instabilité dimensionnelle. La montre est éteinte sans mort récente et passe en « urgent » sur la fin du délai. | Créatif seulement pour l'instant. |
 | **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
@@ -145,6 +146,7 @@ L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait di
 |---|---|---|
 | **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Cloporte** (`mob-invasion:woodlouse`) | Petit zombie rapide et fragile, un seau sur la tête. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Lâche du câble de carrière et parfois une bobine cyan. | Jouable avec `/summon`, pas encore dans les vagues. |
 
 Chaque mob a trois apparences et plusieurs variantes d'animation.
 
@@ -152,7 +154,7 @@ Les autres mobs, répartis en factions (zombies, squelettes, creepers, endermen,
 
 ### Prévus
 
-Portail de point de mort, Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
+Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
 
 > Les recettes de fabrication sont encore provisoires.
 
@@ -189,6 +191,9 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `twin_portal_min_distance` / `twin_portal_max_distance` | `500` / `1000` | Distance entre les deux portails jumeaux. |
 | `twin_portal_max_active_pairs` | `2` | Nombre maximum de paires actives par monde. |
 | `death_portal_time_limit_minutes` | `10` | Délai maximum après la mort pour ouvrir le portail de point de mort. |
+| `death_portal_instability_minutes` | `10` | Instabilité dimensionnelle après avoir franchi le portail de point de mort. |
+| `death_portal_urgent_seconds` | `120` | Temps restant sous lequel la montre passe en « urgent ». |
+| `death_portal_open_seconds` | `60` | Temps pendant lequel le portail attend d'être franchi. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
@@ -215,7 +220,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | 2 | Vagues data-driven (JSON), boss bar, apparition naturelle | ✅ Terminé |
 | 3 | Difficulté : vagues par difficulté ; Cauchemar, armures et effets de potion | 🚧 En partie |
 | 4 | Portail rituel, boss, récompenses, fragments et balises | ✅ Terminé (boss provisoires) |
-| 5 | Nouveaux portails, grottes | 🚧 Vagues faites, 4 modèles à créer |
+| 5 | Nouveaux portails, grottes | 🚧 Vagues faites, 3 modèles à créer |
 | — | Objets dimensionnels, mobs du mod, portails jumeaux | 🚧 En cours |
 | 6 | Polish et v1.0 : traductions, tests, équilibrage, publication | ⏳ À faire |
 | 7 | Portage NeoForge 1.21.1 (Architectury) | ⏳ À faire |
