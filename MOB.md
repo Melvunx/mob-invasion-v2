@@ -2,7 +2,7 @@
 
 > **Rappel permanent.** Aucune mécanique d'invasion à long terme sans demande explicite. Le futur mode invasion (style Fungal Infection: Spore) est une **note de vision**, jamais une tâche. L'emprise des parasites reste locale à l'Entre-Monde.
 
-Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animation.json`), package `net.melvunx.mobinvasion`, namespace `mob-invasion` (`mob-invasion:<snake_case>`, sans accent). Statuts **fait** / **à faire** avec la phase (2 troupes D et C, 3 lieutenants B et A et rituel, 5 parasites, 6 souverains et boss, 7 faune). **Aucun mob n'est codé à ce jour** ; seul le portail zombie est fait (voir `PORTAL.md`).
+Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animation.json`), package `net.melvunx.mobinvasion`, namespace `mob-invasion` (`mob-invasion:<snake_case>`, sans accent). Statuts **fait** / **à faire** avec la phase (2 troupes D et C, 3 lieutenants B et A et rituel, 5 parasites, 6 souverains et boss, 7 faune). Seul le `castoff` est codé à ce jour (testé en jeu) ; les portails sont suivis dans `PORTAL.md`.
 
 ## Sommaire
 
@@ -34,6 +34,18 @@ Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animati
 - **Marqueur A/S** : greffe de nuque pour zombies, creepers, endermen ; os-relais bleu d'âme (squelettes) et braise-sceau (Nether) pour les Rallumés, libres et sans greffe.
 - Butin de chaque mob : voir `ITEM.md`.
 
+
+### Statistiques, armure et butin : règles
+
+- **PV et armure** : identiques à toutes les difficultés. **Dégâts** : colonne « F / N / D » (facile / normal / difficile), par coup avant l'armure du joueur. Formule vanilla : normal = valeur de base, difficile = ×1,5, facile = moitié + 1 (plafonné à la valeur de base). Les mobs vanilla des portails gardent leurs stats vanilla.
+- **Creepers** : dégâts de l'explosion au contact = (14 × puissance + 1) × 0,85 (**réduction de 15 % validée**). Explosion sans dégâts de blocs pour les creepers de portail.
+- **Plafond d'équipement (validé, valeur proposée)** : l'équipement du `MobEquipper` s'ajoute à l'armure du tableau, avec une armure totale ≤ armure du tableau + 4 et jamais plus de 20. Réglage `mob_equipment_armor_cap` (défaut 4) à ajouter dans `ModConfig`, Mod Menu et README.
+- **Pillage unique** : +1 au maximum des quantités et +5 points sur les chances par niveau ; armes uniques exclues.
+- **Fragment de portail** : 10 % pour un mob invoqué par un portail (D à S) tué par un joueur ; les taux des creepers (colonne ci-dessous) s'ajoutent. Les mobs de l'Entre-Monde n'en lâchent pas.
+- **Nodule de greffe** : 100 % à la Fendeuse sur tous les A et S greffés. **Os-relais** (A squelettes) et **braise-sceau** (A du Nether) : garantis. Armes uniques des boss : une seule fois par joueur.
+- **Boss** : barre de boss pour S, S+, Ossignar. Fusion des frères : Ignar 450 PV, fusion sous 50 % ; Ossignar reprend le reste d'Ignar + les PV d'Ossyra, **605 PV maximum (validé)**.
+- Les ids d'objets sont ceux de `ITEM.md`. Les quantités « ×a–b » sont par mort ; les pourcentages sont des chances.
+
 ---
 
 ## 2. Zombies
@@ -50,7 +62,7 @@ Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animati
 | `bellringer` | Le Sonneur | B | 2,1 | bell_frame, bell, clapper, ring_glow | idle, walk, ring (relève un mort), death | 128 | — | à faire | 3 |
 | `shoveler` | Le Pelleteur | C | 2,1 | drill_pick, drill_bit, coil (glow) | idle, walk, mine, drill_spin, death | 64 | — | à faire | 2 |
 | `diver` | Le Plongeur | C | 2,0 | diving_helmet, porthole (glow), hose_l_1 à 3, hose_r_1 à 3 | idle, walk, suck, panic, death | 64 | — | à faire | 2 |
-| `castoff` | Le Rebut | D | 1,95 | shoulder_plate, lamp, rags | idle, walk (traînant), attack, death | 64 | — | à faire | 2 |
+| `castoff` | Le Rebut | D | 1,95 | shoulder_plate, lamp, rags | idle, walk (traînant), attack, death | 64 | — | fait | 2 |
 | `woodlouse` | Le Cloporte | D | 0,95 (bébé) | bucket_helmet, strap | idle, run (penché), attack (saute), death | 64 | — | à faire | 2 |
 
 Comportements et silhouettes (source board Zombies) :
@@ -68,6 +80,21 @@ Comportements et silhouettes (source board Zombies) :
 
 Pool de portail : D Rebut, Cloporte ; C Pelleteur (et Plongeur au portail Drowned) ; B Garde-porte, Sonneur.
 
+### Statistiques et butin (proposition du Modboard, à régler en test)
+
+| Id | Gr. | PV | Armure | Dégâts F / N / D | Attaque principale | Butin sûr | Butin possible |
+|---|---|---|---|---|---|---|---|
+| `morvak` | S | 400 | 12 | 8 / 14 / 21 | bras-grue et slam ; onde de choc en zone ; phase 2 | `horde_heart` ×1 (validé) ; `rusty_scrap` ×8–12 ; `cyan_coil` ×3–5 ; beaucoup d'XP | `dimensional_beacon` 10 % ; `horde_standard` 25 % ; `morvak_graft` 100 % si sectionnée à la Fendeuse en phase 2 |
+| `gravedigger` | A | 90 | 6 | 5 / 8 / 12 | coup de pelle ; déterre | `minecraft:rotten_flesh` ×2–4 ; `slag_plate` ×1–2 ; `cyan_coil` ×1 | `gravedigger_shovel` 6 % ; `graft_nodule` 100 % à la Fendeuse |
+| `nurse` | A | 70 | 4 | 4 / 6 / 9 | biberon ; libère les Cloportes | `minecraft:rotten_flesh` ×2–4 ; `slag_plate` ×1–2 ; `cyan_serum` ×1–2 | `pressure_bottle` 10 % ; `graft_nodule` 100 % à la Fendeuse |
+| `grafted_colossus` | A | 130 | 8 | 7 / 12 / 18 | slam du bras géant, lent à armer | `minecraft:rotten_flesh` ×2–4 ; `slag_plate` ×2–3 ; `cyan_coil` ×2 | `shockwave_piston` 15 % ; `graft_nodule` 100 % à la Fendeuse |
+| `gatekeeper` | B | 55 | 8 | 4 / 6 / 9 | charge de porte ; porte brisée : armure −4 | `minecraft:rotten_flesh` ×1–2 ; `slag_plate` ×1–2 | `cyan_coil` 25 % ; `door_shield` 5 % |
+| `bellringer` | B | 40 | 3 | 3,5 / 5 / 7,5 | cloche ; relève un mort | `minecraft:rotten_flesh` ×1–2 ; `slag_plate` ×1 | `cyan_coil` 25 % ; `cracked_bell` 5 % |
+| `shoveler` | C | 30 | 2 | 3,5 / 5 / 7,5 | foreuse | `minecraft:rotten_flesh` ×1 ; `quarry_cable` ×1–2 | `cyan_coil` 20 % ; `drill_pickaxe` 3 % |
+| `diver` | C | 26 | 3 | 3 / 4 / 6 | tuyaux (succion) ; panique | `minecraft:rotten_flesh` ×1 ; `air_pipe` ×1–2 | `quarry_cable` 30 % ; `diving_helmet` 5 % |
+| `castoff` | D | 20 | 1 | 2,5 / 3 / 4,5 | mêlée (comme le zombie vanilla) | `minecraft:rotten_flesh` ×0–2 | `rusty_scrap` 40 % ; `unlit_cyan_lamp` 3 % |
+| `woodlouse` | D | 12 | 0 | 2,5 / 3 / 4,5 | saut ; bébé rapide | `minecraft:rotten_flesh` ×0–1 | `rusty_scrap` 25 % ; `bucket_helmet` 3 % |
+ 
 ---
 
 ## 3. Squelettes
@@ -95,6 +122,21 @@ Comportements (Modboard et board Squelettes) :
 - **Ramasseur** : ne combat pas, ravitaille ; ramasse les flèches tombées et les rend aux archers. **Cadet** : tire des volées, flèches à effet léger (lenteur ou faiblesse, 4 s).
 - **Guetteur** : tir unique après l'allumage de sa longue-vue ; la lueur rend le joueur visible aux autres archers.
 
+### Statistiques et butin (proposition du Modboard, à régler en test)
+
+| Id | Gr. | PV | Armure | Dégâts F / N / D | Attaque principale | Butin sûr | Butin possible |
+|---|---|---|---|---|---|---|---|
+| `ossyra` | S | 380 | 8 | 6 / 10 / 15 | flèches guidées par salves ; flammes d'âme ; tourelles | aucun butin propre : le seul butin du combat des frères est celui d'Ossignar | l'arc d'Ossyra se brise et tombe brisé (symbole de la défaite, pas un drop) |
+| `lookout` | A | 60 | 3 | 6,5 / 11 / 16,5 | tir de précision à longue portée | `minecraft:bone` ; `relay_bone` (garanti) | `lookout_longbow` 8 % ; `lookout_spyglass` 10 % |
+| `scribe` | A | 70 | 4 | 3,5 / 5 / 7,5 | plume (mêlée) ; marque le joueur | `minecraft:bone` ; `relay_bone` (garanti) ; `archive_scroll` 60 % | `clasp_ledger` 6 % |
+| `ossuary` | A | 120 | 8 | 5 / 8 / 12 | câble ; tourelles d'os (4 PV chacune) | `minecraft:bone` ; `relay_bone` (garanti) ; `named_skull` 50 % | `portable_bone_turret` 6 % ; `ossuary_cage` 3 % |
+| `rampart` | B | 55 | 8 | 4 / 6 / 9 | coup de bouclier ; pavois planté | `minecraft:bone` ; `ceramic_plate` 60 % | `loophole_shield` 3 % |
+| `relayer` | B | 35 | 2 | 3 / 4 / 6 | pulse en zone | `minecraft:bone` ; `relay_wire` 60 % | `relay_ring` 6 % |
+| `surveyor` | C | 28 | 2 | 5 / 8 / 12 | mortier en cloche, en zone | `minecraft:bone` ; `ceramic_plate` 40 % | `surveyor_dial` 5 % |
+| `froster` | C | 26 | 1 | 2,5 / 3 / 4,5 | cône de givre + lenteur | `minecraft:bone` ; `frost_crystal` 50 % | `frost_canister` 8 % |
+| `cadet` | D | 16 | 0 | 3 / 4 / 6 | volée de flèches | `minecraft:bone` ×0–2 ; `minecraft:arrow` ×0–2 | `relay_wire` 10 % ; `relay_arrow` 5 % |
+| `picker` | D | 10 | 0 | 2 / 2 / 3 | fuit ; ramasse les flèches | `minecraft:arrow` ×1–4 ; `minecraft:bone` ×0–1 | `ceramic_tag` 8 % ; `cable_basket` 3 % (aussi craftable) |
+ 
 ---
 
 ## 4. Creepers
@@ -116,6 +158,21 @@ Les 4 pattes (`leg_front_left`, `leg_front_right`, `leg_back_left`, `leg_back_ri
 | `firecracker` | Le Pétard | D | 1,95 | belt, cell_1 à 3 (glow) | idle, walk, fuse (siffle), explode, death | 64 | à faire | 2 |
 | `lantern` | Le Lampion | D | 1,95 | lantern_handle, lantern, lantern_cell (glow) | idle, walk, beacon (lueur), explode, death | 64 | à faire | 2 |
 
+### Statistiques et butin (proposition du Modboard, à régler en test)
+
+| Id | Gr. | PV | Armure | Dégâts F / N / D | Attaque principale | Butin sûr | Butin possible |
+|---|---|---|---|---|---|---|---|
+| `pyrrax` | S | 400 | 12 | 8 / 14 / 21 | charge (pulse) 7 ; blast en anneau 14 ; sans dégâts de blocs | `unstable_cell` ×1 (garanti, validé) ; `minecraft:gunpowder` ×8–16 ; `scrap` ×6–10 ; `shrapnel_plate` ×2–3 | `portal_shard` ×1–2 (60 %) |
+| `artificer` | A | 70 | 4 | 16,5 / 31 / 46,5 | tir en cloche (explosion de puissance 2,5, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×3–6 ; `scrap` ×2–4 ; `spent_cell` ×1–2 (50 %) | `cell_launcher` 12 % ; `portal_shard` 25 % |
+| `sapper` | A | 80 | 5 | 19,5 / 37 / 55,5 | explose après forage (explosion de puissance 3, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×3–6 ; `scrap` ×2–4 ; `spent_cell` ×1 (40 %) | `sapper_drill` 12 % ; `portal_shard` 25 % |
+| `reactor` | A | 90 | 6 | 22,5 / 43 / 64,5 | blast ; vent de soupape (explosion de puissance 3,5, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×4–8 ; `scrap` ×2–4 ; `spent_cell` ×2–3 (60 %) | `valve_radiator` 15 % ; `portal_shard` 35 % |
+| `bastion` | B | 50 | 8 | 13,5 / 25 / 37,5 | résiste aux explosions (explosion de puissance 2, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×1–2 ; `scrap` ×1–3 ; `shrapnel_plate` ×1 (50 %) | `shrapnel_plate` ×2 (10 %) |
+| `winder` | B | 40 | 2 | 13,5 / 25 / 37,5 | câble vers un A (explosion de puissance 2, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×1–2 ; `scrap` ×1–2 ; `charge_coil` ×1 (35 %) | `charge_coil` ×2 (8 %) |
+| `sticker` | C | 28 | 2 | 13,5 / 25 / 37,5 | charge collante, explose après 3 s (explosion de puissance 2, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×1–3 ; `sticky_charge` ×1–2 (50 %) | `sticky_charge` ×3 (8 %) |
+| `sower` | C | 26 | 1 | 10,5 / 19 / 28,5 | sème la poudre (explosion de puissance 1,5, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×2–4 ; `scrap` ×0–1 | `powder_pouch` 8 % |
+| `firecracker` | D | 18 | 0 | 10,5 / 19 / 28,5 | fusible qui siffle (explosion de puissance 1,5, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×0–2 ; `scrap` ×0–1 (35 %) | `spent_cell` 8 % |
+| `lantern` | D | 18 | 0 | 10,5 / 19 / 28,5 | lueur ; explose (explosion de puissance 1,5, dégâts joueur ×0,85, au contact, avant armure) | `minecraft:gunpowder` ×0–2 ; `scrap` ×0–1 (35 %) | `lantern_cell` 10 % |
+ 
 ---
 
 ## 5. Endermen
@@ -137,6 +194,21 @@ Les 4 pattes (`leg_front_left`, `leg_front_right`, `leg_back_left`, `leg_back_ri
 
 Danger : téléportations forcées (Voleur, Échangeur, Vaëth). Parade : **Pierre ancrée**. Phase 2 de Vaëth : échange la place du joueur avec un mob.
 
+### Statistiques et butin (proposition du Modboard, à régler en test)
+
+| Id | Gr. | PV | Armure | Dégâts F / N / D | Attaque principale | Butin sûr | Butin possible |
+|---|---|---|---|---|---|---|---|
+| `vaeth` | S | 420 | 10 | 8,5 / 15 / 22,5 | bracelets ; échange de place ; halo se referme | `void_anchor` ×1 ; `halo_shard` ×3–5 | `live_graft_nodule` 25 % |
+| `ferryman` | A | 80 | 4 | 5,5 / 9 / 13,5 | frappe après téléportation | `coordinates_tablet` ×1–2 | `ferryman_ring` 15 % ; `graft_nodule` 10 % |
+| `thief` | A | 70 | 3 | 5 / 8 / 12 | grappin ; coupe le câble | `cyan_wire` ×2–3 | `thief_grapple` 15 % ; `graft_nodule` 10 % |
+| `mirror` | A | 60 | 2 | 4,5 / 7 / 10,5 | les doubles font 3 de dégâts | `mirror_shard` ×2–4 | `front_lens` 12 % ; `graft_nodule` 10 % |
+| `frame_guard` | B | 55 | 8 | 4 / 6 / 9 | charge ; la vitre absorbe puis casse | `portal_glass` ×1–2 | `frame_shield` 8 % |
+| `lighthouse` | B | 40 | 3 | 3,5 / 5 / 7,5 | rayon continu (par seconde) | `cyan_lens` ×1 | `lighthouse_mast` 8 % |
+| `mover` | C | 34 | 3 | 4,5 / 7 / 10,5 | pince | `cyan_wire` ×1–2 | `crane_claw` 10 % |
+| `swapper` | C | 28 | 1 | 3 / 4 / 6 | marque et échange | `cyan_wire` ×1 | `twin_key` 10 % |
+| `shard` | D | 20 | 0 | 3,5 / 5 / 7,5 | coup de tesson | `glass_shard` ×0–2 | `chipped_shard` 4 % ; `minecraft:ender_pearl` ×0–1 |
+| `minnow` | D | 8 | 0 | 2 / 2 / 3 | essaim ; esquive | `glass_shard` ×0–1 | `glow_jar` 5 % ; `minecraft:ender_pearl` ×0–1 |
+ 
 ---
 
 ## 6. Nether
@@ -167,6 +239,22 @@ Comportements (source board Ignar) :
 - **Bastionnaire** : plante sa herse, charge en poussant ; fragile de dos. **Souffleur** : souffle sur les alliés (coups plus brûlants) ; à tuer en premier ; **Fondeur** : lance des louches de fonte ; **Briseur** : perce les murs en deux coups, étourdi quand son pic reste coincé.
 - **Brandonnier** : charge en groupe, enflamme à chaque coup. **Chauffeur** : nourrit les braises, fuit si on l'approche.
 
+### Statistiques et butin (proposition du Modboard, à régler en test)
+
+| Id | Gr. | PV | Armure | Dégâts F / N / D | Attaque principale | Butin sûr | Butin possible |
+|---|---|---|---|---|---|---|---|
+| `ignar` | S | 450 | 14 | 10 / 18 / 27 | épée ; appel ; rage ; fusion à 50 % de ses PV (225) | aucun butin propre : Ignar ne meurt pas seul, le butin est celui d'Ossignar | — |
+| `ossignar` | S | 605 | 12 | 11 / 20 / 30 | épée 20 ; salve guidée 10 ; PV = reste d'Ignar + PV d'Ossyra (605 max) | `black_cast_iron` ×6–10 ; `forge_ember` ×8–16 ; `ember_core` ×2–4 ; `portal_shard` ×1–2 ; `outcast_seal` 100 % ; `bone_memory` 100 % | `ignar_sword` et `splitter_plans` (une seule fois par joueur) ; ensuite `blade_shard` ×1–2 |
+| `keeper` | A | 100 | 8 | 6 / 10 / 15 | coup de hast ; sonnerie | `black_cast_iron` ×2–3 ; `basalt_plate` ×1–2 ; `seal_ember` (garanti) | `alarm_bell` 15 % ; `keeper_halberd` 3 % |
+| `brazier` | A | 70 | 4 | 4 / 6 / 9 | balancement ; soigne ses alliés | `black_cast_iron` ×1–2 ; `forge_ember` ×3–5 ; `seal_ember` (garanti) | `ember_core` 25 % ; `ember_rosary` 8 % ; `ember_censer` 3 % |
+| `fallen_smith` | A | 120 | 9 | 7 / 12 / 18 | marteau ; forge | `black_cast_iron` ×3–5 ; `basalt_plate` ×1–3 ; `seal_ember` (garanti) | `tongs` 12 % ; `fallen_smith_hammer` : 1 chance sur 3 jusqu'au premier exemplaire, puis plus jamais |
+| `bastion_guard` | B | 60 | 9 | 4,5 / 7 / 10,5 | plantage de herse ; charge | `black_cast_iron` ×1–2 ; `blackstone_shard` ×1–2 | `basalt_plate` ×1–2 (60 %) ; `portcullis_shield` 3 % |
+| `blower` | B | 45 | 3 | 3 / 4 / 6 | souffle + feu (brûlure) | `black_cast_iron` ×1–2 ; `forge_ember` ×1–3 | `blackened_leather` ×1–2 (60 %) ; `back_bellows` 3 % |
+| `smelter` | C | 32 | 3 | 3,5 / 5 / 7,5 | louche de métal en fusion | `black_cast_iron` ×0–2 ; `forge_ember` ×0–1 | `cracked_crucible` 25 % ; `crucible_ladle` 4 % |
+| `breaker` | C | 30 | 2 | 4 / 6 / 9 | pic ; peut rester coincé | `blackstone_shard` ×1–3 ; `black_cast_iron` ×0–1 | `basalt_plate` 30 % ; `basalt_pick` 4 % |
+| `torchbearer` | D | 20 | 1 | 3 / 4 / 6 | charge ; brandon lâché | `forge_ember` ×0–2 ; `blackstone_shard` ×0–1 | `pitch_torch` 40 % ; `basalt_buckler` 3 % |
+| `stoker` | D | 12 | 0 | 2 / 2 / 3 | tisonnier ; fuit | `forge_ember` ×2–4 ; `ashes` ×0–2 | `poker` 8 % ; `ember_hood` 3 % |
+ 
 ---
 
 ## 7. Parasites
@@ -183,6 +271,16 @@ Un seul organisme réparti en colonie, d'origine inconnue, technologie avancée.
 
 Étapes de la greffe : larve → nodule (bloc, voir `BLOCK.md`) → greffe nucale → Reine-ruche → Hôte → Noyau. À la chute d'un souverain, son corps est recousu pour l'Hôte. Arène : `between_worlds:the_nest`.
 
+### Statistiques et butin (proposition du Modboard, à régler en test)
+
+| Id | Gr. | PV | Armure | Dégâts F / N / D | Attaque principale | Butin sûr | Butin possible |
+|---|---|---|---|---|---|---|---|
+| `hive_queen` | A+ | 200 | 8 | 6 / 10 / 15 | ancrée au sol ; invoque des larves ; dégâts de feu ×2 | à définir | à définir |
+| `host` | S+ | 900 | 14 | 11 / 20 / 30 | phases liées aux souverains tombés ; dégâts de feu ×2 | à définir | à définir |
+| `parasite_core` | — | 500 | 6 | — | ne frappe pas : œufs et ouvriers ; faible au froid et à la Fendeuse | à définir | — |
+| `grafted_worker` | — | 30 | 2 | 3,5 / 5 / 7,5 | mêlée ; repère les intrus | à définir (`graft_resin` possible) | — |
+| `larva` | — | 4 | 0 | 2 / 2 / 3 | morsure à la nuque (4 PV validés) | — | — |
+ 
 ---
 
 ## 8. Faune et flore natives
@@ -201,6 +299,16 @@ Mobs exilés présents par biome : temple (creepers D, zombies D) ; ciel fractur
 
 Le **Sceau du banni** calme les soldats libres de la faction des frères dans les profondeurs.
 
+### Statistiques et butin (proposition du Modboard, à régler en test)
+
+| Id | Gr. | PV | Armure | Dégâts F / N / D | Attaque principale | Butin sûr | Butin possible |
+|---|---|---|---|---|---|---|---|
+| `watcher` | — | 40 | 6 | 3,5 / 5 / 7,5 | neutre ; alerte les mobs voisins | `rift_shard`, poussière de verre | — |
+| `gleaner` | — | 10 | 0 | 2 / 2 / 3 | neutre ; fuit avec un objet | `scrap`, gemmes brutes | — |
+| `bearer` | — | 60 | 4 | 5 / 8 / 12 | neutre ; coup de patte si attaqué | cuir de scorie, gravats | — |
+| `weaver` | — | 24 | 2 | 3 / 4 / 6 | hostile si dérangé ; fil-piège (lenteur) | fil conducteur, `nerve_copper` | — |
+| `ember_folk` | — | 30 | 4 | 3,5 / 5 / 7,5 | neutre ; hostile aux parasites | aucun | — |
+
 ## 9. Entités annexes
 
 | Entité | Origine | État | Phase |
@@ -215,7 +323,7 @@ Le **Sceau du banni** calme les soldats libres de la faction des frères dans le
 
 | Groupe | Mobs | Fait | À faire | Phase |
 |---|---|---|---|---|
-| Zombies | 10 | — | 10 | 2 à 6 |
+| Zombies | 10 | 1 | 9 | 2 à 6 |
 | Squelettes | 10 | — | 10 | 2 à 6 |
 | Creepers | 10 | — | 10 | 2 à 6 |
 | Endermen | 10 | — | 10 | 2 à 6 |
@@ -235,10 +343,16 @@ Le **Sceau du banni** calme les soldats libres de la faction des frères dans le
 6. Taille du Rebut = 1,95 (zombie vanilla) : à confirmer à l'échelle Blockbench.
 7. `_glowmask` : nommage de l'auto-lumière GeckoLib à confirmer dans sa documentation.
 8. Vert parasite sur les creepers : peau sombre (mousse noircie) pour ne pas confondre avec le vert vif parasite ; à valider visuellement.
-9. Aucune « phase en cours » n'est indiquée dans ce fichier : Melvin a lancé le travail par le `rebut` (phase 2) le 2026-12-10.
-10. `rebut` : `hurt` est **validé** (2026-12-10) alors que sa ligne et le board ne listent que `idle, walk, attack, death`.
-11. `rebut` (**tranché le 2026-12-10**) : lampe éteinte sur le bras gauche, donc pas de glowmask ; au premier coup la plaque d'épaule tombe (os `shoulder_plate`).
-12. Hiérarchie : les jambes sont sous `root` et non sous `body`, pour que le torse puisse pencher sans les entraîner.
+9. **Perle d'Ender** : le board Modboard la limite aux D enderman (Tesson, Fretin), `ITEM.md` dit « D et C ». Ce fichier suit le board ; à confirmer.
+10. **Braise-sceau** : le tableau Nether du board indique 30 % pour les A, mais le conflit n° 4, validé, la rend garantie ; ce fichier applique « garantie ».
+11. **Butin de la Reine-ruche, de l'Hôte, du Noyau et de l'Ouvrier greffé** : non défini. **Natifs** : drops listés sans taux.
+12. **Plafond d'équipement** : valeur +4 / 20 proposée, nom de réglage `mob_equipment_armor_cap` à valider.
+13. **Stats** : valeurs de départ à régler en test ; l'armure ne change pas avec la difficulté, seuls les dégâts changent.
+14. Aucune « phase en cours » n'est indiquée dans ce fichier : Melvin a lancé le travail par le `castoff` (phase 2) le 2026-12-10.
+15. `castoff` : `hurt` est **validé** (2026-12-10) alors que sa ligne et le board ne listent que `idle, walk, attack, death`.
+16. `castoff` (**tranché le 2026-12-10**) : lampe éteinte sur le bras gauche, donc pas de glowmask ; au premier coup la plaque d'épaule tombe (os `shoulder_plate`).
+17. Hiérarchie : les jambes sont sous `root` et non sous `body`, pour que le torse puisse pencher sans les entraîner.
+18. `castoff` : vitesse de déplacement non définie. Les trois `walk_*` sont calées sur une marche lente d'environ 0,6 bloc/s (estimation) ; plus vite, les pieds glisseront.
 
 ## Journal de passation
 
@@ -246,7 +360,8 @@ Une ligne par livraison. La session qui livre la remplit, la session code la lit
 
 | Date | Session | Livré | Chemins | À brancher par la session code |
 |---|---|---|---|---|
-| 2026-12-10 | Mob | **En cours, rien à intégrer** : `rebut`, étape 1/3 (modèle 10 os / 14 cubes, UV 64×64, texture provisoire). Restent la texture puis les animations `idle`, `walk`, `attack`, `hurt`, `death` | source : `Documents\projet-blockbench\mob_Invasion\mobs\zombies\rebut\` ; aucun fichier dans le mod | Rien pour l'instant. À prévoir lors de l'intégration : masquer l'os `shoulder_plate` après le premier coup absorbé |
+| 2026-12-11 | Mob | `castoff` (Le Rebut) **livré et validé par Melvin dans Blockbench** (non testé en jeu) : modèle 10 os / 14 cubes, texture 64×64 sans glowmask, 13 animations : `idle` (3 s, boucle) et variantes `_a`/`_b`/`_c` de `walk` (2 s, 1,7 s, 2 s, boucle), `attack` (0,8 s, coup à 0,45 s), `hurt` (0,5 s), `death` (1,5 s, reste au sol) | copiés dans `assets/mob-invasion/` : `geo/entity/castoff.geo.json`, `animations/entity/castoff.animation.json`, `textures/entity/castoff.png` ; source : `Documents\projet-blockbench\mob_Invasion\mobs\zombies\castoff\` | Id `mob-invasion:castoff`. Préfixe `animation.castoff.` ; rendu cutout. 1) `death` : `getDeathMaxRotation` à 0 et retirer l'entité après 30 ticks (vanilla : 20). 2) `attack` : dégâts au tick 9. 3) Suivi du regard sur `head` : **ajouter** la rotation à celle de l'animation, ne pas la remplacer (à vérifier dans GeckoLib 4.9.6). 4) Après le premier coup absorbé, masquer `shoulder_plate`. 5) Hitbox proposée : 0,6 × 1,95. 6) Variantes tirées par le serveur : `walk` une fois par mob (au spawn), `attack`, `hurt` et `death` à chaque fois. Stats non définies |
+| 2026-12-11 | Code | `castoff` intégré : entité `mob-invasion:castoff` (hérite du zombie), plaque qui absorbe le premier coup d'un être vivant, dégâts au tick 9, mort sur 30 ticks, variantes tirées par le serveur, tags `undead` et `zombies`. **Provisoire** : 20 PV, 3 dégâts, 2 d'armure, vitesse 0,18, aucun butin propre. **Pas dans les vagues des portails.** Vérifié sur serveur dédié ; rendu et animations **pas vérifiés en jeu** | `mob/CastoffEntity`, `client/render/Castoff*` | Testé en jeu par Melvin (OK quand il cible le joueur). Stats et butin du tableau §2 pas encore tous codés |
 
 ## Demandes inter-sessions
 
@@ -254,4 +369,4 @@ Demandes d'une session à une autre (changement d'id, info manquante, dépendanc
 
 | Date | De | Vers | Demande | Statut |
 |---|---|---|---|---|
-| 2026-12-10 | Mob | Code | `MOB.md` avait été écrasé par une copie d'`ITEM.md` dans `97c780e` (restauré depuis `0c622dc`, à committer). Vérifier les autres markdowns touchés par ce commit | à traiter |
+| 2026-12-10 | Mob | Code | `MOB.md` avait été écrasé par une copie d'`ITEM.md` dans `97c780e` (restauré depuis `0c622dc`, à committer). Vérifier les autres markdowns touchés par ce commit | fait (restauration committée dans `5004c7d`) |
