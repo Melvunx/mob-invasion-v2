@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.travel;
 
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -61,6 +62,51 @@ final class NetherArrival {
 			}
 		}
 		return Optional.empty();
+	}
+
+	/** Rayon de la recherche autour d'un point précis (point de mort). */
+	private static final int NEAR_RADIUS = 8;
+
+	/**
+	 * Cherche un endroit sûr au plus près de {@code aim}, en trois dimensions : un joueur mort dans une grotte doit
+	 * revenir dans la grotte, pas à la surface. Les coordonnées ne sont pas converties.
+	 */
+	static Optional<Vec3d> findNear(ServerWorld world, BlockPos aim) {
+		for (int radius = 0; radius <= NEAR_RADIUS; radius++) {
+			for (int dx = -radius; dx <= radius; dx++) {
+				for (int dy = -radius; dy <= radius; dy++) {
+					for (int dz = -radius; dz <= radius; dz++) {
+						if (Math.max(Math.max(Math.abs(dx), Math.abs(dy)), Math.abs(dz)) != radius) {
+							continue;
+						}
+						BlockPos pos = aim.add(dx, dy, dz);
+						// Charge le chunk (génération comprise) avant de le lire
+						world.getChunk(pos);
+						if (pos.getY() > world.getBottomY() && pos.getY() < world.getTopY() - 2
+								&& isSafeNear(world, pos)) {
+							return Optional.of(Vec3d.ofBottomCenter(pos));
+						}
+					}
+				}
+			}
+		}
+		return Optional.empty();
+	}
+
+	/** Comme {@link #isSafe}, mais l'eau est permise : on peut être mort en mer. La lave et le feu restent exclus. */
+	static boolean isSafeNear(ServerWorld world, BlockPos feet) {
+		BlockPos below = feet.down();
+		BlockState ground = world.getBlockState(below);
+		boolean standable = ground.isSideSolidFullSquare(world, below, Direction.UP) && !ground.isOf(Blocks.MAGMA_BLOCK)
+				|| ground.getFluidState().isIn(FluidTags.WATER);
+		return standable && isFreeOrWater(world, feet) && isFreeOrWater(world, feet.up());
+	}
+
+	private static boolean isFreeOrWater(ServerWorld world, BlockPos pos) {
+		BlockState state = world.getBlockState(pos);
+		return state.getCollisionShape(world, pos).isEmpty()
+				&& (state.getFluidState().isEmpty() || state.getFluidState().isIn(FluidTags.WATER))
+				&& !state.isOf(Blocks.FIRE) && !state.isOf(Blocks.SOUL_FIRE) && !state.isOf(Blocks.POWDER_SNOW);
 	}
 
 	static boolean isSafe(ServerWorld world, BlockPos feet) {

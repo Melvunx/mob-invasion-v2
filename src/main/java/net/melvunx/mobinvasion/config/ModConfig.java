@@ -59,7 +59,10 @@ public record ModConfig(
 		int netherIgniterCooldownSeconds,
 		int netherIgniterEfficiencyStepSeconds,
 		int netherIgniterCloseDelaySeconds,
-		int netherIgniterUnusedSeconds
+		int netherIgniterUnusedSeconds,
+		int deathPortalInstabilityMinutes,
+		int deathPortalUrgentSeconds,
+		int deathPortalOpenSeconds
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -72,6 +75,8 @@ public record ModConfig(
 
 	/** Plafond des durées du rappel lié et de l'Allumeur : 10 minutes. */
 	public static final int MAX_BOUND_RECALL_SECONDS = 600;
+	/** Plafond de l'instabilité après le Portail de point de mort : 1 heure. */
+	public static final int MAX_INSTABILITY_MINUTES = 60;
 	/** Plafond de la capacité en fragments du rappel lié (une pile de fragments en fait 64). */
 	public static final int MAX_BOUND_RECALL_FUEL = 1024;
 
@@ -87,7 +92,8 @@ public record ModConfig(
 			1000, 3,
 			5, 5, 45, 5,
 			16, 8,
-			false, 60, 10, 15, 60);
+			false, 60, 10, 15, 60,
+			10, 120, 60);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -181,7 +187,10 @@ public record ModConfig(
 				readInt(json, "nether_igniter_cooldown_seconds", d.netherIgniterCooldownSeconds, 0, MAX_BOUND_RECALL_SECONDS),
 				readInt(json, "nether_igniter_efficiency_step_seconds", d.netherIgniterEfficiencyStepSeconds, 0, MAX_BOUND_RECALL_SECONDS),
 				readInt(json, "nether_igniter_close_delay_seconds", d.netherIgniterCloseDelaySeconds, 1, MAX_BOUND_RECALL_SECONDS),
-				readInt(json, "nether_igniter_unused_seconds", d.netherIgniterUnusedSeconds, 1, MAX_BOUND_RECALL_SECONDS));
+				readInt(json, "nether_igniter_unused_seconds", d.netherIgniterUnusedSeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "death_portal_instability_minutes", d.deathPortalInstabilityMinutes, 1, MAX_INSTABILITY_MINUTES),
+				readInt(json, "death_portal_urgent_seconds", d.deathPortalUrgentSeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "death_portal_open_seconds", d.deathPortalOpenSeconds, 1, MAX_BOUND_RECALL_SECONDS));
 	}
 
 	public JsonObject toJson() {
@@ -226,6 +235,9 @@ public record ModConfig(
 		json.addProperty("nether_igniter_efficiency_step_seconds", netherIgniterEfficiencyStepSeconds);
 		json.addProperty("nether_igniter_close_delay_seconds", netherIgniterCloseDelaySeconds);
 		json.addProperty("nether_igniter_unused_seconds", netherIgniterUnusedSeconds);
+		json.addProperty("death_portal_instability_minutes", deathPortalInstabilityMinutes);
+		json.addProperty("death_portal_urgent_seconds", deathPortalUrgentSeconds);
+		json.addProperty("death_portal_open_seconds", deathPortalOpenSeconds);
 		return json;
 	}
 

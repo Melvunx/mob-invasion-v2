@@ -39,6 +39,9 @@ public class ModModelProvider extends FabricModelProvider {
 		item(generator, ModItems.INVOCATION_AMULET, Items.TOTEM_OF_UNDYING);
 		item(generator, ModItems.RECALL_STONE, Items.ENDER_EYE);
 		// Le rappel lié est en 3D : son modèle models/item/bound_recall.json est fourni à la main
+		item(generator, ModItems.RUSTY_SCRAP, Items.IRON_NUGGET);
+		item(generator, ModItems.QUARRY_CABLE, Items.LEAD);
+		item(generator, ModItems.CYAN_COIL, Items.COPPER_INGOT);
 		compass(generator);
 	}
 

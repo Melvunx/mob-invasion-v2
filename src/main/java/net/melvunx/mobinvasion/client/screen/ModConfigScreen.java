@@ -75,7 +75,10 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("nether_igniter_cooldown_seconds", 0, 300),
 				slider("nether_igniter_efficiency_step_seconds", 0, 30),
 				slider("nether_igniter_close_delay_seconds", 1, 60),
-				slider("nether_igniter_unused_seconds", 5, 300)
+				slider("nether_igniter_unused_seconds", 5, 300),
+				slider("death_portal_instability_minutes", 1, 60),
+				slider("death_portal_urgent_seconds", 5, 600),
+				slider("death_portal_open_seconds", 5, 300)
 		});
 	}
 

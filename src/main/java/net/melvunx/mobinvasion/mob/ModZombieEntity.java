@@ -70,6 +70,16 @@ public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity 
 	/** Tick de l'animation d'attaque auquel le coup touche. */
 	protected abstract int attackHitTick();
 
+	/** Durée de l'animation de mort en ticks ; une variante plus longue peut l'allonger. */
+	protected int deathTicks() {
+		return DEATH_TICKS;
+	}
+
+	/** Indice (0, 1 ou 2) de la mort tirée : a, b ou c. */
+	protected int deathVariant() {
+		return dataTracker.get(DEATH_VARIANT);
+	}
+
 	public String textureSuffix() {
 		return TEXTURE_SUFFIXES[dataTracker.get(TEXTURE_VARIANT)];
 	}
@@ -121,7 +131,7 @@ public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity 
 	@Override
 	protected void updatePostDeath() {
 		deathTime++;
-		if (deathTime >= DEATH_TICKS && !getWorld().isClient() && !isRemoved()) {
+		if (deathTime >= deathTicks() && !getWorld().isClient() && !isRemoved()) {
 			getWorld().sendEntityStatus(this, EntityStatuses.ADD_DEATH_PARTICLES);
 			remove(Entity.RemovalReason.KILLED);
 		}

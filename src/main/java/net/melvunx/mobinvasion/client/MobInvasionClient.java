@@ -52,12 +52,14 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.PILLAGER_LORD, VindicatorEntityRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LINKED_PORTAL, TemporaryPortalRenderer::new);
 		EntityRendererRegistry.register(ModEntities.NETHER_IGNITER_PORTAL, TemporaryPortalRenderer::new);
-		EntityRendererRegistry.register(ModEntities.CASTOFF, context -> new ZombieMobRenderer<>(context, 0.5F));
-		EntityRendererRegistry.register(ModEntities.WOODLOUSE, context -> new ZombieMobRenderer<>(context, 0.3F));
+		EntityRendererRegistry.register(ModEntities.CASTOFF, context -> new ZombieMobRenderer<>(context, 0.5F, false));
+		EntityRendererRegistry.register(ModEntities.WOODLOUSE, context -> new ZombieMobRenderer<>(context, 0.3F, false));
+		EntityRendererRegistry.register(ModEntities.SHOVELER, context -> new ZombieMobRenderer<>(context, 0.5F, true));
 		registerStabilizer();
 		registerBeacons();
 		registerBoundRecall();
 		CompassClient.register();
+		DeathPortalClient.register();
 	}
 
 	/** Stabilisateur : cristal GeckoLib et interface. */
@@ -68,6 +70,16 @@ public class MobInvasionClient implements ClientModInitializer {
 
 	/** Rappel lié : modèle 3D GeckoLib, animé près des portails. */
 	private static void registerBoundRecall() {
+		BoundRecallItem.setClientHooks(() -> {
+			var world = MinecraftClient.getInstance().world;
+			return world == null ? null : world.getRegistryKey();
+		}, () -> {
+			var player = MinecraftClient.getInstance().player;
+			return player != null && player.isCreative();
+		}, () -> {
+			var world = MinecraftClient.getInstance().world;
+			return world == null ? 0L : world.getTime();
+		});
 		BoundRecallItem.setClientRenderer((item, consumer) -> consumer.accept(new GeoRenderProvider() {
 			private BoundRecallRenderer renderer;
 

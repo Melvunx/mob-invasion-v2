@@ -3,9 +3,12 @@ package net.melvunx.mobinvasion.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableProvider;
 import net.melvunx.mobinvasion.registry.ModEntities;
+import net.melvunx.mobinvasion.registry.ModItems;
+import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.LootTable;
+import net.minecraft.loot.condition.RandomChanceLootCondition;
 import net.minecraft.loot.context.LootContextTypes;
 import net.minecraft.loot.entry.ItemEntry;
 import net.minecraft.loot.function.EnchantedCountIncreaseLootFunction;
@@ -30,14 +33,28 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 	public void accept(BiConsumer<RegistryKey<LootTable>, LootTable.Builder> consumer) {
 		// Pillage est un enchantement en données depuis la 1.21 : il faut les registres pour le désigner
 		RegistryWrapper.WrapperLookup lookup = registries.join();
-		consumer.accept(ModEntities.CASTOFF.getLootTableId(), rottenFlesh(lookup, 2));
-		consumer.accept(ModEntities.WOODLOUSE.getLootTableId(), rottenFlesh(lookup, 1));
+		consumer.accept(ModEntities.CASTOFF.getLootTableId(),
+				rottenFlesh(lookup, 0, 2).pool(chance(ModItems.RUSTY_SCRAP, 0.40F)));
+		consumer.accept(ModEntities.WOODLOUSE.getLootTableId(),
+				rottenFlesh(lookup, 0, 1).pool(chance(ModItems.RUSTY_SCRAP, 0.25F)));
+		consumer.accept(ModEntities.SHOVELER.getLootTableId(),
+				rottenFlesh(lookup, 1, 1)
+						.pool(LootPool.builder().with(ItemEntry.builder(ModItems.QUARRY_CABLE)
+								.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1, 2)))))
+						.pool(chance(ModItems.CYAN_COIL, 0.20F)));
 	}
 
-	private static LootTable.Builder rottenFlesh(RegistryWrapper.WrapperLookup lookup, int max) {
+	/** Un objet lâché avec cette probabilité. */
+	private static LootPool.Builder chance(Item item, float probability) {
+		return LootPool.builder()
+				.conditionally(RandomChanceLootCondition.builder(probability))
+				.with(ItemEntry.builder(item));
+	}
+
+	private static LootTable.Builder rottenFlesh(RegistryWrapper.WrapperLookup lookup, int min, int max) {
 		return LootTable.builder().pool(LootPool.builder()
 				.with(ItemEntry.builder(Items.ROTTEN_FLESH)
-						.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(0, max)))
+						.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(min, max)))
 						.apply(EnchantedCountIncreaseLootFunction.builder(lookup,
 								UniformLootNumberProvider.create(0, 1)))));
 	}

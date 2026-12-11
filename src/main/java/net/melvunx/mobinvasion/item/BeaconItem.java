@@ -61,6 +61,16 @@ public class BeaconItem extends Item implements GeoItem {
 		});
 	}
 
+	/** Un portail est à portée : l'animation d'interférence passe devant l'état propre de l'objet. */
+	static boolean signalActive() {
+		return signal.get() != BeaconSignal.IDLE;
+	}
+
+	/** Nom de l'état d'interférence en cours : {@code idle}, {@code interference}… */
+	static String signalName() {
+		return signal.get().animation();
+	}
+
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return animationCache;

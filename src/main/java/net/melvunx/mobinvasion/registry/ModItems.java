@@ -5,6 +5,7 @@ import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
+import net.melvunx.mobinvasion.item.DeathPortalItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
@@ -36,11 +37,19 @@ public final class ModItems {
 	public static final Item INVOCATION_AMULET = register("invocation_amulet",
 			new InvocationAmuletItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
+	/** Matériaux lâchés par les zombies de la horde (ITEM.md §3) : aucun usage tant que leurs recettes n'existent pas. */
+	public static final Item RUSTY_SCRAP = register("rusty_scrap", new Item(new Item.Settings()));
+	public static final Item QUARRY_CABLE = register("quarry_cable", new Item(new Item.Settings()));
+	public static final Item CYAN_COIL = register("cyan_coil", new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
+
 	public static final Item RECALL_STONE = register("recall_stone",
 			new RecallStoneItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
 	public static final Item BOUND_RECALL = register("bound_recall",
 			new BoundRecallItem(new Item.Settings().rarity(Rarity.RARE).maxDamage(BoundRecallItem.DURABILITY)));
+
+	public static final Item DEATH_PORTAL = register("death_portal",
+			new DeathPortalItem(new Item.Settings().rarity(Rarity.RARE).maxCount(1)));
 
 	public static final Item DIMENSIONAL_COMPASS = register("dimensional_compass",
 			new DimensionalCompassItem(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1)));
@@ -62,8 +71,12 @@ public final class ModItems {
 						entries.add(RECALL_STONE);
 						entries.add(BOUND_RECALL);
 						entries.add(NETHER_IGNITER);
+						entries.add(DEATH_PORTAL);
 						entries.add(DIMENSIONAL_COMPASS);
 						entries.add(STABILIZER);
+						entries.add(RUSTY_SCRAP);
+						entries.add(QUARRY_CABLE);
+						entries.add(CYAN_COIL);
 						addEnchantedBooks(context, entries);
 					})
 					.build());

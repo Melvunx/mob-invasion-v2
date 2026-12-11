@@ -16,7 +16,7 @@ public class ModEntityTagProvider extends FabricTagProvider.EntityTypeTagProvide
 
 	@Override
 	protected void configure(RegistryWrapper.WrapperLookup lookup) {
-		getOrCreateTagBuilder(EntityTypeTags.ZOMBIES).add(ModEntities.CASTOFF, ModEntities.WOODLOUSE);
-		getOrCreateTagBuilder(EntityTypeTags.UNDEAD).add(ModEntities.CASTOFF, ModEntities.WOODLOUSE);
+		getOrCreateTagBuilder(EntityTypeTags.ZOMBIES).add(ModEntities.CASTOFF, ModEntities.WOODLOUSE, ModEntities.SHOVELER);
+		getOrCreateTagBuilder(EntityTypeTags.UNDEAD).add(ModEntities.CASTOFF, ModEntities.WOODLOUSE, ModEntities.SHOVELER);
 	}
 }

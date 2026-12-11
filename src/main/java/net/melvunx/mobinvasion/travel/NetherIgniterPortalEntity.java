@@ -17,8 +17,11 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+import java.util.function.Consumer;
+
 /**
- * Portail violet de l'Allumeur du Nether : 2 × 3 blocs, à sens unique. Il s'ouvre par paire : une entrée sur place
+ * Portail violet à sens unique (Allumeur du Nether, Portail de point de mort) : 2 × 3 blocs. Il s'ouvre par paire : une entrée sur place
  * et une sortie à l'arrivée, qui montre d'où l'on vient mais ne se traverse pas. Le premier passage lance le délai
  * de fermeture des deux, pendant lequel d'autres joueurs peuvent suivre.
  */
@@ -43,6 +46,17 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 	@Nullable
 	private NetherIgniterPortalEntity exit;
 	private boolean crossed;
+	/** Délai de fermeture après le premier passage, en ticks : 0 pour un portail à usage unique. */
+	private int closeDelayTicks;
+	/** Réservé à ce joueur ; {@code null} : tout le monde peut passer. */
+	@Nullable
+	private UUID owner;
+	/** Point visé quand l'arrivée n'est pas une conversion de coordonnées (point de mort), sinon {@code null}. */
+	@Nullable
+	private BlockPos aim;
+	/** Appelé pour chaque joueur arrivé de l'autre côté. */
+	@Nullable
+	private Consumer<ServerPlayerEntity> afterCrossing;
 
 	public NetherIgniterPortalEntity(EntityType<? extends NetherIgniterPortalEntity> type, World world) {
 		super(type, world);
@@ -52,14 +66,29 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 	 * Crée l'entrée sur place et la sortie à l'arrivée. {@code yaw} est la direction de la face avant de l'entrée.
 	 */
 	public static void open(ServerWorld world, Vec3d pos, float yaw, ServerWorld destination, long expireTime) {
+		open(world, pos, yaw, destination, NetherArrival.find(world, destination, pos).orElse(null), null,
+				expireTime, ModConfig.get().netherIgniterCloseDelaySeconds() * TICKS_PER_SECOND, null, null);
+	}
+
+	/**
+	 * Version complète. {@code arrival} est l'endroit où apparaît la sortie ({@code null} : pas de sortie visible) ;
+	 * {@code aim}, le point visé si l'arrivée est cherchée autour d'un lieu précis.
+	 */
+	public static void open(ServerWorld world, Vec3d pos, float yaw, ServerWorld destination,
+							@Nullable Vec3d arrival, @Nullable BlockPos aim, long expireTime, int closeDelayTicks,
+							@Nullable UUID owner, @Nullable Consumer<ServerPlayerEntity> afterCrossing) {
 		NetherIgniterPortalEntity entrance = create(world, pos, yaw, expireTime);
 		entrance.destination = destination;
-		NetherArrival.find(world, destination, pos).ifPresent(arrival -> {
+		entrance.closeDelayTicks = closeDelayTicks;
+		entrance.owner = owner;
+		entrance.aim = aim;
+		entrance.afterCrossing = afterCrossing;
+		if (arrival != null) {
 			// La sortie tourne sa face avant dans le sens de la marche
 			entrance.exit = create(destination, arrival, yaw + 180.0F, expireTime);
 			entrance.keepExitLoaded(destination);
 			destination.spawnEntity(entrance.exit);
-		});
+		}
 		world.spawnEntity(entrance);
 	}
 
@@ -106,9 +135,13 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 		}
 		keepExitLoaded(destination);
 		for (ServerPlayerEntity player : world.getEntitiesByClass(ServerPlayerEntity.class,
-				getBoundingBox().expand(WIDTH / 2), this::isCrossing)) {
+				getBoundingBox().expand(WIDTH / 2), this::mayCross)) {
 			cross(world, destination, player);
 		}
+	}
+
+	private boolean mayCross(ServerPlayerEntity player) {
+		return isCrossing(player) && (owner == null || owner.equals(player.getUuid()));
 	}
 
 	private void cross(ServerWorld world, ServerWorld target, ServerPlayerEntity player) {
@@ -126,10 +159,12 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 		player.teleport(target, arrival.x, arrival.y, arrival.z, player.getYaw(), player.getPitch());
 		// Sinon une chute en cours blesserait à l'arrivée
 		player.onLanding();
+		if (afterCrossing != null) {
+			afterCrossing.accept(player);
+		}
 		if (!crossed) {
 			crossed = true;
-			long closeTime = world.getTime()
-					+ (long) ModConfig.get().netherIgniterCloseDelaySeconds() * TICKS_PER_SECOND;
+			long closeTime = world.getTime() + closeDelayTicks;
 			setExpireTime(closeTime);
 			if (exit != null) {
 				exit.setExpireTime(closeTime);
@@ -146,13 +181,15 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 		if (exit != null) {
 			Vec3d front = exit.getPos().add(Vec3d.fromPolar(0, exit.getYaw()).multiply(EXIT_STEP));
 			for (Vec3d spot : new Vec3d[]{front, exit.getPos()}) {
-				if (NetherArrival.isSafe(target, BlockPos.ofFloored(spot))
+				BlockPos feet = BlockPos.ofFloored(spot);
+				if ((aim != null ? NetherArrival.isSafeNear(target, feet) : NetherArrival.isSafe(target, feet))
 						&& target.isSpaceEmpty(player, player.getDimensions(player.getPose()).getBoxAt(spot))) {
 					return spot;
 				}
 			}
 		}
-		return NetherArrival.find(world, target, getPos()).orElse(null);
+		return (aim != null ? NetherArrival.findNear(target, aim) : NetherArrival.find(world, target, getPos()))
+				.orElse(null);
 	}
 
 	private static void warn(ServerPlayerEntity player, String key) {
