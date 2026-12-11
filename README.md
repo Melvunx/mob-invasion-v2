@@ -143,6 +143,9 @@ L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait di
 | Mob | Particularité | Statut |
 |---|---|---|
 | **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Cloporte** (`mob-invasion:woodlouse`) | Petit zombie rapide et fragile, un seau sur la tête. | Jouable avec `/summon`, pas encore dans les vagues. |
+
+Chaque mob a trois apparences et plusieurs variantes d'animation.
 
 Les autres mobs, répartis en factions (zombies, squelettes, creepers, endermen, Nether, parasites), sont décrits dans [`MOB.md`](MOB.md).
 

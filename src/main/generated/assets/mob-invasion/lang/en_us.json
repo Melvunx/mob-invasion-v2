@@ -76,6 +76,7 @@
   "entity.mob-invasion.pillager_lord": "Pillager Lord",
   "entity.mob-invasion.portal": "Invasion Portal",
   "entity.mob-invasion.skeleton_lord": "Skeleton Lord",
+  "entity.mob-invasion.woodlouse": "Woodlouse",
   "entity.mob-invasion.zombie_lord": "Zombie Lord",
   "gui.mob-invasion.stabilizer.disabled": "Off (redstone)",
   "gui.mob-invasion.stabilizer.next": "Next in %s",

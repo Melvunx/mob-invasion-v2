@@ -76,6 +76,7 @@
   "entity.mob-invasion.pillager_lord": "Seigneur pillard",
   "entity.mob-invasion.portal": "Portail d'invasion",
   "entity.mob-invasion.skeleton_lord": "Seigneur squelette",
+  "entity.mob-invasion.woodlouse": "Le Cloporte",
   "entity.mob-invasion.zombie_lord": "Seigneur zombie",
   "gui.mob-invasion.stabilizer.disabled": "Coupé (redstone)",
   "gui.mob-invasion.stabilizer.next": "Suivant : %s",

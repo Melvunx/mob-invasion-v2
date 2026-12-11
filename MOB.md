@@ -28,6 +28,8 @@ Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animati
 - **Textures** : 64×64 (D, C), 128×128 (B, A), 256×256 (S et boss) + glowmask.
 - **Taille** (grade) : D ≈ zombie normal (1,95 bloc) ; C et B un peu plus massifs ; A grands ; S très grand ; hitbox proportionnelle. Les hauteurs et noms d'os sont des bases à régler dans Blockbench.
 - **Animations de base** : `idle, walk, attack, hurt, death` + capacités propres du mob. Une téléportation enderman = particules + `blink_out` puis `blink_in`.
+- **Variantes** (décision de Melvin, 2026-12-11) : **3 variantes** `_a`, `_b`, `_c` de chaque animation, sauf `idle`, tirées par le serveur. Les variantes d'une même action ont le même instant clé (coup, fin de la mort) et les variantes de marche la même vitesse.
+- **Textures multiples** (décision de Melvin, 2026-12-11) : **2 ou 3 textures** par mob (`<id>.png`, `<id>_b.png`, `<id>_c.png`), mêmes UV. Côté code : tirage au spawn par le serveur, choix synchronisé et sauvegardé avec le mob.
 - **Grades** : D troupe, C spécialiste, B élite d'escorte, A lieutenant (tiré au rituel), S souverain/boss.
 - **Couleurs** : cyan = technologie ; vert #7FA82E / #C8E65A = parasites uniquement (nodule, greffe, portail corrompu) ; orange fusion #FF7A18 = creepers (verre et métal) ; braise #D9782D / #F0B060 = Nether ; bleu d'âme #4D86C9 / #A8C8F0 = Ossyra et Rallumés ; noir et éclats pâles = Vaëth. Jamais de vert hors parasites (un exilé de portail corrompu fait exception).
 - **Lieutenants** : tirage 60 % courant / 30 % rare / 10 % très rare à chaque rituel ; la Reine-ruche en est exclue.
@@ -63,7 +65,7 @@ Cible : Fabric 1.21.1, Yarn, GeckoLib 4.9.6, Blockbench (`.geo.json` + `.animati
 | `shoveler` | Le Pelleteur | C | 2,1 | drill_pick, drill_bit, coil (glow) | idle, walk, mine, drill_spin, death | 64 | — | à faire | 2 |
 | `diver` | Le Plongeur | C | 2,0 | diving_helmet, porthole (glow), hose_l_1 à 3, hose_r_1 à 3 | idle, walk, suck, panic, death | 64 | — | à faire | 2 |
 | `castoff` | Le Rebut | D | 1,95 | shoulder_plate, lamp, rags | idle, walk (traînant), attack, death | 64 | — | fait | 2 |
-| `woodlouse` | Le Cloporte | D | 0,95 (bébé) | bucket_helmet, strap | idle, run (penché), attack (saute), death | 64 | — | à faire | 2 |
+| `woodlouse` | Le Cloporte | D | 0,95 (bébé) | bucket_helmet, strap | idle, run (penché), attack (saute), death | 64 | — | fait | 2 |
 
 Comportements et silhouettes (source board Zombies) :
 
@@ -353,6 +355,7 @@ Le **Sceau du banni** calme les soldats libres de la faction des frères dans le
 16. `castoff` (**tranché le 2026-12-10**) : lampe éteinte sur le bras gauche, donc pas de glowmask ; au premier coup la plaque d'épaule tombe (os `shoulder_plate`).
 17. Hiérarchie : les jambes sont sous `root` et non sous `body`, pour que le torse puisse pencher sans les entraîner.
 18. `castoff` : vitesse de déplacement non définie. Les trois `walk_*` sont calées sur une marche lente d'environ 0,6 bloc/s (estimation) ; plus vite, les pieds glisseront.
+19. `woodlouse` : vitesse non chiffrée (« bébé rapide ») ; proposition : celle d'un bébé zombie vanilla. `hurt` ajouté et validé le 2026-12-11 alors que sa ligne ne le liste pas.
 
 ## Journal de passation
 
@@ -362,6 +365,9 @@ Une ligne par livraison. La session qui livre la remplit, la session code la lit
 |---|---|---|---|---|
 | 2026-12-11 | Mob | `castoff` (Le Rebut) **livré et validé par Melvin dans Blockbench** (non testé en jeu) : modèle 10 os / 14 cubes, texture 64×64 sans glowmask, 13 animations : `idle` (3 s, boucle) et variantes `_a`/`_b`/`_c` de `walk` (2 s, 1,7 s, 2 s, boucle), `attack` (0,8 s, coup à 0,45 s), `hurt` (0,5 s), `death` (1,5 s, reste au sol) | copiés dans `assets/mob-invasion/` : `geo/entity/castoff.geo.json`, `animations/entity/castoff.animation.json`, `textures/entity/castoff.png` ; source : `Documents\projet-blockbench\mob_Invasion\mobs\zombies\castoff\` | Id `mob-invasion:castoff`. Préfixe `animation.castoff.` ; rendu cutout. 1) `death` : `getDeathMaxRotation` à 0 et retirer l'entité après 30 ticks (vanilla : 20). 2) `attack` : dégâts au tick 9. 3) Suivi du regard sur `head` : **ajouter** la rotation à celle de l'animation, ne pas la remplacer (à vérifier dans GeckoLib 4.9.6). 4) Après le premier coup absorbé, masquer `shoulder_plate`. 5) Hitbox proposée : 0,6 × 1,95. 6) Variantes tirées par le serveur : `walk` une fois par mob (au spawn), `attack`, `hurt` et `death` à chaque fois. Stats non définies |
 | 2026-12-11 | Code | `castoff` intégré : entité `mob-invasion:castoff` (hérite du zombie), plaque qui absorbe le premier coup d'un être vivant, dégâts au tick 9, mort sur 30 ticks, variantes tirées par le serveur, tags `undead` et `zombies`. **Provisoire** : 20 PV, 3 dégâts, 2 d'armure, vitesse 0,18, aucun butin propre. **Pas dans les vagues des portails.** Vérifié sur serveur dédié ; rendu et animations **pas vérifiés en jeu** | `mob/CastoffEntity`, `client/render/Castoff*` | Testé en jeu par Melvin (OK quand il cible le joueur). Stats et butin du tableau §2 pas encore tous codés |
+| 2026-12-11 | Mob | `castoff` : 2 textures de plus (non testées en jeu) | `assets/mob-invasion/textures/entity/castoff_b.png`, `castoff_c.png` (mêmes UV que `castoff.png`) | Tirer 1 des 3 textures au spawn côté serveur, la synchroniser (`DataTracker`) et la sauvegarder en NBT |
+| 2026-12-11 | Mob | `woodlouse` (Le Cloporte) **livré, validé par Melvin dans Blockbench** (non testé en jeu) : modèle 9 os / 14 cubes, 3 textures 64×64 sans glowmask, 13 animations : `idle` (2 s) et `_a`/`_b`/`_c` de `run` (0,4 s, boucle), `attack` (0,8 s, saut, coup à 0,4 s), `hurt` (0,5 s), `death` (1,5 s, reste au sol, le seau tombe) | `assets/mob-invasion/geo/entity/woodlouse.geo.json`, `animations/entity/woodlouse.animation.json`, `textures/entity/woodlouse.png`, `woodlouse_b.png`, `woodlouse_c.png` | Id `mob-invasion:woodlouse`, préfixe `animation.woodlouse.`, rendu cutout. Le déplacement utilise `run_*` (pas de `walk`). `run` et texture tirés au spawn ; `attack`, `hurt`, `death` à chaque fois. 1) Mort : `getDeathMaxRotation` à 0, retrait après 30 ticks. 2) Dégâts au tick 8. 3) Le saut est **déjà dans l'animation** (+6 px de haut) : une impulsion du code s'additionnerait. 4) Suivi du regard : ajouter à la rotation de `head`, ne pas remplacer. 5) Hitbox proposée 0,5 × 0,95. 6) À vérifier : le seau finit jusqu'à ~1,2 bloc de l'entité (élargir la boîte de rendu s'il disparaît en bord d'écran). Stats et butin : tableau §2 |
+| 2026-12-11 | Code | `woodlouse` intégré (12 PV, 3 dégâts, 0 armure, vitesse 0,345, chair putréfiée ×0–1) et les 3 textures du `castoff` branchées. Base commune `ModZombieEntity` pour les prochains zombies. Vérifié sur serveur dédié ; rendu testé en jeu par Melvin le 2026-12-11 | `mob/`, `client/render/ZombieMob*` | Après le test de Melvin |
 
 ## Demandes inter-sessions
 

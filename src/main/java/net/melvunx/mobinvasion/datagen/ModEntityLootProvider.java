@@ -30,10 +30,15 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 	public void accept(BiConsumer<RegistryKey<LootTable>, LootTable.Builder> consumer) {
 		// Pillage est un enchantement en données depuis la 1.21 : il faut les registres pour le désigner
 		RegistryWrapper.WrapperLookup lookup = registries.join();
-		consumer.accept(ModEntities.CASTOFF.getLootTableId(), LootTable.builder().pool(LootPool.builder()
+		consumer.accept(ModEntities.CASTOFF.getLootTableId(), rottenFlesh(lookup, 2));
+		consumer.accept(ModEntities.WOODLOUSE.getLootTableId(), rottenFlesh(lookup, 1));
+	}
+
+	private static LootTable.Builder rottenFlesh(RegistryWrapper.WrapperLookup lookup, int max) {
+		return LootTable.builder().pool(LootPool.builder()
 				.with(ItemEntry.builder(Items.ROTTEN_FLESH)
-						.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(0, 2)))
+						.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(0, max)))
 						.apply(EnchantedCountIncreaseLootFunction.builder(lookup,
-								UniformLootNumberProvider.create(0, 1))))));
+								UniformLootNumberProvider.create(0, 1)))));
 	}
 }

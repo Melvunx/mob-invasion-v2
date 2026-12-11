@@ -35,6 +35,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Dimensional Beacon");
 		translations.add(ModItems.INFERNAL_BEACON, "Infernal Dimensional Beacon");
 		translations.add(ModEntities.CASTOFF, "Castoff");
+		translations.add(ModEntities.WOODLOUSE, "Woodlouse");
 		translations.add(ModEntities.PORTAL, "Invasion Portal");
 		translations.add("portal_type.mob-invasion.zombie_portal", "Zombie Portal");
 		translations.add("portal_type.mob-invasion.skeleton_portal", "Skeleton Portal");

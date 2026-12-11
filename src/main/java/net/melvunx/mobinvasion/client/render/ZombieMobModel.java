@@ -1,0 +1,48 @@
+package net.melvunx.mobinvasion.client.render;
+
+import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.mob.CastoffEntity;
+import net.melvunx.mobinvasion.mob.ModZombieEntity;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.MathHelper;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.constant.DataTickets;
+import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.model.data.EntityModelData;
+
+/** Fichiers déduits du nom du mob ; la texture dépend de la variante tirée à son apparition. */
+public class ZombieMobModel<T extends ModZombieEntity> extends GeoModel<T> {
+	@Override
+	public Identifier getModelResource(T entity) {
+		return MobInvasion.id("geo/entity/" + entity.assetName() + ".geo.json");
+	}
+
+	@Override
+	public Identifier getTextureResource(T entity) {
+		return MobInvasion.id("textures/entity/" + entity.assetName() + entity.textureSuffix() + ".png");
+	}
+
+	@Override
+	public Identifier getAnimationResource(T entity) {
+		return MobInvasion.id("animations/entity/" + entity.assetName() + ".animation.json");
+	}
+
+	@Override
+	public void setCustomAnimations(T entity, long instanceId, AnimationState<T> state) {
+		// Le modèle est partagé entre tous les mobs d'un type : à régler à chaque image
+		if (entity instanceof CastoffEntity castoff) {
+			var plate = getAnimationProcessor().getBone("shoulder_plate");
+			if (plate != null) {
+				plate.setHidden(!castoff.hasShoulderPlate());
+			}
+		}
+		EntityModelData look = state.getData(DataTickets.ENTITY_MODEL_DATA);
+		var head = getAnimationProcessor().getBone("head");
+		if (look == null || head == null || entity.isDead()) {
+			return;
+		}
+		// Le regard s'ajoute à la pose de l'animation au lieu de la remplacer
+		head.setRotX(head.getRotX() + look.headPitch() * MathHelper.RADIANS_PER_DEGREE);
+		head.setRotY(head.getRotY() + look.netHeadYaw() * MathHelper.RADIANS_PER_DEGREE);
+	}
+}
