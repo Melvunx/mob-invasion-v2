@@ -47,11 +47,18 @@ public class BeaconItem extends Item implements GeoItem {
 
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-		// Vitesse d'animation fixe : la faire varier ferait sauter l'animation (GeckoLib 4.9.6)
-		controllers.add(new AnimationController<>(this, CONTROLLER, TRANSITION_TICKS, state -> {
-			String name = "animation." + Registries.ITEM.getId(this).getPath() + "." + signal.get().animation();
+		controllers.add(signalController(this));
+	}
+
+	/**
+	 * Joue en boucle {@code animation.<id>.<palier>} selon le portail le plus proche. Partagé avec le rappel lié.
+	 * Vitesse d'animation fixe : la faire varier ferait sauter l'animation (GeckoLib 4.9.6).
+	 */
+	static <T extends Item & GeoItem> AnimationController<T> signalController(T item) {
+		return new AnimationController<>(item, CONTROLLER, TRANSITION_TICKS, state -> {
+			String name = "animation." + Registries.ITEM.getId(item).getPath() + "." + signal.get().animation();
 			return state.setAndContinue(RawAnimation.begin().thenLoop(name));
-		}));
+		});
 	}
 
 	@Override

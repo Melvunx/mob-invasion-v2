@@ -28,6 +28,8 @@ public final class ModItems {
 			new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
 	public static final Item DIMENSIONAL_BEACON = register("dimensional_beacon",
 			new BeaconItem(new Item.Settings().rarity(Rarity.RARE)));
+	public static final Item INFERNAL_BEACON = register("infernal_beacon",
+			new BeaconItem(new Item.Settings().rarity(Rarity.RARE)));
 	public static final Item INVOCATION_AMULET = register("invocation_amulet",
 			new InvocationAmuletItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
@@ -52,6 +54,7 @@ public final class ModItems {
 					.entries((context, entries) -> {
 						entries.add(PORTAL_SHARD);
 						entries.add(DIMENSIONAL_BEACON);
+						entries.add(INFERNAL_BEACON);
 						entries.add(INVOCATION_AMULET);
 						entries.add(RECALL_STONE);
 						entries.add(BOUND_RECALL);

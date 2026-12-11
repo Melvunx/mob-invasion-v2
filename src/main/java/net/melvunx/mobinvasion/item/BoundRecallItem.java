@@ -87,9 +87,10 @@ public class BoundRecallItem extends Item implements GeoItem {
 		renderers.accept(this, consumer);
 	}
 
-	/** Modèle statique : aucun controller, donc rien à animer. */
+	/** Mêmes interférences que les balises ; au repos, l'animation « idle » ne bouge pas. */
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+		controllers.add(BeaconItem.signalController(this));
 	}
 
 	@Override

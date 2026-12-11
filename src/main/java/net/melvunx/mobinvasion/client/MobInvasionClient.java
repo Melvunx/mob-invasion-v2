@@ -61,7 +61,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		HandledScreens.register(ModBlocks.STABILIZER_SCREEN_HANDLER, StabilizerScreen::new);
 	}
 
-	/** Rappel lié : modèle 3D statique, rendu par GeckoLib sans animation. */
+	/** Rappel lié : modèle 3D GeckoLib, animé près des portails. */
 	private static void registerBoundRecall() {
 		BoundRecallItem.setClientRenderer((item, consumer) -> consumer.accept(new GeoRenderProvider() {
 			private BoundRecallRenderer renderer;
