@@ -63,7 +63,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private static final String ACTION_CONTROLLER = "action";
 	private static final String NAME_SEPARATOR = ",";
 	// boss_emerge agrandit et écarte le modèle bien au-delà de la hitbox
-	private static final double VISIBILITY_MARGIN = 3.0;
+	private static final double VISIBILITY_MARGIN = 4.5;
 
 	private static final TrackedData<Integer> PHASE = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
 	private static final TrackedData<Integer> ORIGIN = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);

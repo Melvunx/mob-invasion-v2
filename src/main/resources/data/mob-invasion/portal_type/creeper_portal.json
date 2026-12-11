@@ -68,5 +68,51 @@
   "reward_loot_table": "mob-invasion:chests/ritual_reward",
   "can_spawn_in_caves": true,
   "compass": { "head": "minecraft:textures/entity/creeper/creeper.png", "texture_height": 32 },
-  "visual_fallback": "mob-invasion:zombie_portal"
+  "animations": {
+    "open": [
+      { "name": "open_a", "duration": 60 },
+      { "name": "open_b", "duration": 50 }
+    ],
+    "close": [
+      { "name": "close_a", "duration": 48 },
+      { "name": "close_b", "duration": 40 }
+    ],
+    "emit": [
+      { "name": "emit_a", "duration": 16, "key_ticks": [6] },
+      { "name": "emit_b", "duration": 16, "key_ticks": [6] }
+    ],
+    "wave_start": [
+      { "name": "wave_start_a", "duration": 40, "key_ticks": [20] },
+      { "name": "wave_start_b", "duration": 48, "key_ticks": [28] }
+    ],
+    "boss_emerge": [
+      { "name": "boss_emerge_a", "duration": 80, "key_ticks": [50] },
+      { "name": "boss_emerge_b", "duration": 80, "key_ticks": [50] }
+    ]
+  },
+  "ritual_animations": {
+    "open": [ { "name": "open", "duration": 44 } ],
+    "close": [ { "name": "close", "duration": 32 } ],
+    "emit": [
+      { "name": "emit", "duration": 20, "key_ticks": [6] },
+      { "name": "emit_a", "duration": 20, "key_ticks": [6] },
+      { "name": "emit_b", "duration": 20, "key_ticks": [6] },
+      { "name": "emit_c", "duration": 20, "key_ticks": [6] },
+      { "name": "emit_d", "duration": 20, "key_ticks": [6] }
+    ],
+    "wave_start": [
+      { "name": "wave_start", "duration": 40, "key_ticks": [20] },
+      { "name": "wave_start_a", "duration": 40, "key_ticks": [20] },
+      { "name": "wave_start_b", "duration": 40, "key_ticks": [20] },
+      { "name": "wave_start_c", "duration": 40, "key_ticks": [20] },
+      { "name": "wave_start_d", "duration": 40, "key_ticks": [20] }
+    ],
+    "boss_emerge": [
+      { "name": "boss_emerge", "duration": 60, "key_ticks": [40] },
+      { "name": "boss_emerge_a", "duration": 60, "key_ticks": [40] },
+      { "name": "boss_emerge_b", "duration": 60, "key_ticks": [40] },
+      { "name": "boss_emerge_c", "duration": 60, "key_ticks": [40] },
+      { "name": "boss_emerge_d", "duration": 60, "key_ticks": [40] }
+    ]
+  }
 }
