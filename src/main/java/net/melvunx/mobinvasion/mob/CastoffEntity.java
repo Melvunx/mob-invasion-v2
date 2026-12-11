@@ -30,7 +30,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 /**
  * Le Rebut (grade D) : un zombie lent dont la plaque d'épaule absorbe le premier coup.
  * Il hérite du zombie pour garder son IA, le feu au soleil et les villageois pour cibles.
- * Statistiques provisoires : MOB.md ne les définit pas encore.
+ * Statistiques et butin : tableau de MOB.md §2 (les objets pas encore créés manquent au butin).
  */
 public class CastoffEntity extends ZombieEntity implements GeoEntity {
 	private static final TrackedData<Boolean> PLATE =
@@ -54,7 +54,7 @@ public class CastoffEntity extends ZombieEntity implements GeoEntity {
 	private static final double HEALTH = 20;
 	private static final double DAMAGE = 3;
 	private static final double SPEED = 0.18;
-	private static final double ARMOR = 2;
+	private static final double ARMOR = 1;
 	private static final double FOLLOW_RANGE = 35;
 
 	private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
