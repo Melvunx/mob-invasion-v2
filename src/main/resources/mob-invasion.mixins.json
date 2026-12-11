@@ -7,6 +7,10 @@
 		"CreeperEntityMixin",
 		"MilkBucketItemMixin"
 	],
+	"client": [
+		"client.ClientPlayNetworkHandlerMixin",
+		"client.ItemCooldownManagerAccessor"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	}
