@@ -9,8 +9,10 @@ import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -32,6 +34,8 @@ public abstract class TemporaryPortalEntity extends Entity implements GeoEntity 
 	private static final String CONTROLLER = "main";
 	/** Fondu entre deux animations : assez court pour ne pas voir le portail se replier avant de s'ouvrir. */
 	private static final int TRANSITION_TICKS = 3;
+	/** Épaisseur de traversée de part et d'autre du plan du portail. */
+	private static final double HALF_DEPTH = 0.4;
 
 	private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 	private long expireTime;
@@ -91,6 +95,19 @@ public abstract class TemporaryPortalEntity extends Entity implements GeoEntity 
 			return;
 		}
 		tickOpen(world);
+	}
+
+	/** Le joueur est dans l'ouverture : repère local au portail (profondeur, côté, hauteur). */
+	protected boolean isCrossing(ServerPlayerEntity player) {
+		if (player.isSpectator()) {
+			return false;
+		}
+		Vec3d offset = player.getPos().subtract(getPos());
+		Vec3d front = Vec3d.fromPolar(0, getYaw());
+		double depth = offset.dotProduct(front);
+		double side = offset.x * front.z - offset.z * front.x;
+		return Math.abs(depth) < HALF_DEPTH && Math.abs(side) < getWidth() / 2
+				&& offset.y > -player.getHeight() && offset.y < getHeight();
 	}
 
 	@Override

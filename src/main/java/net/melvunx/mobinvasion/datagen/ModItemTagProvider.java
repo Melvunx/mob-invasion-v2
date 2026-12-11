@@ -20,9 +20,10 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 	@Override
 	protected void configure(RegistryWrapper.WrapperLookup registries) {
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_PERSISTENCE).add(ModItems.BOUND_RECALL);
-		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_EFFICIENCY).add(ModItems.BOUND_RECALL);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_EFFICIENCY)
+				.add(ModItems.BOUND_RECALL, ModItems.NETHER_IGNITER);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_CAPACITY).add(ModItems.BOUND_RECALL);
 		// Solidité et Raccommodage lisent cette étiquette vanilla : l'ajouter suffit à les accepter
-		getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.BOUND_RECALL);
+		getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.BOUND_RECALL, ModItems.NETHER_IGNITER);
 	}
 }

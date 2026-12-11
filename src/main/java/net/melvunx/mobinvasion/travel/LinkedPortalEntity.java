@@ -30,8 +30,6 @@ public class LinkedPortalEntity extends TemporaryPortalEntity {
 	public static final float HEIGHT = 2.0F;
 	/** Distance entre le portail et l'endroit où l'on en ressort, du côté de sa face avant. */
 	public static final double EXIT_DISTANCE = 1.2;
-	/** Épaisseur de traversée : le joueur ressort à {@link #EXIT_DISTANCE}, hors de portée de ce seuil. */
-	private static final double HALF_DEPTH = 0.4;
 	private static final double HALF_WIDTH = WIDTH / 2;
 	private static final int SPARKLE_INTERVAL = 8;
 	/** Durée de l'animation close : 0,4 s. */
@@ -128,19 +126,6 @@ public class LinkedPortalEntity extends TemporaryPortalEntity {
 	private LinkedPortalEntity findPartner(ServerWorld world) {
 		return partner != null && world.getEntity(partner) instanceof LinkedPortalEntity other
 				&& other.isAlive() && !other.isClosing() ? other : null;
-	}
-
-	/** Le joueur est dans l'ouverture : repère local au portail (profondeur, côté, hauteur). */
-	private boolean isCrossing(ServerPlayerEntity player) {
-		if (player.isSpectator()) {
-			return false;
-		}
-		Vec3d offset = player.getPos().subtract(getPos());
-		Vec3d front = front();
-		double depth = offset.dotProduct(front);
-		double side = offset.x * front.z - offset.z * front.x;
-		return Math.abs(depth) < HALF_DEPTH && Math.abs(side) < HALF_WIDTH
-				&& offset.y > -player.getHeight() && offset.y < HEIGHT;
 	}
 
 	private void cross(ServerWorld world, ServerPlayerEntity player) {

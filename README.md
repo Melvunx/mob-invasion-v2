@@ -123,6 +123,7 @@ Réservées aux opérateurs :
 | **Amulette d'invocation** | Ouvre un portail rituel. | Fabrication : 6 fragments, 1 balise, 2 pépites d'or. |
 | **Pierre de rappel** | Retour au point de spawn **de la dimension où tu es** (jamais de changement de dimension), usage unique, refusée en combat. | Créatif seulement pour l'instant. |
 | **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. | Créatif seulement pour l'instant. |
+| **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
 
@@ -132,7 +133,7 @@ Le **Stabilisateur** consomme un fragment toutes les 10 minutes. Un signal de re
 
 | Enchantement | Effet |
 |---|---|
-| **Efficacité dimensionnelle** (I à III) | Stabilisateur : 10 / 20 / 30 % de chance de ne pas consommer de fragment. Rappel lié : −5 s de recharge par niveau. |
+| **Efficacité dimensionnelle** (I à III) | Stabilisateur : 10 / 20 / 30 % de chance de ne pas consommer de fragment. Rappel lié : −5 s de recharge par niveau. Allumeur : −10 s par niveau. |
 | **Persistance dimensionnelle** (I à III) | Rappel lié : portails ouverts 5 s de plus par niveau. |
 | **Capacité dimensionnelle** (I à III) | Rappel lié : 8 fragments de stockage en plus par niveau. |
 
@@ -151,7 +152,7 @@ Les autres mobs, répartis en factions (zombies, squelettes, creepers, endermen,
 
 ### Prévus
 
-Allumeur du Nether, Portail de point de mort, Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
+Portail de point de mort, Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
 
 > Les recettes de fabrication sont encore provisoires.
 
@@ -192,6 +193,10 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
 | `instability_milk_divisor` | `3` | Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (`1` = le lait ne change rien). |
+| `nether_igniter_cooldown_seconds` | `60` | Recharge de l'Allumeur du Nether, sans enchantement. |
+| `nether_igniter_efficiency_step_seconds` | `10` | Secondes retirées de cette recharge par niveau d'Efficacité dimensionnelle. |
+| `nether_igniter_close_delay_seconds` | `15` | Durée d'ouverture du portail après le premier passage. |
+| `nether_igniter_unused_seconds` | `60` | Fermeture d'un portail que personne n'a franchi. |
 | `bound_recall_open_seconds` | `5` | Durée d'ouverture des portails du rappel lié, sans enchantement. |
 | `bound_recall_persistence_step_seconds` | `5` | Secondes ajoutées à l'ouverture par niveau de Persistance dimensionnelle. |
 | `bound_recall_cooldown_seconds` | `45` | Recharge du rappel lié après usage, sans enchantement. |

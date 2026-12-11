@@ -55,7 +55,11 @@ public record ModConfig(
 		int boundRecallEfficiencyStepSeconds,
 		int boundRecallFuelCapacity,
 		int boundRecallCapacityStep,
-		boolean portalCreeperBlockDamage
+		boolean portalCreeperBlockDamage,
+		int netherIgniterCooldownSeconds,
+		int netherIgniterEfficiencyStepSeconds,
+		int netherIgniterCloseDelaySeconds,
+		int netherIgniterUnusedSeconds
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -66,7 +70,7 @@ public record ModConfig(
 	/** Diviseur maximal de l'instabilité par le lait : au-delà, l'effet disparaît de toute façon. */
 	public static final int MAX_MILK_DIVISOR = 100;
 
-	/** Plafond des durées du rappel lié (ouverture, recharge, pas des enchantements) : 10 minutes. */
+	/** Plafond des durées du rappel lié et de l'Allumeur : 10 minutes. */
 	public static final int MAX_BOUND_RECALL_SECONDS = 600;
 	/** Plafond de la capacité en fragments du rappel lié (une pile de fragments en fait 64). */
 	public static final int MAX_BOUND_RECALL_FUEL = 1024;
@@ -83,7 +87,7 @@ public record ModConfig(
 			1000, 3,
 			5, 5, 45, 5,
 			16, 8,
-			false);
+			false, 60, 10, 15, 60);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -173,7 +177,11 @@ public record ModConfig(
 				readInt(json, "bound_recall_efficiency_step_seconds", d.boundRecallEfficiencyStepSeconds, 0, MAX_BOUND_RECALL_SECONDS),
 				readInt(json, "bound_recall_fuel_capacity", d.boundRecallFuelCapacity, 1, MAX_BOUND_RECALL_FUEL),
 				readInt(json, "bound_recall_capacity_step", d.boundRecallCapacityStep, 0, MAX_BOUND_RECALL_FUEL),
-				readBoolean(json, "portal_creeper_block_damage", d.portalCreeperBlockDamage));
+				readBoolean(json, "portal_creeper_block_damage", d.portalCreeperBlockDamage),
+				readInt(json, "nether_igniter_cooldown_seconds", d.netherIgniterCooldownSeconds, 0, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "nether_igniter_efficiency_step_seconds", d.netherIgniterEfficiencyStepSeconds, 0, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "nether_igniter_close_delay_seconds", d.netherIgniterCloseDelaySeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "nether_igniter_unused_seconds", d.netherIgniterUnusedSeconds, 1, MAX_BOUND_RECALL_SECONDS));
 	}
 
 	public JsonObject toJson() {
@@ -214,6 +222,10 @@ public record ModConfig(
 		json.addProperty("bound_recall_fuel_capacity", boundRecallFuelCapacity);
 		json.addProperty("bound_recall_capacity_step", boundRecallCapacityStep);
 		json.addProperty("portal_creeper_block_damage", portalCreeperBlockDamage);
+		json.addProperty("nether_igniter_cooldown_seconds", netherIgniterCooldownSeconds);
+		json.addProperty("nether_igniter_efficiency_step_seconds", netherIgniterEfficiencyStepSeconds);
+		json.addProperty("nether_igniter_close_delay_seconds", netherIgniterCloseDelaySeconds);
+		json.addProperty("nether_igniter_unused_seconds", netherIgniterUnusedSeconds);
 		return json;
 	}
 

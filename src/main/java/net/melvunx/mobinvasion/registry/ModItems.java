@@ -6,6 +6,7 @@ import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
+import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.enchantment.Enchantment;
@@ -30,6 +31,8 @@ public final class ModItems {
 			new BeaconItem(new Item.Settings().rarity(Rarity.RARE)));
 	public static final Item INFERNAL_BEACON = register("infernal_beacon",
 			new BeaconItem(new Item.Settings().rarity(Rarity.RARE)));
+	public static final Item NETHER_IGNITER = register("nether_igniter",
+			new NetherIgniterItem(new Item.Settings().rarity(Rarity.RARE).maxDamage(NetherIgniterItem.DURABILITY)));
 	public static final Item INVOCATION_AMULET = register("invocation_amulet",
 			new InvocationAmuletItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
@@ -58,6 +61,7 @@ public final class ModItems {
 						entries.add(INVOCATION_AMULET);
 						entries.add(RECALL_STONE);
 						entries.add(BOUND_RECALL);
+						entries.add(NETHER_IGNITER);
 						entries.add(DIMENSIONAL_COMPASS);
 						entries.add(STABILIZER);
 						addEnchantedBooks(context, entries);

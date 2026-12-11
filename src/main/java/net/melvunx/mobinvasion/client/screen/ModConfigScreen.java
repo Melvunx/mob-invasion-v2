@@ -71,7 +71,11 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("bound_recall_cooldown_seconds", 0, 300),
 				slider("bound_recall_efficiency_step_seconds", 0, 30),
 				slider("bound_recall_fuel_capacity", 1, 128),
-				slider("bound_recall_capacity_step", 0, 64)
+				slider("bound_recall_capacity_step", 0, 64),
+				slider("nether_igniter_cooldown_seconds", 0, 300),
+				slider("nether_igniter_efficiency_step_seconds", 0, 30),
+				slider("nether_igniter_close_delay_seconds", 1, 60),
+				slider("nether_igniter_unused_seconds", 5, 300)
 		});
 	}
 

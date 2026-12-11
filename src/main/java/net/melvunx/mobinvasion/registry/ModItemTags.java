@@ -10,7 +10,7 @@ public final class ModItemTags {
 	/** Objets qui acceptent Persistance dimensionnelle. */
 	public static final TagKey<Item> ENCHANTABLE_DIMENSIONAL_PERSISTENCE = TagKey.of(RegistryKeys.ITEM,
 			MobInvasion.id("enchantable/dimensional_persistence"));
-	/** Objets qui acceptent Efficacité dimensionnelle (plus tard aussi l'Allumeur du Nether). */
+	/** Objets qui acceptent Efficacité dimensionnelle. */
 	public static final TagKey<Item> ENCHANTABLE_DIMENSIONAL_EFFICIENCY = TagKey.of(RegistryKeys.ITEM,
 			MobInvasion.id("enchantable/dimensional_efficiency"));
 	/** Objets qui acceptent Capacité dimensionnelle. */

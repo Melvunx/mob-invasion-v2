@@ -7,16 +7,20 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.melvunx.mobinvasion.client.compass.CompassClient;
 import net.melvunx.mobinvasion.client.render.BeaconRenderer;
 import net.melvunx.mobinvasion.client.render.BoundRecallRenderer;
-import net.melvunx.mobinvasion.client.render.TemporaryPortalRenderer;
+import net.melvunx.mobinvasion.client.render.NetherIgniterRenderer;
 import net.melvunx.mobinvasion.client.render.ZombieMobRenderer;
+import net.melvunx.mobinvasion.client.render.TemporaryPortalRenderer;
 import net.melvunx.mobinvasion.client.render.PortalRenderer;
 import net.melvunx.mobinvasion.client.render.StabilizerRenderer;
 import net.melvunx.mobinvasion.client.screen.StabilizerScreen;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
+import net.melvunx.mobinvasion.item.NetherIgniterItem;
+import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.registry.ModBlocks;
 import net.melvunx.mobinvasion.registry.ModEntities;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.entity.CreeperEntityRenderer;
@@ -80,6 +84,7 @@ public class MobInvasionClient implements ClientModInitializer {
 	private static void registerBeacons() {
 		BeaconSignalDetector detector = new BeaconSignalDetector();
 		ClientTickEvents.END_CLIENT_TICK.register(detector::tick);
+		registerNetherIgniter(detector);
 		BeaconItem.setClientHooks(detector::signal, (item, consumer) -> consumer.accept(new GeoRenderProvider() {
 			private BeaconRenderer renderer;
 
@@ -88,6 +93,24 @@ public class MobInvasionClient implements ClientModInitializer {
 				// Créé au premier rendu : le jeu n'a pas fini de charger avant
 				if (renderer == null) {
 					renderer = new BeaconRenderer();
+				}
+				return renderer;
+			}
+		}));
+	}
+
+	/** Allumeur du Nether : la recharge suit celle du joueur local, les interférences celles des balises. */
+	private static void registerNetherIgniter(BeaconSignalDetector detector) {
+		NetherIgniterItem.setClientHooks(() -> {
+			var player = MinecraftClient.getInstance().player;
+			return player != null && player.getItemCooldownManager().isCoolingDown(ModItems.NETHER_IGNITER);
+		}, detector::signal, (item, consumer) -> consumer.accept(new GeoRenderProvider() {
+			private NetherIgniterRenderer renderer;
+
+			@Override
+			public BuiltinModelItemRenderer getGeoItemRenderer() {
+				if (renderer == null) {
+					renderer = new NetherIgniterRenderer();
 				}
 				return renderer;
 			}
