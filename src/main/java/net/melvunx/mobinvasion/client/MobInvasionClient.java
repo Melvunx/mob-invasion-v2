@@ -7,6 +7,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.melvunx.mobinvasion.client.compass.CompassClient;
 import net.melvunx.mobinvasion.client.render.BeaconRenderer;
 import net.melvunx.mobinvasion.client.render.BoundRecallRenderer;
+import net.melvunx.mobinvasion.client.render.CastoffRenderer;
 import net.melvunx.mobinvasion.client.render.TemporaryPortalRenderer;
 import net.melvunx.mobinvasion.client.render.PortalRenderer;
 import net.melvunx.mobinvasion.client.render.StabilizerRenderer;
@@ -47,6 +48,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.PILLAGER_LORD, VindicatorEntityRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LINKED_PORTAL, TemporaryPortalRenderer::new);
 		EntityRendererRegistry.register(ModEntities.NETHER_IGNITER_PORTAL, TemporaryPortalRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CASTOFF, CastoffRenderer::new);
 		registerStabilizer();
 		registerBeacons();
 		registerBoundRecall();

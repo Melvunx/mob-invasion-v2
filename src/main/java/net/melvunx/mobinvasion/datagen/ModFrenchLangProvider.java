@@ -33,6 +33,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.ITEM_GROUP_TRANSLATION_KEY, "Mob Invasion !");
 		translations.add(ModItems.PORTAL_SHARD, "Fragment de portail");
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Balise dimensionnelle");
+		translations.add(ModEntities.CASTOFF, "Le Rebut");
 		translations.add(ModEntities.PORTAL, "Portail d'invasion");
 		translations.add("portal_type.mob-invasion.zombie_portal", "Portail zombie");
 		translations.add("portal_type.mob-invasion.skeleton_portal", "Portail squelette");
