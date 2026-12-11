@@ -39,7 +39,7 @@ Cible technique : Fabric 1.21.1, mappings **Yarn** (validé), GeckoLib 4.9.6, pa
 | Zombie | `mob-invasion:zombie_portal` (id existant, testé en jeu : fonctionne) | déjà codé | déjà codé | troupes zombies | à décrire | **fait** (vagues par difficulté codées le 2026-12-10 ; reste : parades, variantes) | 1 |
 | Squelette | `mob-invasion:skeleton_portal` | à définir | partout | Arpenteur, Givreur, tourelles | viser les réservoirs, tuer le Relayeur | à faire (vagues et boss provisoires codés le 2026-12-10, modèle branché, à vérifier en jeu) | 2 |
 | Creeper | `mob-invasion:creeper_portal` | anneau à cuves | partout | explosions, réacteurs | voir board Creepers | **modèle livré le 2026-12-10** (à brancher et vérifier en jeu) ; vagues et boss provisoires codés ; reste : danger, parade | 2 |
-| Drowned | `mob-invasion:drowned_portal` | à définir | partout | Plongeur, eau, vortex | à définir | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
+| Drowned | `mob-invasion:drowned_portal` | à définir | partout | Plongeur, eau, vortex | à définir | **modèle branché le 2026-12-11** (testé en jeu le 2026-12-11) ; vagues et boss provisoires codés ; reste : danger, parade | 2 |
 | Nether (frères) | `mob-invasion:nether_portal` | à définir | désert, badlands, montagne, enneigés | lave, herses, soufflet | herse de dos, eau contre braises | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
 | Pillager (mini-raid) | `mob-invasion:pillager_portal` | à définir | partout | raid (toute la vague à tuer avant la suivante) : pillagers, vindicators, sorcières, evokers, ravageurs (provisoire, voir `WAVES.md`) | à définir | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
 | Mixte | `mob-invasion:mixed_portal` | à définir | partout | factions mélangées (provisoire, voir `WAVES.md`) | à définir | à faire (vagues et boss provisoires codés le 2026-12-10, visuel zombie en attendant) | 2 |
@@ -71,7 +71,9 @@ Butin et équipements : voir `ITEM.md` §Zombies et `MOB.md`.
 ### 3.2 Portail Drowned (rattaché à la faction zombie)
 
 - Le **Plongeur** (casque à hublot, tuyaux d'air) fait le lien avec l'eau ; son tuyau aspire le joueur vers le vortex. Le Casque de plongée résiste à l'aspiration.
-- Cadre, danger, parade, vague : **à définir à la création**. État : à faire, phase 2.
+- **Cadre et vortex** (validés par Melvin le 2026-12-11) : hublot de plongée en laiton à moitié enfoncé dans un bassin, bouteilles d'air, volant, tuyaux annelés animés ; vortex en tourbillon. Large et bas.
+- **Emplacement** : sol sec, comme les autres portails (l'eau est dans le modèle) ; aucune recherche de zone d'eau à coder.
+- Danger, parade, vague : **à définir**. État : modèle validé par Melvin et copié dans le mod, phase 2.
 
 ---
 
@@ -135,7 +137,7 @@ Proposé (jaune au Modboard, validé par défaut) : seuls les D (0 à 1) et C l�
 | Élément | Contenu |
 |---|---|
 | Id | `mob-invasion:nether_portal` |
-| Cadre | à définir (blackstone, basalte, braise) |
+| Cadre | porte de bastion à deux tours (Ignar : lave, marteau, soufflet ; Ossyra : os, crâne, lanterne d'âme), herse relevée au repos, vortex à deux feux (validé le 2026-12-11 ; modèle en revue, pas encore dans le mod) |
 | Biomes | **désert, badlands, montagne, enneigés uniquement** |
 | Pool | D : Brandonnier, Chauffeur ; C : Fondeur, Briseur ; B : Bastionnaire, Souffleur ; lieutenants : Gardien (courant), Braisière (rare), Forgeron déchu (très rare) |
 | Danger | lave, herses, soufflet |
@@ -194,6 +196,7 @@ Aucun portail : les natifs (Veilleur, Glaneur, Porteur, Tisseur, Peuple des Brai
 12. **Squelette** : hitbox et sol requis du portail (suggestion : hitbox 3,5 × 3,75, sol 5 × 3 comme le zombie ; le modèle fait environ 4,4 × 3,8 × 2 blocs). Danger, parade et vague restent à définir avec Melvin.
 13. **Sérum d'anti-zombification** (nom provisoire, lore des frères) : immunise les piglins brutes de la faction contre la zombification dans l'Overworld. Pour l'instant, seulement une explication de lore ; objet, recette ou enchantement à décider par Melvin. Ne rien créer avant sa décision.
 14. **Creeper** : hitbox et sol requis (suggestion : hitbox 3,5 × 3,75, sol 5 × 3 ; le modèle fait environ 4,9 × 4,1 × 1,25 blocs, pots d'échappement jusqu'à 4,8, flammes plus haut encore pendant les actions).
+15. **Drowned** : hitbox (suggestion : 3,5 × 3 ; le modèle fait environ 5,1 de large, 3,9 de haut avec le manomètre, 2,1 de profondeur).
 
 ## Journal de passation
 
@@ -209,7 +212,9 @@ Une ligne par livraison. La session qui livre la remplit, la session code la lit
 | 2026-12-10 | Code | Retours de test : barre de progression qui affichait « vague 5/0 » corrigée ; mode `summoned` renommé `continuous` et écrit dans les 8 fichiers (`kill_all` : pillager seul) ; **une vague de moins en normal et difficile** (sauf creeper, déjà à 2) | `data/mob-invasion/portal_type/`, `portal/PortalBossBar`, `WAVES.md` | Effectifs et délais : réglés par Melvin dans les JSON (`/reload`) |
 | 2026-12-10 | Model Portal | Modèle du portail creeper `creeper_portal` (anneau à cuves et chenillard) : 46 os, 68 cubes, texture 128 × 128 (8 images) + glowmask, 11 animations. **Pas testé en jeu** | `assets/mob-invasion/geo/portal/creeper_portal.geo.json`, `animations/portal/creeper_portal.animation.json`, `textures/entity/portal/creeper_portal*` (source : `portals\creeper_portal\`) | Dans `creeper_portal.json` : **retirer `visual_fallback`** et ajouter le bloc `animations` (mêmes noms et durées que `skeleton_portal.json`) : `open_a` 60, `open_b` 50 ; `close_a` 48, `close_b` 40 ; `emit_a`, `emit_b` 16, `key_ticks` [6] ; `wave_start_a` 40, [20] ; `wave_start_b` 48, [28] ; `boss_emerge_a`, `boss_emerge_b` 80, [50]. `idle` boucle 80. Boîte de visibilité 6 × 6. Lumière : niveau 5 (portail naturel) |
 | 2026-12-11 | Code | `creeper_portal` branché : `visual_fallback` retiré, blocs `animations` et `ritual_animations` identiques au portail squelette. **Testé en jeu par Melvin** ; marge de visibilité des portails portée à 4,5 | `data/mob-invasion/portal_type/creeper_portal.json` | Rien à produire |
-| 2026-12-11 | Model Portal | **Nouvelle version de `creeper_portal` et `skeleton_portal`**, copiée dans le mod. Les deux : à l'ouverture le vortex apparaît d'abord et les pièces en sortent ; à la fermeture elles y rentrent, vortex en dernier. Creeper : tuyères à flammes sur les segments 1, 3, 9 et 11, pots d'échappement sur les deux soupapes (retouches de Melvin incluses) : 50 os, 86 cubes. **Pas testé en jeu** | `geo/portal/`, `animations/portal/`, `textures/entity/portal/` : `creeper_portal*` et `skeleton_portal*` | Aucun changement de code : mêmes noms d'animation, mêmes durées. À commiter après le test de Melvin. Boîte de visibilité du creeper : **8 × 8** (au lieu de 6 × 6) |
+| 2026-12-11 | Model Portal | **Nouvelle version de `creeper_portal` et `skeleton_portal`**, copiée dans le mod. Les deux : à l'ouverture le vortex apparaît d'abord et les pièces en sortent ; à la fermeture elles y rentrent, vortex en dernier. Creeper : tuyères à flammes sur les segments 1, 3, 9 et 11, pots d'échappement sur les deux soupapes (retouches de Melvin incluses) : 50 os, 86 cubes. Testé en jeu par Melvin le 2026-12-11 | `geo/portal/`, `animations/portal/`, `textures/entity/portal/` : `creeper_portal*` et `skeleton_portal*` | Aucun changement de code : mêmes noms d'animation, mêmes durées. À commiter après le test de Melvin. Boîte de visibilité du creeper : **8 × 8** (au lieu de 6 × 6) |
+| 2026-12-11 | Model Portal | Modèle du portail `drowned_portal` (hublot de plongée corrodé et moussu, tuyaux annelés) : 71 os, 97 cubes, texture 128 × 128 (8 images) + glowmask, 11 animations. Validé par Melvin dans Blockbench, testé en jeu le 2026-12-11 | `assets/mob-invasion/geo/portal/drowned_portal.geo.json`, `animations/portal/drowned_portal.animation.json`, `textures/entity/portal/drowned_portal*` (source : `portals\drowned_portal\`) | Dans `drowned_portal.json` : **retirer `visual_fallback`** et ajouter les blocs `animations` et `ritual_animations`, identiques à ceux de `skeleton_portal.json` (mêmes noms, durées et `key_ticks`). Boîte de visibilité **8 × 6**. Sol 5 × 3 inchangé, aucune recherche de zone d'eau. Lumière : niveau 5 (portail naturel) |
+| 2026-12-11 | Code | `drowned_portal` branché (`visual_fallback` retiré, `animations` et `ritual_animations`) . **Testé en jeu le 2026-12-11** | `data/mob-invasion/portal_type/drowned_portal.json`, `travel/` | Rien à produire |
 
 ## Demandes inter-sessions
 

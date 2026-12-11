@@ -56,7 +56,7 @@ Un style proche du Minecraft vanilla, avec des objets **futuristes et spatiaux**
 | Zombie | zombies et variantes | propre |
 | Squelette | squelettes et variantes | propre |
 | Creeper | creepers, parfois chargés | propre |
-| Drowned | noyés, parfois armés d'un trident | emprunté au portail zombie |
+| Drowned | noyés, parfois armés d'un trident | propre |
 | Nether | mobs du Nether | emprunté au portail zombie |
 | Enderman | endermen | emprunté au portail zombie |
 | Mixte | plusieurs familles | emprunté au portail zombie |
@@ -210,7 +210,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | 2 | Vagues data-driven (JSON), boss bar, apparition naturelle | ✅ Terminé |
 | 3 | Difficulté : vagues par difficulté ; Cauchemar, armures et effets de potion | 🚧 En partie |
 | 4 | Portail rituel, boss, récompenses, fragments et balises | ✅ Terminé (boss provisoires) |
-| 5 | Nouveaux portails, grottes | 🚧 Vagues faites, 5 modèles à créer |
+| 5 | Nouveaux portails, grottes | 🚧 Vagues faites, 4 modèles à créer |
 | — | Objets dimensionnels, mobs du mod, portails jumeaux | 🚧 En cours |
 | 6 | Polish et v1.0 : traductions, tests, équilibrage, publication | ⏳ À faire |
 | 7 | Portage NeoForge 1.21.1 (Architectury) | ⏳ À faire |
