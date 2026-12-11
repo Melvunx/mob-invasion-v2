@@ -111,8 +111,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "You were hurt too recently");
 		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "A hostile creature is hunting you");
 		translations.add(ModItems.RECALL_STONE, "Recall Stone");
-		translations.add(RecallStoneItem.TOOLTIP_KEY, "Single use: return to your spawn point, out of combat");
+		translations.add(RecallStoneItem.TOOLTIP_KEY, "Single use: back to your spawn point in this dimension, out of combat");
 		translations.add(Recall.MISSING_SPAWN_KEY, "Your bed or anchor is missing or obstructed: back to the world spawn");
+		translations.add(Recall.NO_SPAWN_HERE_KEY, "You have no spawn point in this dimension");
 		translations.add(ModItems.BOUND_RECALL, "Bound Recall");
 		translations.add(ModEntities.LINKED_PORTAL, "Linked Portal");
 		translations.add(ModEntities.NETHER_IGNITER_PORTAL, "Nether Igniter Portal");

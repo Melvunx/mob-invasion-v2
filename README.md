@@ -121,7 +121,7 @@ Réservées aux opérateurs :
 | **Balise dimensionnelle** | Objet rare. Réagit aux portails proches. | Ancient city, bastion, trial chambers, boss de portail, coffre de récompense, marchand ambulant. |
 | **Balise infernale** | Variante du Nether, futur ingrédient. | Créatif seulement pour l'instant. |
 | **Amulette d'invocation** | Ouvre un portail rituel. | Fabrication : 6 fragments, 1 balise, 2 pépites d'or. |
-| **Pierre de rappel** | Retour au point de spawn, usage unique, refusée en combat. | Créatif seulement pour l'instant. |
+| **Pierre de rappel** | Retour au point de spawn **de la dimension où tu es** (jamais de changement de dimension), usage unique, refusée en combat. | Créatif seulement pour l'instant. |
 | **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |

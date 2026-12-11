@@ -17,7 +17,7 @@ import net.minecraft.world.World;
 
 import java.util.List;
 
-/** Usage unique : ramène au point de réapparition, hors combat uniquement. */
+/** Usage unique : ramène au point de réapparition de la dimension courante, hors combat uniquement. */
 public class RecallStoneItem extends Item {
 	public static final String TOOLTIP_KEY = "item.mob-invasion.recall_stone.tooltip";
 
@@ -34,13 +34,19 @@ public class RecallStoneItem extends Item {
 		}
 		TeleportCheck.Result check = TeleportCheck.outOfCombat(player);
 		if (check != TeleportCheck.Result.ALLOWED) {
-			player.sendMessage(Text.translatable(check.translationKey()).formatted(Formatting.RED), true);
-			player.playSoundToPlayer(SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.PLAYERS, 0.6F, 1.4F);
-			return TypedActionResult.fail(stack);
+			return refuse(player, stack, check.translationKey());
 		}
-		Recall.toSpawnPoint(player);
+		if (!Recall.toSpawnPoint(player)) {
+			return refuse(player, stack, Recall.NO_SPAWN_HERE_KEY);
+		}
 		stack.decrementUnlessCreative(1, player);
 		return TypedActionResult.success(stack);
+	}
+
+	private static TypedActionResult<ItemStack> refuse(ServerPlayerEntity player, ItemStack stack, String key) {
+		player.sendMessage(Text.translatable(key).formatted(Formatting.RED), true);
+		player.playSoundToPlayer(SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.PLAYERS, 0.6F, 1.4F);
+		return TypedActionResult.fail(stack);
 	}
 
 	@Override

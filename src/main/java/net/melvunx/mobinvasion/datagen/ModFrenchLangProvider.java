@@ -111,8 +111,9 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(TeleportCheck.Result.RECENT_DAMAGE.translationKey(), "Tu as été blessé trop récemment");
 		translations.add(TeleportCheck.Result.TARGETED.translationKey(), "Une créature hostile te traque");
 		translations.add(ModItems.RECALL_STONE, "Pierre de rappel");
-		translations.add(RecallStoneItem.TOOLTIP_KEY, "Usage unique : retour à ton point de réapparition, hors combat");
+		translations.add(RecallStoneItem.TOOLTIP_KEY, "Usage unique : retour à ton point de réapparition dans cette dimension, hors combat");
 		translations.add(Recall.MISSING_SPAWN_KEY, "Ton lit ou ton ancre est absent ou obstrué : retour au spawn du monde");
+		translations.add(Recall.NO_SPAWN_HERE_KEY, "Tu n'as pas de point d'apparition dans cette dimension");
 		translations.add(ModItems.BOUND_RECALL, "Rappel lié");
 		translations.add(ModEntities.LINKED_PORTAL, "Portail lié");
 		translations.add(ModEntities.NETHER_IGNITER_PORTAL, "Portail de l'Allumeur du Nether");
