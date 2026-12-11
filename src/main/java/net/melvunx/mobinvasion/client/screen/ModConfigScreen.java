@@ -63,6 +63,8 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("beacon_interference_radius", 1, 64),
 				slider("beacon_interference_open_radius", 0, 64),
 				slider("compass_max_range", 0, 5000),
+				slider("stabilizer_radius", 1, 256),
+				slider("stabilizer_fuel_interval_minutes", 1, 60),
 				slider("instability_milk_divisor", 1, 10),
 				slider("bound_recall_open_seconds", 1, 60),
 				slider("bound_recall_persistence_step_seconds", 0, 30),

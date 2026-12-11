@@ -10,6 +10,7 @@ import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentLevelEntry;
+import net.minecraft.item.BlockItem;
 import net.minecraft.item.EnchantedBookItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
@@ -27,6 +28,8 @@ public final class ModItems {
 			new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
 	public static final Item DIMENSIONAL_BEACON = register("dimensional_beacon",
 			new BeaconItem(new Item.Settings().rarity(Rarity.RARE)));
+	public static final Item INFERNAL_BEACON = register("infernal_beacon",
+			new BeaconItem(new Item.Settings().rarity(Rarity.RARE)));
 	public static final Item INVOCATION_AMULET = register("invocation_amulet",
 			new InvocationAmuletItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
@@ -39,6 +42,9 @@ public final class ModItems {
 	public static final Item DIMENSIONAL_COMPASS = register("dimensional_compass",
 			new DimensionalCompassItem(new Item.Settings().rarity(Rarity.UNCOMMON).maxCount(1)));
 
+	public static final Item STABILIZER = register("stabilizer",
+			new BlockItem(ModBlocks.STABILIZER, new Item.Settings().rarity(Rarity.UNCOMMON)));
+
 	public static final String ITEM_GROUP_TRANSLATION_KEY = "itemGroup." + MobInvasion.MOD_ID;
 
 	public static final ItemGroup ITEM_GROUP = Registry.register(Registries.ITEM_GROUP, MobInvasion.id("main"),
@@ -48,10 +54,12 @@ public final class ModItems {
 					.entries((context, entries) -> {
 						entries.add(PORTAL_SHARD);
 						entries.add(DIMENSIONAL_BEACON);
+						entries.add(INFERNAL_BEACON);
 						entries.add(INVOCATION_AMULET);
 						entries.add(RECALL_STONE);
 						entries.add(BOUND_RECALL);
 						entries.add(DIMENSIONAL_COMPASS);
+						entries.add(STABILIZER);
 						addEnchantedBooks(context, entries);
 					})
 					.build());

@@ -10,6 +10,7 @@ import net.melvunx.mobinvasion.boss.temp.NetherLordEntity;
 import net.melvunx.mobinvasion.boss.temp.EndermanLordEntity;
 import net.melvunx.mobinvasion.boss.temp.MixedLordEntity;
 import net.melvunx.mobinvasion.boss.temp.PillagerLordEntity;
+import net.melvunx.mobinvasion.mob.CastoffEntity;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.melvunx.mobinvasion.travel.LinkedPortalEntity;
 import net.melvunx.mobinvasion.travel.NetherIgniterPortalEntity;
@@ -100,6 +101,15 @@ public final class ModEntities {
 			EntityType.Builder.<PillagerLordEntity>create(PillagerLordEntity::new, SpawnGroup.MONSTER)
 					.dimensions(0.6F, 1.95F));
 
+	/** Premier zombie custom (MOB.md) : pas encore dans les vagues des portails. */
+	public static final EntityType<CastoffEntity> CASTOFF = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("castoff"),
+			EntityType.Builder.<CastoffEntity>create(CastoffEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 1.95F)
+					.eyeHeight(1.74F)
+					.maxTrackingRange(8)
+					.build("castoff"));
+
 	private ModEntities() {
 	}
 
@@ -108,6 +118,7 @@ public final class ModEntities {
 	}
 
 	public static void register() {
+		FabricDefaultAttributeRegistry.register(CASTOFF, CastoffEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ZOMBIE_LORD, ZombieLordEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SKELETON_LORD, SkeletonLordEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CREEPER_LORD, CreeperLordEntity.createAttributes());

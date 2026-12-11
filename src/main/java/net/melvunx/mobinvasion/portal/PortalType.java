@@ -51,7 +51,7 @@ public record PortalType(List<WaveDefinition> waves, Map<Difficulty, List<WaveDe
 			WaveDefinition.CODEC.listOf().optionalFieldOf("waves", List.of()).forGetter(PortalType::waves),
 			Codec.unboundedMap(Difficulty.CODEC, DIFFICULTY_CODEC).optionalFieldOf("difficulties", Map.of())
 					.forGetter(PortalType::difficulties),
-			WaveMode.CODEC.optionalFieldOf("wave_mode", WaveMode.SUMMONED).forGetter(PortalType::waveMode),
+			WaveMode.CODEC.optionalFieldOf("wave_mode", WaveMode.CONTINUOUS).forGetter(PortalType::waveMode),
 			Codecs.POSITIVE_INT.fieldOf("spawn_interval_ticks").forGetter(PortalType::spawnIntervalTicks),
 			Codecs.NONNEGATIVE_INT.fieldOf("pause_between_waves_ticks").forGetter(PortalType::pauseBetweenWavesTicks),
 			// Rituel : pause plus courte, le joueur vient de finir la vague et attend la suite

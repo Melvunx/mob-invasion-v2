@@ -6,7 +6,7 @@
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A) ![Loader](https://img.shields.io/badge/Loader-Fabric-DBD0B4) ![Java](https://img.shields.io/badge/Java-21-orange) ![Licence](https://img.shields.io/badge/Licence-MIT-blue) ![Statut](https://img.shields.io/badge/Statut-en%20d%C3%A9veloppement-yellow)
 
-> ⚠️ **Refonte en cours.** Le mod est réécrit de zéro. Ce README décrit le design visé : les fonctionnalités sont implémentées au fil de la [roadmap](#5-roadmap).
+> ⚠️ **En développement, pas encore publié.** Le mod est réécrit de zéro. Ce README distingue ce qui est **jouable aujourd'hui** de ce qui est **prévu**.
 
 ---
 
@@ -43,62 +43,112 @@ Mais qui, des exilés ou des parasites, commande réellement l'invasion ?
 
 ### Direction artistique
 
-Un style proche du Minecraft vanilla, avec des objets **futuristes et spatiaux**. Les outils et les balises sont en 3D.
+Un style proche du Minecraft vanilla, avec des objets **futuristes et spatiaux**. Les outils, les balises et les portails sont en 3D.
 
 ---
 
 ## 2. Les portails d'invasion
 
+### Les huit portails
+
+| Portail | Mobs | Modèle 3D |
+|---|---|---|
+| Zombie | zombies et variantes | propre |
+| Squelette | squelettes et variantes | propre |
+| Creeper | creepers, parfois chargés | propre |
+| Drowned | noyés, parfois armés d'un trident | emprunté au portail zombie |
+| Nether | mobs du Nether | emprunté au portail zombie |
+| Enderman | endermen | emprunté au portail zombie |
+| Mixte | plusieurs familles | emprunté au portail zombie |
+| Pillager | mini-raid d'illagers | emprunté au portail zombie |
+
+Les portails invoquent pour l'instant des **mobs vanilla**. Les mobs propres au mod les remplaceront, une famille à la fois (voir [Les mobs](#les-mobs)).
+
 ### Portail naturel
 
-- Apparaît **uniquement la nuit**, **rarement**, près d'un joueur, en surface ou **dans les grottes** (option).
-- Invoque plusieurs vagues de mobs ; la vague suivante arrive dès que tous les mobs de la précédente sont sortis.
+- Apparaît **uniquement la nuit**, à partir du 3e jour, près d'un joueur, en surface ou **dans les grottes** (option). Un seul tirage par nuit pour tout le monde. Jamais en difficulté Paisible.
+- Émet une faible lumière (niveau 5), pour le repérer de loin.
+- Les vagues s'enchaînent dès que tous les mobs de la précédente sont sortis. Le portail pillager attend en plus qu'ils soient tués.
 - **5 %** de chance (réglable, désactivable) qu'un boss apparaisse à la fin.
 - Le portail **disparaît** quand le dernier mob est invoqué, ou **au lever du jour**.
-- Les mobs invoqués restent dans le monde et brûlent au soleil comme les mobs vanilla.
+- Les mobs invoqués restent dans le monde et brûlent au soleil comme les mobs vanilla ; ceux qui ne brûlent pas disparaissent après l'aube s'ils ne visent plus personne.
 
 ### Portail rituel
 
-Inspiré des invocations de boss des RPG, il est ouvert volontairement par le joueur avec une **amulette d'invocation**.
+Inspiré des invocations de boss des RPG, il est ouvert volontairement par le joueur avec une **amulette d'invocation**, et prend la forme d'un autel.
 
-1. **Activation** : clic droit avec l'amulette, la nuit, sur un bloc solide.
+1. **Activation** : clic droit avec l'amulette, la nuit, sur un bloc solide, avec assez de place.
 2. **Vagues** : il faut **tuer tous les mobs** d'une vague pour que la suivante apparaisse.
-3. **Boss** : après la dernière vague, un boss surgit et le portail se ferme.
-4. **Victoire** : un coffre de récompense apparaît, avec une petite chance de contenir une balise dimensionnelle.
+3. **Boss** : après la dernière vague, un boss surgit et le portail se ferme. Les boss sont **provisoires** (mobs vanilla agrandis).
+4. **Victoire** : un coffre de récompense apparaît, avec 10 % de chance de contenir une balise dimensionnelle.
 
 Règles :
 
 - Un joueur ne peut avoir **qu'une seule invasion rituelle à la fois**, boss compris.
 - **Aube avant le boss** : le portail se ferme et lâche **1 fragment de portail**.
-- **Aube pendant le combat** : le boss disparaît dans une animation, sans butin.
+- **Aube pendant le combat** : le boss disparaît, sans butin.
 
-### Portails jumeaux
+### Difficulté
+
+La difficulté du monde (Facile, Normal, Difficile), lue à l'ouverture, fixe le nombre de vagues et de mobs : 3, 4 ou 6 vagues, et 2 pour les portails creeper et enderman. Le détail est dans [`WAVES.md`](WAVES.md).
+
+### Portails jumeaux *(prévu)*
 
 - Paire de portails reliés qui apparaît **de jour**, rarement, et relie deux points distants de **500 à 1 000 blocs** dans des biomes différents.
 - Ils restent **3 jours Minecraft**, sont fermés la nuit, puis disparaissent.
 
+### Commandes
+
+Réservées aux opérateurs :
+
+| Commande | Effet |
+|---|---|
+| `/invasion start <type> [easy\|normal\|hard]` | Ouvre un portail devant soi (de nuit). |
+| `/invasion natural` | Fait apparaître un portail comme le ferait la nuit. |
+| `/invasion boss` | Saute les vagues et passe au boss. |
+| `/invasion anim <action>` | Joue une animation de portail. |
+| `/invasion list` / `/invasion stop` | Liste ou ferme les portails chargés. |
+
 ---
 
-## 3. Objets et ressources
+## 3. Objets, blocs et mobs
 
-| Objet | Rôle |
+### Disponibles
+
+| Objet | Rôle | Obtention |
+|---|---|---|
+| **Fragment de portail** | Ressource rare, carburant et ingrédient. | 10 % sur un mob de portail tué par un joueur ; coffres de donjons et de structures. |
+| **Balise dimensionnelle** | Objet rare. Réagit aux portails proches. | Ancient city, bastion, trial chambers, boss de portail, coffre de récompense, marchand ambulant. |
+| **Balise infernale** | Variante du Nether, futur ingrédient. | Créatif seulement pour l'instant. |
+| **Amulette d'invocation** | Ouvre un portail rituel. | Fabrication : 6 fragments, 1 balise, 2 pépites d'or. |
+| **Pierre de rappel** | Retour au point de spawn, usage unique, refusée en combat. | Créatif seulement pour l'instant. |
+| **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. | Créatif seulement pour l'instant. |
+| **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
+| **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
+
+Le **Stabilisateur** consomme un fragment toutes les 10 minutes. Un signal de redstone de 8 ou plus le met en pause, et un comparateur lit son stock.
+
+**Enchantements** (livres) :
+
+| Enchantement | Effet |
 |---|---|
-| **Fragment de portail** | Ressource rare : 10 % de chance sur chaque mob de portail, coffres de donjons. |
-| **Balise dimensionnelle** | Objet rare : coffres de structures (trial chambers, ancient city, bastion), boss de portail naturel, coffre de récompense, Wandering Trader. |
-| **Amulette d'invocation** | Ouvre un portail rituel. 6 fragments + 1 balise + 2 pépites d'or. |
-| **Pierre de rappel** | Retour au point de spawn, usage unique, inutilisable en combat. |
-| **Rappel lié** | Téléportation vers une position enregistrée, carburant : fragments. Inutilisable en combat. |
-| **Boussole dimensionnelle** | Pointe vers le portail jumeau actif et le portail d'invasion le plus proches. |
-| **Allumeur du Nether** | Ouvre un portail temporaire aller simple entre l'Overworld et le Nether, sans obsidienne. Durabilité, recharge de 60 s. |
-| **Portail de point de mort** | Ramène à l'endroit de la mort (dans les 10 min qui suivent). Provoque ensuite 10 min d'*Instabilité dimensionnelle* (aucune téléportation possible). |
-| **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. Interface avec un emplacement de fragments (carburant) et un emplacement de livre enchanté. |
+| **Efficacité dimensionnelle** (I à III) | Stabilisateur : 10 / 20 / 30 % de chance de ne pas consommer de fragment. Rappel lié : −5 s de recharge par niveau. |
+| **Persistance dimensionnelle** (I à III) | Rappel lié : portails ouverts 5 s de plus par niveau. |
+| **Capacité dimensionnelle** (I à III) | Rappel lié : 8 fragments de stockage en plus par niveau. |
 
-**Enchantement *Efficacité dimensionnelle*** (I à III) :
+L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait divise sa durée au lieu de l'effacer.
 
-- **Allumeur du Nether** : −10 s de recharge par niveau.
-- **Stabilisateur** : 10 / 20 / 30 % de chance de ne pas consommer de fragment.
+### Les mobs
 
-D'autres objets sont prévus : Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », amulettes accordées et corrompues, gabarit de forge « Dimensionnel »…
+| Mob | Particularité | Statut |
+|---|---|---|
+| **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
+
+Les autres mobs, répartis en factions (zombies, squelettes, creepers, endermen, Nether, parasites), sont décrits dans [`MOB.md`](MOB.md).
+
+### Prévus
+
+Allumeur du Nether, Portail de point de mort, Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
 
 > Les recettes de fabrication sont encore provisoires.
 
@@ -106,7 +156,7 @@ D'autres objets sont prévus : Lanterne dimensionnelle, Brise-portail, arme « F
 
 ## 4. Configuration
 
-Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur. Avec [Mod Menu](https://modrinth.com/mod/modmenu) (facultatif), les principaux réglages se modifient aussi en jeu :
+Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur. Avec [Mod Menu](https://modrinth.com/mod/modmenu) (facultatif), les principaux réglages se modifient aussi en jeu. Les options des portails jumeaux et du portail de point de mort sont réservées : elles n'ont pas encore d'effet.
 
 | Option | Défaut | Description |
 |---|---|---|
@@ -136,7 +186,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `twin_portal_max_active_pairs` | `2` | Nombre maximum de paires actives par monde. |
 | `death_portal_time_limit_minutes` | `10` | Délai maximum après la mort pour ouvrir le portail de point de mort. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
-| `stabilizer_fuel_interval_minutes` | `20` | Intervalle de consommation d'un fragment par le Stabilisateur. |
+| `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
 | `instability_milk_divisor` | `3` | Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (`1` = le lait ne change rien). |
 | `bound_recall_open_seconds` | `5` | Durée d'ouverture des portails du rappel lié, sans enchantement. |
@@ -153,14 +203,14 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | Phase | Contenu | Statut |
 |---|---|---|
 | 0 | Fondations Fabric : template, GeckoLib, registres, datagen, CI | ✅ Terminé |
-| 1 | Portail 3D (MVP) : entité GeckoLib, animations, sauvegarde, commandes | ⏳ |
-| 2 | Vagues data-driven (JSON), boss bar, apparition naturelle | ⏳ |
-| 3 | Difficulté : Facile → Cauchemar, armures et effets de potion | ⏳ |
-| 4 | Portail rituel, boss, récompenses, fragments et balises | ⏳ |
-| 5 | Nouveaux portails : Squelette, Creeper, Drowned, Nether, Enderman, grottes | ⏳ |
-| — | Objets dimensionnels et portails jumeaux | ⏳ |
-| 6 | Polish et v1.0 : traductions, tests, équilibrage, publication | ⏳ |
-| 7 | Portage NeoForge 1.21.1 (Architectury) | ⏳ |
+| 1 | Portail 3D : entité GeckoLib, animations, sauvegarde, commandes | ✅ Terminé |
+| 2 | Vagues data-driven (JSON), boss bar, apparition naturelle | ✅ Terminé |
+| 3 | Difficulté : vagues par difficulté ; Cauchemar, armures et effets de potion | 🚧 En partie |
+| 4 | Portail rituel, boss, récompenses, fragments et balises | ✅ Terminé (boss provisoires) |
+| 5 | Nouveaux portails, grottes | 🚧 Vagues faites, 5 modèles à créer |
+| — | Objets dimensionnels, mobs du mod, portails jumeaux | 🚧 En cours |
+| 6 | Polish et v1.0 : traductions, tests, équilibrage, publication | ⏳ À faire |
+| 7 | Portage NeoForge 1.21.1 (Architectury) | ⏳ À faire |
 
 Plus tard : compatibilité **Lootr** (butin par joueur en multijoueur), donjon « Ruine dimensionnelle », dimension « Entre-Monde ».
 
@@ -176,7 +226,8 @@ Plus tard : compatibilité **Lootr** (butin par joueur en multijoueur), donjon �
 | Loader | Fabric Loader + Fabric API |
 | Java | JDK 21 |
 | Mappings | Yarn |
-| Animations | GeckoLib 4 (modèles Blockbench) |
+| Animations | GeckoLib 4.9.6 ou plus (**requis**, modèles Blockbench) |
+| Facultatif | Mod Menu, pour l'écran de réglages |
 | IDE | IntelliJ IDEA |
 
 ### Commandes

@@ -8,7 +8,7 @@ import java.util.Locale;
 /** Quand une vague est-elle finie sur un portail naturel (un rituel est toujours en {@link #KILL_ALL}). */
 public enum WaveMode implements StringIdentifiable {
 	/** Dès que tous ses mobs sont sortis. */
-	SUMMONED,
+	CONTINUOUS,
 	/** Quand tous ses mobs sont morts. */
 	KILL_ALL;
 

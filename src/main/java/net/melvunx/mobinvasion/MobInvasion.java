@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.registry.ModBlocks;
 import net.melvunx.mobinvasion.registry.ModCommands;
 import net.melvunx.mobinvasion.registry.ModComponents;
 import net.melvunx.mobinvasion.registry.ModEffects;
@@ -26,6 +27,7 @@ public class MobInvasion implements ModInitializer {
 	public void onInitialize() {
 		ModEffects.register();
 		ModComponents.register();
+		ModBlocks.register();
 		ModItems.register();
 		ModEntities.register();
 		ModCommands.register();

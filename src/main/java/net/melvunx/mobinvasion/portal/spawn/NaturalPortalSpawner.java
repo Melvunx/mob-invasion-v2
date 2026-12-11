@@ -6,6 +6,7 @@ import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.melvunx.mobinvasion.portal.PortalOrigin;
 import net.melvunx.mobinvasion.portal.PortalType;
 import net.melvunx.mobinvasion.portal.PortalTypes;
+import net.melvunx.mobinvasion.stabilizer.StabilizerProtection;
 import net.minecraft.entity.EntityType;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -129,6 +130,8 @@ public final class NaturalPortalSpawner {
 				.flatMap(type -> inCave
 						? CavePositionFinder.find(world, entityType, type, player.getBlockPos())
 						: SurfacePositionFinder.find(world, entityType, type, player.getBlockPos()))
+				// Stabilisateur : l'emplacement est refusé, le tirage de la nuit reste en attente
+				.filter(spot -> !StabilizerProtection.isProtected(world, spot.pos()))
 				.map(spot -> {
 					BlockPos pos = spot.pos();
 					PortalEntity portal = PortalEntity.spawn(world, entityType, typeId, PortalOrigin.NATURAL,

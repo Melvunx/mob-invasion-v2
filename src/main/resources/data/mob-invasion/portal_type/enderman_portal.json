@@ -30,14 +30,6 @@
           ]
         },
         {
-          "min_mobs": 3,
-          "max_mobs": 4,
-          "pool": [
-            { "entity": "minecraft:enderman", "weight": 80, "despawns_after_dawn": true },
-            { "entity": "minecraft:endermite", "weight": 20, "despawns_after_dawn": true }
-          ]
-        },
-        {
           "min_mobs": 4,
           "max_mobs": 5,
           "pool": [
@@ -58,14 +50,6 @@
           ]
         },
         {
-          "min_mobs": 4,
-          "max_mobs": 5,
-          "pool": [
-            { "entity": "minecraft:enderman", "weight": 70, "despawns_after_dawn": true },
-            { "entity": "minecraft:endermite", "weight": 30, "despawns_after_dawn": true }
-          ]
-        },
-        {
           "min_mobs": 5,
           "max_mobs": 6,
           "pool": [
@@ -76,6 +60,7 @@
       ]
     }
   },
+  "wave_mode": "continuous",
   "natural_weight": 5,
   "spawn_interval_ticks": 60,
   "pause_between_waves_ticks": 160,

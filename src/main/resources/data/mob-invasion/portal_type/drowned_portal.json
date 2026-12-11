@@ -55,15 +55,6 @@
           ]
         },
         {
-          "min_mobs": 7,
-          "max_mobs": 9,
-          "pool": [
-            { "entity": "minecraft:drowned", "weight": 50 },
-            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
-            { "entity": "minecraft:drowned", "weight": 30, "mainhand": "minecraft:trident", "max": 2 }
-          ]
-        },
-        {
           "min_mobs": 8,
           "max_mobs": 10,
           "pool": [
@@ -119,15 +110,6 @@
           ]
         },
         {
-          "min_mobs": 8,
-          "max_mobs": 10,
-          "pool": [
-            { "entity": "minecraft:drowned", "weight": 45 },
-            { "entity": "minecraft:drowned", "weight": 20, "baby": true },
-            { "entity": "minecraft:drowned", "weight": 35, "mainhand": "minecraft:trident", "max": 2 }
-          ]
-        },
-        {
           "min_mobs": 9,
           "max_mobs": 11,
           "pool": [
@@ -139,6 +121,7 @@
       ]
     }
   },
+  "wave_mode": "continuous",
   "natural_weight": 15,
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 120,

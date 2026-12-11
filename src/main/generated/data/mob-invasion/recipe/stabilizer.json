@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "B": {
+      "item": "mob-invasion:dimensional_beacon"
+    },
+    "F": {
+      "item": "mob-invasion:portal_shard"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "pattern": [
+    " A ",
+    "FBF",
+    "OIO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:stabilizer"
+  }
+}

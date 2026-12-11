@@ -53,8 +53,9 @@ public class PortalEntity extends Entity implements GeoEntity {
 	/** Les fichiers ritual_altar sont livrés (2026-12-10). Mettre false pour qu'un rituel reprenne le modèle de son type. */
 	private static final boolean RITUAL_ALTAR_DELIVERED = true;
 
-	/** Lumière du portail rituel (demande de Melvin : 7 au moins). Les autres portails n'éclairent pas. */
+	/** Lumière des portails (demandes de Melvin) : de quoi les repérer de loin la nuit, un peu plus pour un rituel. */
 	private static final int RITUAL_LIGHT_LEVEL = 7;
+	private static final int NATURAL_LIGHT_LEVEL = 5;
 	/** Nombre de blocs au-dessus de la base où chercher de l'air pour poser la lumière. */
 	private static final int LIGHT_SEARCH_HEIGHT = 3;
 	private static final String NBT_LIGHT_POS = "LightPos";
@@ -62,7 +63,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 	private static final String ACTION_CONTROLLER = "action";
 	private static final String NAME_SEPARATOR = ",";
 	// boss_emerge agrandit et écarte le modèle bien au-delà de la hitbox
-	private static final double VISIBILITY_MARGIN = 3.0;
+	private static final double VISIBILITY_MARGIN = 4.5;
 
 	private static final TrackedData<Integer> PHASE = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
 	private static final TrackedData<Integer> ORIGIN = DataTracker.registerData(PortalEntity.class, TrackedDataHandlerRegistry.INTEGER);
@@ -175,7 +176,7 @@ public class PortalEntity extends Entity implements GeoEntity {
 					getWorld().getRegistryKey().getValue(), getBlockPos(), getOrigin() == PortalOrigin.RITUAL,
 					getPortalType(), Optional.ofNullable(activator), openedDay));
 		}
-		if (lightPos == null && !isClosing() && getOrigin() == PortalOrigin.RITUAL) {
+		if (lightPos == null && !isClosing()) {
 			placeLight();
 		}
 		// En Paisible les mobs disparaissent aussitôt : le rituel se gagnerait sans combattre
@@ -227,10 +228,11 @@ public class PortalEntity extends Entity implements GeoEntity {
 
 	/** Une entité n'émet pas de lumière : on pose un bloc {@code minecraft:light}, invisible, dans de l'air. */
 	private void placeLight() {
+		int level = getOrigin() == PortalOrigin.RITUAL ? RITUAL_LIGHT_LEVEL : NATURAL_LIGHT_LEVEL;
 		for (int up = 1; up <= LIGHT_SEARCH_HEIGHT; up++) {
 			BlockPos pos = getBlockPos().up(up);
 			if (getWorld().isAir(pos)) {
-				getWorld().setBlockState(pos, Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL_15, RITUAL_LIGHT_LEVEL));
+				getWorld().setBlockState(pos, Blocks.LIGHT.getDefaultState().with(LightBlock.LEVEL_15, level));
 				lightPos = pos;
 				return;
 			}

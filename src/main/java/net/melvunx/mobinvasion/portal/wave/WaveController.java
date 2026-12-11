@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Déroulé des vagues d'un portail. Mode « invoqué » : une vague est finie quand tous ses mobs sont sortis.
+ * Déroulé des vagues d'un portail. Mode « continu » : une vague est finie quand tous ses mobs sont sortis.
  * Mode « tuer tout » (rituel, ou {@code wave_mode} du type) : il faut en plus qu'ils soient tous morts.
  * Après la dernière vague : boss (toujours pour un rituel, rarement pour un portail naturel), puis fermeture.
  * Le numéro de vague (à partir de 1, 0 = aucune) est porté par l'entité pour être synchronisé.

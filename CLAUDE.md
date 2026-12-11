@@ -178,6 +178,8 @@ Les ingrédients ci-dessous sont indicatifs : la forme exacte des recettes sera 
 - Tant qu'il a du carburant, il empêche l'apparition des portails naturels dans un rayon défini (config). Il consomme un fragment à intervalle régulier, sauf si le tirage d'Efficacité dimensionnelle réussit.
 - L'interface affiche le carburant restant, le temps avant la prochaine consommation et la chance d'économie actuelle.
 - Le contenu (fragments + livre) est sauvegardé dans le block entity et lâché au sol quand le bloc est cassé.
+- Redstone (validée le 2026-12-11) : un signal reçu **≥ 8** le désactive (protection coupée, temps restant conservé, rien de consommé) ; un comparateur lit le **stock de fragments** (0 à 15).
+- Recette validée (2026-12-11) : `_ A _` / `F B F` / `O I O` (A = éclat d'améthyste, F = fragment de portail, B = balise dimensionnelle, O = obsidienne, I = bloc de fer).
 
 D'autres objets sont validés sans règles détaillées pour l'instant : Lanterne dimensionnelle (révèle les mobs invisibles), Brise-portail (ferme un portail naturel sans récompense), arme « Fendeuse » (dégâts bonus contre les mobs de portail), accord de l'amulette (choix du type de portail rituel), amulette corrompue (rituel Cauchemar), gabarit de forge « Dimensionnel », et à long terme la dimension « Entre-Monde ».
 
@@ -225,7 +227,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "twin_portal_max_active_pairs": 2,
   "death_portal_time_limit_minutes": 10,
   "stabilizer_radius": 64,
-  "stabilizer_fuel_interval_minutes": 20,
+  "stabilizer_fuel_interval_minutes": 10,
   "compass_max_range": 1000,
   "instability_milk_divisor": 3
 }
@@ -255,7 +257,7 @@ src/main/java/net/melvunx/mobinvasion/
 │   ├── wave/
 │   │   ├── WaveDefinition.java      # record + Codec : min/max mobs, pool pondéré, délais
 │   │   ├── MobPoolEntry.java        # record (EntityType, weight) + Codec
-│   │   ├── WaveController.java      # machine à états ; mode SUMMONED (naturel) ou KILL_ALL (rituel, suit les UUID)
+│   │   ├── WaveController.java      # machine à états ; mode CONTINUOUS (naturel) ou KILL_ALL (rituel, suit les UUID)
 │   │   └── WaveTracker.java         # rituel : mobs vivants de la vague, effet Glowing
 │   ├── difficulty/
 │   │   ├── InvasionDifficulty.java  # EASY, NORMAL, HARD, NIGHTMARE
@@ -299,7 +301,7 @@ src/main/resources/
 
 ### Principe clé : un portail = un fichier JSON, pas une classe Java
 
-Champs ajoutés le 2026-12-10 (voir `WAVES.md`) : `difficulties.easy/normal/hard.waves` (repli : `waves`), `wave_mode` (`summoned` / `kill_all`), `natural_weight` (tirage du portail naturel : 30 commun, 15 moyen, 5 rare), `guaranteed` par vague, `max` / `charged` / `mainhand` par mob. **Temporaires** : `visual_fallback` (emprunte modèle et animations d'un autre type, à la place de `animations`), boss `*_lord` de `boss/temp/`, pools de mobs vanilla, vagues communes au naturel et au rituel. Test : `/invasion start <type> [easy|normal|hard]`.
+Champs ajoutés le 2026-12-10 (voir `WAVES.md`) : `difficulties.easy/normal/hard.waves` (repli : `waves`), `wave_mode` (`continuous`, défaut, / `kill_all`, pillager seul ; un rituel est toujours en `kill_all`), `natural_weight` (tirage du portail naturel : 30 commun, 15 moyen, 5 rare), `guaranteed` par vague, `max` / `charged` / `mainhand` par mob. **Temporaires** : `visual_fallback` (emprunte modèle et animations d'un autre type, à la place de `animations`), boss `*_lord` de `boss/temp/`, pools de mobs vanilla, vagues communes au naturel et au rituel. Test : `/invasion start <type> [easy|normal|hard]`.
 
 Ajouter un portail ne doit **pas** demander de nouvelle classe. On ajoute :
 

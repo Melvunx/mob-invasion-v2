@@ -55,15 +55,6 @@
           ]
         },
         {
-          "min_mobs": 6,
-          "max_mobs": 7,
-          "pool": [
-            { "entity": "minecraft:skeleton", "weight": 45 },
-            { "entity": "minecraft:stray", "weight": 30 },
-            { "entity": "minecraft:bogged", "weight": 25 }
-          ]
-        },
-        {
           "min_mobs": 7,
           "max_mobs": 8,
           "pool": [
@@ -119,15 +110,6 @@
           ]
         },
         {
-          "min_mobs": 7,
-          "max_mobs": 8,
-          "pool": [
-            { "entity": "minecraft:skeleton", "weight": 42 },
-            { "entity": "minecraft:stray", "weight": 30 },
-            { "entity": "minecraft:bogged", "weight": 28 }
-          ]
-        },
-        {
           "min_mobs": 8,
           "max_mobs": 10,
           "pool": [
@@ -139,6 +121,7 @@
       ]
     }
   },
+  "wave_mode": "continuous",
   "natural_weight": 30,
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 120,

@@ -91,16 +91,6 @@
           ]
         },
         {
-          "min_mobs": 7,
-          "max_mobs": 9,
-          "pool": [
-            { "entity": "minecraft:zombie", "weight": 40 },
-            { "entity": "minecraft:zombie_villager", "weight": 10 },
-            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
-            { "entity": "minecraft:husk", "weight": 30, "despawns_after_dawn": true }
-          ]
-        },
-        {
           "min_mobs": 8,
           "max_mobs": 10,
           "pool": [
@@ -162,16 +152,6 @@
           ]
         },
         {
-          "min_mobs": 8,
-          "max_mobs": 10,
-          "pool": [
-            { "entity": "minecraft:zombie", "weight": 35 },
-            { "entity": "minecraft:zombie_villager", "weight": 10 },
-            { "entity": "minecraft:zombie", "weight": 20, "baby": true },
-            { "entity": "minecraft:husk", "weight": 35, "despawns_after_dawn": true }
-          ]
-        },
-        {
           "min_mobs": 10,
           "max_mobs": 12,
           "pool": [
@@ -184,6 +164,7 @@
       ]
     }
   },
+  "wave_mode": "continuous",
   "natural_weight": 30,
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 120,

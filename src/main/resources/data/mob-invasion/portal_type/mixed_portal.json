@@ -75,22 +75,6 @@
           ]
         },
         {
-          "min_mobs": 7,
-          "max_mobs": 9,
-          "pool": [
-            { "entity": "minecraft:zombie", "weight": 17 },
-            { "entity": "minecraft:skeleton", "weight": 17 },
-            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
-            { "entity": "minecraft:stray", "weight": 6 },
-            { "entity": "minecraft:pillager", "weight": 12, "despawns_after_dawn": true },
-            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
-            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
-            { "entity": "minecraft:enderman", "weight": 5, "max": 2, "despawns_after_dawn": true },
-            { "entity": "minecraft:witch", "weight": 7, "max": 2, "despawns_after_dawn": true },
-            { "entity": "minecraft:slime", "weight": 6, "max": 2, "despawns_after_dawn": true }
-          ]
-        },
-        {
           "min_mobs": 8,
           "max_mobs": 10,
           "pool": [
@@ -176,23 +160,6 @@
           ]
         },
         {
-          "min_mobs": 8,
-          "max_mobs": 10,
-          "pool": [
-            { "entity": "minecraft:zombie", "weight": 15 },
-            { "entity": "minecraft:skeleton", "weight": 15 },
-            { "entity": "minecraft:husk", "weight": 8, "despawns_after_dawn": true },
-            { "entity": "minecraft:stray", "weight": 7 },
-            { "entity": "minecraft:bogged", "weight": 3 },
-            { "entity": "minecraft:pillager", "weight": 11, "despawns_after_dawn": true },
-            { "entity": "minecraft:vindicator", "weight": 10, "despawns_after_dawn": true },
-            { "entity": "minecraft:creeper", "weight": 12, "max": 3, "despawns_after_dawn": true },
-            { "entity": "minecraft:enderman", "weight": 7, "max": 2, "despawns_after_dawn": true },
-            { "entity": "minecraft:witch", "weight": 7, "max": 2, "despawns_after_dawn": true },
-            { "entity": "minecraft:slime", "weight": 5, "max": 2, "despawns_after_dawn": true }
-          ]
-        },
-        {
           "min_mobs": 10,
           "max_mobs": 12,
           "pool": [
@@ -212,6 +179,7 @@
       ]
     }
   },
+  "wave_mode": "continuous",
   "natural_weight": 15,
   "spawn_interval_ticks": 30,
   "pause_between_waves_ticks": 120,
