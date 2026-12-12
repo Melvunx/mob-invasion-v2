@@ -16,6 +16,7 @@ import net.melvunx.mobinvasion.mob.ShovelerEntity;
 import net.melvunx.mobinvasion.mob.WoodlouseEntity;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.melvunx.mobinvasion.travel.LinkedPortalEntity;
+import net.melvunx.mobinvasion.travel.DeathPortalEntity;
 import net.melvunx.mobinvasion.travel.NetherIgniterPortalEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -58,6 +59,17 @@ public final class ModEntities {
 					.disableSummon()
 					.maxTrackingRange(8)
 					.build("nether_igniter_portal"));
+
+	/** Portail turquoise du point de mort : mêmes règles que celui de l'Allumeur, modèle et taille à part. */
+	public static final EntityType<DeathPortalEntity> DEATH_PORTAL = Registry.register(
+			Registries.ENTITY_TYPE, MobInvasion.id("death_portal"),
+			EntityType.Builder.<DeathPortalEntity>create(DeathPortalEntity::new, SpawnGroup.MISC)
+					.dimensions(DeathPortalEntity.WIDTH, DeathPortalEntity.HEIGHT)
+					.makeFireImmune()
+					.disableSaving()
+					.disableSummon()
+					.maxTrackingRange(8)
+					.build("death_portal"));
 
 	public static final EntityType<ZombieLordEntity> ZOMBIE_LORD = Registry.register(Registries.ENTITY_TYPE,
 			MobInvasion.id("zombie_lord"),

@@ -4,6 +4,7 @@ import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.item.DeathPortalItem;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.registry.ModEffects;
+import net.melvunx.mobinvasion.registry.ModEntities;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -48,7 +49,7 @@ public final class DeathPortalLaunch {
 		ServerWorld world = player.getServerWorld();
 		Vec3d pos = player.getPos().add(Vec3d.fromPolar(0, player.getYaw()).multiply(DISTANCE));
 		float yaw = player.getYaw() + 180.0F;
-		if (!world.isSpaceEmpty(NetherIgniterPortalEntity.room(pos, yaw))) {
+		if (!world.isSpaceEmpty(NetherIgniterPortalEntity.room(pos, yaw, DeathPortalEntity.WIDTH, DeathPortalEntity.HEIGHT))) {
 			return refuse(NetherIgniterItem.NO_ROOM_KEY);
 		}
 		Vec3d arrival = NetherArrival.findNear(destination, point.pos()).orElse(null);
@@ -66,7 +67,7 @@ public final class DeathPortalLaunch {
 	public static void open(ServerPlayerEntity player, Plan plan) {
 		ModConfig config = ModConfig.get();
 		long expire = plan.world.getTime() + (long) config.deathPortalOpenSeconds() * TICKS_PER_SECOND;
-		NetherIgniterPortalEntity.open(plan.world, plan.pos, plan.yaw, plan.destination, plan.arrival, plan.aim,
+		NetherIgniterPortalEntity.open(ModEntities.DEATH_PORTAL, plan.world, plan.pos, plan.yaw, plan.destination, plan.arrival, plan.aim,
 				expire, 0, player.getUuid(), crossing -> crossing.addStatusEffect(new StatusEffectInstance(
 						ModEffects.DIMENSIONAL_INSTABILITY,
 						config.deathPortalInstabilityMinutes() * TICKS_PER_MINUTE, 0, false, true, true)));

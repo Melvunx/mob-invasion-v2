@@ -22,7 +22,7 @@ import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
- * Base des portails temporaires créés par un objet (rappel lié, Allumeur du Nether) : une entité GeckoLib
+ * Base des portails temporaires créés par un objet (rappel lié, Allumeur du Nether, point de mort) : une entité GeckoLib
  * invulnérable, immobile et jamais sauvegardée, qui joue {@code open} puis {@code idle} en boucle, et {@code close}
  * quand elle se ferme. Les fichiers du modèle sont déduits de l'id du type d'entité, comme pour les balises.
  * <p>
@@ -53,6 +53,11 @@ public abstract class TemporaryPortalEntity extends Entity implements GeoEntity 
 	protected abstract double visibilityWidth();
 
 	protected abstract double visibilityHeight();
+
+	/** Animation jouée à la fermeture (sans préfixe). Lue par le client : elle ne doit dépendre que de données synchronisées. */
+	protected String closingAnimation() {
+		return "close";
+	}
 
 	/** Appelé à chaque tick serveur tant que le portail est ouvert. */
 	protected abstract void tickOpen(ServerWorld world);
@@ -122,9 +127,9 @@ public abstract class TemporaryPortalEntity extends Entity implements GeoEntity 
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
 		controllers.add(new AnimationController<>(this, CONTROLLER, TRANSITION_TICKS, state -> {
 			String prefix = "animation." + getAssetName() + ".";
-			// open finit sur la première image d'idle ; close reste figée sur sa dernière image
+			// open finit sur la première image d'idle ; la fermeture reste figée sur sa dernière image
 			return state.setAndContinue(isClosing()
-					? RawAnimation.begin().thenPlayAndHold(prefix + "close")
+					? RawAnimation.begin().thenPlayAndHold(prefix + closingAnimation())
 					: RawAnimation.begin().thenPlay(prefix + "open").thenLoop(prefix + "idle"));
 		}));
 	}

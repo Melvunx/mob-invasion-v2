@@ -52,6 +52,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.PILLAGER_LORD, VindicatorEntityRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LINKED_PORTAL, TemporaryPortalRenderer::new);
 		EntityRendererRegistry.register(ModEntities.NETHER_IGNITER_PORTAL, TemporaryPortalRenderer::new);
+		EntityRendererRegistry.register(ModEntities.DEATH_PORTAL, TemporaryPortalRenderer::new);
 		EntityRendererRegistry.register(ModEntities.CASTOFF, context -> new ZombieMobRenderer<>(context, 0.5F, false));
 		EntityRendererRegistry.register(ModEntities.WOODLOUSE, context -> new ZombieMobRenderer<>(context, 0.3F, false));
 		EntityRendererRegistry.register(ModEntities.SHOVELER, context -> new ZombieMobRenderer<>(context, 0.5F, true));

@@ -151,6 +151,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.BOUND_RECALL, "Rappel lié");
 		translations.add(ModEntities.LINKED_PORTAL, "Portail lié");
 		translations.add(ModEntities.NETHER_IGNITER_PORTAL, "Portail de l'Allumeur du Nether");
+		translations.add(ModEntities.DEATH_PORTAL, "Portail de point de mort");
 		translations.add(BoundRecallItem.TOOLTIP_KEY, "Sneak + clic droit : marque ce lieu. Clic droit : ouvre un portail ici et un autre au lieu marqué (même dimension), hors combat. Coûte 1 fragment de portail.");
 		translations.add(BoundRecallItem.MARK_KEY, "Marqué : %s %s %s (%s)");
 		translations.add(BoundRecallItem.NO_MARK_KEY, "Aucun lieu marqué");

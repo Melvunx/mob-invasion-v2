@@ -21,7 +21,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * Portail violet à sens unique (Allumeur du Nether, Portail de point de mort) : 2 × 3 blocs. Il s'ouvre par paire : une entrée sur place
+ * Portail à sens unique : violet et 2 × 3 blocs pour l'Allumeur du Nether, décliné par {@link DeathPortalEntity}. Il s'ouvre par paire : une entrée sur place
  * et une sortie à l'arrivée, qui montre d'où l'on vient mais ne se traverse pas. Le premier passage lance le délai
  * de fermeture des deux, pendant lequel d'autres joueurs peuvent suivre.
  */
@@ -45,7 +45,7 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 	private ServerWorld destination;
 	@Nullable
 	private NetherIgniterPortalEntity exit;
-	private boolean crossed;
+	boolean crossed;
 	/** Délai de fermeture après le premier passage, en ticks : 0 pour un portail à usage unique. */
 	private int closeDelayTicks;
 	/** Réservé à ce joueur ; {@code null} : tout le monde peut passer. */
@@ -77,7 +77,15 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 	public static void open(ServerWorld world, Vec3d pos, float yaw, ServerWorld destination,
 							@Nullable Vec3d arrival, @Nullable BlockPos aim, long expireTime, int closeDelayTicks,
 							@Nullable UUID owner, @Nullable Consumer<ServerPlayerEntity> afterCrossing) {
-		NetherIgniterPortalEntity entrance = create(world, pos, yaw, expireTime);
+		open(ModEntities.NETHER_IGNITER_PORTAL, world, pos, yaw, destination, arrival, aim, expireTime,
+				closeDelayTicks, owner, afterCrossing);
+	}
+
+	static void open(EntityType<? extends NetherIgniterPortalEntity> type, ServerWorld world, Vec3d pos, float yaw,
+					 ServerWorld destination, @Nullable Vec3d arrival, @Nullable BlockPos aim, long expireTime,
+					 int closeDelayTicks, @Nullable UUID owner,
+					 @Nullable Consumer<ServerPlayerEntity> afterCrossing) {
+		NetherIgniterPortalEntity entrance = create(type, world, pos, yaw, expireTime);
 		entrance.destination = destination;
 		entrance.closeDelayTicks = closeDelayTicks;
 		entrance.owner = owner;
@@ -85,15 +93,17 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 		entrance.afterCrossing = afterCrossing;
 		if (arrival != null) {
 			// La sortie tourne sa face avant dans le sens de la marche
-			entrance.exit = create(destination, arrival, yaw + 180.0F, expireTime);
+			entrance.exit = create(type, destination, arrival, yaw + 180.0F, expireTime);
 			entrance.keepExitLoaded(destination);
 			destination.spawnEntity(entrance.exit);
 		}
 		world.spawnEntity(entrance);
 	}
 
-	private static NetherIgniterPortalEntity create(ServerWorld world, Vec3d pos, float yaw, long expireTime) {
-		NetherIgniterPortalEntity portal = new NetherIgniterPortalEntity(ModEntities.NETHER_IGNITER_PORTAL, world);
+	private static NetherIgniterPortalEntity create(EntityType<? extends NetherIgniterPortalEntity> type,
+													ServerWorld world, Vec3d pos, float yaw, long expireTime) {
+		// Le type choisit la classe : sa fabrique, donnée à l'enregistrement, crée la bonne
+		NetherIgniterPortalEntity portal = type.create(world);
 		portal.refreshPositionAndAngles(pos.x, pos.y, pos.z, yaw, 0);
 		portal.setExpireTime(expireTime);
 		return portal;
@@ -108,9 +118,9 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 	}
 
 	/** Volume qui doit être libre pour que le portail s'ouvre. */
-	static Box room(Vec3d pos, float yaw) {
-		Vec3d side = Vec3d.fromPolar(0, yaw + 90).multiply(WIDTH / 2 - 0.1);
-		return new Box(pos.subtract(side), pos.add(side).add(0, HEIGHT - 0.1, 0)).expand(0.05, 0, 0.05);
+	static Box room(Vec3d pos, float yaw, float width, float height) {
+		Vec3d side = Vec3d.fromPolar(0, yaw + 90).multiply(width / 2 - 0.1);
+		return new Box(pos.subtract(side), pos.add(side).add(0, height - 0.1, 0)).expand(0.05, 0, 0.05);
 	}
 
 	@Override
@@ -167,6 +177,7 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 			long closeTime = world.getTime() + closeDelayTicks;
 			setExpireTime(closeTime);
 			if (exit != null) {
+				exit.crossed = true;
 				exit.setExpireTime(closeTime);
 			}
 		}

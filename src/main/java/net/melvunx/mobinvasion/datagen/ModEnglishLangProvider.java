@@ -151,6 +151,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.BOUND_RECALL, "Bound Recall");
 		translations.add(ModEntities.LINKED_PORTAL, "Linked Portal");
 		translations.add(ModEntities.NETHER_IGNITER_PORTAL, "Nether Igniter Portal");
+		translations.add(ModEntities.DEATH_PORTAL, "Death Point Portal");
 		translations.add(BoundRecallItem.TOOLTIP_KEY, "Sneak + use: mark this place. Use: open a portal here and one at the marked place (same dimension), out of combat. Costs 1 portal shard.");
 		translations.add(BoundRecallItem.MARK_KEY, "Marked: %s %s %s (%s)");
 		translations.add(BoundRecallItem.NO_MARK_KEY, "No place marked");

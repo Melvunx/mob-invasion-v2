@@ -51,7 +51,8 @@ public final class NetherIgniterLaunch {
 		}
 		Vec3d pos = player.getPos().add(Vec3d.fromPolar(0, player.getYaw()).multiply(DISTANCE));
 		float yaw = player.getYaw() + 180.0F;
-		if (!world.isSpaceEmpty(NetherIgniterPortalEntity.room(pos, yaw))) {
+		if (!world.isSpaceEmpty(NetherIgniterPortalEntity.room(pos, yaw,
+				NetherIgniterPortalEntity.WIDTH, NetherIgniterPortalEntity.HEIGHT))) {
 			return NetherIgniterItem.NO_ROOM_KEY;
 		}
 		// Vérifié avant de consommer quoi que ce soit : au-dessus d'un océan de lave, il n'y a pas d'arrivée
