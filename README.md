@@ -124,6 +124,8 @@ Réservées aux opérateurs :
 | **Pierre de rappel** | Retour au point de spawn **de la dimension où tu es** (jamais de changement de dimension), usage unique, refusée en combat. | Créatif seulement pour l'instant. |
 | **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. Le cristal montre son état : éteint sans lieu ou sans fragment, il brille quand un lieu est enregistré, vacille si ce lieu est dans une autre dimension, et pulse à l'ouverture. | Créatif seulement pour l'instant. |
 | **Portail de point de mort** | Une montre qui ouvre un portail à sens unique vers ton dernier lieu de mort, dans les 10 minutes qui suivent. Usage unique, réservé à celui qui l'ouvre ; le portail se ferme dès que tu le franchis, puis 10 minutes d'instabilité dimensionnelle. La montre est éteinte sans mort récente et passe en « urgent » sur la fin du délai. | Créatif seulement pour l'instant. |
+| **Casque de plongée** | Respiration I, voile de hublot, retient son porteur face au Plongeur. Réparable avec des plaques de métal (ferraille rouillée cuite au four). | Établi : 4 plaques de métal, 1 lingot de cuivre, 1 vitre, 2 tuyaux d'air (provisoire). |
+| **Scaphandre des abysses** | Meilleure protection, Respiration II et vision de nuit sous l'eau. | Lâché usé par le Plongeur (5 %). |
 | **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
@@ -202,6 +204,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `diver_suck_pull` | `0.6` | Force de l'aspiration, en part de la vitesse de sprint. |
 | `diver_panic_health` | `0.5` | Part des PV sous laquelle son casque se brise. |
 | `diver_panic_damage` / `diver_panic_attack_ticks` | `0.75` / `12` | Dégâts et délai entre deux coups pendant la panique. |
+| `diver_helmet_pull_resistance` | `0.5` | Part de l'aspiration annulée par un casque de plongée. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
