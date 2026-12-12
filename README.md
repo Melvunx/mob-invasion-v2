@@ -146,9 +146,10 @@ L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait di
 |---|---|---|
 | **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Cloporte** (`mob-invasion:woodlouse`) | Petit zombie rapide et fragile, un seau sur la tête. | Jouable avec `/summon`, pas encore dans les vagues. |
-| **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Lâche du câble de carrière et parfois une bobine cyan. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Sa foreuse tourne pendant qu'il poursuit un joueur ; un coup sur quatre est une chaîne (4 touches en 2 s, puis 1 s de répit) ; il creuse les blocs de la liste si `portal_mob_break_blocks` est activé (un seul Pelleteur par bloc). Lâche du câble de carrière et parfois une bobine cyan. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Plongeur** (`mob-invasion:diver`) | Zombie en scaphandre. Il aspire le joueur vers lui (le frapper, se cacher ou sprinter l'interrompt) ; sous la moitié de ses PV, son casque se brise et il panique. À sa mort, une rafale repousse tout autour et transmet ses effets de potion. | Jouable avec `/summon`, pas encore dans les vagues. |
 
-Chaque mob a trois apparences et plusieurs variantes d'animation.
+Chaque mob a trois apparences, plusieurs variantes d'animation et son œuf d'apparition (onglet du mod et onglet des œufs en créatif).
 
 Les autres mobs, répartis en factions (zombies, squelettes, creepers, endermen, Nether, parasites), sont décrits dans [`MOB.md`](MOB.md).
 
@@ -162,7 +163,7 @@ Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressource
 
 ## 4. Configuration
 
-Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur. Avec [Mod Menu](https://modrinth.com/mod/modmenu) (facultatif), les principaux réglages se modifient aussi en jeu. Les options des portails jumeaux et du portail de point de mort sont réservées : elles n'ont pas encore d'effet.
+Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur. Après une mise à jour, les nouvelles options y sont ajoutées au démarrage, sans toucher à tes réglages. Avec [Mod Menu](https://modrinth.com/mod/modmenu) (facultatif), les principaux réglages se modifient aussi en jeu. Les options des portails jumeaux et du portail de point de mort sont réservées : elles n'ont pas encore d'effet.
 
 | Option | Défaut | Description |
 |---|---|---|
@@ -194,6 +195,13 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `death_portal_instability_minutes` | `10` | Instabilité dimensionnelle après avoir franchi le portail de point de mort. |
 | `death_portal_urgent_seconds` | `120` | Temps restant sous lequel la montre passe en « urgent ». |
 | `death_portal_open_seconds` | `60` | Temps pendant lequel le portail attend d'être franchi. |
+| `portal_mob_break_blocks` | `false` | Les mobs de portail (le Pelleteur pour l'instant) creusent, sans drop, quand un mur les sépare de leur cible. Demande aussi la règle `mobGriefing`. |
+| `portal_mob_breakable_blocks` | terre, sable, pierre, bois, feuilles, laine, verre… | Liste de ce qu'ils peuvent creuser : ids de blocs (`minecraft:gravel`) ou étiquettes précédées de `#` (`#minecraft:planks`), blocs d'autres mods compris. Modifiable aussi depuis Mod Menu. Les blocs à données (coffres…) et incassables sont toujours épargnés. |
+| `diver_suck_min_distance` / `diver_suck_max_distance` | `4` / `10` | Distances (blocs) entre lesquelles le Plongeur commence à aspirer. |
+| `diver_suck_cooldown_seconds` / `diver_suck_ticks` | `8` / `50` | Recharge et durée maximale de l'aspiration. |
+| `diver_suck_pull` | `0.6` | Force de l'aspiration, en part de la vitesse de sprint. |
+| `diver_panic_health` | `0.5` | Part des PV sous laquelle son casque se brise. |
+| `diver_panic_damage` / `diver_panic_attack_ticks` | `0.75` / `12` | Dégâts et délai entre deux coups pendant la panique. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |

@@ -196,7 +196,7 @@ D'autres objets sont validés sans règles détaillées pour l'instant : Lantern
 
 ## Configuration
 
-Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (déjà fourni par Minecraft, aucune dépendance), recréé avec les valeurs par défaut s'il manque. Représenté par un record `ModConfig` avec des valeurs par défaut ; une valeur invalide est remplacée par sa valeur par défaut avec un warning dans le log.
+Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (déjà fourni par Minecraft, aucune dépendance), recréé avec les valeurs par défaut s'il manque ; les clés absentes d'un fichier existant y sont ajoutées au chargement (les autres valeurs, même invalides, ne sont pas réécrites). Représenté par un record `ModConfig` avec des valeurs par défaut ; une valeur invalide est remplacée par sa valeur par défaut avec un warning dans le log.
 
 ```json
 {
@@ -236,7 +236,17 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "nether_igniter_unused_seconds": 60,
   "death_portal_instability_minutes": 10,
   "death_portal_urgent_seconds": 120,
-  "death_portal_open_seconds": 60
+  "death_portal_open_seconds": 60,
+  "portal_mob_break_blocks": false,
+  "portal_mob_breakable_blocks": ["#minecraft:dirt", "#minecraft:sand", "#minecraft:base_stone_overworld", "#minecraft:planks", "#minecraft:logs", "#minecraft:leaves", "#minecraft:wool", "minecraft:gravel", "minecraft:cobblestone", "minecraft:mossy_cobblestone", "minecraft:clay", "minecraft:glass", "minecraft:glass_pane", "minecraft:sandstone", "minecraft:netherrack"],
+  "diver_suck_min_distance": 4,
+  "diver_suck_max_distance": 10,
+  "diver_suck_cooldown_seconds": 8,
+  "diver_suck_ticks": 50,
+  "diver_suck_pull": 0.6,
+  "diver_panic_health": 0.5,
+  "diver_panic_damage": 0.75,
+  "diver_panic_attack_ticks": 12
 }
 ```
 
