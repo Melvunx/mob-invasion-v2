@@ -1,5 +1,7 @@
 package net.melvunx.mobinvasion.datagen;
 
+import java.util.Optional;
+import net.minecraft.data.client.Model;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -42,6 +44,10 @@ public class ModModelProvider extends FabricModelProvider {
 		item(generator, ModItems.RUSTY_SCRAP, Items.IRON_NUGGET);
 		item(generator, ModItems.QUARRY_CABLE, Items.LEAD);
 		item(generator, ModItems.CYAN_COIL, Items.COPPER_INGOT);
+		item(generator, ModItems.UNLIT_CYAN_LAMP, Items.REDSTONE_LAMP);
+		// Les œufs partagent le modèle vanilla, coloré en jeu avec les deux couleurs de l'item
+		Model spawnEgg = new Model(Optional.of(Identifier.ofVanilla("item/template_spawn_egg")), Optional.empty());
+		ModItems.SPAWN_EGGS.forEach(egg -> generator.register(egg, spawnEgg));
 		compass(generator);
 	}
 

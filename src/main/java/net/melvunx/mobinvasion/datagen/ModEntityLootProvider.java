@@ -34,7 +34,8 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 		// Pillage est un enchantement en données depuis la 1.21 : il faut les registres pour le désigner
 		RegistryWrapper.WrapperLookup lookup = registries.join();
 		consumer.accept(ModEntities.CASTOFF.getLootTableId(),
-				rottenFlesh(lookup, 0, 2).pool(chance(ModItems.RUSTY_SCRAP, 0.40F)));
+				rottenFlesh(lookup, 0, 2).pool(chance(ModItems.RUSTY_SCRAP, 0.40F))
+						.pool(chance(ModItems.UNLIT_CYAN_LAMP, 0.10F)));
 		consumer.accept(ModEntities.WOODLOUSE.getLootTableId(),
 				rottenFlesh(lookup, 0, 1).pool(chance(ModItems.RUSTY_SCRAP, 0.25F)));
 		consumer.accept(ModEntities.SHOVELER.getLootTableId(),

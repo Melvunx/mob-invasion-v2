@@ -37,10 +37,15 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.RUSTY_SCRAP, "Ferraille rouillée");
 		translations.add(ModItems.QUARRY_CABLE, "Câble de carrière");
 		translations.add(ModItems.CYAN_COIL, "Bobine cyan");
+		translations.add(ModItems.UNLIT_CYAN_LAMP, "Lampe cyan éteinte");
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Balise dimensionnelle");
 		translations.add(ModItems.INFERNAL_BEACON, "Balise dimensionnelle infernale");
 		translations.add(ModEntities.CASTOFF, "Le Rebut");
 		translations.add(ModEntities.WOODLOUSE, "Le Cloporte");
+		translations.add(ModItems.CASTOFF_SPAWN_EGG, "Œuf d'apparition du Rebut");
+		translations.add(ModItems.WOODLOUSE_SPAWN_EGG, "Œuf d'apparition du Cloporte");
+		translations.add(ModItems.SHOVELER_SPAWN_EGG, "Œuf d'apparition du Pelleteur");
+		translations.add(ModItems.DIVER_SPAWN_EGG, "Œuf d'apparition du Plongeur");
 		translations.add(ModEntities.DIVER, "Le Plongeur");
 		translations.add(ModEntities.SHOVELER, "Le Pelleteur");
 		translations.add(ModEntities.PORTAL, "Portail d'invasion");

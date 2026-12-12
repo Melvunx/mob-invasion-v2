@@ -1,5 +1,14 @@
 package net.melvunx.mobinvasion.registry;
 
+import java.util.List;
+import net.minecraft.item.SpawnEggItem;
+import net.minecraft.item.Items;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.block.dispenser.DispenserBehavior;
+import net.minecraft.block.DispenserBlock;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
@@ -40,7 +49,16 @@ public final class ModItems {
 	/** Matériaux lâchés par les zombies de la horde (ITEM.md §3) : aucun usage tant que leurs recettes n'existent pas. */
 	public static final Item RUSTY_SCRAP = register("rusty_scrap", new Item(new Item.Settings()));
 	public static final Item QUARRY_CABLE = register("quarry_cable", new Item(new Item.Settings()));
+	public static final Item UNLIT_CYAN_LAMP = register("unlit_cyan_lamp", new Item(new Item.Settings()));
 	public static final Item CYAN_COIL = register("cyan_coil", new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
+
+	/** Œufs d'apparition des zombies du mod : couleur de fond puis couleur des taches, reprises de leur texture. */
+	public static final Item CASTOFF_SPAWN_EGG = spawnEgg("castoff", ModEntities.CASTOFF, 0x9A9187, 0xCC7220);
+	public static final Item WOODLOUSE_SPAWN_EGG = spawnEgg("woodlouse", ModEntities.WOODLOUSE, 0x5B6472, 0xC9A227);
+	public static final Item SHOVELER_SPAWN_EGG = spawnEgg("shoveler", ModEntities.SHOVELER, 0x8C6A45, 0x37D6E0);
+	public static final Item DIVER_SPAWN_EGG = spawnEgg("diver", ModEntities.DIVER, 0x46596B, 0xD0975A);
+	public static final List<Item> SPAWN_EGGS =
+			List.of(CASTOFF_SPAWN_EGG, WOODLOUSE_SPAWN_EGG, SHOVELER_SPAWN_EGG, DIVER_SPAWN_EGG);
 
 	public static final Item RECALL_STONE = register("recall_stone",
 			new RecallStoneItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
@@ -77,6 +95,8 @@ public final class ModItems {
 						entries.add(RUSTY_SCRAP);
 						entries.add(QUARRY_CABLE);
 						entries.add(CYAN_COIL);
+						entries.add(UNLIT_CYAN_LAMP);
+						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})
 					.build());
@@ -97,11 +117,19 @@ public final class ModItems {
 	private ModItems() {
 	}
 
+	private static Item spawnEgg(String mob, EntityType<? extends MobEntity> type, int primary, int secondary) {
+		return register(mob + "_spawn_egg", new SpawnEggItem(type, primary, secondary, new Item.Settings()));
+	}
+
 	private static Item register(String name, Item item) {
 		return Registry.register(Registries.ITEM, MobInvasion.id(name), item);
 	}
 
 	/** Appelée à l'initialisation : charger la classe suffit à exécuter les champs statiques. */
 	public static void register() {
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.SPAWN_EGGS).register(entries -> SPAWN_EGGS.forEach(entries::add));
+		// Vanilla n'apprend aux distributeurs que ses propres œufs : on reprend le même comportement pour les nôtres
+		DispenserBehavior vanillaEgg = DispenserBlock.BEHAVIORS.get(Items.ZOMBIE_SPAWN_EGG);
+		SPAWN_EGGS.forEach(egg -> DispenserBlock.registerBehavior(egg, vanillaEgg));
 	}
 }

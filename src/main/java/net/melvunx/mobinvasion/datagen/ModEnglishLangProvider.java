@@ -37,10 +37,15 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.RUSTY_SCRAP, "Rusty Scrap");
 		translations.add(ModItems.QUARRY_CABLE, "Quarry Cable");
 		translations.add(ModItems.CYAN_COIL, "Cyan Coil");
+		translations.add(ModItems.UNLIT_CYAN_LAMP, "Unlit Cyan Lamp");
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Dimensional Beacon");
 		translations.add(ModItems.INFERNAL_BEACON, "Infernal Dimensional Beacon");
 		translations.add(ModEntities.CASTOFF, "Castoff");
 		translations.add(ModEntities.WOODLOUSE, "Woodlouse");
+		translations.add(ModItems.CASTOFF_SPAWN_EGG, "Castoff Spawn Egg");
+		translations.add(ModItems.WOODLOUSE_SPAWN_EGG, "Woodlouse Spawn Egg");
+		translations.add(ModItems.SHOVELER_SPAWN_EGG, "Shoveler Spawn Egg");
+		translations.add(ModItems.DIVER_SPAWN_EGG, "Diver Spawn Egg");
 		translations.add(ModEntities.DIVER, "Diver");
 		translations.add(ModEntities.SHOVELER, "Shoveler");
 		translations.add(ModEntities.PORTAL, "Invasion Portal");
