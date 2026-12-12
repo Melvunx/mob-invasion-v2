@@ -11,6 +11,7 @@ import net.melvunx.mobinvasion.boss.temp.EndermanLordEntity;
 import net.melvunx.mobinvasion.boss.temp.MixedLordEntity;
 import net.melvunx.mobinvasion.boss.temp.PillagerLordEntity;
 import net.melvunx.mobinvasion.mob.CastoffEntity;
+import net.melvunx.mobinvasion.mob.DiverEntity;
 import net.melvunx.mobinvasion.mob.ShovelerEntity;
 import net.melvunx.mobinvasion.mob.WoodlouseEntity;
 import net.melvunx.mobinvasion.portal.PortalEntity;
@@ -128,6 +129,14 @@ public final class ModEntities {
 					.maxTrackingRange(8)
 					.build("shoveler"));
 
+	public static final EntityType<DiverEntity> DIVER = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("diver"),
+			EntityType.Builder.<DiverEntity>create(DiverEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 2.0F)
+					.eyeHeight(1.75F)
+					.maxTrackingRange(8)
+					.build("diver"));
+
 	private ModEntities() {
 	}
 
@@ -139,6 +148,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(CASTOFF, CastoffEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(WOODLOUSE, WoodlouseEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SHOVELER, ShovelerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(DIVER, DiverEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ZOMBIE_LORD, ZombieLordEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SKELETON_LORD, SkeletonLordEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CREEPER_LORD, CreeperLordEntity.createAttributes());

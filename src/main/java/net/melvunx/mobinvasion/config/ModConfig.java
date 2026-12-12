@@ -67,7 +67,15 @@ public record ModConfig(
 		int deathPortalUrgentSeconds,
 		int deathPortalOpenSeconds,
 		boolean portalMobBreakBlocks,
-		List<String> portalMobBreakableBlocks
+		List<String> portalMobBreakableBlocks,
+		int diverSuckMinDistance,
+		int diverSuckMaxDistance,
+		int diverSuckCooldownSeconds,
+		int diverSuckTicks,
+		double diverSuckPull,
+		double diverPanicHealth,
+		double diverPanicDamage,
+		int diverPanicAttackTicks
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -106,7 +114,8 @@ public record ModConfig(
 			16, 8,
 			false, 60, 10, 15, 60,
 			10, 120, 60,
-			false, DEFAULT_BREAKABLE_BLOCKS);
+			false, DEFAULT_BREAKABLE_BLOCKS,
+			4, 10, 8, 50, 0.6, 0.5, 0.75, 12);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -229,7 +238,15 @@ public record ModConfig(
 				readInt(json, "death_portal_urgent_seconds", d.deathPortalUrgentSeconds, 1, MAX_BOUND_RECALL_SECONDS),
 				readInt(json, "death_portal_open_seconds", d.deathPortalOpenSeconds, 1, MAX_BOUND_RECALL_SECONDS),
 				readBoolean(json, "portal_mob_break_blocks", d.portalMobBreakBlocks),
-				readStrings(json, "portal_mob_breakable_blocks", d.portalMobBreakableBlocks));
+				readStrings(json, "portal_mob_breakable_blocks", d.portalMobBreakableBlocks),
+				readInt(json, "diver_suck_min_distance", d.diverSuckMinDistance, 2, 16),
+				readInt(json, "diver_suck_max_distance", d.diverSuckMaxDistance, 4, 20),
+				readInt(json, "diver_suck_cooldown_seconds", d.diverSuckCooldownSeconds, 1, 60),
+				readInt(json, "diver_suck_ticks", d.diverSuckTicks, 10, 200),
+				readChance(json, "diver_suck_pull", d.diverSuckPull),
+				readChance(json, "diver_panic_health", d.diverPanicHealth),
+				readChance(json, "diver_panic_damage", d.diverPanicDamage),
+				readInt(json, "diver_panic_attack_ticks", d.diverPanicAttackTicks, 10, 20));
 	}
 
 	public JsonObject toJson() {
@@ -281,6 +298,14 @@ public record ModConfig(
 		JsonArray breakable = new JsonArray();
 		portalMobBreakableBlocks.forEach(breakable::add);
 		json.add("portal_mob_breakable_blocks", breakable);
+		json.addProperty("diver_suck_min_distance", diverSuckMinDistance);
+		json.addProperty("diver_suck_max_distance", diverSuckMaxDistance);
+		json.addProperty("diver_suck_cooldown_seconds", diverSuckCooldownSeconds);
+		json.addProperty("diver_suck_ticks", diverSuckTicks);
+		json.addProperty("diver_suck_pull", diverSuckPull);
+		json.addProperty("diver_panic_health", diverPanicHealth);
+		json.addProperty("diver_panic_damage", diverPanicDamage);
+		json.addProperty("diver_panic_attack_ticks", diverPanicAttackTicks);
 		return json;
 	}
 

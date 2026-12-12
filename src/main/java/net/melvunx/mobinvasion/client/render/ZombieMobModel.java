@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.client.render;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.mob.CastoffEntity;
+import net.melvunx.mobinvasion.mob.DiverEntity;
 import net.melvunx.mobinvasion.mob.ModZombieEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
@@ -36,6 +37,13 @@ public class ZombieMobModel<T extends ModZombieEntity> extends GeoModel<T> {
 				plate.setHidden(!castoff.hasShoulderPlate());
 			}
 		}
+		if (entity instanceof DiverEntity diver) {
+			// Aucune animation ne cache ces os : la fêlure n'apparaît qu'en panique, la tornade que pendant l'aspiration
+			setVisible("helmet_crack", diver.isPanicking());
+			DiverEntity.Action action = diver.action();
+			setVisible("vortex", action == DiverEntity.Action.SUCK_START || action == DiverEntity.Action.SUCK
+					|| action == DiverEntity.Action.SUCK_END);
+		}
 		EntityModelData look = state.getData(DataTickets.ENTITY_MODEL_DATA);
 		var head = getAnimationProcessor().getBone("head");
 		if (look == null || head == null || entity.isDead()) {
@@ -44,5 +52,12 @@ public class ZombieMobModel<T extends ModZombieEntity> extends GeoModel<T> {
 		// Le regard s'ajoute à la pose de l'animation au lieu de la remplacer
 		head.setRotX(head.getRotX() + look.headPitch() * MathHelper.RADIANS_PER_DEGREE);
 		head.setRotY(head.getRotY() + look.netHeadYaw() * MathHelper.RADIANS_PER_DEGREE);
+	}
+
+	private void setVisible(String name, boolean visible) {
+		var bone = getAnimationProcessor().getBone(name);
+		if (bone != null) {
+			bone.setHidden(!visible);
+		}
 	}
 }

@@ -42,6 +42,9 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 						.pool(LootPool.builder().with(ItemEntry.builder(ModItems.QUARRY_CABLE)
 								.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1, 2)))))
 						.pool(chance(ModItems.CYAN_COIL, 0.20F)));
+		// air_pipe et diving_helmet : à ajouter quand la session Item les aura livrés
+		consumer.accept(ModEntities.DIVER.getLootTableId(),
+				rottenFlesh(lookup, 1, 1).pool(chance(ModItems.QUARRY_CABLE, 0.30F)));
 	}
 
 	/** Un objet lâché avec cette probabilité. */

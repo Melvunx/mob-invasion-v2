@@ -89,7 +89,15 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("nether_igniter_unused_seconds", 5, 300),
 				slider("death_portal_instability_minutes", 1, 60),
 				slider("death_portal_urgent_seconds", 5, 600),
-				slider("death_portal_open_seconds", 5, 300)
+				slider("death_portal_open_seconds", 5, 300),
+				slider("diver_suck_min_distance", 2, 16),
+				slider("diver_suck_max_distance", 4, 20),
+				slider("diver_suck_cooldown_seconds", 1, 60),
+				slider("diver_suck_ticks", 10, 200),
+				percent("diver_suck_pull"),
+				percent("diver_panic_health"),
+				percent("diver_panic_damage"),
+				slider("diver_panic_attack_ticks", 10, 20)
 		});
 	}
 
