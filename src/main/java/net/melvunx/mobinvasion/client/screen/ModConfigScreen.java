@@ -97,7 +97,8 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("diver_suck_pull"),
 				percent("diver_panic_health"),
 				percent("diver_panic_damage"),
-				slider("diver_panic_attack_ticks", 10, 20)
+				slider("diver_panic_attack_ticks", 10, 20),
+				percent("diver_helmet_pull_resistance")
 		});
 	}
 

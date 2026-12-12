@@ -45,6 +45,10 @@ public class ModModelProvider extends FabricModelProvider {
 		item(generator, ModItems.QUARRY_CABLE, Items.LEAD);
 		item(generator, ModItems.CYAN_COIL, Items.COPPER_INGOT);
 		item(generator, ModItems.UNLIT_CYAN_LAMP, Items.REDSTONE_LAMP);
+		item(generator, ModItems.AIR_PIPE, Items.LEAD);
+		item(generator, ModItems.STEEL_PLATE, Items.IRON_INGOT);
+		item(generator, ModItems.DIVING_HELMET, Items.IRON_HELMET);
+		item(generator, ModItems.ABYSSAL_DIVING_HELMET, Items.TURTLE_HELMET);
 		// Les œufs partagent le modèle vanilla, coloré en jeu avec les deux couleurs de l'item
 		Model spawnEgg = new Model(Optional.of(Identifier.ofVanilla("item/template_spawn_egg")), Optional.empty());
 		ModItems.SPAWN_EGGS.forEach(egg -> generator.register(egg, spawnEgg));

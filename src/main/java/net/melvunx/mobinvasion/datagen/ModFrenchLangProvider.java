@@ -38,6 +38,10 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.QUARRY_CABLE, "Câble de carrière");
 		translations.add(ModItems.CYAN_COIL, "Bobine cyan");
 		translations.add(ModItems.UNLIT_CYAN_LAMP, "Lampe cyan éteinte");
+		translations.add(ModItems.AIR_PIPE, "Tuyau d'air");
+		translations.add(ModItems.STEEL_PLATE, "Plaque de métal");
+		translations.add(ModItems.DIVING_HELMET, "Casque de plongée");
+		translations.add(ModItems.ABYSSAL_DIVING_HELMET, "Scaphandre des abysses");
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Balise dimensionnelle");
 		translations.add(ModItems.INFERNAL_BEACON, "Balise dimensionnelle infernale");
 		translations.add(ModEntities.CASTOFF, "Le Rebut");
@@ -112,6 +116,8 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "diver_panic_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Part de ses dégâts normaux pendant la panique");
 		translations.add(ModConfigScreen.PREFIX + "diver_panic_attack_ticks", "Plongeur : délai des coups en panique (ticks)");
 		translations.add(ModConfigScreen.PREFIX + "diver_panic_attack_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "Ticks entre deux coups pendant la panique (20 en temps normal)");
+		translations.add(ModConfigScreen.PREFIX + "diver_helmet_pull_resistance", "Plongeur : résistance du casque");
+		translations.add(ModConfigScreen.PREFIX + "diver_helmet_pull_resistance" + ModConfigScreen.TOOLTIP_SUFFIX, "Part de la traction annulée par un casque de plongée");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");

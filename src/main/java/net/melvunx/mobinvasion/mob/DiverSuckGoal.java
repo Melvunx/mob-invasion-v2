@@ -1,6 +1,8 @@
 package net.melvunx.mobinvasion.mob;
 
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.item.DivingHelmetItem;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.entity.player.PlayerEntity;
@@ -109,13 +111,16 @@ class DiverSuckGoal extends Goal {
 			if (ticks >= START_TICKS) {
 				ticks = 0;
 				diver.setAction(DiverEntity.Action.SUCK);
-				diver.setSuckTarget(target.getId(),
-						(float) (ModConfig.get().diverSuckPull() * SPRINT_BLOCKS_PER_TICK));
+				diver.setSuckTarget(target.getId(), pull(target));
 			}
 		} else if (ticks >= ModConfig.get().diverSuckTicks() || diver.distanceTo(target) <= STOP_DISTANCE) {
 			endSuck();
-		} else if (ticks % PARTICLE_INTERVAL == 0) {
-			spawnParticles(target);
+		} else {
+			// Recalculée à chaque tick : le casque peut être mis en pleine aspiration
+			diver.setSuckTarget(target.getId(), pull(target));
+			if (ticks % PARTICLE_INTERVAL == 0) {
+				spawnParticles(target);
+			}
 		}
 	}
 
@@ -123,6 +128,16 @@ class DiverSuckGoal extends Goal {
 		return target != null && target.isAlive() && !target.isRemoved()
 				&& diver.distanceTo(target) <= ModConfig.get().diverSuckMaxDistance() + ESCAPE_MARGIN
 				&& diver.getVisibilityCache().canSee(target);
+	}
+
+	/** Un casque de plongée, quel qu'il soit, retient son porteur. */
+	private static float pull(LivingEntity target) {
+		ModConfig config = ModConfig.get();
+		double pull = config.diverSuckPull() * SPRINT_BLOCKS_PER_TICK;
+		if (target.getEquippedStack(EquipmentSlot.HEAD).getItem() instanceof DivingHelmetItem) {
+			pull *= 1 - config.diverHelmetPullResistance();
+		}
+		return (float) pull;
 	}
 
 	private void endSuck() {

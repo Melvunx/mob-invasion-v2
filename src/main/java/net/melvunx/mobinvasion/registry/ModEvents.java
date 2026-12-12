@@ -3,6 +3,7 @@ package net.melvunx.mobinvasion.registry;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.melvunx.mobinvasion.item.DivingVision;
 import net.melvunx.mobinvasion.loot.ChestLoot;
 import net.melvunx.mobinvasion.loot.PortalShardDrops;
 import net.melvunx.mobinvasion.portal.spawn.NaturalPortalSpawner;
@@ -24,6 +25,9 @@ public final class ModEvents {
 				ChestLoot.poolsFor(key).forEach(table::pool);
 			}
 		});
+
+		ServerTickEvents.END_SERVER_TICK.register(server ->
+				server.getPlayerManager().getPlayerList().forEach(DivingVision::tick));
 
 		ServerTickEvents.END_WORLD_TICK.register(world -> {
 			if (world.getRegistryKey() == World.OVERWORLD) {

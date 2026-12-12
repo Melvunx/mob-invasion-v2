@@ -38,6 +38,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.QUARRY_CABLE, "Quarry Cable");
 		translations.add(ModItems.CYAN_COIL, "Cyan Coil");
 		translations.add(ModItems.UNLIT_CYAN_LAMP, "Unlit Cyan Lamp");
+		translations.add(ModItems.AIR_PIPE, "Air Pipe");
+		translations.add(ModItems.STEEL_PLATE, "Steel Plate");
+		translations.add(ModItems.DIVING_HELMET, "Diving Helmet");
+		translations.add(ModItems.ABYSSAL_DIVING_HELMET, "Abyssal Diving Helmet");
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Dimensional Beacon");
 		translations.add(ModItems.INFERNAL_BEACON, "Infernal Dimensional Beacon");
 		translations.add(ModEntities.CASTOFF, "Castoff");
@@ -112,6 +116,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "diver_panic_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Share of its normal damage while panicking");
 		translations.add(ModConfigScreen.PREFIX + "diver_panic_attack_ticks", "Diver: panic attack delay (ticks)");
 		translations.add(ModConfigScreen.PREFIX + "diver_panic_attack_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "Ticks between two hits while panicking (20 normally)");
+		translations.add(ModConfigScreen.PREFIX + "diver_helmet_pull_resistance", "Diver: helmet pull resistance");
+		translations.add(ModConfigScreen.PREFIX + "diver_helmet_pull_resistance" + ModConfigScreen.TOOLTIP_SUFFIX, "Share of the pull cancelled by a diving helmet");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");

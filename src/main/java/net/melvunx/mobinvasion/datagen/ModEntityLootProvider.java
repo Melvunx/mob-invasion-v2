@@ -13,6 +13,7 @@ import net.minecraft.loot.context.LootContextTypes;
 import net.minecraft.loot.entry.ItemEntry;
 import net.minecraft.loot.function.EnchantedCountIncreaseLootFunction;
 import net.minecraft.loot.function.SetCountLootFunction;
+import net.minecraft.loot.function.SetDamageLootFunction;
 import net.minecraft.loot.provider.number.UniformLootNumberProvider;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryWrapper;
@@ -43,9 +44,13 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 						.pool(LootPool.builder().with(ItemEntry.builder(ModItems.QUARRY_CABLE)
 								.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1, 2)))))
 						.pool(chance(ModItems.CYAN_COIL, 0.20F)));
-		// air_pipe et diving_helmet : à ajouter quand la session Item les aura livrés
+		// Le scaphandre abyssal tombe usé : il lui reste 25 à 50 % de sa durabilité
 		consumer.accept(ModEntities.DIVER.getLootTableId(),
-				rottenFlesh(lookup, 1, 1).pool(chance(ModItems.QUARRY_CABLE, 0.30F)));
+				rottenFlesh(lookup, 1, 1).pool(chance(ModItems.QUARRY_CABLE, 0.30F))
+						.pool(LootPool.builder().with(ItemEntry.builder(ModItems.AIR_PIPE)
+								.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1, 2)))))
+						.pool(chance(ModItems.ABYSSAL_DIVING_HELMET, 0.05F).apply(
+								SetDamageLootFunction.builder(UniformLootNumberProvider.create(0.25F, 0.5F)))));
 	}
 
 	/** Un objet lâché avec cette probabilité. */

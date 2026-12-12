@@ -15,6 +15,7 @@ import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
 import net.melvunx.mobinvasion.item.DeathPortalItem;
+import net.melvunx.mobinvasion.item.DivingHelmetItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
@@ -51,6 +52,16 @@ public final class ModItems {
 	public static final Item QUARRY_CABLE = register("quarry_cable", new Item(new Item.Settings()));
 	public static final Item UNLIT_CYAN_LAMP = register("unlit_cyan_lamp", new Item(new Item.Settings()));
 	public static final Item CYAN_COIL = register("cyan_coil", new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
+
+	/** Butin du Plongeur et matériau de son casque (cuit à partir de la ferraille). */
+	public static final Item AIR_PIPE = register("air_pipe", new Item(new Item.Settings()));
+	public static final Item STEEL_PLATE = register("steel_plate", new Item(new Item.Settings()));
+
+	/** Casques de plongée : le simple se fabrique, l'abyssal ne tombe que du Plongeur. */
+	public static final Item DIVING_HELMET = register("diving_helmet",
+			new DivingHelmetItem(ModArmorMaterials.DIVING, 1, false, new Item.Settings().maxDamage(120)));
+	public static final Item ABYSSAL_DIVING_HELMET = register("abyssal_diving_helmet", new DivingHelmetItem(
+			ModArmorMaterials.ABYSSAL, 2, true, new Item.Settings().maxDamage(160).rarity(Rarity.RARE)));
 
 	/** Œufs d'apparition des zombies du mod : couleur de fond puis couleur des taches, reprises de leur texture. */
 	public static final Item CASTOFF_SPAWN_EGG = spawnEgg("castoff", ModEntities.CASTOFF, 0x9A9187, 0xCC7220);
@@ -96,6 +107,10 @@ public final class ModItems {
 						entries.add(QUARRY_CABLE);
 						entries.add(CYAN_COIL);
 						entries.add(UNLIT_CYAN_LAMP);
+						entries.add(AIR_PIPE);
+						entries.add(STEEL_PLATE);
+						entries.add(DIVING_HELMET);
+						entries.add(ABYSSAL_DIVING_HELMET);
 						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})

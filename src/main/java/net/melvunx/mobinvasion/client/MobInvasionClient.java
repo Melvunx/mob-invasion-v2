@@ -1,5 +1,12 @@
 package net.melvunx.mobinvasion.client;
 
+import net.melvunx.mobinvasion.client.render.DivingHelmetRenderer;
+import net.melvunx.mobinvasion.item.DivingHelmetItem;
+import net.minecraft.client.render.entity.model.BipedEntityModel;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -58,6 +65,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.SHOVELER, context -> new ZombieMobRenderer<>(context, 0.5F, true));
 		EntityRendererRegistry.register(ModEntities.DIVER, context -> new ZombieMobRenderer<>(context, 0.5F, true));
 		DiverPull.register();
+		registerDivingHelmets();
 		registerStabilizer();
 		registerBeacons();
 		registerBoundRecall();
@@ -90,6 +98,21 @@ public class MobInvasionClient implements ClientModInitializer {
 			public BuiltinModelItemRenderer getGeoItemRenderer() {
 				if (renderer == null) {
 					renderer = new BoundRecallRenderer();
+				}
+				return renderer;
+			}
+		}));
+	}
+
+	private static void registerDivingHelmets() {
+		DivingHelmetItem.setClientHooks((item, consumer) -> consumer.accept(new GeoRenderProvider() {
+			private DivingHelmetRenderer renderer;
+
+			@Override
+			public <T extends LivingEntity> BipedEntityModel<?> getGeoArmorRenderer(@Nullable T entity, ItemStack stack,
+					@Nullable EquipmentSlot slot, @Nullable BipedEntityModel<T> original) {
+				if (renderer == null) {
+					renderer = new DivingHelmetRenderer();
 				}
 				return renderer;
 			}

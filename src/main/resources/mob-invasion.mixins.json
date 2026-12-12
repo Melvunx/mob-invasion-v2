@@ -9,7 +9,8 @@
 	],
 	"client": [
 		"client.ClientPlayNetworkHandlerMixin",
-		"client.ItemCooldownManagerAccessor"
+		"client.ItemCooldownManagerAccessor",
+		"client.InGameHudMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

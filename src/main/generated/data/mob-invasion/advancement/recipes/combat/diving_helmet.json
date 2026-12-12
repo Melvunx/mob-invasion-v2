@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_air_pipe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mob-invasion:air_pipe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mob-invasion:diving_helmet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_air_pipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mob-invasion:diving_helmet"
+    ]
+  }
+}
