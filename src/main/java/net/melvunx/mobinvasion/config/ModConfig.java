@@ -13,6 +13,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.DoublePredicate;
 
 /**
@@ -108,32 +110,56 @@ public record ModConfig(
 	public static void save(Path configDir, ModConfig config) {
 		current = config;
 		try {
-			write(configDir, config);
+			write(configDir, config.toJson());
 		} catch (IOException e) {
 			MobInvasion.LOGGER.warn("Impossible d'écrire la config dans {}", configDir, e);
 		}
 	}
 
-	private static void write(Path configDir, ModConfig config) throws IOException {
+	private static void write(Path configDir, JsonObject json) throws IOException {
 		Files.createDirectories(configDir);
-		Files.writeString(configDir.resolve(FILE_NAME), GSON.toJson(config.toJson()), StandardCharsets.UTF_8);
+		Files.writeString(configDir.resolve(FILE_NAME), GSON.toJson(json), StandardCharsets.UTF_8);
 	}
 
-	/** Charge le fichier de config, ou le crée avec les valeurs par défaut s'il manque. */
+	/**
+	 * Charge le fichier de config, ou le crée avec les valeurs par défaut s'il manque. Les options absentes d'un fichier
+	 * existant (ajoutées par une mise à jour) y sont écrites avec leur valeur par défaut.
+	 */
 	public static void load(Path configDir) {
 		Path file = configDir.resolve(FILE_NAME);
 		current = DEFAULT;
 		try {
 			if (Files.notExists(file)) {
-				write(configDir, DEFAULT);
+				write(configDir, DEFAULT.toJson());
 				return;
 			}
 			String content = Files.readString(file, StandardCharsets.UTF_8);
-			current = fromJson(JsonParser.parseString(content).getAsJsonObject());
+			JsonObject json = JsonParser.parseString(content).getAsJsonObject();
+			List<String> added = addMissing(json);
+			current = fromJson(json);
+			if (!added.isEmpty()) {
+				write(configDir, json);
+				MobInvasion.LOGGER.info("Config : options ajoutées à {} avec leur valeur par défaut : {}", file, added);
+			}
 		} catch (IOException | JsonParseException | IllegalStateException e) {
 			// Fichier illisible : on ne l'écrase pas, pour que le joueur puisse corriger sa faute
 			MobInvasion.LOGGER.warn("Config illisible ({}), valeurs par défaut utilisées", file, e);
 		}
+	}
+
+	/**
+	 * Ajoute les clés manquantes, et elles seules : une valeur invalide reste telle quelle dans le fichier, pour que le
+	 * joueur puisse corriger sa faute.
+	 */
+	private static List<String> addMissing(JsonObject json) {
+		List<String> added = new ArrayList<>();
+		for (var entry : DEFAULT.toJson().entrySet()) {
+			if (!json.has(entry.getKey())) {
+				json.add(entry.getKey(), entry.getValue());
+				added.add(entry.getKey());
+			}
+		}
+		return added;
 	}
 
 	public static ModConfig fromJson(JsonObject json) {
