@@ -1,6 +1,7 @@
 package net.melvunx.mobinvasion.config;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -64,7 +65,9 @@ public record ModConfig(
 		int netherIgniterUnusedSeconds,
 		int deathPortalInstabilityMinutes,
 		int deathPortalUrgentSeconds,
-		int deathPortalOpenSeconds
+		int deathPortalOpenSeconds,
+		boolean portalMobBreakBlocks,
+		List<String> portalMobBreakableBlocks
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -87,6 +90,13 @@ public record ModConfig(
 	/** Taille d'une pile : un échange ne peut pas demander plus. */
 	public static final int MAX_TRADE_COUNT = 64;
 
+	/** Blocs creusables par défaut : ni minerais précieux, ni obsidienne, ni blocs à inventaire. « # » = étiquette. */
+	public static final List<String> DEFAULT_BREAKABLE_BLOCKS = List.of(
+			"#minecraft:dirt", "#minecraft:sand", "#minecraft:base_stone_overworld", "#minecraft:planks",
+			"#minecraft:logs", "#minecraft:leaves", "#minecraft:wool",
+			"minecraft:gravel", "minecraft:cobblestone", "minecraft:mossy_cobblestone", "minecraft:clay",
+			"minecraft:glass", "minecraft:glass_pane", "minecraft:sandstone", "minecraft:netherrack");
+
 	public static final ModConfig DEFAULT = new ModConfig(
 			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, 10, 32, 10, 4, true, 0.3,
 			true, 0.05, 500, 1000, 2,
@@ -95,7 +105,8 @@ public record ModConfig(
 			5, 5, 45, 5,
 			16, 8,
 			false, 60, 10, 15, 60,
-			10, 120, 60);
+			10, 120, 60,
+			false, DEFAULT_BREAKABLE_BLOCKS);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -216,7 +227,9 @@ public record ModConfig(
 				readInt(json, "nether_igniter_unused_seconds", d.netherIgniterUnusedSeconds, 1, MAX_BOUND_RECALL_SECONDS),
 				readInt(json, "death_portal_instability_minutes", d.deathPortalInstabilityMinutes, 1, MAX_INSTABILITY_MINUTES),
 				readInt(json, "death_portal_urgent_seconds", d.deathPortalUrgentSeconds, 1, MAX_BOUND_RECALL_SECONDS),
-				readInt(json, "death_portal_open_seconds", d.deathPortalOpenSeconds, 1, MAX_BOUND_RECALL_SECONDS));
+				readInt(json, "death_portal_open_seconds", d.deathPortalOpenSeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readBoolean(json, "portal_mob_break_blocks", d.portalMobBreakBlocks),
+				readStrings(json, "portal_mob_breakable_blocks", d.portalMobBreakableBlocks));
 	}
 
 	public JsonObject toJson() {
@@ -264,6 +277,10 @@ public record ModConfig(
 		json.addProperty("death_portal_instability_minutes", deathPortalInstabilityMinutes);
 		json.addProperty("death_portal_urgent_seconds", deathPortalUrgentSeconds);
 		json.addProperty("death_portal_open_seconds", deathPortalOpenSeconds);
+		json.addProperty("portal_mob_break_blocks", portalMobBreakBlocks);
+		JsonArray breakable = new JsonArray();
+		portalMobBreakableBlocks.forEach(breakable::add);
+		json.add("portal_mob_breakable_blocks", breakable);
 		return json;
 	}
 
@@ -274,6 +291,24 @@ public record ModConfig(
 		}
 		warnInvalid(key, element, fallback);
 		return fallback;
+	}
+
+	/** Liste de chaînes ; une liste vide est valide (rien à casser), un élément qui n'est pas du texte est ignoré. */
+	private static List<String> readStrings(JsonObject json, String key, List<String> fallback) {
+		JsonElement element = json.get(key);
+		if (!(element instanceof JsonArray array)) {
+			warnInvalid(key, element, fallback);
+			return fallback;
+		}
+		List<String> values = new ArrayList<>();
+		for (JsonElement item : array) {
+			if (item instanceof JsonPrimitive value && value.isString()) {
+				values.add(value.getAsString().trim());
+			} else {
+				MobInvasion.LOGGER.warn("Config : élément {} de \"{}\" ignoré (texte attendu)", item, key);
+			}
+		}
+		return List.copyOf(values);
 	}
 
 	private static double readChance(JsonObject json, String key, double fallback) {

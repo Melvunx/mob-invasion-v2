@@ -4,6 +4,8 @@ import com.google.gson.JsonObject;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.tooltip.Tooltip;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.screen.option.GameOptionsScreen;
 import net.minecraft.client.option.GameOptions;
 import net.minecraft.client.option.SimpleOption;
@@ -11,6 +13,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.math.MathHelper;
 
 import java.nio.file.Path;
+import java.util.List;
 
 /**
  * Écran de réglages, construit avec les widgets vanilla (aucune dépendance : réutilisable sur NeoForge).
@@ -43,6 +46,13 @@ public class ModConfigScreen extends GameOptionsScreen {
 
 	@Override
 	protected void addOptions() {
+		// Une liste ne tient pas dans un curseur : elle a son propre écran
+		String blocks = "portal_mob_breakable_blocks";
+		body.addAll(List.of(ButtonWidget.builder(Text.translatable(PREFIX + blocks),
+						button -> client.setScreen(new BreakableBlocksScreen(this, draft, () -> changed = true)))
+				.tooltip(Tooltip.of(Text.translatable(PREFIX + blocks + TOOLTIP_SUFFIX)))
+				.width(310)
+				.build()));
 		body.addAll(new SimpleOption<?>[]{
 				toggle("natural_portals_enabled"),
 				percent("natural_portal_chance_per_night"),
@@ -50,6 +60,7 @@ public class ModConfigScreen extends GameOptionsScreen {
 				toggle("cave_portals_enabled"),
 				percent("cave_portal_ratio"),
 				toggle("portal_creeper_block_damage"),
+				toggle("portal_mob_break_blocks"),
 				toggle("portal_boss_bar_enabled"),
 				slider("portal_boss_bar_radius", 16, 128),
 				slider("portal_mob_target_range", ModConfig.MIN_TARGET_RANGE, ModConfig.MAX_TARGET_RANGE),

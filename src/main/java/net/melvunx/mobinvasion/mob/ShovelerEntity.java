@@ -1,16 +1,22 @@
 package net.melvunx.mobinvasion.mob;
 
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.ai.goal.ActiveTargetGoal;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.data.DataTracker;
+import net.minecraft.entity.data.TrackedData;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.mob.ZombieEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.util.math.Box;
 import net.minecraft.world.World;
 
 /**
  * Le Pelleteur (grade C) : un zombie de carrière dont le bras est une foreuse à bobine cyan.
- * Statistiques : tableau de MOB.md §2 (dégâts du niveau Normal). Les animations {@code mine} et {@code drill_spin}
- * sont livrées mais pas encore utilisées : leur rôle (préavis, creusement) reste à décider avec Melvin.
+ * Statistiques : tableau de MOB.md §2 (dégâts du niveau Normal). {@code mine} sert au
+ * creusement, {@code chain} à l'attaque en chaîne et {@code drill_spin} à l'annonce pendant la poursuite.
  */
 public class ShovelerEntity extends ModZombieEntity {
 	private static final double HEALTH = 30;
@@ -24,9 +30,66 @@ public class ShovelerEntity extends ModZombieEntity {
 	/** La mort « c » dure 1,8 s (le foret se détache), les deux autres 1,5 s. */
 	private static final int LONG_DEATH_VARIANT = 2;
 	private static final int LONG_DEATH_TICKS = 36;
+	/** Annonce : tant qu'il poursuit un joueur, la foreuse tourne (1 s) toutes les 3 s. */
+	private static final int SPIN_INTERVAL_TICKS = 60;
+	/** Il se souvient d'un joueur hors de vue 20 s (3 s en vanilla), le temps de percer plusieurs couches. */
+	private static final int UNSEEN_MEMORY_TICKS = 400;
+	/** Un coup sur quatre : 4 touches à 40 % en 2 s, puis 1 s de répit. Valeurs à ajuster en jeu. */
+	private static final ChainAttack CHAIN = new ChainAttack("chain", 0.25F, 45, 11, 0.4F, 20, 0.3);
+	private static final TrackedData<Integer> MINING =
+			DataTracker.registerData(ShovelerEntity.class, TrackedDataHandlerRegistry.INTEGER);
+	private static final int GOAL_PRIORITY = 1;
+
+	private int spinCooldown;
 
 	public ShovelerEntity(EntityType<? extends ZombieEntity> type, World world) {
 		super(type, world);
+	}
+
+	@Override
+	protected void initDataTracker(DataTracker.Builder builder) {
+		super.initDataTracker(builder);
+		builder.add(MINING, BreakBlocksGoal.NONE);
+	}
+
+	/** Avant le but d'attaque (priorité 2) : quand un mur le bloque, il creuse au lieu de tourner en rond. */
+	@Override
+	protected void initCustomGoals() {
+		super.initCustomGoals();
+		goalSelector.add(GOAL_PRIORITY, new BreakBlocksGoal(this, direction -> dataTracker.set(MINING, direction)));
+		// Passe avant le ciblage vanilla des joueurs (priorité 2), qui oublie au bout de 3 s sans les voir
+		targetSelector.add(GOAL_PRIORITY, new ActiveTargetGoal<>(this, PlayerEntity.class, true)
+				.setMaxTimeWithoutVisibility(UNSEEN_MEMORY_TICKS));
+	}
+
+	@Override
+	protected void mobTick() {
+		super.mobTick();
+		if (spinCooldown > 0) {
+			spinCooldown--;
+		} else if (getTarget() instanceof PlayerEntity player && player.isAlive() && !isBusy()
+				&& dataTracker.get(MINING) == BreakBlocksGoal.NONE && !isInAttackRange(player)) {
+			playVariant("drill_spin");
+			spinCooldown = SPIN_INTERVAL_TICKS;
+		}
+	}
+
+	@Override
+	protected String[] extraActions() {
+		return new String[]{"drill_spin"};
+	}
+
+	@Override
+	protected ChainAttack chainAttack() {
+		return CHAIN;
+	}
+
+	/** {@code mine_a} devant, {@code mine_b} vers le haut, {@code mine_c} vers le bas. */
+	@Nullable
+	@Override
+	protected String overrideAnimation() {
+		int direction = dataTracker.get(MINING);
+		return direction == BreakBlocksGoal.NONE ? null : "mine_" + "abc".charAt(direction);
 	}
 
 	public static DefaultAttributeContainer.Builder createAttributes() {

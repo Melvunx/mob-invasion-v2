@@ -84,6 +84,12 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio" + ModConfigScreen.TOOLTIP_SUFFIX, "Used when players are both underground and on the surface");
 		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage", "Portal creeper griefing");
 		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Creepers from portals destroy blocks when they explode");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_break_blocks", "Portal mobs break blocks");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_break_blocks" + ModConfigScreen.TOOLTIP_SUFFIX, "Mobs from portals (shoveler) dig through the listed blocks when a wall blocks them. No drops; also needs the mobGriefing rule");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks", "Breakable blocks...");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks.tooltip", "Blocks and #tags that portal mobs can dig. Chests, other block entities and unbreakable blocks are never dug");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks.title", "Breakable blocks (one per line, # for a tag)");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks.reset", "Default list");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");

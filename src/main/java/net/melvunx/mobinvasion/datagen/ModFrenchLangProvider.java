@@ -84,6 +84,12 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "cave_portal_ratio" + ModConfigScreen.TOOLTIP_SUFFIX, "Utilisée quand des joueurs sont sous terre et en surface");
 		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage", "Dégâts des creepers de portail");
 		translations.add(ModConfigScreen.PREFIX + "portal_creeper_block_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Les creepers sortis des portails détruisent les blocs en explosant");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_break_blocks", "Mobs de portail : casser des blocs");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_break_blocks" + ModConfigScreen.TOOLTIP_SUFFIX, "Les mobs sortis des portails (Pelleteur) creusent les blocs de la liste quand un mur les bloque. Sans drop ; demande aussi la règle mobGriefing");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks", "Blocs cassables...");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks.tooltip", "Blocs et #étiquettes que les mobs de portail peuvent creuser. Jamais les coffres, les autres blocs à données ni les blocs incassables");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks.title", "Blocs cassables (un par ligne, # pour une étiquette)");
+		translations.add(ModConfigScreen.PREFIX + "portal_mob_breakable_blocks.reset", "Liste par défaut");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");
