@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.mob.GatekeeperEntity;
 import net.melvunx.mobinvasion.registry.ModNetworking;
@@ -48,7 +49,7 @@ public final class DoorShieldBash {
 	/** Demande d'un client : on ne la croit que s'il bloque vraiment avec le bouclier et que la recharge est finie. */
 	public static void start(ServerPlayerEntity player) {
 		int now = player.server.getTicks();
-		if (!player.isUsingItem() || !(player.getActiveItem().getItem() instanceof DoorShieldItem)
+		if (Stun.isStunned(player) || !player.isUsingItem() || !(player.getActiveItem().getItem() instanceof DoorShieldItem)
 				|| now < READY_AT.getOrDefault(player.getUuid(), 0)) {
 			return;
 		}
@@ -98,6 +99,8 @@ public final class DoorShieldBash {
 		}
 		target.velocityModified = true;
 		player.onAttacking(target);
+		Stun.tryApply(target, config.shieldStunChance()
+				+ ModEnchantments.level(player.getWorld(), ModEnchantments.STUNNING, shield) * config.stunningChanceStep(), player);
 		shield.damage(config.doorShieldBashWear(), player, LivingEntity.getSlotForHand(hand));
 		player.getWorld().playSound(null, target.getX(), target.getY(), target.getZ(),
 				SoundEvents.ITEM_SHIELD_BLOCK, SoundCategory.PLAYERS, 1.0F, 0.7F);

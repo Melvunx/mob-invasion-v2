@@ -1,6 +1,7 @@
 package net.melvunx.mobinvasion.mob;
 
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.effect.Interruptible;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityData;
 import net.minecraft.entity.EntityStatuses;
@@ -39,7 +40,7 @@ import java.util.List;
  * Réunit ce que tous partagent : variantes de texture et d'animation tirées par le serveur, coup porté au bon instant
  * de l'animation, mort plus longue, et rien du tirage vanilla qui changerait le modèle.
  */
-public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity {
+public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity, Interruptible {
 	private static final TrackedData<Integer> TEXTURE_VARIANT =
 			DataTracker.registerData(ModZombieEntity.class, TrackedDataHandlerRegistry.INTEGER);
 	private static final TrackedData<Integer> MOVE_VARIANT =
@@ -104,6 +105,16 @@ public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity 
 	protected void cancelAttack() {
 		attackDelay = 0;
 		attackTarget = null;
+	}
+
+	/** Étourdi : le coup préparé ne partira pas, la chaîne s'arrête. */
+	@Override
+	public void interrupt() {
+		cancelAttack();
+		ChainAttack chain = chainAttack();
+		if (chain != null && isChaining()) {
+			endChain(chain);
+		}
 	}
 
 	/** Attaque en chaîne du mob, ou null s'il n'en a pas. */

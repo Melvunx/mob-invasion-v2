@@ -20,6 +20,8 @@ public final class ModItemTags {
 	/** Objets qui acceptent les enchantements de foreuse. */
 	public static final TagKey<Item> ENCHANTABLE_DRILL = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/drill"));
 	public static final TagKey<Item> ENCHANTABLE_DOOR_SHIELD = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/door_shield"));
+	/** Armes qui peuvent étourdir : le Bouclier-porte, plus tard le marteau. */
+	public static final TagKey<Item> ENCHANTABLE_STUNNING = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/stunning"));
 
 	private ModItemTags() {
 	}

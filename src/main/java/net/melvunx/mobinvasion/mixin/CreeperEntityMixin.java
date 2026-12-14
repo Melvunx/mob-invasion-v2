@@ -1,6 +1,8 @@
 package net.melvunx.mobinvasion.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.melvunx.mobinvasion.boss.temp.CreeperLordEntity;
+import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.portal.wave.PortalMobSpawner;
 import net.minecraft.entity.mob.CreeperEntity;
@@ -20,6 +22,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CreeperEntityMixin {
 	@Shadow
 	private int currentFuseTime;
+
+	/** Étourdi, sa mèche redescend, même s'il a été allumé au briquet. */
+	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE",
+			target = "Lnet/minecraft/entity/mob/CreeperEntity;getFuseSpeed()I"))
+	private int mobInvasion$stunnedFuse(int speed) {
+		return Stun.isStunned((CreeperEntity) (Object) this) ? -1 : speed;
+	}
 
 	/** Le boss creeper explose sans disparaître : l'explosion vanilla le retirerait du monde. */
 	@Inject(method = "explode", at = @At("HEAD"), cancellable = true)

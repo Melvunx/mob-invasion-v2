@@ -1,5 +1,6 @@
 package net.melvunx.mobinvasion.registry;
 
+import net.melvunx.mobinvasion.effect.Stun;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -33,6 +34,7 @@ public final class ModEvents {
 	}
 
 	public static void register() {
+		refuseWhileStunned();
 		PortalMobUpkeep mobUpkeep = new PortalMobUpkeep();
 		ServerTickEvents.END_WORLD_TICK.register(mobUpkeep::tick);
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> PortalShardDrops.onDeath(entity));
@@ -88,5 +90,20 @@ public final class ModEvents {
 
 	private static boolean isOffHandBusy(PlayerEntity player, Hand hand) {
 		return hand == Hand.OFF_HAND && TwoHandedItem.isHeldBy(player);
+	}
+
+	/** Le client étourdi relâche déjà ses touches ; le serveur refuse aussi, pour ne pas lui faire confiance. */
+	private static void refuseWhileStunned() {
+		AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) ->
+				Stun.isStunned(player) ? ActionResult.FAIL : ActionResult.PASS);
+		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) ->
+				Stun.isStunned(player) ? ActionResult.FAIL : ActionResult.PASS);
+		UseBlockCallback.EVENT.register((player, world, hand, hit) ->
+				Stun.isStunned(player) ? ActionResult.FAIL : ActionResult.PASS);
+		UseEntityCallback.EVENT.register((player, world, hand, entity, hit) ->
+				Stun.isStunned(player) ? ActionResult.FAIL : ActionResult.PASS);
+		UseItemCallback.EVENT.register((player, world, hand) -> Stun.isStunned(player)
+				? TypedActionResult.fail(player.getStackInHand(hand))
+				: TypedActionResult.pass(player.getStackInHand(hand)));
 	}
 }

@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.mob;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.effect.Stun;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.goal.Goal;
@@ -205,9 +206,10 @@ public class GatekeeperEntity extends ModZombieEntity {
 	}
 
 	@Override
-	protected void mobTick() {
-		super.mobTick();
-		if (breakTicks > 0) {
+	public void tick() {
+		super.tick();
+		// Hors de mobTick, qui s'arrête quand il est étourdi : la porte finit toujours de casser
+		if (!getWorld().isClient() && isAlive() && breakTicks > 0) {
 			// Les morceaux volent au milieu de l'animation
 			if (breakTicks == BREAK_TICKS / 2) {
 				spawnDebris(24);
@@ -248,6 +250,17 @@ public class GatekeeperEntity extends ModZombieEntity {
 		if (door() == Door.INTACT && knockback > 0) {
 			target.takeKnockback(knockback, getX() - target.getX(), getZ() - target.getZ());
 			target.velocityModified = true;
+		}
+		// Seul le coup de porte étourdit, et pas à travers un bouclier : on n'arrive ici que si le coup a blessé
+		if (door() == Door.INTACT) {
+			ModConfig config = ModConfig.get();
+			double chance = switch (getWorld().getDifficulty()) {
+				case PEACEFUL -> 0;
+				case EASY -> config.gatekeeperStunChanceEasy();
+				case NORMAL -> config.gatekeeperStunChanceNormal();
+				case HARD -> config.gatekeeperStunChanceHard();
+			};
+			Stun.tryApply(target, chance, this);
 		}
 	}
 

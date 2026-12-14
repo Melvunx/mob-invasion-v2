@@ -268,7 +268,17 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "door_shield_bash_cooldown_seconds": 3.0,
   "door_shield_bash_wear": 2,
   "door_shield_block_slowdown": 0.25,
-  "shield_knockback_step": 0.4
+  "shield_knockback_step": 0.4,
+  "stun_mob_seconds": 2.0,
+  "stun_player_seconds": 1.5,
+  "stun_mob_damage_multiplier": 1.5,
+  "stun_player_damage_multiplier": 1.25,
+  "stun_immunity_seconds": 5.0,
+  "shield_stun_chance": 0.08,
+  "stunning_chance_step": 0.06,
+  "gatekeeper_stun_chance_easy": 0.1,
+  "gatekeeper_stun_chance_normal": 0.15,
+  "gatekeeper_stun_chance_hard": 0.2
 }
 ```
 

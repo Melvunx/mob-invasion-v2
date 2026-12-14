@@ -2,6 +2,8 @@ package net.melvunx.mobinvasion.mixin.client;
 
 import net.melvunx.mobinvasion.client.DrillFirstPerson;
 import net.melvunx.mobinvasion.client.DrillTremble;
+import net.melvunx.mobinvasion.client.StunClient;
+import net.melvunx.mobinvasion.client.StunHead;
 import net.melvunx.mobinvasion.item.DrillEquip;
 import net.melvunx.mobinvasion.item.TwoHandedItem;
 import net.minecraft.client.model.ModelPart;
@@ -14,6 +16,7 @@ import org.joml.Vector2f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -49,6 +52,14 @@ public abstract class BipedEntityModelMixin {
 
 	@Shadow
 	@Final
+	public ModelPart head;
+
+	@Shadow
+	@Final
+	public ModelPart hat;
+
+	@Shadow
+	@Final
 	public ModelPart body;
 
 	@Shadow
@@ -58,6 +69,27 @@ public abstract class BipedEntityModelMixin {
 	@Shadow
 	@Final
 	public ModelPart leftArm;
+
+	/** Le modèle est partagé entre les entités : il faut remettre le roulis à zéro après une entité étourdie. */
+	@Unique
+	private boolean mobinvasion$rolled;
+
+	@Inject(method = "setAngles(Lnet/minecraft/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
+	private void mobinvasion$stunnedHead(LivingEntity entity, float limbAngle, float limbDistance,
+			float animationProgress, float headYaw, float headPitch, CallbackInfo ci) {
+		if (StunClient.isStunned(entity)) {
+			head.pitch = StunHead.pitch(animationProgress);
+			head.yaw = StunHead.yaw(animationProgress);
+			head.roll = StunHead.roll(animationProgress);
+			mobinvasion$rolled = true;
+		} else if (mobinvasion$rolled) {
+			head.roll = 0.0F;
+			mobinvasion$rolled = false;
+		} else {
+			return;
+		}
+		hat.copyTransform(head);
+	}
 
 	@Inject(method = "setAngles(Lnet/minecraft/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
 	private void mobinvasion$holdWithBothHands(LivingEntity entity, float limbAngle, float limbDistance,

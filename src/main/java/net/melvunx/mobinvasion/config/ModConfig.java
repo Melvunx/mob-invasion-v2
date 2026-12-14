@@ -97,7 +97,17 @@ public record ModConfig(
 		double doorShieldBashCooldownSeconds,
 		int doorShieldBashWear,
 		double doorShieldBlockSlowdown,
-		double shieldKnockbackStep
+		double shieldKnockbackStep,
+		double stunMobSeconds,
+		double stunPlayerSeconds,
+		double stunMobDamageMultiplier,
+		double stunPlayerDamageMultiplier,
+		double stunImmunitySeconds,
+		double shieldStunChance,
+		double stunningChanceStep,
+		double gatekeeperStunChanceEasy,
+		double gatekeeperStunChanceNormal,
+		double gatekeeperStunChanceHard
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -140,7 +150,8 @@ public record ModConfig(
 			4, 10, 8, 50, 0.6, 0.5, 0.75, 12, 0.5,
 			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20, 12, 5,
 			30, 1.0, 0.5,
-			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4);
+			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
+			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -293,7 +304,17 @@ public record ModConfig(
 				readNumber(json, "door_shield_bash_cooldown_seconds", d.doorShieldBashCooldownSeconds, value -> value >= 0 && value <= 60),
 				readInt(json, "door_shield_bash_wear", d.doorShieldBashWear, 0, 20),
 				readChance(json, "door_shield_block_slowdown", d.doorShieldBlockSlowdown),
-				readNumber(json, "shield_knockback_step", d.shieldKnockbackStep, value -> value >= 0 && value <= 2));
+				readNumber(json, "shield_knockback_step", d.shieldKnockbackStep, value -> value >= 0 && value <= 2),
+				readNumber(json, "stun_mob_seconds", d.stunMobSeconds, value -> value >= 0 && value <= 10),
+				readNumber(json, "stun_player_seconds", d.stunPlayerSeconds, value -> value >= 0 && value <= 10),
+				readNumber(json, "stun_mob_damage_multiplier", d.stunMobDamageMultiplier, value -> value >= 1 && value <= 4),
+				readNumber(json, "stun_player_damage_multiplier", d.stunPlayerDamageMultiplier, value -> value >= 1 && value <= 4),
+				readNumber(json, "stun_immunity_seconds", d.stunImmunitySeconds, value -> value >= 0 && value <= 60),
+				readChance(json, "shield_stun_chance", d.shieldStunChance),
+				readChance(json, "stunning_chance_step", d.stunningChanceStep),
+				readChance(json, "gatekeeper_stun_chance_easy", d.gatekeeperStunChanceEasy),
+				readChance(json, "gatekeeper_stun_chance_normal", d.gatekeeperStunChanceNormal),
+				readChance(json, "gatekeeper_stun_chance_hard", d.gatekeeperStunChanceHard));
 	}
 
 	public JsonObject toJson() {
@@ -375,6 +396,16 @@ public record ModConfig(
 		json.addProperty("door_shield_bash_wear", doorShieldBashWear);
 		json.addProperty("door_shield_block_slowdown", doorShieldBlockSlowdown);
 		json.addProperty("shield_knockback_step", shieldKnockbackStep);
+		json.addProperty("stun_mob_seconds", stunMobSeconds);
+		json.addProperty("stun_player_seconds", stunPlayerSeconds);
+		json.addProperty("stun_mob_damage_multiplier", stunMobDamageMultiplier);
+		json.addProperty("stun_player_damage_multiplier", stunPlayerDamageMultiplier);
+		json.addProperty("stun_immunity_seconds", stunImmunitySeconds);
+		json.addProperty("shield_stun_chance", shieldStunChance);
+		json.addProperty("stunning_chance_step", stunningChanceStep);
+		json.addProperty("gatekeeper_stun_chance_easy", gatekeeperStunChanceEasy);
+		json.addProperty("gatekeeper_stun_chance_normal", gatekeeperStunChanceNormal);
+		json.addProperty("gatekeeper_stun_chance_hard", gatekeeperStunChanceHard);
 		return json;
 	}
 

@@ -25,6 +25,7 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DIMENSIONAL_CAPACITY).add(ModItems.BOUND_RECALL);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DRILL).add(ModItems.PORTABLE_DRILL);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DOOR_SHIELD).add(ModItems.DOOR_SHIELD);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_STUNNING).add(ModItems.DOOR_SHIELD);
 		// Casques : Respiration, Protection, Solidité… passent par l'étiquette vanilla
 		getOrCreateTagBuilder(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET, ModItems.ABYSSAL_DIVING_HELMET,
 				ModItems.BUCKET_HELMET);

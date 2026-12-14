@@ -131,6 +131,7 @@ Réservées aux opérateurs :
 | **Enchantements de la foreuse** | **Servomoteurs** I à III : ralentissement réduit à 40, 30 puis 20 %. **Tête perforante** I à IV : 1,25 à 2 dégâts par coup au lieu de 1. Ces deux-là sont incompatibles. **Excavation** I à III, compatible avec les deux : mine 2 × 1, 2 × 2 puis 3 × 3 blocs (accroupi : un seul bloc). | Table d'enchantement, livres, enclume. Elle accepte aussi les enchantements de pioche : Efficacité, Fortune, Toucher de soie, Solidité, Raccommodage. |
 | **Bouclier-porte** | Bouclier plus solide que le vanilla (672 utilisations), mais plus lourd : on avance moins vite en bloquant. **Clic gauche pendant le blocage** : coup de bouclier (1 cœur, fort recul, recharge de 3 s). Enchantement **Recul de bouclier** I et II, Solidité, Raccommodage. Le Garde-porte est trop massif pour être repoussé, sauf un peu avec Recul de bouclier II. Se répare avec des plaques de scories. | Établi : 4 plaques de scories, 1 lingot de fer et un bouclier, dont les enchantements sont gardés. Parfois lâché, usé, par le Garde-porte (5 %). |
 | **Plaque de scories** | Matériau du Bouclier-porte. | Lâchée par le Garde-porte (1 à 2). |
+| **Étourdissement** | Effet : l'entité ne bouge plus, ne tourne plus la tête et n'agit plus, et elle reçoit plus de dégâts (×1,5 pour un mob pendant 2 s, ×1,25 pour un joueur pendant 1,5 s). Quatre étoiles tournent autour de sa tête. Ensuite 5 s de répit. Bloquer le coup avec un bouclier l'évite. Boss vanilla immunisés, boss du mod deux fois moins longtemps. | Coup de bouclier (8 %, puis 14, 20 et 26 % avec l'enchantement **Étourdissement** I à III) et coup de porte du Garde-porte (10, 15 ou 20 % selon la difficulté). |
 | **Pièces de la foreuse** | Moteur (câble de carrière, 2 plaques de métal, bobine cyan, lampe cyan), manche (plaque de métal sur 2 planches), lampe cyan (lampe cassée + redstone). | Établi (provisoire). |
 | **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
@@ -233,6 +234,16 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `door_shield_bash_wear` | `2` | Durabilité perdue par coup de bouclier qui touche. |
 | `door_shield_block_slowdown` | `0.25` | Lenteur ajoutée en bloquant avec le Bouclier-porte. |
 | `shield_knockback_step` | `0.4` | Recul ajouté par niveau de Recul de bouclier. |
+| `stun_mob_seconds` | `2.0` | Durée de l'étourdissement sur un mob. |
+| `stun_player_seconds` | `1.5` | Durée sur un joueur. |
+| `stun_mob_damage_multiplier` | `1.5` | Dégâts reçus par un mob étourdi. |
+| `stun_player_damage_multiplier` | `1.25` | Dégâts reçus par un joueur étourdi. |
+| `stun_immunity_seconds` | `5.0` | Répit avant de pouvoir être étourdi à nouveau. |
+| `shield_stun_chance` | `0.08` | Chance d'étourdir d'un coup de bouclier sans enchantement. |
+| `stunning_chance_step` | `0.06` | Chance ajoutée par niveau d'Étourdissement. |
+| `gatekeeper_stun_chance_easy` | `0.1` | Chance du coup de porte en Facile. |
+| `gatekeeper_stun_chance_normal` | `0.15` | En Normal. |
+| `gatekeeper_stun_chance_hard` | `0.2` | En Difficile. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |

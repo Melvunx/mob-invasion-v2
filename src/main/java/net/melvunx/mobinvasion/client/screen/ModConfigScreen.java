@@ -119,7 +119,17 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("door_shield_bash_cooldown_seconds", 0, 60),
 				slider("door_shield_bash_wear", 0, 20),
 				percent("door_shield_block_slowdown"),
-				quarters("shield_knockback_step", 2)
+				quarters("shield_knockback_step", 2),
+				quarters("stun_mob_seconds", 10),
+				quarters("stun_player_seconds", 10),
+				quarters("stun_mob_damage_multiplier", 4),
+				quarters("stun_player_damage_multiplier", 4),
+				slider("stun_immunity_seconds", 0, 60),
+				percent("shield_stun_chance"),
+				percent("stunning_chance_step"),
+				percent("gatekeeper_stun_chance_easy"),
+				percent("gatekeeper_stun_chance_normal"),
+				percent("gatekeeper_stun_chance_hard")
 		});
 	}
 

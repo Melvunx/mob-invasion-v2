@@ -40,6 +40,9 @@ public final class ModEnchantments {
 	/** Bouclier-porte : le coup de bouclier repousse plus loin. */
 	public static final RegistryKey<Enchantment> SHIELD_KNOCKBACK = key("shield_knockback");
 
+	/** Armes qui étourdissent : augmente la chance d'étourdir. */
+	public static final RegistryKey<Enchantment> STUNNING = key("stunning");
+
 	/** Les enchantements de foreuse s'excluent : il faut choisir entre mobilité et dégâts. */
 	public static final TagKey<Enchantment> DRILL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/drill"));
@@ -47,11 +50,12 @@ public final class ModEnchantments {
 	/** Tous les enchantements du mod, dans l'ordre d'affichage. */
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
 			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
-			DRILL_EXCAVATION, SHIELD_KNOCKBACK);
+			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING);
 
 	public static final int MAX_LEVEL = 3;
 	public static final int MAX_PIERCING_LEVEL = 4;
 	public static final int MAX_SHIELD_LEVEL = 2;
+	public static final int MAX_STUNNING_LEVEL = 3;
 	private static final int WEIGHT = 2;
 	private static final int ANVIL_COST = 4;
 
@@ -96,6 +100,10 @@ public final class ModEnchantments {
 		register(registerable, SHIELD_KNOCKBACK, Enchantment.builder(Enchantment.definition(
 				items.getOrThrow(ModItemTags.ENCHANTABLE_DOOR_SHIELD), WEIGHT, MAX_SHIELD_LEVEL,
 				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.HAND)));
+		register(registerable, STUNNING, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_STUNNING), WEIGHT, MAX_STUNNING_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
 				AttributeModifierSlot.HAND)));
 	}
 

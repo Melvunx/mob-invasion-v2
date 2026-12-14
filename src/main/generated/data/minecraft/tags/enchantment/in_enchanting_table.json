@@ -6,6 +6,7 @@
     "mob-invasion:drill_servos",
     "mob-invasion:drill_piercing",
     "mob-invasion:drill_excavation",
-    "mob-invasion:shield_knockback"
+    "mob-invasion:shield_knockback",
+    "mob-invasion:stunning"
   ]
 }

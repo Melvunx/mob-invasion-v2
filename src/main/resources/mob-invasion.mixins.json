@@ -6,7 +6,10 @@
 	"mixins": [
 		"CreeperEntityMixin",
 		"MilkBucketItemMixin",
-		"PlayerEntityShieldMixin"
+		"PlayerEntityShieldMixin",
+		"MobEntityAccessor",
+		"LivingEntityStunMixin",
+		"EndermanStunMixin"
 	],
 	"client": [
 		"client.ClientPlayNetworkHandlerMixin",
@@ -17,7 +20,8 @@
 		"client.HeldItemRendererMixin",
 		"client.HeldItemFeatureRendererMixin",
 		"client.AbstractClientPlayerEntityMixin",
-		"client.ClientPlayerEntityMixin"
+		"client.ClientPlayerEntityMixin",
+		"client.EntityLookMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

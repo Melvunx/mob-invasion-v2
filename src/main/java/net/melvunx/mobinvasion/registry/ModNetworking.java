@@ -13,6 +13,10 @@ import net.melvunx.mobinvasion.network.DeathPortalPayload;
 import net.melvunx.mobinvasion.network.DoorShieldBashPayload;
 import net.melvunx.mobinvasion.network.DrillInputPayload;
 import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
+import net.melvunx.mobinvasion.network.StunPayload;
+import net.melvunx.mobinvasion.effect.Stun;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.entity.LivingEntity;
 import net.melvunx.mobinvasion.travel.DeathPoints;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -40,6 +44,8 @@ public final class ModNetworking {
 		PayloadTypeRegistry.playS2C().register(CompassTargetsPayload.ID, CompassTargetsPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(DeathPortalPayload.ID, DeathPortalPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(PlayerAnimationPayload.ID, PlayerAnimationPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(StunPayload.ID, StunPayload.CODEC);
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Stun.reset());
 		PayloadTypeRegistry.playC2S().register(DrillInputPayload.ID, DrillInputPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(DrillInputPayload.ID,
 				(payload, context) -> DrillWork.setPressing(context.player(), payload.pressing()));
@@ -65,6 +71,20 @@ public final class ModNetworking {
 		viewers.add(player);
 		for (ServerPlayerEntity viewer : viewers) {
 			if (ServerPlayNetworking.canSend(viewer, PlayerAnimationPayload.ID)) {
+				ServerPlayNetworking.send(viewer, payload);
+			}
+		}
+	}
+
+	/** Prévient ceux qui voient l'entité (et le joueur lui-même) qu'elle est étourdie. */
+	public static void sendStun(LivingEntity entity, int ticks) {
+		StunPayload payload = new StunPayload(entity.getId(), ticks);
+		Set<ServerPlayerEntity> viewers = new HashSet<>(PlayerLookup.tracking(entity));
+		if (entity instanceof ServerPlayerEntity self) {
+			viewers.add(self);
+		}
+		for (ServerPlayerEntity viewer : viewers) {
+			if (ServerPlayNetworking.canSend(viewer, StunPayload.ID)) {
 				ServerPlayNetworking.send(viewer, payload);
 			}
 		}

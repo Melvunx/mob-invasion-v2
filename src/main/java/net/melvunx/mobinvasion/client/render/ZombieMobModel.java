@@ -1,6 +1,8 @@
 package net.melvunx.mobinvasion.client.render;
 
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.client.StunClient;
+import net.melvunx.mobinvasion.client.StunHead;
 import net.melvunx.mobinvasion.mob.CastoffEntity;
 import net.melvunx.mobinvasion.mob.DiverEntity;
 import net.melvunx.mobinvasion.mob.GatekeeperEntity;
@@ -54,6 +56,14 @@ public class ZombieMobModel<T extends ModZombieEntity> extends GeoModel<T> {
 		EntityModelData look = state.getData(DataTickets.ENTITY_MODEL_DATA);
 		var head = getAnimationProcessor().getBone("head");
 		if (look == null || head == null || entity.isDead()) {
+			return;
+		}
+		if (StunClient.isStunned(entity)) {
+			// Les modèles GeckoLib tournent en sens inverse des modèles vanilla sur X et Y
+			float time = entity.age + state.getPartialTick();
+			head.setRotX(head.getRotX() - StunHead.pitch(time));
+			head.setRotY(head.getRotY() - StunHead.yaw(time));
+			head.setRotZ(StunHead.roll(time));
 			return;
 		}
 		// Le regard s'ajoute à la pose de l'animation au lieu de la remplacer

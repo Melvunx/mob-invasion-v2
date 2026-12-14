@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
@@ -73,7 +74,7 @@ public final class DrillWork {
 		// L'envie de forer est mémorisée même sans foreuse en main : le changement d'objet arrive au serveur
 		// après le paquet de la touche.
 		DrillEquip.tick(player);
-		boolean working = PRESSING.contains(player.getUuid())
+		boolean working = PRESSING.contains(player.getUuid()) && !Stun.isStunned(player)
 				&& player.isAlive() && !player.isSpectator() && !player.isUsingItem() && isDrillHeld(player)
 				&& !DrillEquip.isDrawing(player);
 		ModConfig config = ModConfig.get();
