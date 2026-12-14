@@ -40,6 +40,18 @@ repositories {
 			includeGroup("com.terraformersmc")
 		}
 	}
+	// Modrinth : visualiseurs de recettes, pour le développement seulement
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		filter {
+			includeGroup("maven.modrinth")
+		}
+	}
 }
 
 fabricApi {
@@ -67,6 +79,13 @@ dependencies {
 	// Mod Menu : facultatif pour les joueurs, présent en développement pour tester l'écran de réglages
 	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 	modLocalRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	// JEI (recettes), JEED (effets) et JER (butins) : présents en test seulement, jamais exigés des joueurs
+	modLocalRuntime "maven.modrinth:jei:${project.jei_version}"
+	// Bibliothèque de configuration exigée par JEI
+	modLocalRuntime "maven.modrinth:mezzconfig:${project.mezz_config_version}"
+	modLocalRuntime "maven.modrinth:just-enough-effect-descriptions-jeed:${project.jeed_version}"
+	modLocalRuntime "maven.modrinth:just-enough-resources-jer:${project.jer_version}"
 }
 
 processResources {
