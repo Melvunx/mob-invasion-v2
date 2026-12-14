@@ -3,12 +3,14 @@ package net.melvunx.mobinvasion.registry;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.melvunx.mobinvasion.item.DivingVision;
+import net.melvunx.mobinvasion.item.DrillEquip;
 import net.melvunx.mobinvasion.item.DrillExcavation;
 import net.melvunx.mobinvasion.item.DrillWork;
 import net.melvunx.mobinvasion.item.TwoHandedItem;
@@ -57,6 +59,11 @@ public final class ModEvents {
 				DrillExcavation.afterBreak(serverWorld, serverPlayer, pos, state);
 			}
 		});
+
+		// Foreuse pas encore dégainée : le minage ne commence pas (client et serveur)
+		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> DrillEquip.isDrawing(player)
+				? ActionResult.FAIL
+				: ActionResult.PASS);
 
 		AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> DrillWork.replacesAttack(player, entity)
 				? ActionResult.FAIL

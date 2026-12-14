@@ -85,7 +85,9 @@ public record ModConfig(
 		double drillPiercingStep,
 		double drillServosStep,
 		double drillRangeReduction,
-		int drillConeAngle
+		int drillConeAngle,
+		int drillDrawTicks,
+		int drillHolsterTicks
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -126,7 +128,7 @@ public record ModConfig(
 			10, 120, 60,
 			false, DEFAULT_BREAKABLE_BLOCKS,
 			4, 10, 8, 50, 0.6, 0.5, 0.75, 12, 0.5,
-			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20);
+			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20, 12, 5);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -267,7 +269,9 @@ public record ModConfig(
 				readNumber(json, "drill_piercing_step", d.drillPiercingStep, value -> value >= 0 && value <= 5),
 				readChance(json, "drill_servos_step", d.drillServosStep),
 				readNumber(json, "drill_range_reduction", d.drillRangeReduction, value -> value >= 0 && value <= 3),
-				readInt(json, "drill_cone_angle", d.drillConeAngle, 1, 90));
+				readInt(json, "drill_cone_angle", d.drillConeAngle, 1, 90),
+				readInt(json, "drill_draw_ticks", d.drillDrawTicks, 0, 40),
+				readInt(json, "drill_holster_ticks", d.drillHolsterTicks, 1, 20));
 	}
 
 	public JsonObject toJson() {
@@ -337,6 +341,8 @@ public record ModConfig(
 		json.addProperty("drill_servos_step", drillServosStep);
 		json.addProperty("drill_range_reduction", drillRangeReduction);
 		json.addProperty("drill_cone_angle", drillConeAngle);
+		json.addProperty("drill_draw_ticks", drillDrawTicks);
+		json.addProperty("drill_holster_ticks", drillHolsterTicks);
 		return json;
 	}
 

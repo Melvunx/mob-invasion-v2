@@ -143,6 +143,10 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "drill_range_reduction" + ModConfigScreen.TOOLTIP_SUFFIX, "Blocs retirés à la portée d'une épée");
 		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle", "Foreuse : angle de balayage");
 		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle" + ModConfigScreen.TOOLTIP_SUFFIX, "En degrés de chaque côté du viseur, pour toucher d'autres monstres");
+		translations.add(ModConfigScreen.PREFIX + "drill_draw_ticks", "Foreuse : temps pour dégainer");
+		translations.add(ModConfigScreen.PREFIX + "drill_draw_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "En ticks (20 = 1 seconde). Elle ne mine pas et ne blesse pas pendant ce temps");
+		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks", "Foreuse : temps pour ranger");
+		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "En ticks (20 = 1 seconde)");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");

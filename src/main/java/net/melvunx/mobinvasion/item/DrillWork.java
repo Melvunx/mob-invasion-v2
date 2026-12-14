@@ -60,6 +60,7 @@ public final class DrillWork {
 
 	public static void forget(UUID player) {
 		PRESSING.remove(player);
+		DrillEquip.forget(player);
 	}
 
 	/** Le coup unique de vanilla est remplacé par les coups répétés : sinon les deux s'ajouteraient. */
@@ -71,8 +72,10 @@ public final class DrillWork {
 	public static void tick(ServerPlayerEntity player) {
 		// L'envie de forer est mémorisée même sans foreuse en main : le changement d'objet arrive au serveur
 		// après le paquet de la touche.
+		DrillEquip.tick(player);
 		boolean working = PRESSING.contains(player.getUuid())
-				&& player.isAlive() && !player.isSpectator() && !player.isUsingItem() && isDrillHeld(player);
+				&& player.isAlive() && !player.isSpectator() && !player.isUsingItem() && isDrillHeld(player)
+				&& !DrillEquip.isDrawing(player);
 		ModConfig config = ModConfig.get();
 		int servos = ModEnchantments.level(ModEnchantments.DRILL_SERVOS, player.getMainHandStack());
 		applyWeight(player, working, Math.max(0, config.drillSlowdown() - servos * config.drillServosStep()));

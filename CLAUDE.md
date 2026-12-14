@@ -73,7 +73,6 @@ L'Entre-Monde pourrait avoir son **propre écosystème**, avec ses parasites et 
 | Java | 21 (`options.release = 21`) |
 | Mappings | **Yarn** (`Identifier`, `Registries`, `ServerWorld`, `DataTracker`, `Text`…). Ne jamais écrire de noms Mojang (`ResourceLocation`, `BuiltInRegistries`, `ServerLevel`, `Component`…). |
 | Animation 3D | GeckoLib 4.x pour Fabric 1.21.1 (modèles faits dans Blockbench + plugin GeckoLib) |
-| Gestes du joueur | Player Animation Library (PAL), **troisième personne seulement** (`assets/mob-invasion/player_animations/`) ; la première personne reste vanilla, animation spéciale au cas par cas, après accord de Melvin |
 | Licence | MIT (`"license": "MIT"` dans `fabric.mod.json`) |
 | Datagen | activée (entrypoint `fabric-datagen`, sortie dans `src/main/generated/`) |
 | Sources client | **un seul source set** (`src/main`), pas de `splitEnvironmentSourceSets` |
@@ -257,7 +256,9 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "drill_piercing_step": 0.25,
   "drill_servos_step": 0.1,
   "drill_range_reduction": 0.5,
-  "drill_cone_angle": 20
+  "drill_cone_angle": 20,
+  "drill_draw_ticks": 12,
+  "drill_holster_ticks": 5
 }
 ```
 

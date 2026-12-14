@@ -143,6 +143,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "drill_range_reduction" + ModConfigScreen.TOOLTIP_SUFFIX, "Blocks removed from a sword's reach");
 		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle", "Drill: sweep angle");
 		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle" + ModConfigScreen.TOOLTIP_SUFFIX, "Degrees on each side of the crosshair to hit other monsters");
+		translations.add(ModConfigScreen.PREFIX + "drill_draw_ticks", "Drill: draw time");
+		translations.add(ModConfigScreen.PREFIX + "drill_draw_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "In ticks (20 = 1 second). It neither mines nor hurts meanwhile");
+		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks", "Drill: holster time");
+		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "In ticks (20 = 1 second)");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");

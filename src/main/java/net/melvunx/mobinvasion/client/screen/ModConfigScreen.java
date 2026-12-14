@@ -107,7 +107,9 @@ public class ModConfigScreen extends GameOptionsScreen {
 				quarters("drill_piercing_step", 5),
 				percent("drill_servos_step"),
 				quarters("drill_range_reduction", 3),
-				slider("drill_cone_angle", 1, 90)
+				slider("drill_cone_angle", 1, 90),
+				slider("drill_draw_ticks", 0, 40),
+				slider("drill_holster_ticks", 1, 20)
 		});
 	}
 

@@ -5,6 +5,7 @@ import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.melvunx.mobinvasion.client.render.PortableDrillRenderer;
+import net.melvunx.mobinvasion.item.DrillEquip;
 import net.melvunx.mobinvasion.item.DrillWork;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.melvunx.mobinvasion.network.DrillInputPayload;
@@ -58,6 +59,7 @@ final class DrillClient {
 		if (client.world == null) {
 			MINING.clear();
 			sentPressing = false;
+			DrillEquip.clearClient();
 			return;
 		}
 		var entries = MINING.long2IntEntrySet().iterator();
@@ -69,6 +71,7 @@ final class DrillClient {
 				entry.setValue(entry.getIntValue() - 1);
 			}
 		}
+		client.world.getPlayers().forEach(DrillEquip::tick);
 		boolean pressing = isPressing(client);
 		if (pressing != sentPressing && ClientPlayNetworking.canSend(DrillInputPayload.ID)) {
 			ClientPlayNetworking.send(new DrillInputPayload(pressing));
@@ -85,7 +88,8 @@ final class DrillClient {
 	private static boolean isPressing(MinecraftClient client) {
 		return client.player != null && client.currentScreen == null && client.options.attackKey.isPressed()
 				&& !client.player.isSpectator() && !client.player.isUsingItem()
-				&& client.player.getMainHandStack().getItem() instanceof PortableDrillItem;
+				&& client.player.getMainHandStack().getItem() instanceof PortableDrillItem
+				&& !DrillEquip.isDrawing(client.player);
 	}
 
 	/** Pour les autres joueurs : le serveur a posé le malus de vitesse de la foreuse, et le jeu nous le transmet. */

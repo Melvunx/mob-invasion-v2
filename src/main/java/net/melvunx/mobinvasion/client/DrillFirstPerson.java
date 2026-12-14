@@ -1,5 +1,8 @@
 package net.melvunx.mobinvasion.client;
 
+import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.item.DrillEquip;
+import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.melvunx.mobinvasion.item.TwoHandedItem;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
@@ -12,9 +15,12 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.math.RotationAxis;
 import org.joml.Vector2f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import software.bernie.geckolib.animatable.GeoItem;
 
 /**
  * Première personne d'un objet à deux mains : vanilla dessine soit un bras, soit un objet, jamais les deux.
@@ -31,7 +37,6 @@ public final class DrillFirstPerson {
 	private static final float ITEM_X = 0.56F;
 	private static final float ITEM_Y = -0.52F;
 	private static final float ITEM_Z = -0.72F;
-	private static final float EQUIP_DROP = -0.6F;
 	/** Modèle du bras vanilla, en pixels : pivot, centre du poignet, inclinaison au repos (radians). */
 	private static final float PIVOT_X = 5.0F;
 	private static final float PIVOT_Y = 2.0F;
@@ -45,6 +50,12 @@ public final class DrillFirstPerson {
 	/** Amplitude de la vibration, en blocs. */
 	private static final float TREMBLE = 0.012F;
 
+	/** Foreuse rangée : descente en blocs, et nez qui pique en radians. */
+	private static final float LOWERED_DROP = 0.7F;
+	private static final float LOWERED_TILT = 0.7F;
+	/** Petit à-coup quand la foreuse arrive en place, sur les derniers 20 % du dégainage. */
+	private static final float SETTLE_DIP = 0.05F;
+
 	private static boolean drawingArm;
 
 	private DrillFirstPerson() {
@@ -53,6 +64,26 @@ public final class DrillFirstPerson {
 	/** Vrai pendant le dessin d'un bras : la pose à deux mains de la 3e personne ne doit pas s'y appliquer. */
 	public static boolean isDrawingArm() {
 		return drawingArm;
+	}
+
+	/**
+	 * La foreuse descend lentement quand on la range : vanilla baisse l'objet en trois ticks.
+	 *
+	 * @param step  variation prévue par vanilla de la hauteur de l'objet principal
+	 * @param shown objet encore affiché en main principale
+	 */
+	public static float slowHolster(float step, ItemStack shown) {
+		AbstractClientPlayerEntity player = MinecraftClient.getInstance().player;
+		if (player == null || !(shown.getItem() instanceof PortableDrillItem) || isHeld(player, shown)) {
+			return step;
+		}
+		return Math.max(step, -1.0F / ModConfig.get().drillHolsterTicks());
+	}
+
+	/** Vrai si cet objet affiché est bien la foreuse actuellement en main (et pas celle qu'on est en train de ranger). */
+	private static boolean isHeld(AbstractClientPlayerEntity player, ItemStack shown) {
+		ItemStack held = player.getMainHandStack();
+		return held.getItem() instanceof PortableDrillItem && GeoItem.getId(held) == GeoItem.getId(shown);
 	}
 
 	/** @return vrai si on a pris en charge cette main à la place de vanilla. */
@@ -76,8 +107,20 @@ public final class DrillFirstPerson {
 				: ModelTransformationMode.FIRST_PERSON_RIGHT_HAND;
 
 		matrices.push();
+		// Foreuse en main : tout le passage (ranger l'ancienne, sortir la nouvelle) suit notre compteur, sans
+		// dépendre de l'objet que vanilla affiche encore. Rangée au profit d'un autre objet : descente vanilla.
+		float lowered = equipProgress;
+		float dip = 0.0F;
+		if (player.getMainHandStack().getItem() instanceof PortableDrillItem) {
+			lowered = DrillEquip.lowering(player, tickDelta);
+			stack = DrillEquip.shownDrill(player);
+			float progress = DrillEquip.progress(player, tickDelta);
+			if (progress > 0.8F) {
+				dip = MathHelper.sin((progress - 0.8F) / 0.2F * MathHelper.PI) * SETTLE_DIP;
+			}
+		}
 		// Pas de balancement comme une pioche : une foreuse reste en place, son animation la fait vibrer
-		matrices.translate(side * ITEM_X, ITEM_Y + equipProgress * EQUIP_DROP, ITEM_Z);
+		matrices.translate(side * ITEM_X, ITEM_Y - lowered * LOWERED_DROP - dip, ITEM_Z);
 		// Les épaules restent fixes : seules la foreuse et les mains bougent, les bras vibrent donc avec elle
 		Vector3f tremble = new Vector3f();
 		if (DrillTremble.isActive(player)) {
@@ -86,13 +129,16 @@ public final class DrillFirstPerson {
 		}
 		matrices.push();
 		matrices.translate(tremble.x, tremble.y, tremble.z);
+		matrices.multiply(RotationAxis.POSITIVE_X.rotation(-lowered * LOWERED_TILT));
 		renderer.renderItem(player, stack, mode, leftHanded, matrices, vertices, light);
 		matrices.pop();
 
 		if (!player.isInvisible()) {
 			MatrixStack grips = gripMatrix(player, stack, mode, leftHanded);
-			Vector3f mainHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(MAIN_GRIP)).add(tremble);
-			Vector3f supportHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(SUPPORT_GRIP)).add(tremble);
+			Vector3f mainHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(MAIN_GRIP))
+					.rotateX(-lowered * LOWERED_TILT).add(tremble);
+			Vector3f supportHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(SUPPORT_GRIP))
+					.rotateX(-lowered * LOWERED_TILT).add(tremble);
 			// Les épaules sont fixes à l'écran : on retire le décalage de l'objet déjà appliqué
 			drawArm(player, player.getMainArm(), shoulder(MAIN_SHOULDER, side), mainHand, matrices, vertices, light);
 			drawArm(player, player.getMainArm().getOpposite(), shoulder(SUPPORT_SHOULDER, side), supportHand,

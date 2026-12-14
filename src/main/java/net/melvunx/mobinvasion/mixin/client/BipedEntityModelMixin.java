@@ -2,12 +2,14 @@ package net.melvunx.mobinvasion.mixin.client;
 
 import net.melvunx.mobinvasion.client.DrillFirstPerson;
 import net.melvunx.mobinvasion.client.DrillTremble;
+import net.melvunx.mobinvasion.item.DrillEquip;
 import net.melvunx.mobinvasion.item.TwoHandedItem;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Arm;
+import net.minecraft.util.math.MathHelper;
 import org.joml.Vector2f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,6 +44,9 @@ public abstract class BipedEntityModelMixin {
 	/** Amplitude de la vibration des épaules, en pixels du modèle. */
 	private static final float TREMBLE = 0.35F;
 
+	/** Bras porteur quand la foreuse n'est pas encore levée : elle pend derrière la hanche. */
+	private static final float LOWERED_ARM_PITCH = 0.45F;
+
 	@Shadow
 	@Final
 	public ModelPart body;
@@ -69,8 +74,13 @@ public abstract class BipedEntityModelMixin {
 		// Vanilla fait pivoter le torse à chaque coup « de pioche » : une foreuse ne se balance pas
 		body.yaw = 0.0F;
 
+		// Dégainage : de 0 (en position) à 1 (foreuse basse, main libre pas encore sur la poignée)
+		float lowered = DrillEquip.lowering(entity, animationProgress - entity.age);
+		float raised = 1.0F - lowered;
+
 		ModelPart holding = rightHanded ? rightArm : leftArm;
-		holding.pitch = HOLDING_ARM_PITCH + (sneaking ? SNEAKING_PITCH : 0.0F);
+		holding.pitch = MathHelper.lerp(lowered, HOLDING_ARM_PITCH, LOWERED_ARM_PITCH)
+				+ (sneaking ? SNEAKING_PITCH : 0.0F);
 		holding.yaw = 0.0F;
 		holding.roll = 0.0F;
 		holding.pivotX = -supportSide * SHOULDER_X;
@@ -78,12 +88,13 @@ public abstract class BipedEntityModelMixin {
 
 		// Vanilla recalcule les pivots à chaque image : ces décalages ne restent pas après avoir lâché la foreuse
 		ModelPart support = rightHanded ? leftArm : rightArm;
-		support.pitch = SUPPORT_ARM_PITCH + (sneaking ? SNEAKING_SUPPORT_PITCH : 0.0F);
-		support.yaw = supportSide * (SUPPORT_ARM_YAW + (sneaking ? SNEAKING_SUPPORT_YAW : 0.0F));
+		support.pitch = raised * (SUPPORT_ARM_PITCH + (sneaking ? SNEAKING_SUPPORT_PITCH : 0.0F))
+				+ lowered * (sneaking ? SNEAKING_PITCH : 0.0F);
+		support.yaw = raised * supportSide * (SUPPORT_ARM_YAW + (sneaking ? SNEAKING_SUPPORT_YAW : 0.0F));
 		support.roll = 0.0F;
-		support.pivotX = supportSide * SUPPORT_SHOULDER_X;
-		support.pivotY += SUPPORT_SHOULDER_DROP;
-		support.pivotZ = SUPPORT_SHOULDER_Z;
+		support.pivotX = MathHelper.lerp(lowered, supportSide * SUPPORT_SHOULDER_X, supportSide * SHOULDER_X);
+		support.pivotY += raised * SUPPORT_SHOULDER_DROP;
+		support.pivotZ = raised * SUPPORT_SHOULDER_Z;
 
 		if (DrillTremble.isActive(entity)) {
 			// Même décalage aux deux épaules : la foreuse suit son bras et la main libre reste sur la poignée

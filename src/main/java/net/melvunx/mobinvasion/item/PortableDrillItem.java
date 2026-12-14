@@ -83,16 +83,19 @@ public class PortableDrillItem extends PickaxeItem implements GeoItem, ItemTextu
 		}
 	}
 
-	/** Méthode Fabric : sans elle, l'usure relancerait l'animation de changement d'objet à chaque bloc. */
+	/**
+	 * Méthode Fabric : sans elle, l'usure relancerait l'animation de changement d'objet à chaque bloc. Passer
+	 * d'une foreuse à une autre doit en revanche la jouer : chacune a son identifiant GeckoLib.
+	 */
 	@Override
 	public boolean allowComponentsUpdateAnimation(PlayerEntity player, Hand hand, ItemStack oldStack, ItemStack newStack) {
-		return !oldStack.isOf(newStack.getItem());
+		return !oldStack.isOf(newStack.getItem()) || GeoItem.getId(oldStack) != GeoItem.getId(newStack);
 	}
 
 	/** Méthode Fabric : un composant qui change en plein minage (Raccommodage…) ne doit pas faire repartir de zéro. */
 	@Override
 	public boolean allowContinuingBlockBreaking(PlayerEntity player, ItemStack oldStack, ItemStack newStack) {
-		return oldStack.isOf(newStack.getItem());
+		return oldStack.isOf(newStack.getItem()) && GeoItem.getId(oldStack) == GeoItem.getId(newStack);
 	}
 
 	@Override
