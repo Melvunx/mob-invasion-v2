@@ -84,8 +84,9 @@ public final class ModItems {
 	public static final Item WOODLOUSE_SPAWN_EGG = spawnEgg("woodlouse", ModEntities.WOODLOUSE, 0x5B6472, 0xC9A227);
 	public static final Item SHOVELER_SPAWN_EGG = spawnEgg("shoveler", ModEntities.SHOVELER, 0x8C6A45, 0x37D6E0);
 	public static final Item DIVER_SPAWN_EGG = spawnEgg("diver", ModEntities.DIVER, 0x46596B, 0xD0975A);
+	public static final Item GATEKEEPER_SPAWN_EGG = spawnEgg("gatekeeper", ModEntities.GATEKEEPER, 0xD6A21E, 0x6B4A32);
 	public static final List<Item> SPAWN_EGGS =
-			List.of(CASTOFF_SPAWN_EGG, WOODLOUSE_SPAWN_EGG, SHOVELER_SPAWN_EGG, DIVER_SPAWN_EGG);
+			List.of(CASTOFF_SPAWN_EGG, WOODLOUSE_SPAWN_EGG, SHOVELER_SPAWN_EGG, DIVER_SPAWN_EGG, GATEKEEPER_SPAWN_EGG);
 
 	public static final Item RECALL_STONE = register("recall_stone",
 			new RecallStoneItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));

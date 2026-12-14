@@ -3,6 +3,7 @@ package net.melvunx.mobinvasion.client.render;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.mob.CastoffEntity;
 import net.melvunx.mobinvasion.mob.DiverEntity;
+import net.melvunx.mobinvasion.mob.GatekeeperEntity;
 import net.melvunx.mobinvasion.mob.ModZombieEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
@@ -43,6 +44,12 @@ public class ZombieMobModel<T extends ModZombieEntity> extends GeoModel<T> {
 			DiverEntity.Action action = diver.action();
 			setVisible("vortex", action == DiverEntity.Action.SUCK_START || action == DiverEntity.Action.SUCK
 					|| action == DiverEntity.Action.SUCK_END);
+		}
+		if (entity instanceof GatekeeperEntity gatekeeper) {
+			// La porte réapparaîtrait dans « idle » ou « death » ; la masquer emporte ses morceaux et la fissure
+			boolean door = gatekeeper.door() != GatekeeperEntity.Door.BROKEN;
+			setVisible("door_shield", door);
+			setVisible("crack", door && gatekeeper.isDoorCracked());
 		}
 		EntityModelData look = state.getData(DataTickets.ENTITY_MODEL_DATA);
 		var head = getAnimationProcessor().getBone("head");

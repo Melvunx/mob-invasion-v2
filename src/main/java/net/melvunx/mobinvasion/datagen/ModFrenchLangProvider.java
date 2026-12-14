@@ -58,6 +58,8 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.SHOVELER_SPAWN_EGG, "Œuf d'apparition du Pelleteur");
 		translations.add(ModItems.DIVER_SPAWN_EGG, "Œuf d'apparition du Plongeur");
 		translations.add(ModEntities.DIVER, "Le Plongeur");
+		translations.add(ModItems.GATEKEEPER_SPAWN_EGG, "Œuf d'apparition du Garde-porte");
+		translations.add(ModEntities.GATEKEEPER, "Le Garde-porte");
 		translations.add(ModEntities.SHOVELER, "Le Pelleteur");
 		translations.add(ModEntities.PORTAL, "Portail d'invasion");
 		translations.add("portal_type.mob-invasion.zombie_portal", "Portail zombie");
@@ -147,6 +149,14 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "drill_draw_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "En ticks (20 = 1 seconde). Elle ne mine pas et ne blesse pas pendant ce temps");
 		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks", "Foreuse : temps pour ranger");
 		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "En ticks (20 = 1 seconde)");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_door_health", "Garde-porte : solidité de la porte");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_door_health" + ModConfigScreen.TOOLTIP_SUFFIX, "Dégâts reçus de face avant que la porte casse (la hache compte double)");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_bash_knockback", "Garde-porte : recul de la charge");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_bash_knockback" + ModConfigScreen.TOOLTIP_SUFFIX, "Recul du coup de porte");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_run_speed_bonus", "Garde-porte : vitesse sans porte");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_run_speed_bonus" + ModConfigScreen.TOOLTIP_SUFFIX, "Vitesse gagnée une fois la porte brisée");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance", "Garde-porte : résistance au recul");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance" + ModConfigScreen.TOOLTIP_SUFFIX, "Part du recul qu'il ignore");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");

@@ -153,6 +153,7 @@ L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait di
 | **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Cloporte** (`mob-invasion:woodlouse`) | Petit zombie rapide et fragile, un seau sur la tête. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Sa foreuse tourne pendant qu'il poursuit un joueur ; un coup sur quatre est une chaîne (4 touches en 2 s, puis 1 s de répit) ; il creuse les blocs de la liste si `portal_mob_break_blocks` est activé (un seul Pelleteur par bloc). Lâche du câble de carrière et parfois une bobine cyan ou une tête de foreuse. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Garde-porte** (`mob-invasion:gatekeeper`) | Abrité derrière une porte de cabine de foreuse : de face, elle bloque coups et flèches (le feu et les potions passent), et son coup de porte repousse fort. Fissurée à mi-résistance, elle finit par éclater : il perd de l'armure, court et frappe à mains nues. Massif, il recule un tiers de moins. Lâche de la chair putréfiée et parfois une bobine cyan. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Plongeur** (`mob-invasion:diver`) | Zombie en scaphandre. Il aspire le joueur vers lui (le frapper, se cacher ou sprinter l'interrompt) ; sous la moitié de ses PV, son casque se brise et il panique. À sa mort, une rafale repousse tout autour et transmet ses effets de potion. | Jouable avec `/summon`, pas encore dans les vagues. |
 
 Chaque mob a trois apparences, plusieurs variantes d'animation et son œuf d'apparition (onglet du mod et onglet des œufs en créatif).
@@ -220,6 +221,10 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `drill_cone_angle` | `20` | Demi-angle, en degrés, dans lequel la foreuse touche d'autres monstres que celui visé. |
 | `drill_draw_ticks` | `12` | Ticks pour dégainer la foreuse ; elle ne mine pas et ne blesse pas pendant ce temps (`0` : immédiat). |
 | `drill_holster_ticks` | `5` | Ticks pour la ranger (première personne). |
+| `gatekeeper_door_health` | `30` | Dégâts que la porte du Garde-porte encaisse de face avant de casser (la hache compte double). |
+| `gatekeeper_bash_knockback` | `1.0` | Recul du coup de porte. |
+| `gatekeeper_run_speed_bonus` | `0.5` | Vitesse gagnée par le Garde-porte une fois sa porte brisée. |
+| `gatekeeper_knockback_resistance` | `0.33` | Part du recul que le Garde-porte ignore. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |

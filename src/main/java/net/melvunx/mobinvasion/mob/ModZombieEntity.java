@@ -91,6 +91,21 @@ public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity 
 	/** Tick de l'animation d'attaque auquel le coup touche. */
 	protected abstract int attackHitTick();
 
+	/** Animation d'un coup simple (sans la variante). */
+	protected String attackAnimation() {
+		return "attack";
+	}
+
+	/** Appelée côté serveur quand un coup simple a blessé sa cible. */
+	protected void onHit(LivingEntity target) {
+	}
+
+	/** Annule le coup en préparation : il ne portera pas. */
+	protected void cancelAttack() {
+		attackDelay = 0;
+		attackTarget = null;
+	}
+
 	/** Attaque en chaîne du mob, ou null s'il n'en a pas. */
 	@Nullable
 	protected ChainAttack chainAttack() {
@@ -170,7 +185,7 @@ public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity 
 			} else {
 				// +1 : mobTick passe déjà une fois dans le tick qui lance l'attaque
 				attackDelay = attackHitTick() + 1;
-				playVariant("attack");
+				playVariant(attackAnimation());
 			}
 		}
 		return true;
@@ -239,7 +254,9 @@ public abstract class ModZombieEntity extends ZombieEntity implements GeoEntity 
 		if (attackDelay > 0 && --attackDelay == 0) {
 			// La cible a pu mourir ou reculer entre-temps : le coup passe alors dans le vide
 			if (attackTarget instanceof LivingEntity living && living.isAlive() && isInAttackRange(living)) {
-				super.tryAttack(living);
+				if (super.tryAttack(living)) {
+					onHit(living);
+				}
 			}
 			attackTarget = null;
 		}

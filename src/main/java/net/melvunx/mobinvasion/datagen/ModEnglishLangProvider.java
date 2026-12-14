@@ -58,6 +58,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.SHOVELER_SPAWN_EGG, "Shoveler Spawn Egg");
 		translations.add(ModItems.DIVER_SPAWN_EGG, "Diver Spawn Egg");
 		translations.add(ModEntities.DIVER, "Diver");
+		translations.add(ModItems.GATEKEEPER_SPAWN_EGG, "Gatekeeper Spawn Egg");
+		translations.add(ModEntities.GATEKEEPER, "Gatekeeper");
 		translations.add(ModEntities.SHOVELER, "Shoveler");
 		translations.add(ModEntities.PORTAL, "Invasion Portal");
 		translations.add("portal_type.mob-invasion.zombie_portal", "Zombie Portal");
@@ -147,6 +149,14 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "drill_draw_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "In ticks (20 = 1 second). It neither mines nor hurts meanwhile");
 		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks", "Drill: holster time");
 		translations.add(ModConfigScreen.PREFIX + "drill_holster_ticks" + ModConfigScreen.TOOLTIP_SUFFIX, "In ticks (20 = 1 second)");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_door_health", "Gatekeeper: door strength");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_door_health" + ModConfigScreen.TOOLTIP_SUFFIX, "Damage taken from the front before the door breaks (axes count double)");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_bash_knockback", "Gatekeeper: bash knockback");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_bash_knockback" + ModConfigScreen.TOOLTIP_SUFFIX, "Knockback of the door bash");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_run_speed_bonus", "Gatekeeper: speed without door");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_run_speed_bonus" + ModConfigScreen.TOOLTIP_SUFFIX, "Speed gained once the door is broken");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance", "Gatekeeper: knockback resistance");
+		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance" + ModConfigScreen.TOOLTIP_SUFFIX, "Share of knockback it ignores");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");

@@ -64,6 +64,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.WOODLOUSE, context -> new ZombieMobRenderer<>(context, 0.3F, false));
 		EntityRendererRegistry.register(ModEntities.SHOVELER, context -> new ZombieMobRenderer<>(context, 0.5F, true));
 		EntityRendererRegistry.register(ModEntities.DIVER, context -> new ZombieMobRenderer<>(context, 0.5F, true));
+		EntityRendererRegistry.register(ModEntities.GATEKEEPER, context -> new ZombieMobRenderer<>(context, 0.6F, true));
 		DiverPull.register();
 		registerGeoHelmets();
 		registerStabilizer();

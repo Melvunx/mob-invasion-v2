@@ -258,7 +258,11 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "drill_range_reduction": 0.5,
   "drill_cone_angle": 20,
   "drill_draw_ticks": 12,
-  "drill_holster_ticks": 5
+  "drill_holster_ticks": 5,
+  "gatekeeper_door_health": 30,
+  "gatekeeper_bash_knockback": 1.0,
+  "gatekeeper_run_speed_bonus": 0.5,
+  "gatekeeper_knockback_resistance": 0.33
 }
 ```
 

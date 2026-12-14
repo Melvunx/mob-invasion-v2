@@ -109,7 +109,11 @@ public class ModConfigScreen extends GameOptionsScreen {
 				quarters("drill_range_reduction", 3),
 				slider("drill_cone_angle", 1, 90),
 				slider("drill_draw_ticks", 0, 40),
-				slider("drill_holster_ticks", 1, 20)
+				slider("drill_holster_ticks", 1, 20),
+				slider("gatekeeper_door_health", 1, 200),
+				quarters("gatekeeper_bash_knockback", 3),
+				quarters("gatekeeper_run_speed_bonus", 2),
+				percent("gatekeeper_knockback_resistance")
 		});
 	}
 
