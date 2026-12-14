@@ -12,6 +12,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
+import org.joml.Vector2f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -41,6 +42,9 @@ public final class DrillFirstPerson {
 	private static final float SLIM_CENTER_X = 0.5F;
 	private static final float IDLE_ROLL = 0.1F;
 
+	/** Amplitude de la vibration, en blocs. */
+	private static final float TREMBLE = 0.012F;
+
 	private static boolean drawingArm;
 
 	private DrillFirstPerson() {
@@ -53,7 +57,8 @@ public final class DrillFirstPerson {
 
 	/** @return vrai si on a pris en charge cette main à la place de vanilla. */
 	public static boolean render(HeldItemRenderer renderer, AbstractClientPlayerEntity player, Hand hand,
-			ItemStack stack, float equipProgress, MatrixStack matrices, VertexConsumerProvider vertices, int light) {
+			ItemStack stack, float tickDelta, float equipProgress, MatrixStack matrices,
+			VertexConsumerProvider vertices, int light) {
 		if (player.isUsingSpyglass()) {
 			return false;
 		}
@@ -73,14 +78,21 @@ public final class DrillFirstPerson {
 		matrices.push();
 		// Pas de balancement comme une pioche : une foreuse reste en place, son animation la fait vibrer
 		matrices.translate(side * ITEM_X, ITEM_Y + equipProgress * EQUIP_DROP, ITEM_Z);
+		// Les épaules restent fixes : seules la foreuse et les mains bougent, les bras vibrent donc avec elle
+		Vector3f tremble = new Vector3f();
+		if (DrillTremble.isActive(player)) {
+			Vector2f offset = DrillTremble.offset(player.age + tickDelta, player.getId());
+			tremble.set(offset.x * TREMBLE, offset.y * TREMBLE, 0.0F);
+		}
 		matrices.push();
+		matrices.translate(tremble.x, tremble.y, tremble.z);
 		renderer.renderItem(player, stack, mode, leftHanded, matrices, vertices, light);
 		matrices.pop();
 
 		if (!player.isInvisible()) {
 			MatrixStack grips = gripMatrix(player, stack, mode, leftHanded);
-			Vector3f mainHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(MAIN_GRIP));
-			Vector3f supportHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(SUPPORT_GRIP));
+			Vector3f mainHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(MAIN_GRIP)).add(tremble);
+			Vector3f supportHand = grips.peek().getPositionMatrix().transformPosition(toBlocks(SUPPORT_GRIP)).add(tremble);
 			// Les épaules sont fixes à l'écran : on retire le décalage de l'objet déjà appliqué
 			drawArm(player, player.getMainArm(), shoulder(MAIN_SHOULDER, side), mainHand, matrices, vertices, light);
 			drawArm(player, player.getMainArm().getOpposite(), shoulder(SUPPORT_SHOULDER, side), supportHand,

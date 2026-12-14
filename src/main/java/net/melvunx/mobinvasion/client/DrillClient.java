@@ -50,6 +50,10 @@ final class DrillClient {
 		}));
 	}
 
+	static boolean isAnimating(ItemStack drill) {
+		return MINING.containsKey(GeoItem.getId(drill));
+	}
+
 	private static void tick(MinecraftClient client) {
 		if (client.world == null) {
 			MINING.clear();

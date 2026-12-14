@@ -19,8 +19,8 @@ public abstract class HeldItemRendererMixin {
 	private void mobinvasion$renderTwoHanded(AbstractClientPlayerEntity player, float tickDelta, float pitch,
 			Hand hand, float swingProgress, ItemStack stack, float equipProgress, MatrixStack matrices,
 			VertexConsumerProvider vertices, int light, CallbackInfo ci) {
-		if (DrillFirstPerson.render((HeldItemRenderer) (Object) this, player, hand, stack, equipProgress,
-				matrices, vertices, light)) {
+		if (DrillFirstPerson.render((HeldItemRenderer) (Object) this, player, hand, stack, tickDelta,
+				equipProgress, matrices, vertices, light)) {
 			ci.cancel();
 		}
 	}

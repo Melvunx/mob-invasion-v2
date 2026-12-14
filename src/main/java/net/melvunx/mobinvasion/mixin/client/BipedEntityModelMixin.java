@@ -1,12 +1,14 @@
 package net.melvunx.mobinvasion.mixin.client;
 
 import net.melvunx.mobinvasion.client.DrillFirstPerson;
+import net.melvunx.mobinvasion.client.DrillTremble;
 import net.melvunx.mobinvasion.item.TwoHandedItem;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Arm;
+import org.joml.Vector2f;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -37,6 +39,13 @@ public abstract class BipedEntityModelMixin {
 	private static final float SNEAKING_SUPPORT_PITCH = 0.28F;
 	private static final float SNEAKING_SUPPORT_YAW = 0.18F;
 
+	/** Amplitude de la vibration des épaules, en pixels du modèle. */
+	private static final float TREMBLE = 0.35F;
+
+	@Shadow
+	@Final
+	public ModelPart body;
+
 	@Shadow
 	@Final
 	public ModelPart rightArm;
@@ -57,6 +66,9 @@ public abstract class BipedEntityModelMixin {
 		float supportSide = rightHanded ? 1.0F : -1.0F;
 		boolean sneaking = entity.isInSneakingPose();
 
+		// Vanilla fait pivoter le torse à chaque coup « de pioche » : une foreuse ne se balance pas
+		body.yaw = 0.0F;
+
 		ModelPart holding = rightHanded ? rightArm : leftArm;
 		holding.pitch = HOLDING_ARM_PITCH + (sneaking ? SNEAKING_PITCH : 0.0F);
 		holding.yaw = 0.0F;
@@ -72,5 +84,14 @@ public abstract class BipedEntityModelMixin {
 		support.pivotX = supportSide * SUPPORT_SHOULDER_X;
 		support.pivotY += SUPPORT_SHOULDER_DROP;
 		support.pivotZ = SUPPORT_SHOULDER_Z;
+
+		if (DrillTremble.isActive(entity)) {
+			// Même décalage aux deux épaules : la foreuse suit son bras et la main libre reste sur la poignée
+			Vector2f offset = DrillTremble.offset(animationProgress, entity.getId());
+			holding.pivotY += offset.y * TREMBLE;
+			holding.pivotZ += offset.x * TREMBLE;
+			support.pivotY += offset.y * TREMBLE;
+			support.pivotZ += offset.x * TREMBLE;
+		}
 	}
 }
