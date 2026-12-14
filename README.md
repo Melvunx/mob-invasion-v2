@@ -129,6 +129,8 @@ Réservées aux opérateurs :
 | **Casque-seau** | Le seau du Cloporte sur la tête : protège un peu. Réparable au lingot de fer. | Lâché par le Cloporte (3 %). |
 | **Foreuse portative** | Pioche de niveau fer, rapide (500 utilisations), tenue à deux mains : la main secondaire ne sert plus, sauf le totem. En maintenant la touche d'attaque, elle blesse en continu ce qui est devant sa pointe, et ralentit son porteur ; les bras et le bloc miné tremblent. Lourde, elle met un moment à être dégainée. Sa bobine s'éteint quand elle est presque usée. | Établi : tête, moteur et manche en diagonale. La tête est lâchée par le Pelleteur (5 %). |
 | **Enchantements de la foreuse** | **Servomoteurs** I à III : ralentissement réduit à 40, 30 puis 20 %. **Tête perforante** I à IV : 1,25 à 2 dégâts par coup au lieu de 1. Ces deux-là sont incompatibles. **Excavation** I à III, compatible avec les deux : mine 2 × 1, 2 × 2 puis 3 × 3 blocs (accroupi : un seul bloc). | Table d'enchantement, livres, enclume. Elle accepte aussi les enchantements de pioche : Efficacité, Fortune, Toucher de soie, Solidité, Raccommodage. |
+| **Bouclier-porte** | Bouclier plus solide que le vanilla (672 utilisations), mais plus lourd : on avance moins vite en bloquant. **Clic gauche pendant le blocage** : coup de bouclier (1 cœur, fort recul, recharge de 3 s). Enchantement **Recul de bouclier** I et II, Solidité, Raccommodage. Le Garde-porte est trop massif pour être repoussé, sauf un peu avec Recul de bouclier II. Se répare avec des plaques de scories. | Établi : 4 plaques de scories, 1 lingot de fer et un bouclier, dont les enchantements sont gardés. Parfois lâché, usé, par le Garde-porte (5 %). |
+| **Plaque de scories** | Matériau du Bouclier-porte. | Lâchée par le Garde-porte (1 à 2). |
 | **Pièces de la foreuse** | Moteur (câble de carrière, 2 plaques de métal, bobine cyan, lampe cyan), manche (plaque de métal sur 2 planches), lampe cyan (lampe cassée + redstone). | Établi (provisoire). |
 | **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
@@ -153,7 +155,7 @@ L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait di
 | **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Cloporte** (`mob-invasion:woodlouse`) | Petit zombie rapide et fragile, un seau sur la tête. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Sa foreuse tourne pendant qu'il poursuit un joueur ; un coup sur quatre est une chaîne (4 touches en 2 s, puis 1 s de répit) ; il creuse les blocs de la liste si `portal_mob_break_blocks` est activé (un seul Pelleteur par bloc). Lâche du câble de carrière et parfois une bobine cyan ou une tête de foreuse. | Jouable avec `/summon`, pas encore dans les vagues. |
-| **Le Garde-porte** (`mob-invasion:gatekeeper`) | Abrité derrière une porte de cabine de foreuse : de face, elle bloque coups et flèches (le feu et les potions passent), et son coup de porte repousse fort. Fissurée à mi-résistance, elle finit par éclater : il perd de l'armure, court et frappe à mains nues. Massif, il recule un tiers de moins. Lâche de la chair putréfiée et parfois une bobine cyan. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Garde-porte** (`mob-invasion:gatekeeper`) | Abrité derrière une porte de cabine de foreuse : de face, elle bloque coups et flèches (le feu et les potions passent), et son coup de porte repousse fort. Fissurée à mi-résistance, elle finit par éclater : il perd de l'armure, court et frappe à mains nues. Massif, il recule un tiers de moins. Lâche de la chair putréfiée, des plaques de scories, parfois une bobine cyan et rarement son bouclier. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Plongeur** (`mob-invasion:diver`) | Zombie en scaphandre. Il aspire le joueur vers lui (le frapper, se cacher ou sprinter l'interrompt) ; sous la moitié de ses PV, son casque se brise et il panique. À sa mort, une rafale repousse tout autour et transmet ses effets de potion. | Jouable avec `/summon`, pas encore dans les vagues. |
 
 Chaque mob a trois apparences, plusieurs variantes d'animation et son œuf d'apparition (onglet du mod et onglet des œufs en créatif).
@@ -225,6 +227,12 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `gatekeeper_bash_knockback` | `1.0` | Recul du coup de porte. |
 | `gatekeeper_run_speed_bonus` | `0.5` | Vitesse gagnée par le Garde-porte une fois sa porte brisée. |
 | `gatekeeper_knockback_resistance` | `0.33` | Part du recul que le Garde-porte ignore. |
+| `door_shield_bash_damage` | `2.0` | Dégâts du coup de bouclier, en demi-cœurs. |
+| `door_shield_bash_knockback` | `0.6` | Recul du coup de bouclier, sans enchantement. |
+| `door_shield_bash_cooldown_seconds` | `3.0` | Recharge du coup de bouclier. |
+| `door_shield_bash_wear` | `2` | Durabilité perdue par coup de bouclier qui touche. |
+| `door_shield_block_slowdown` | `0.25` | Lenteur ajoutée en bloquant avec le Bouclier-porte. |
+| `shield_knockback_step` | `0.4` | Recul ajouté par niveau de Recul de bouclier. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |

@@ -1,0 +1,24 @@
+{
+  "type": "mob-invasion:door_shield",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:shield"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "mob-invasion:slag_plate"
+    }
+  },
+  "pattern": [
+    "PIP",
+    "PBP",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:door_shield"
+  }
+}

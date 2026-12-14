@@ -1,7 +1,11 @@
 package net.melvunx.mobinvasion.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import net.melvunx.mobinvasion.client.DoorShieldFirstPerson;
 import net.melvunx.mobinvasion.client.DrillFirstPerson;
+import net.melvunx.mobinvasion.item.DoorShieldItem;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.item.HeldItemRenderer;
@@ -33,6 +37,23 @@ public abstract class HeldItemRendererMixin {
 			VertexConsumerProvider vertices, int light, CallbackInfo ci) {
 		if (DrillFirstPerson.render((HeldItemRenderer) (Object) this, player, hand, stack, tickDelta,
 				equipProgress, matrices, vertices, light)) {
+			ci.cancel();
+		}
+	}
+
+	@Inject(method = "renderFirstPersonItem", at = @At(value = "INVOKE", target =
+			"Lnet/minecraft/client/render/item/HeldItemRenderer;renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/json/ModelTransformationMode;ZLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"))
+	private void mobinvasion$animateDoorShield(AbstractClientPlayerEntity player, float tickDelta, float pitch,
+			Hand hand, float swingProgress, ItemStack stack, float equipProgress, MatrixStack matrices,
+			VertexConsumerProvider vertices, int light, CallbackInfo ci) {
+		DoorShieldFirstPerson.transform(player, hand, stack, tickDelta, matrices);
+	}
+
+	/** Lever le Bouclier-porte le ferait d'abord plonger sous l'écran, comme un objet qu'on change. */
+	@Inject(method = "resetEquipProgress", at = @At("HEAD"), cancellable = true)
+	private void mobinvasion$keepDoorShieldUp(Hand hand, CallbackInfo ci) {
+		ClientPlayerEntity player = MinecraftClient.getInstance().player;
+		if (player != null && player.getStackInHand(hand).getItem() instanceof DoorShieldItem) {
 			ci.cancel();
 		}
 	}

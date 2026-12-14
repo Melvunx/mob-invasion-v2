@@ -53,9 +53,13 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 								.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1, 2)))))
 						.pool(chance(ModItems.ABYSSAL_DIVING_HELMET, 0.05F).apply(
 								SetDamageLootFunction.builder(UniformLootNumberProvider.create(0.25F, 0.5F)))));
-		// Manquent encore : la plaque de scories et le bouclier-porte (ITEM.md)
+		// Comme le scaphandre, le bouclier-porte tombe usé : il lui reste 25 à 50 % de sa durabilité
 		consumer.accept(ModEntities.GATEKEEPER.getLootTableId(),
-				rottenFlesh(lookup, 1, 2).pool(chance(ModItems.CYAN_COIL, 0.25F)));
+				rottenFlesh(lookup, 1, 2).pool(chance(ModItems.CYAN_COIL, 0.25F))
+						.pool(LootPool.builder().with(ItemEntry.builder(ModItems.SLAG_PLATE)
+								.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1, 2)))))
+						.pool(chance(ModItems.DOOR_SHIELD, 0.05F).apply(
+								SetDamageLootFunction.builder(UniformLootNumberProvider.create(0.25F, 0.5F)))));
 	}
 
 	/** Un objet lâché avec cette probabilité. */

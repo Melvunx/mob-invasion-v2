@@ -7,14 +7,16 @@ import com.zigythebird.playeranimcore.enums.PlayState;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.item.DoorShieldBash;
 import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
+import net.minecraft.util.Arm;
 import net.minecraft.util.Identifier;
 
 /**
  * Gestes du joueur, joués par Player Animation Library quand le serveur le demande. Vue de l'extérieur
- * seulement : la première personne reste celle de vanilla (PAL y afficherait un bras énorme).
+ * seulement : la première personne est gérée à part (PAL y afficherait un bras énorme).
  */
 final class PlayerGestures {
 	private static final Identifier LAYER = MobInvasion.id("gestures");
@@ -33,6 +35,9 @@ final class PlayerGestures {
 		ClientPlayNetworking.registerGlobalReceiver(PlayerAnimationPayload.ID, (payload, context) -> {
 			if (context.player().getWorld().getEntityById(payload.entityId()) instanceof AbstractClientPlayerEntity player) {
 				play(player, payload.animation(), payload.leftArm());
+				if (player == context.player() && payload.animation().equals(DoorShieldBash.ANIMATION)) {
+					DoorShieldFirstPerson.startBash(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
+				}
 			}
 		});
 	}

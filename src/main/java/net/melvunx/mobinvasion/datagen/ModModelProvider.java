@@ -47,6 +47,7 @@ public class ModModelProvider extends FabricModelProvider {
 		item(generator, ModItems.UNLIT_CYAN_LAMP, Items.REDSTONE_LAMP);
 		item(generator, ModItems.AIR_PIPE, Items.LEAD);
 		item(generator, ModItems.STEEL_PLATE, Items.IRON_INGOT);
+		item(generator, ModItems.SLAG_PLATE, Items.IRON_INGOT);
 		item(generator, ModItems.DIVING_HELMET, Items.IRON_HELMET);
 		item(generator, ModItems.ABYSSAL_DIVING_HELMET, Items.TURTLE_HELMET);
 		item(generator, ModItems.BUCKET_HELMET, Items.BUCKET);

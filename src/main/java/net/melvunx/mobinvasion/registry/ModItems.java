@@ -16,6 +16,7 @@ import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
 import net.melvunx.mobinvasion.item.DeathPortalItem;
 import net.melvunx.mobinvasion.item.DivingHelmetItem;
+import net.melvunx.mobinvasion.item.DoorShieldItem;
 import net.melvunx.mobinvasion.item.GeoHelmetItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
@@ -88,6 +89,11 @@ public final class ModItems {
 	public static final List<Item> SPAWN_EGGS =
 			List.of(CASTOFF_SPAWN_EGG, WOODLOUSE_SPAWN_EGG, SHOVELER_SPAWN_EGG, DIVER_SPAWN_EGG, GATEKEEPER_SPAWN_EGG);
 
+	/** Butin du Garde-porte : la plaque sert à fabriquer et réparer son bouclier. */
+	public static final Item SLAG_PLATE = register("slag_plate", new Item(new Item.Settings()));
+	public static final Item DOOR_SHIELD = register("door_shield", new DoorShieldItem(
+			new Item.Settings().maxDamage(DoorShieldItem.DURABILITY).rarity(Rarity.UNCOMMON)));
+
 	public static final Item RECALL_STONE = register("recall_stone",
 			new RecallStoneItem(new Item.Settings().rarity(Rarity.RARE).maxCount(16)));
 
@@ -134,6 +140,8 @@ public final class ModItems {
 						entries.add(DRILL_MOTOR);
 						entries.add(DRILL_HANDLE);
 						entries.add(PORTABLE_DRILL);
+						entries.add(SLAG_PLATE);
+						entries.add(DOOR_SHIELD);
 						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})

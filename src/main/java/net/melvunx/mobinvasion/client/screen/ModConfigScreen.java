@@ -113,7 +113,13 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("gatekeeper_door_health", 1, 200),
 				quarters("gatekeeper_bash_knockback", 3),
 				quarters("gatekeeper_run_speed_bonus", 2),
-				percent("gatekeeper_knockback_resistance")
+				percent("gatekeeper_knockback_resistance"),
+				slider("door_shield_bash_damage", 0, 20),
+				quarters("door_shield_bash_knockback", 3),
+				slider("door_shield_bash_cooldown_seconds", 0, 60),
+				slider("door_shield_bash_wear", 0, 20),
+				percent("door_shield_block_slowdown"),
+				quarters("shield_knockback_step", 2)
 		});
 	}
 

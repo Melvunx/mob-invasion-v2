@@ -11,6 +11,7 @@ import net.melvunx.mobinvasion.registry.ModEffects;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModEvents;
 import net.melvunx.mobinvasion.registry.ModItems;
+import net.melvunx.mobinvasion.registry.ModRecipes;
 import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.melvunx.mobinvasion.registry.ModResources;
 import net.melvunx.mobinvasion.registry.ModTrades;
@@ -29,6 +30,7 @@ public class MobInvasion implements ModInitializer {
 		ModComponents.register();
 		ModBlocks.register();
 		ModItems.register();
+		ModRecipes.register();
 		ModEntities.register();
 		ModCommands.register();
 		ModResources.register();

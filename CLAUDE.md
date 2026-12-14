@@ -262,7 +262,13 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "gatekeeper_door_health": 30,
   "gatekeeper_bash_knockback": 1.0,
   "gatekeeper_run_speed_bonus": 0.5,
-  "gatekeeper_knockback_resistance": 0.33
+  "gatekeeper_knockback_resistance": 0.33,
+  "door_shield_bash_damage": 2.0,
+  "door_shield_bash_knockback": 0.6,
+  "door_shield_bash_cooldown_seconds": 3.0,
+  "door_shield_bash_wear": 2,
+  "door_shield_block_slowdown": 0.25,
+  "shield_knockback_step": 0.4
 }
 ```
 

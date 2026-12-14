@@ -1,5 +1,15 @@
 package net.melvunx.mobinvasion.datagen;
 
+import java.util.Map;
+import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.recipe.DoorShieldRecipe;
+import net.minecraft.advancement.AdvancementRequirements;
+import net.minecraft.advancement.AdvancementRewards;
+import net.minecraft.advancement.criterion.RecipeUnlockedCriterion;
+import net.minecraft.item.ItemStack;
+import net.minecraft.recipe.RawShapedRecipe;
+import net.minecraft.recipe.book.CraftingRecipeCategory;
+import net.minecraft.util.Identifier;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.melvunx.mobinvasion.registry.ModItems;
@@ -50,6 +60,21 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						ModItems.STEEL_PLATE, 0.35F, 200)
 				.criterion(hasItem(ModItems.RUSTY_SCRAP), conditionsFromItem(ModItems.RUSTY_SCRAP))
 				.offerTo(exporter);
+
+		// Recette spéciale (garde les enchantements du bouclier) : le constructeur JSON vanilla ne sait pas l'écrire
+		Identifier doorShield = MobInvasion.id("door_shield");
+		exporter.accept(doorShield,
+				new DoorShieldRecipe("", CraftingRecipeCategory.EQUIPMENT,
+						RawShapedRecipe.create(Map.of('P', Ingredient.ofItems(ModItems.SLAG_PLATE),
+								'I', Ingredient.ofItems(Items.IRON_INGOT), 'B', Ingredient.ofItems(Items.SHIELD)),
+								"PIP", "PBP", " P "),
+						new ItemStack(ModItems.DOOR_SHIELD)),
+				exporter.getAdvancementBuilder()
+						.criterion("has_slag_plate", conditionsFromItem(ModItems.SLAG_PLATE))
+						.criterion("has_the_recipe", RecipeUnlockedCriterion.create(doorShield))
+						.rewards(AdvancementRewards.Builder.recipe(doorShield))
+						.criteriaMerger(AdvancementRequirements.CriterionMerger.OR)
+						.build(doorShield.withPrefixedPath("recipes/combat/")));
 
 		ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.DIVING_HELMET)
 				.pattern("SCS")

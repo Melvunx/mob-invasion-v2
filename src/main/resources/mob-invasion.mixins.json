@@ -5,7 +5,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"CreeperEntityMixin",
-		"MilkBucketItemMixin"
+		"MilkBucketItemMixin",
+		"PlayerEntityShieldMixin"
 	],
 	"client": [
 		"client.ClientPlayNetworkHandlerMixin",
@@ -15,7 +16,8 @@
 		"client.BipedEntityModelMixin",
 		"client.HeldItemRendererMixin",
 		"client.HeldItemFeatureRendererMixin",
-		"client.AbstractClientPlayerEntityMixin"
+		"client.AbstractClientPlayerEntityMixin",
+		"client.ClientPlayerEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

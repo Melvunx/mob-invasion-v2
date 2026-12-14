@@ -37,6 +37,9 @@ public final class ModEnchantments {
 	/** Foreuse : mine une zone. Compatible avec les deux autres. */
 	public static final RegistryKey<Enchantment> DRILL_EXCAVATION = key("drill_excavation");
 
+	/** Bouclier-porte : le coup de bouclier repousse plus loin. */
+	public static final RegistryKey<Enchantment> SHIELD_KNOCKBACK = key("shield_knockback");
+
 	/** Les enchantements de foreuse s'excluent : il faut choisir entre mobilité et dégâts. */
 	public static final TagKey<Enchantment> DRILL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/drill"));
@@ -44,10 +47,11 @@ public final class ModEnchantments {
 	/** Tous les enchantements du mod, dans l'ordre d'affichage. */
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
 			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
-			DRILL_EXCAVATION);
+			DRILL_EXCAVATION, SHIELD_KNOCKBACK);
 
 	public static final int MAX_LEVEL = 3;
 	public static final int MAX_PIERCING_LEVEL = 4;
+	public static final int MAX_SHIELD_LEVEL = 2;
 	private static final int WEIGHT = 2;
 	private static final int ANVIL_COST = 4;
 
@@ -89,6 +93,10 @@ public final class ModEnchantments {
 				items.getOrThrow(ModItemTags.ENCHANTABLE_DRILL), 1, MAX_LEVEL,
 				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
 				AttributeModifierSlot.MAINHAND)));
+		register(registerable, SHIELD_KNOCKBACK, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DOOR_SHIELD), WEIGHT, MAX_SHIELD_LEVEL,
+				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.HAND)));
 	}
 
 	private static void register(Registerable<Enchantment> registerable, RegistryKey<Enchantment> key,

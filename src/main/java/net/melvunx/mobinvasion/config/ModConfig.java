@@ -91,7 +91,13 @@ public record ModConfig(
 		int gatekeeperDoorHealth,
 		double gatekeeperBashKnockback,
 		double gatekeeperRunSpeedBonus,
-		double gatekeeperKnockbackResistance
+		double gatekeeperKnockbackResistance,
+		double doorShieldBashDamage,
+		double doorShieldBashKnockback,
+		double doorShieldBashCooldownSeconds,
+		int doorShieldBashWear,
+		double doorShieldBlockSlowdown,
+		double shieldKnockbackStep
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -134,7 +140,7 @@ public record ModConfig(
 			4, 10, 8, 50, 0.6, 0.5, 0.75, 12, 0.5,
 			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20, 12, 5,
 			30, 1.0, 0.5,
-			0.33);
+			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -281,7 +287,13 @@ public record ModConfig(
 				readInt(json, "gatekeeper_door_health", d.gatekeeperDoorHealth, 1, 200),
 				readNumber(json, "gatekeeper_bash_knockback", d.gatekeeperBashKnockback, value -> value >= 0 && value <= 3),
 				readNumber(json, "gatekeeper_run_speed_bonus", d.gatekeeperRunSpeedBonus, value -> value >= 0 && value <= 2),
-				readChance(json, "gatekeeper_knockback_resistance", d.gatekeeperKnockbackResistance));
+				readChance(json, "gatekeeper_knockback_resistance", d.gatekeeperKnockbackResistance),
+				readNumber(json, "door_shield_bash_damage", d.doorShieldBashDamage, value -> value >= 0 && value <= 20),
+				readNumber(json, "door_shield_bash_knockback", d.doorShieldBashKnockback, value -> value >= 0 && value <= 3),
+				readNumber(json, "door_shield_bash_cooldown_seconds", d.doorShieldBashCooldownSeconds, value -> value >= 0 && value <= 60),
+				readInt(json, "door_shield_bash_wear", d.doorShieldBashWear, 0, 20),
+				readChance(json, "door_shield_block_slowdown", d.doorShieldBlockSlowdown),
+				readNumber(json, "shield_knockback_step", d.shieldKnockbackStep, value -> value >= 0 && value <= 2));
 	}
 
 	public JsonObject toJson() {
@@ -357,6 +369,12 @@ public record ModConfig(
 		json.addProperty("gatekeeper_bash_knockback", gatekeeperBashKnockback);
 		json.addProperty("gatekeeper_run_speed_bonus", gatekeeperRunSpeedBonus);
 		json.addProperty("gatekeeper_knockback_resistance", gatekeeperKnockbackResistance);
+		json.addProperty("door_shield_bash_damage", doorShieldBashDamage);
+		json.addProperty("door_shield_bash_knockback", doorShieldBashKnockback);
+		json.addProperty("door_shield_bash_cooldown_seconds", doorShieldBashCooldownSeconds);
+		json.addProperty("door_shield_bash_wear", doorShieldBashWear);
+		json.addProperty("door_shield_block_slowdown", doorShieldBlockSlowdown);
+		json.addProperty("shield_knockback_step", shieldKnockbackStep);
 		return json;
 	}
 
