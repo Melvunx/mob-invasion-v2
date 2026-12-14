@@ -42,6 +42,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.STEEL_PLATE, "Steel Plate");
 		translations.add(ModItems.DIVING_HELMET, "Diving Helmet");
 		translations.add(ModItems.ABYSSAL_DIVING_HELMET, "Abyssal Diving Helmet");
+		translations.add(ModItems.BUCKET_HELMET, "Bucket Helmet");
 		translations.add(ModItems.CYAN_LAMP, "Cyan Lamp");
 		translations.add(ModItems.DRILL_HEAD, "Drill Head");
 		translations.add(ModItems.DRILL_MOTOR, "Drill Motor");

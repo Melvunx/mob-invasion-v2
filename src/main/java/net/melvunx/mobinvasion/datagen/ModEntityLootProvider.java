@@ -38,7 +38,8 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 				rottenFlesh(lookup, 0, 2).pool(chance(ModItems.RUSTY_SCRAP, 0.40F))
 						.pool(chance(ModItems.UNLIT_CYAN_LAMP, 0.10F)));
 		consumer.accept(ModEntities.WOODLOUSE.getLootTableId(),
-				rottenFlesh(lookup, 0, 1).pool(chance(ModItems.RUSTY_SCRAP, 0.25F)));
+				rottenFlesh(lookup, 0, 1).pool(chance(ModItems.RUSTY_SCRAP, 0.25F))
+						.pool(chance(ModItems.BUCKET_HELMET, 0.03F)));
 		consumer.accept(ModEntities.SHOVELER.getLootTableId(),
 				rottenFlesh(lookup, 1, 1)
 						.pool(LootPool.builder().with(ItemEntry.builder(ModItems.QUARRY_CABLE)

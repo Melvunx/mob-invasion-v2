@@ -16,6 +16,7 @@ import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
 import net.melvunx.mobinvasion.item.DeathPortalItem;
 import net.melvunx.mobinvasion.item.DivingHelmetItem;
+import net.melvunx.mobinvasion.item.GeoHelmetItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
@@ -64,6 +65,10 @@ public final class ModItems {
 			new DivingHelmetItem(ModArmorMaterials.DIVING, 1, false, new Item.Settings().maxDamage(120)));
 	public static final Item ABYSSAL_DIVING_HELMET = register("abyssal_diving_helmet", new DivingHelmetItem(
 			ModArmorMaterials.ABYSSAL, 2, true, new Item.Settings().maxDamage(160).rarity(Rarity.RARE)));
+
+	/** Le seau du Cloporte, à porter : protège peu, sans effet. */
+	public static final Item BUCKET_HELMET = register("bucket_helmet",
+			new GeoHelmetItem(ModArmorMaterials.BUCKET, new Item.Settings().maxDamage(55)));
 
 	/** Foreuse portative et ses pièces : la tête tombe du Pelleteur, le reste se fabrique. */
 	public static final Item DRILL_HEAD = register("drill_head", new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
@@ -122,6 +127,7 @@ public final class ModItems {
 						entries.add(STEEL_PLATE);
 						entries.add(DIVING_HELMET);
 						entries.add(ABYSSAL_DIVING_HELMET);
+						entries.add(BUCKET_HELMET);
 						entries.add(CYAN_LAMP);
 						entries.add(DRILL_HEAD);
 						entries.add(DRILL_MOTOR);

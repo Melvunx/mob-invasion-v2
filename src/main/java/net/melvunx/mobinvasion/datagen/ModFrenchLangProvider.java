@@ -42,6 +42,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.STEEL_PLATE, "Plaque de métal");
 		translations.add(ModItems.DIVING_HELMET, "Casque de plongée");
 		translations.add(ModItems.ABYSSAL_DIVING_HELMET, "Scaphandre des abysses");
+		translations.add(ModItems.BUCKET_HELMET, "Casque-seau");
 		translations.add(ModItems.CYAN_LAMP, "Lampe cyan");
 		translations.add(ModItems.DRILL_HEAD, "Tête de foreuse");
 		translations.add(ModItems.DRILL_MOTOR, "Moteur de foreuse");

@@ -148,6 +148,7 @@
   "item.mob-invasion.air_pipe": "Tuyau d'air",
   "item.mob-invasion.bound_recall": "Rappel lié",
   "item.mob-invasion.bound_recall.tooltip": "Sneak + clic droit : marque ce lieu. Clic droit : ouvre un portail ici et un autre au lieu marqué (même dimension), hors combat. Coûte 1 fragment de portail.",
+  "item.mob-invasion.bucket_helmet": "Casque-seau",
   "item.mob-invasion.castoff_spawn_egg": "Œuf d'apparition du Rebut",
   "item.mob-invasion.cyan_coil": "Bobine cyan",
   "item.mob-invasion.cyan_lamp": "Lampe cyan",
