@@ -22,6 +22,12 @@ public class ModEnchantmentTagProvider extends FabricTagProvider<Enchantment> {
 		getOrCreateTagBuilder(EnchantmentTags.IN_ENCHANTING_TABLE)
 				.add(ModEnchantments.DIMENSIONAL_PERSISTENCE)
 				.add(ModEnchantments.DIMENSIONAL_EFFICIENCY)
-				.add(ModEnchantments.DIMENSIONAL_CAPACITY);
+				.add(ModEnchantments.DIMENSIONAL_CAPACITY)
+				.add(ModEnchantments.DRILL_SERVOS)
+				.add(ModEnchantments.DRILL_PIERCING)
+				.add(ModEnchantments.DRILL_EXCAVATION);
+		getOrCreateTagBuilder(ModEnchantments.DRILL_EXCLUSIVE_SET)
+				.add(ModEnchantments.DRILL_SERVOS)
+				.add(ModEnchantments.DRILL_PIERCING);
 	}
 }

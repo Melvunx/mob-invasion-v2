@@ -99,11 +99,15 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("diver_panic_damage"),
 				slider("diver_panic_attack_ticks", 10, 20),
 				percent("diver_helmet_pull_resistance"),
-				slider("drill_damage", 0, 20),
+				quarters("drill_damage", 20),
 				slider("drill_hit_interval_ticks", 2, 20),
 				slider("drill_max_targets", 1, 10),
 				percent("drill_slowdown"),
-				percent("drill_knockback")
+				percent("drill_knockback"),
+				quarters("drill_piercing_step", 5),
+				percent("drill_servos_step"),
+				quarters("drill_range_reduction", 3),
+				slider("drill_cone_angle", 1, 90)
 		});
 	}
 
@@ -130,6 +134,18 @@ public class ModConfigScreen extends GameOptionsScreen {
 	/** Une probabilité entre 0 et 1, réglée en pourcentage. */
 	private SimpleOption<Integer> percent(String key) {
 		return intOption(key, "percent", 0, 100, (int) Math.round(draft.get(key).getAsDouble() * 100), value -> value / 100.0);
+	}
+
+	/** Un nombre décimal entre 0 et {@code max}, réglé par quarts. */
+	private SimpleOption<Integer> quarters(String key, int max) {
+		return new SimpleOption<>(PREFIX + key, tooltip(key),
+				(label, value) -> GameOptions.getGenericValueText(label, Text.translatable(PREFIX + "format.value", value / 4.0)),
+				new SimpleOption.ValidatingIntSliderCallbacks(0, max * 4),
+				MathHelper.clamp((int) Math.round(draft.get(key).getAsDouble() * 4), 0, max * 4),
+				value -> {
+					draft.addProperty(key, value / 4.0);
+					changed = true;
+				});
 	}
 
 	private SimpleOption<Integer> intOption(String key, String format, int min, int max, int current,

@@ -134,6 +134,14 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "drill_slowdown" + ModConfigScreen.TOOLTIP_SUFFIX, "Speed lost while the drill is running");
 		translations.add(ModConfigScreen.PREFIX + "drill_knockback", "Drill: knockback");
 		translations.add(ModConfigScreen.PREFIX + "drill_knockback" + ModConfigScreen.TOOLTIP_SUFFIX, "Knockback dealt by each hit");
+		translations.add(ModConfigScreen.PREFIX + "drill_piercing_step", "Piercing Head: damage per level");
+		translations.add(ModConfigScreen.PREFIX + "drill_piercing_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Added to each hit, in half hearts");
+		translations.add(ModConfigScreen.PREFIX + "drill_servos_step", "Servomotors: weight per level");
+		translations.add(ModConfigScreen.PREFIX + "drill_servos_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Slowdown removed per level");
+		translations.add(ModConfigScreen.PREFIX + "drill_range_reduction", "Drill: range penalty");
+		translations.add(ModConfigScreen.PREFIX + "drill_range_reduction" + ModConfigScreen.TOOLTIP_SUFFIX, "Blocks removed from a sword's reach");
+		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle", "Drill: sweep angle");
+		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle" + ModConfigScreen.TOOLTIP_SUFFIX, "Degrees on each side of the crosshair to hit other monsters");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");
@@ -196,6 +204,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "stabilizer_fuel_interval_minutes" + ModConfigScreen.TOOLTIP_SUFFIX, "How long one portal shard keeps the stabilizer running");
 		translations.add("enchantment.mob-invasion.dimensional_persistence", "Dimensional Persistence");
 		translations.add("enchantment.mob-invasion.dimensional_efficiency", "Dimensional Efficiency");
+		translations.add("enchantment.mob-invasion.drill_servos", "Servomotors");
+		translations.add("enchantment.mob-invasion.drill_excavation", "Excavation");
+		translations.add("enchantment.mob-invasion.drill_piercing", "Piercing Head");
 		translations.add("enchantment.mob-invasion.dimensional_capacity", "Dimensional Capacity");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Beacon: interference range");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons react to a portal within this distance");

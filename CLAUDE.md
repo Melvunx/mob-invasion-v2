@@ -252,7 +252,11 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "drill_hit_interval_ticks": 5,
   "drill_max_targets": 3,
   "drill_slowdown": 0.5,
-  "drill_knockback": 0.1
+  "drill_knockback": 0.1,
+  "drill_piercing_step": 0.25,
+  "drill_servos_step": 0.1,
+  "drill_range_reduction": 0.5,
+  "drill_cone_angle": 20
 }
 ```
 

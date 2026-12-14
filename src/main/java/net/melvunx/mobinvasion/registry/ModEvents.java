@@ -4,14 +4,18 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.melvunx.mobinvasion.item.DivingVision;
+import net.melvunx.mobinvasion.item.DrillExcavation;
 import net.melvunx.mobinvasion.item.DrillWork;
 import net.melvunx.mobinvasion.item.TwoHandedItem;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
@@ -47,6 +51,12 @@ public final class ModEvents {
 		});
 
 		blockOffHandWithTwoHandedItems();
+
+		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+			if (world instanceof ServerWorld serverWorld && player instanceof ServerPlayerEntity serverPlayer) {
+				DrillExcavation.afterBreak(serverWorld, serverPlayer, pos, state);
+			}
+		});
 
 		AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> DrillWork.replacesAttack(player, entity)
 				? ActionResult.FAIL

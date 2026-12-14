@@ -77,11 +77,15 @@ public record ModConfig(
 		double diverPanicDamage,
 		int diverPanicAttackTicks,
 		double diverHelmetPullResistance,
-		int drillDamage,
+		double drillDamage,
 		int drillHitIntervalTicks,
 		int drillMaxTargets,
 		double drillSlowdown,
-		double drillKnockback
+		double drillKnockback,
+		double drillPiercingStep,
+		double drillServosStep,
+		double drillRangeReduction,
+		int drillConeAngle
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -122,7 +126,7 @@ public record ModConfig(
 			10, 120, 60,
 			false, DEFAULT_BREAKABLE_BLOCKS,
 			4, 10, 8, 50, 0.6, 0.5, 0.75, 12, 0.5,
-			1, 5, 3, 0.5, 0.1);
+			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -255,11 +259,15 @@ public record ModConfig(
 				readChance(json, "diver_panic_damage", d.diverPanicDamage),
 				readInt(json, "diver_panic_attack_ticks", d.diverPanicAttackTicks, 10, 20),
 				readChance(json, "diver_helmet_pull_resistance", d.diverHelmetPullResistance),
-				readInt(json, "drill_damage", d.drillDamage, 0, 20),
+				readNumber(json, "drill_damage", d.drillDamage, value -> value >= 0 && value <= 20),
 				readInt(json, "drill_hit_interval_ticks", d.drillHitIntervalTicks, 2, 20),
 				readInt(json, "drill_max_targets", d.drillMaxTargets, 1, 10),
 				readChance(json, "drill_slowdown", d.drillSlowdown),
-				readChance(json, "drill_knockback", d.drillKnockback));
+				readChance(json, "drill_knockback", d.drillKnockback),
+				readNumber(json, "drill_piercing_step", d.drillPiercingStep, value -> value >= 0 && value <= 5),
+				readChance(json, "drill_servos_step", d.drillServosStep),
+				readNumber(json, "drill_range_reduction", d.drillRangeReduction, value -> value >= 0 && value <= 3),
+				readInt(json, "drill_cone_angle", d.drillConeAngle, 1, 90));
 	}
 
 	public JsonObject toJson() {
@@ -325,6 +333,10 @@ public record ModConfig(
 		json.addProperty("drill_max_targets", drillMaxTargets);
 		json.addProperty("drill_slowdown", drillSlowdown);
 		json.addProperty("drill_knockback", drillKnockback);
+		json.addProperty("drill_piercing_step", drillPiercingStep);
+		json.addProperty("drill_servos_step", drillServosStep);
+		json.addProperty("drill_range_reduction", drillRangeReduction);
+		json.addProperty("drill_cone_angle", drillConeAngle);
 		return json;
 	}
 

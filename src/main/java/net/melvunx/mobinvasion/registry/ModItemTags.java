@@ -17,6 +17,9 @@ public final class ModItemTags {
 	public static final TagKey<Item> ENCHANTABLE_DIMENSIONAL_CAPACITY = TagKey.of(RegistryKeys.ITEM,
 			MobInvasion.id("enchantable/dimensional_capacity"));
 
+	/** Objets qui acceptent les enchantements de foreuse. */
+	public static final TagKey<Item> ENCHANTABLE_DRILL = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/drill"));
+
 	private ModItemTags() {
 	}
 }

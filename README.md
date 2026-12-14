@@ -127,6 +127,7 @@ Réservées aux opérateurs :
 | **Casque de plongée** | Respiration I, voile de hublot, retient son porteur face au Plongeur. Réparable avec des plaques de métal (ferraille rouillée cuite au four). | Établi : 4 plaques de métal, 1 lingot de cuivre, 1 vitre, 2 tuyaux d'air (provisoire). |
 | **Scaphandre des abysses** | Meilleure protection, Respiration II et vision de nuit sous l'eau. | Lâché usé par le Plongeur (5 %). |
 | **Foreuse portative** | Pioche de niveau fer, rapide (500 utilisations), tenue à deux mains : la main secondaire ne sert plus, sauf le totem. En maintenant la touche d'attaque, elle blesse en continu ce qui est devant sa pointe, et ralentit son porteur ; le bloc miné tremble. Sa bobine s'éteint quand elle est presque usée. | Établi : tête, moteur et manche en diagonale. La tête est lâchée par le Pelleteur (5 %). |
+| **Enchantements de la foreuse** | **Servomoteurs** I à III : ralentissement réduit à 40, 30 puis 20 %. **Tête perforante** I à IV : 1,25 à 2 dégâts par coup au lieu de 1. Ces deux-là sont incompatibles. **Excavation** I à III, compatible avec les deux : mine 2 × 1, 2 × 2 puis 3 × 3 blocs (accroupi : un seul bloc). | Table d'enchantement, livres, enclume. Elle accepte aussi les enchantements de pioche : Efficacité, Fortune, Toucher de soie, Solidité, Raccommodage. |
 | **Pièces de la foreuse** | Moteur (câble de carrière, 2 plaques de métal, bobine cyan, lampe cyan), manche (plaque de métal sur 2 planches), lampe cyan (lampe cassée + redstone). | Établi (provisoire). |
 | **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
@@ -212,6 +213,10 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `drill_max_targets` | `3` | Cibles touchées par coup : la créature visée, puis les monstres juste devant. |
 | `drill_slowdown` | `0.5` | Part de vitesse perdue tant que la foreuse tourne (minage ou attaque). |
 | `drill_knockback` | `0.1` | Recul de chaque coup. |
+| `drill_piercing_step` | `0.25` | Dégâts ajoutés à chaque coup par niveau de Tête perforante. |
+| `drill_servos_step` | `0.1` | Ralentissement retiré par niveau de Servomoteurs. |
+| `drill_range_reduction` | `0.5` | Blocs retirés à la portée d'attaque avec la foreuse. |
+| `drill_cone_angle` | `20` | Demi-angle, en degrés, dans lequel la foreuse touche d'autres monstres que celui visé. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |

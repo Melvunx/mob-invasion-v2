@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.melvunx.mobinvasion.item.DrillExcavation;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.melvunx.mobinvasion.mixin.client.WorldRendererAccessor;
 import net.minecraft.block.BlockRenderType;
@@ -51,20 +52,28 @@ final class DrillBlockShake {
 		for (BlockBreakingInfo info : ((WorldRendererAccessor) context.worldRenderer()).mobinvasion$getBlockBreakingInfos().values()) {
 			if (world.getEntityById(info.getActorId()) instanceof PlayerEntity player
 					&& player.getMainHandStack().getItem() instanceof PortableDrillItem) {
-				float time = world.getTime() % 24000 + context.tickCounter().getTickDelta(true);
-				renderShaking(world, info, time, matrices, consumers, context.camera().getPos());
+				float tickDelta = context.tickCounter().getTickDelta(true);
+				float time = world.getTime() % 24000 + tickDelta;
+				Vec3d camera = context.camera().getPos();
+				BlockPos center = info.getPos();
+				renderShaking(world, center, info.getStage(), time, matrices, consumers, camera);
+				// Avec Excavation, toute la zone tremble
+				for (BlockPos pos : DrillExcavation.extraBlocks(player, world, center, world.getBlockState(center), tickDelta)) {
+					renderShaking(world, pos, info.getStage(), time, matrices, consumers, camera);
+				}
 			}
 		}
 	}
 
-	private static void renderShaking(ClientWorld world, BlockBreakingInfo info, float time, MatrixStack matrices,
+	private static void renderShaking(ClientWorld world, BlockPos pos, int stage, float time, MatrixStack matrices,
 									  VertexConsumerProvider consumers, Vec3d camera) {
-		BlockPos pos = info.getPos();
 		BlockState state = world.getBlockState(pos);
 		// Les coffres et autres blocs dessinés par un renderer d'entité de bloc ne sont pas concernés
 		if (state.getRenderType() != BlockRenderType.MODEL) {
 			return;
 		}
+		// Chaque bloc a son décalage : deux copies voisines ne sont jamais exactement dans le même plan
+		time += (pos.hashCode() & 15) * 0.7F;
 		MinecraftClient client = MinecraftClient.getInstance();
 		BlockRenderManager blocks = client.getBlockRenderManager();
 
@@ -84,7 +93,7 @@ final class DrillBlockShake {
 
 		// Les fissures vanilla sont cachées sous la copie : on les redessine dessus
 		VertexConsumer cracks = new OverlayVertexConsumer(client.getBufferBuilders().getEffectVertexConsumers()
-				.getBuffer(ModelLoader.BLOCK_DESTRUCTION_RENDER_LAYERS.get(info.getStage())), matrices.peek(), 1.0F);
+				.getBuffer(ModelLoader.BLOCK_DESTRUCTION_RENDER_LAYERS.get(stage)), matrices.peek(), 1.0F);
 		blocks.renderDamage(state, pos, world, matrices, cracks);
 		matrices.pop();
 	}

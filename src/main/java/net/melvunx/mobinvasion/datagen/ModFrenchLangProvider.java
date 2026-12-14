@@ -134,6 +134,14 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "drill_slowdown" + ModConfigScreen.TOOLTIP_SUFFIX, "Vitesse perdue tant que la foreuse tourne");
 		translations.add(ModConfigScreen.PREFIX + "drill_knockback", "Foreuse : recul");
 		translations.add(ModConfigScreen.PREFIX + "drill_knockback" + ModConfigScreen.TOOLTIP_SUFFIX, "Recul infligé à chaque coup");
+		translations.add(ModConfigScreen.PREFIX + "drill_piercing_step", "Tête perforante : dégâts par niveau");
+		translations.add(ModConfigScreen.PREFIX + "drill_piercing_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Ajoutés à chaque coup, en demi-cœurs");
+		translations.add(ModConfigScreen.PREFIX + "drill_servos_step", "Servomoteurs : poids par niveau");
+		translations.add(ModConfigScreen.PREFIX + "drill_servos_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Ralentissement retiré par niveau");
+		translations.add(ModConfigScreen.PREFIX + "drill_range_reduction", "Foreuse : portée en moins");
+		translations.add(ModConfigScreen.PREFIX + "drill_range_reduction" + ModConfigScreen.TOOLTIP_SUFFIX, "Blocs retirés à la portée d'une épée");
+		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle", "Foreuse : angle de balayage");
+		translations.add(ModConfigScreen.PREFIX + "drill_cone_angle" + ModConfigScreen.TOOLTIP_SUFFIX, "En degrés de chaque côté du viseur, pour toucher d'autres monstres");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");
@@ -196,6 +204,9 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "stabilizer_fuel_interval_minutes" + ModConfigScreen.TOOLTIP_SUFFIX, "Durée pendant laquelle un fragment de portail fait fonctionner le stabilisateur");
 		translations.add("enchantment.mob-invasion.dimensional_persistence", "Persistance dimensionnelle");
 		translations.add("enchantment.mob-invasion.dimensional_efficiency", "Efficacité dimensionnelle");
+		translations.add("enchantment.mob-invasion.drill_servos", "Servomoteurs");
+		translations.add("enchantment.mob-invasion.drill_excavation", "Excavation");
+		translations.add("enchantment.mob-invasion.drill_piercing", "Tête perforante");
 		translations.add("enchantment.mob-invasion.dimensional_capacity", "Capacité dimensionnelle");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Balise : portée");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises réagissent à un portail à cette distance");

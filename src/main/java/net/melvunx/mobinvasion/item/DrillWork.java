@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
@@ -37,8 +38,6 @@ public final class DrillWork {
 	 */
 	public static final Identifier SLOWDOWN_ID = MobInvasion.id("drill_weight");
 
-	/** Demi-angle du cône dans lequel la foreuse accroche d'autres monstres que celui qui est visé. */
-	private static final double CONE_COS = Math.cos(Math.toRadians(35));
 	/** Marge autour d'une hitbox pour considérer qu'elle est visée. */
 	private static final double AIM_MARGIN = 0.3;
 	/** Au combat, la foreuse perd un point de durabilité par seconde, quel que soit le nombre de cibles. */
@@ -75,7 +74,8 @@ public final class DrillWork {
 		boolean working = PRESSING.contains(player.getUuid())
 				&& player.isAlive() && !player.isSpectator() && !player.isUsingItem() && isDrillHeld(player);
 		ModConfig config = ModConfig.get();
-		applyWeight(player, working, config.drillSlowdown());
+		int servos = ModEnchantments.level(ModEnchantments.DRILL_SERVOS, player.getMainHandStack());
+		applyWeight(player, working, Math.max(0, config.drillSlowdown() - servos * config.drillServosStep()));
 		if (working && player.age % config.drillHitIntervalTicks() == 0) {
 			strike(player, config);
 		}
@@ -90,9 +90,13 @@ public final class DrillWork {
 		if (speed == null) {
 			return;
 		}
-		if (!working) {
-			speed.removeModifier(SLOWDOWN_ID);
-		} else if (!speed.hasModifier(SLOWDOWN_ID)) {
+		EntityAttributeModifier current = speed.getModifier(SLOWDOWN_ID);
+		if (working && current != null && current.value() == -slowdown) {
+			return;
+		}
+		// Arrêt, ou passage à une foreuse enchantée autrement : on repart de zéro
+		speed.removeModifier(SLOWDOWN_ID);
+		if (working) {
 			speed.addTemporaryModifier(new EntityAttributeModifier(
 					SLOWDOWN_ID, -slowdown, EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 		}
@@ -101,11 +105,13 @@ public final class DrillWork {
 	private static void strike(ServerPlayerEntity player, ModConfig config) {
 		ServerWorld world = player.getServerWorld();
 		boolean touched = false;
-		for (LivingEntity target : targets(player, config.drillMaxTargets())) {
+		int piercing = ModEnchantments.level(ModEnchantments.DRILL_PIERCING, player.getMainHandStack());
+		float damage = (float) (config.drillDamage() + piercing * config.drillPiercingStep());
+		for (LivingEntity target : targets(player, config)) {
 			Vec3d velocity = target.getVelocity();
 			// Sans cela, les 10 ticks d'invulnérabilité après un coup avaleraient un coup sur deux
 			target.timeUntilRegen = 0;
-			if (!target.damage(player.getDamageSources().playerAttack(player), config.drillDamage())) {
+			if (!target.damage(player.getDamageSources().playerAttack(player), damage)) {
 				continue;
 			}
 			touched = true;
@@ -128,8 +134,10 @@ public final class DrillWork {
 	}
 
 	/** La créature visée (quelle qu'elle soit), puis les monstres les plus proches dans le cône devant le joueur. */
-	private static List<LivingEntity> targets(ServerPlayerEntity player, int max) {
-		double reach = player.getEntityInteractionRange();
+	private static List<LivingEntity> targets(ServerPlayerEntity player, ModConfig config) {
+		// La pointe porte un peu moins loin qu'une épée
+		double reach = Math.max(0, player.getEntityInteractionRange() - config.drillRangeReduction());
+		double coneCos = Math.cos(Math.toRadians(config.drillConeAngle()));
 		Vec3d eye = player.getEyePos();
 		Vec3d look = player.getRotationVec(1.0F);
 		Vec3d end = eye.add(look.multiply(reach));
@@ -150,20 +158,20 @@ public final class DrillWork {
 			}
 		}
 		for (LivingEntity entity : inReach) {
-			if (targets.size() >= max) {
+			if (targets.size() >= config.drillMaxTargets()) {
 				break;
 			}
-			if (entity instanceof Monster && !targets.contains(entity) && isInCone(entity, eye, look)) {
+			if (entity instanceof Monster && !targets.contains(entity) && isInCone(entity, eye, look, coneCos)) {
 				targets.add(entity);
 			}
 		}
 		return targets;
 	}
 
-	private static boolean isInCone(LivingEntity entity, Vec3d eye, Vec3d look) {
+	private static boolean isInCone(LivingEntity entity, Vec3d eye, Vec3d look, double coneCos) {
 		Box box = entity.getBoundingBox();
 		// Point de la cible à la hauteur la plus proche des yeux : un petit mob tout près reste dans le cône
 		Vec3d point = new Vec3d(entity.getX(), MathHelper.clamp(eye.y, box.minY, box.maxY), entity.getZ());
-		return point.subtract(eye).normalize().dotProduct(look) >= CONE_COS;
+		return point.subtract(eye).normalize().dotProduct(look) >= coneCos;
 	}
 }
