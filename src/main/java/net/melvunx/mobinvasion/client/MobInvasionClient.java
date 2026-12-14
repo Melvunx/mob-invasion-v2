@@ -69,6 +69,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		registerStabilizer();
 		registerBeacons();
 		registerBoundRecall();
+		PlayerGestures.register();
 		DrillClient.register();
 		CompassClient.register();
 		DeathPortalClient.register();

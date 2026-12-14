@@ -16,6 +16,18 @@ repositories {
 			includeGroupAndSubgroups("software.bernie.geckolib")
 		}
 	}
+	// Player Animation Library
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Redlance"
+				url = "https://repo.redlance.org/public"
+			}
+		}
+		filter {
+			includeGroupAndSubgroups("com.zigythebird")
+		}
+	}
 	// Mod Menu
 	exclusiveContent {
 		forRepository {
@@ -48,6 +60,9 @@ dependencies {
 
 	// GeckoLib : modèles et animations 3D des portails
 	modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
+
+	// Player Animation Library : gestes du joueur
+	modImplementation "com.zigythebird.playeranim:PlayerAnimationLibFabric:${project.pal_version}"
 
 	// Mod Menu : facultatif pour les joueurs, présent en développement pour tester l'écran de réglages
 	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"

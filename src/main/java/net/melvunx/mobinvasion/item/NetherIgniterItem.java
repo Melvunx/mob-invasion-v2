@@ -1,7 +1,9 @@
 package net.melvunx.mobinvasion.item;
 
+import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
+import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.melvunx.mobinvasion.travel.NetherIgniterLaunch;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -14,6 +16,7 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import software.bernie.geckolib.animatable.GeoItem;
@@ -49,6 +52,9 @@ public class NetherIgniterItem extends Item implements GeoItem {
 	private static final String USE_TRIGGER = "use";
 	private static final int TRANSITION_TICKS = 3;
 	private static final String PREFIX = "animation.nether_igniter.";
+
+	/** Geste du joueur à l'ouverture (assets/mob-invasion/player_animations/). */
+	private static final Identifier CAST_ANIMATION = MobInvasion.id("nether_igniter_cast");
 
 	private static BooleanSupplier recharging = () -> false;
 	private static Supplier<BeaconSignal> signal = () -> BeaconSignal.IDLE;
@@ -112,7 +118,7 @@ public class NetherIgniterItem extends Item implements GeoItem {
 	public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
 		ItemStack stack = user.getStackInHand(hand);
 		if (!(user instanceof ServerPlayerEntity player)) {
-			return TypedActionResult.success(stack, world.isClient());
+			return TypedActionResult.consume(stack);
 		}
 		String refusal = NetherIgniterLaunch.prepare(player);
 		if (refusal != null) {
@@ -121,11 +127,13 @@ public class NetherIgniterItem extends Item implements GeoItem {
 			return TypedActionResult.fail(stack);
 		}
 		triggerAnim(player, GeoItem.getOrAssignId(stack, player.getServerWorld()), CONTROLLER, USE_TRIGGER);
+		ModNetworking.playAnimation(player, CAST_ANIMATION, hand);
 		// La recharge est lue avant l'usure : si l'objet casse, ses enchantements disparaissent avec lui
 		player.getItemCooldownManager().set(this, cooldownSeconds(world, stack) * TICKS_PER_SECOND);
 		stack.damage(1, player, LivingEntity.getSlotForHand(hand));
 		world.playSound(null, player.getBlockPos(), SoundEvents.ITEM_FLINTANDSTEEL_USE, SoundCategory.PLAYERS, 1.0F, 0.8F);
-		return TypedActionResult.success(stack);
+		// « consume » et non « success » : le coup de bras vanilla se mélangerait au geste
+		return TypedActionResult.consume(stack);
 	}
 
 	@Override

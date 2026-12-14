@@ -263,7 +263,7 @@ Plus tard : compatibilité **Lootr** (butin par joueur en multijoueur), donjon �
 | Loader | Fabric Loader + Fabric API |
 | Java | JDK 21 |
 | Mappings | Yarn |
-| Animations | GeckoLib 4.9.6 ou plus (**requis**, modèles Blockbench) |
+| Animations | GeckoLib 4.9.6 ou plus (**requis**, modèles Blockbench) et [Player Animation Library](https://modrinth.com/mod/player-animation-library) 1.1.6 ou plus (**requis**, gestes du joueur) |
 | Facultatif | Mod Menu, pour l'écran de réglages |
 | IDE | IntelliJ IDEA |
 

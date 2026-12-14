@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.registry;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.melvunx.mobinvasion.item.DrillWork;
@@ -9,11 +10,16 @@ import net.melvunx.mobinvasion.item.compass.CompassTargets;
 import net.melvunx.mobinvasion.network.CompassTargetsPayload;
 import net.melvunx.mobinvasion.network.DeathPortalPayload;
 import net.melvunx.mobinvasion.network.DrillInputPayload;
+import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
 import net.melvunx.mobinvasion.travel.DeathPoints;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.Arm;
+import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -31,6 +37,7 @@ public final class ModNetworking {
 	public static void register() {
 		PayloadTypeRegistry.playS2C().register(CompassTargetsPayload.ID, CompassTargetsPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(DeathPortalPayload.ID, DeathPortalPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(PlayerAnimationPayload.ID, PlayerAnimationPayload.CODEC);
 		PayloadTypeRegistry.playC2S().register(DrillInputPayload.ID, DrillInputPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(DrillInputPayload.ID,
 				(payload, context) -> DrillWork.setPressing(context.player(), payload.pressing()));
@@ -40,6 +47,19 @@ public final class ModNetworking {
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> DeathPoints.sync(handler.player));
 		ServerTickEvents.END_SERVER_TICK.register(ModNetworking::sendCompassTargets);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> SENT.remove(handler.player.getUuid()));
+	}
+
+	/** Montre le geste d'un joueur à lui-même et à tous ceux qui le voient. */
+	public static void playAnimation(ServerPlayerEntity player, Identifier animation, Hand hand) {
+		Arm arm = hand == Hand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
+		PlayerAnimationPayload payload = new PlayerAnimationPayload(player.getId(), animation, arm == Arm.LEFT);
+		Set<ServerPlayerEntity> viewers = new HashSet<>(PlayerLookup.tracking(player));
+		viewers.add(player);
+		for (ServerPlayerEntity viewer : viewers) {
+			if (ServerPlayNetworking.canSend(viewer, PlayerAnimationPayload.ID)) {
+				ServerPlayNetworking.send(viewer, payload);
+			}
+		}
 	}
 
 	private static void sendCompassTargets(MinecraftServer server) {

@@ -14,6 +14,7 @@
 		"client.WorldRendererAccessor",
 		"client.BipedEntityModelMixin",
 		"client.HeldItemRendererMixin",
+		"client.HeldItemFeatureRendererMixin",
 		"client.AbstractClientPlayerEntityMixin"
 	],
 	"injectors": {
