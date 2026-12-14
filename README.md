@@ -58,7 +58,7 @@ Un style proche du Minecraft vanilla, avec des objets **futuristes et spatiaux**
 | Creeper | creepers, parfois chargés | propre |
 | Drowned | noyés, parfois armés d'un trident | propre |
 | Nether | mobs du Nether | propre |
-| Enderman | endermen | emprunté au portail zombie |
+| Enderman | endermen | porte disloquée en obsidienne autour d'une déchirure de vide |
 | Mixte | plusieurs familles | emprunté au portail zombie |
 | Pillager | mini-raid d'illagers | emprunté au portail zombie |
 
