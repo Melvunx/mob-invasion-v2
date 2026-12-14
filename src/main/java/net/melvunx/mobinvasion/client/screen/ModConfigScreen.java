@@ -98,7 +98,12 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("diver_panic_health"),
 				percent("diver_panic_damage"),
 				slider("diver_panic_attack_ticks", 10, 20),
-				percent("diver_helmet_pull_resistance")
+				percent("diver_helmet_pull_resistance"),
+				slider("drill_damage", 0, 20),
+				slider("drill_hit_interval_ticks", 2, 20),
+				slider("drill_max_targets", 1, 10),
+				percent("drill_slowdown"),
+				percent("drill_knockback")
 		});
 	}
 

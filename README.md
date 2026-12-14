@@ -126,6 +126,8 @@ Réservées aux opérateurs :
 | **Portail de point de mort** | Une montre qui ouvre un portail à sens unique vers ton dernier lieu de mort, dans les 10 minutes qui suivent. Usage unique, réservé à celui qui l'ouvre ; le portail se ferme dès que tu le franchis, puis 10 minutes d'instabilité dimensionnelle. La montre est éteinte sans mort récente et passe en « urgent » sur la fin du délai. | Créatif seulement pour l'instant. |
 | **Casque de plongée** | Respiration I, voile de hublot, retient son porteur face au Plongeur. Réparable avec des plaques de métal (ferraille rouillée cuite au four). | Établi : 4 plaques de métal, 1 lingot de cuivre, 1 vitre, 2 tuyaux d'air (provisoire). |
 | **Scaphandre des abysses** | Meilleure protection, Respiration II et vision de nuit sous l'eau. | Lâché usé par le Plongeur (5 %). |
+| **Foreuse portative** | Pioche de niveau fer, rapide (500 utilisations), tenue à deux mains : la main secondaire ne sert plus, sauf le totem. En maintenant la touche d'attaque, elle blesse en continu ce qui est devant sa pointe, et ralentit son porteur ; le bloc miné tremble. Sa bobine s'éteint quand elle est presque usée. | Établi : tête, moteur et manche en diagonale. La tête est lâchée par le Pelleteur (5 %). |
+| **Pièces de la foreuse** | Moteur (câble de carrière, 2 plaques de métal, bobine cyan, lampe cyan), manche (plaque de métal sur 2 planches), lampe cyan (lampe cassée + redstone). | Établi (provisoire). |
 | **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
@@ -148,7 +150,7 @@ L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait di
 |---|---|---|
 | **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Cloporte** (`mob-invasion:woodlouse`) | Petit zombie rapide et fragile, un seau sur la tête. | Jouable avec `/summon`, pas encore dans les vagues. |
-| **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Sa foreuse tourne pendant qu'il poursuit un joueur ; un coup sur quatre est une chaîne (4 touches en 2 s, puis 1 s de répit) ; il creuse les blocs de la liste si `portal_mob_break_blocks` est activé (un seul Pelleteur par bloc). Lâche du câble de carrière et parfois une bobine cyan. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Sa foreuse tourne pendant qu'il poursuit un joueur ; un coup sur quatre est une chaîne (4 touches en 2 s, puis 1 s de répit) ; il creuse les blocs de la liste si `portal_mob_break_blocks` est activé (un seul Pelleteur par bloc). Lâche du câble de carrière et parfois une bobine cyan ou une tête de foreuse. | Jouable avec `/summon`, pas encore dans les vagues. |
 | **Le Plongeur** (`mob-invasion:diver`) | Zombie en scaphandre. Il aspire le joueur vers lui (le frapper, se cacher ou sprinter l'interrompt) ; sous la moitié de ses PV, son casque se brise et il panique. À sa mort, une rafale repousse tout autour et transmet ses effets de potion. | Jouable avec `/summon`, pas encore dans les vagues. |
 
 Chaque mob a trois apparences, plusieurs variantes d'animation et son œuf d'apparition (onglet du mod et onglet des œufs en créatif).
@@ -205,6 +207,11 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `diver_panic_health` | `0.5` | Part des PV sous laquelle son casque se brise. |
 | `diver_panic_damage` / `diver_panic_attack_ticks` | `0.75` / `12` | Dégâts et délai entre deux coups pendant la panique. |
 | `diver_helmet_pull_resistance` | `0.5` | Part de l'aspiration annulée par un casque de plongée. |
+| `drill_damage` | `1` | Dégâts de chaque coup de la foreuse (en demi-cœurs). |
+| `drill_hit_interval_ticks` | `5` | Ticks entre deux coups tant que la touche d'attaque est tenue. |
+| `drill_max_targets` | `3` | Cibles touchées par coup : la créature visée, puis les monstres juste devant. |
+| `drill_slowdown` | `0.5` | Part de vitesse perdue tant que la foreuse tourne (minage ou attaque). |
+| `drill_knockback` | `0.1` | Recul de chaque coup. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |

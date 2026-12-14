@@ -10,7 +10,11 @@
 	"client": [
 		"client.ClientPlayNetworkHandlerMixin",
 		"client.ItemCooldownManagerAccessor",
-		"client.InGameHudMixin"
+		"client.InGameHudMixin",
+		"client.WorldRendererAccessor",
+		"client.BipedEntityModelMixin",
+		"client.HeldItemRendererMixin",
+		"client.AbstractClientPlayerEntityMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

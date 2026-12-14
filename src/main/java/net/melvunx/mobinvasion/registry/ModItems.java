@@ -18,6 +18,8 @@ import net.melvunx.mobinvasion.item.DeathPortalItem;
 import net.melvunx.mobinvasion.item.DivingHelmetItem;
 import net.melvunx.mobinvasion.item.InvocationAmuletItem;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
+import net.melvunx.mobinvasion.item.PortableDrillItem;
+import net.minecraft.item.PickaxeItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.enchantment.Enchantment;
@@ -62,6 +64,15 @@ public final class ModItems {
 			new DivingHelmetItem(ModArmorMaterials.DIVING, 1, false, new Item.Settings().maxDamage(120)));
 	public static final Item ABYSSAL_DIVING_HELMET = register("abyssal_diving_helmet", new DivingHelmetItem(
 			ModArmorMaterials.ABYSSAL, 2, true, new Item.Settings().maxDamage(160).rarity(Rarity.RARE)));
+
+	/** Foreuse portative et ses pièces : la tête tombe du Pelleteur, le reste se fabrique. */
+	public static final Item DRILL_HEAD = register("drill_head", new Item(new Item.Settings().rarity(Rarity.UNCOMMON)));
+	public static final Item DRILL_MOTOR = register("drill_motor", new Item(new Item.Settings()));
+	public static final Item DRILL_HANDLE = register("drill_handle", new Item(new Item.Settings()));
+	public static final Item CYAN_LAMP = register("cyan_lamp", new Item(new Item.Settings()));
+	public static final Item PORTABLE_DRILL = register("portable_drill", new PortableDrillItem(new Item.Settings()
+			.attributeModifiers(PickaxeItem.createAttributeModifiers(ModToolMaterials.DRILL, 1.0F, -2.8F))
+			.rarity(Rarity.UNCOMMON)));
 
 	/** Œufs d'apparition des zombies du mod : couleur de fond puis couleur des taches, reprises de leur texture. */
 	public static final Item CASTOFF_SPAWN_EGG = spawnEgg("castoff", ModEntities.CASTOFF, 0x9A9187, 0xCC7220);
@@ -111,6 +122,11 @@ public final class ModItems {
 						entries.add(STEEL_PLATE);
 						entries.add(DIVING_HELMET);
 						entries.add(ABYSSAL_DIVING_HELMET);
+						entries.add(CYAN_LAMP);
+						entries.add(DRILL_HEAD);
+						entries.add(DRILL_MOTOR);
+						entries.add(DRILL_HANDLE);
+						entries.add(PORTABLE_DRILL);
 						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})

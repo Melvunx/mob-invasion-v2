@@ -43,7 +43,8 @@ public class ModEntityLootProvider extends SimpleFabricLootTableProvider {
 				rottenFlesh(lookup, 1, 1)
 						.pool(LootPool.builder().with(ItemEntry.builder(ModItems.QUARRY_CABLE)
 								.apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1, 2)))))
-						.pool(chance(ModItems.CYAN_COIL, 0.20F)));
+						.pool(chance(ModItems.CYAN_COIL, 0.20F))
+						.pool(chance(ModItems.DRILL_HEAD, 0.05F)));
 		// Le scaphandre abyssal tombe usé : il lui reste 25 à 50 % de sa durabilité
 		consumer.accept(ModEntities.DIVER.getLootTableId(),
 				rottenFlesh(lookup, 1, 1).pool(chance(ModItems.QUARRY_CABLE, 0.30F))

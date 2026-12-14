@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "mob-invasion:cyan_coil"
+    },
+    "L": {
+      "item": "mob-invasion:cyan_lamp"
+    },
+    "P": {
+      "item": "mob-invasion:steel_plate"
+    },
+    "Q": {
+      "item": "mob-invasion:quarry_cable"
+    }
+  },
+  "pattern": [
+    " Q ",
+    "PCP",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:drill_motor"
+  }
+}

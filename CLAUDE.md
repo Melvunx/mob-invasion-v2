@@ -247,7 +247,12 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "diver_panic_health": 0.5,
   "diver_panic_damage": 0.75,
   "diver_panic_attack_ticks": 12,
-  "diver_helmet_pull_resistance": 0.5
+  "diver_helmet_pull_resistance": 0.5,
+  "drill_damage": 1,
+  "drill_hit_interval_ticks": 5,
+  "drill_max_targets": 3,
+  "drill_slowdown": 0.5,
+  "drill_knockback": 0.1
 }
 ```
 

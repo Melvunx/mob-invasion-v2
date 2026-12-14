@@ -76,7 +76,12 @@ public record ModConfig(
 		double diverPanicHealth,
 		double diverPanicDamage,
 		int diverPanicAttackTicks,
-		double diverHelmetPullResistance
+		double diverHelmetPullResistance,
+		int drillDamage,
+		int drillHitIntervalTicks,
+		int drillMaxTargets,
+		double drillSlowdown,
+		double drillKnockback
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -116,7 +121,8 @@ public record ModConfig(
 			false, 60, 10, 15, 60,
 			10, 120, 60,
 			false, DEFAULT_BREAKABLE_BLOCKS,
-			4, 10, 8, 50, 0.6, 0.5, 0.75, 12, 0.5);
+			4, 10, 8, 50, 0.6, 0.5, 0.75, 12, 0.5,
+			1, 5, 3, 0.5, 0.1);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -248,7 +254,12 @@ public record ModConfig(
 				readChance(json, "diver_panic_health", d.diverPanicHealth),
 				readChance(json, "diver_panic_damage", d.diverPanicDamage),
 				readInt(json, "diver_panic_attack_ticks", d.diverPanicAttackTicks, 10, 20),
-				readChance(json, "diver_helmet_pull_resistance", d.diverHelmetPullResistance));
+				readChance(json, "diver_helmet_pull_resistance", d.diverHelmetPullResistance),
+				readInt(json, "drill_damage", d.drillDamage, 0, 20),
+				readInt(json, "drill_hit_interval_ticks", d.drillHitIntervalTicks, 2, 20),
+				readInt(json, "drill_max_targets", d.drillMaxTargets, 1, 10),
+				readChance(json, "drill_slowdown", d.drillSlowdown),
+				readChance(json, "drill_knockback", d.drillKnockback));
 	}
 
 	public JsonObject toJson() {
@@ -309,6 +320,11 @@ public record ModConfig(
 		json.addProperty("diver_panic_damage", diverPanicDamage);
 		json.addProperty("diver_panic_attack_ticks", diverPanicAttackTicks);
 		json.addProperty("diver_helmet_pull_resistance", diverHelmetPullResistance);
+		json.addProperty("drill_damage", drillDamage);
+		json.addProperty("drill_hit_interval_ticks", drillHitIntervalTicks);
+		json.addProperty("drill_max_targets", drillMaxTargets);
+		json.addProperty("drill_slowdown", drillSlowdown);
+		json.addProperty("drill_knockback", drillKnockback);
 		return json;
 	}
 

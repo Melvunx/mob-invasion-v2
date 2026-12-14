@@ -4,9 +4,11 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.melvunx.mobinvasion.item.DrillWork;
 import net.melvunx.mobinvasion.item.compass.CompassTargets;
 import net.melvunx.mobinvasion.network.CompassTargetsPayload;
 import net.melvunx.mobinvasion.network.DeathPortalPayload;
+import net.melvunx.mobinvasion.network.DrillInputPayload;
 import net.melvunx.mobinvasion.travel.DeathPoints;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -29,6 +31,12 @@ public final class ModNetworking {
 	public static void register() {
 		PayloadTypeRegistry.playS2C().register(CompassTargetsPayload.ID, CompassTargetsPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(DeathPortalPayload.ID, DeathPortalPayload.CODEC);
+		PayloadTypeRegistry.playC2S().register(DrillInputPayload.ID, DrillInputPayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(DrillInputPayload.ID,
+				(payload, context) -> DrillWork.setPressing(context.player(), payload.pressing()));
+		ServerTickEvents.END_SERVER_TICK.register(server ->
+				server.getPlayerManager().getPlayerList().forEach(DrillWork::tick));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> DrillWork.forget(handler.player.getUuid()));
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> DeathPoints.sync(handler.player));
 		ServerTickEvents.END_SERVER_TICK.register(ModNetworking::sendCompassTargets);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> SENT.remove(handler.player.getUuid()));
