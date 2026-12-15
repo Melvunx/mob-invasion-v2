@@ -107,7 +107,8 @@ public record ModConfig(
 		double stunningChanceStep,
 		double gatekeeperStunChanceEasy,
 		double gatekeeperStunChanceNormal,
-		double gatekeeperStunChanceHard
+		double gatekeeperStunChanceHard,
+		int stunBlurRadius
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -129,6 +130,8 @@ public record ModConfig(
 	public static final int MAX_TARGET_RANGE = 128;
 	/** Taille d'une pile : un échange ne peut pas demander plus. */
 	public static final int MAX_TRADE_COUNT = 64;
+	/** Rayon maximal du flou de l'étourdissement (les menus vanilla montent à 10). */
+	public static final int MAX_BLUR_RADIUS = 20;
 
 	/** Blocs creusables par défaut : ni minerais précieux, ni obsidienne, ni blocs à inventaire. « # » = étiquette. */
 	public static final List<String> DEFAULT_BREAKABLE_BLOCKS = List.of(
@@ -151,7 +154,7 @@ public record ModConfig(
 			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20, 12, 5,
 			30, 1.0, 0.5,
 			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
-			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2);
+			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -314,7 +317,8 @@ public record ModConfig(
 				readChance(json, "stunning_chance_step", d.stunningChanceStep),
 				readChance(json, "gatekeeper_stun_chance_easy", d.gatekeeperStunChanceEasy),
 				readChance(json, "gatekeeper_stun_chance_normal", d.gatekeeperStunChanceNormal),
-				readChance(json, "gatekeeper_stun_chance_hard", d.gatekeeperStunChanceHard));
+				readChance(json, "gatekeeper_stun_chance_hard", d.gatekeeperStunChanceHard),
+				readInt(json, "stun_blur_radius", d.stunBlurRadius, 0, MAX_BLUR_RADIUS));
 	}
 
 	public JsonObject toJson() {
@@ -406,6 +410,7 @@ public record ModConfig(
 		json.addProperty("gatekeeper_stun_chance_easy", gatekeeperStunChanceEasy);
 		json.addProperty("gatekeeper_stun_chance_normal", gatekeeperStunChanceNormal);
 		json.addProperty("gatekeeper_stun_chance_hard", gatekeeperStunChanceHard);
+		json.addProperty("stun_blur_radius", stunBlurRadius);
 		return json;
 	}
 

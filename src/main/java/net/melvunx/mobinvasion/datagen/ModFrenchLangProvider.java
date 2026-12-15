@@ -196,6 +196,8 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_normal" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance par coup de porte");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_hard", "Garde-porte : étourdit (Difficile)");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_hard" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance par coup de porte");
+		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius", "Étourdissement : flou à la première personne");
+		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Force maximale du flou, 0 pour le désactiver");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");

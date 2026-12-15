@@ -196,6 +196,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_normal" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance per door bash");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_hard", "Gatekeeper: stun (Hard)");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_hard" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance per door bash");
+		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius", "Stun: first-person blur");
+		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Peak blur strength while stunned, 0 to disable");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");

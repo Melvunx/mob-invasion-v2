@@ -6,8 +6,10 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.network.StunPayload;
+import net.melvunx.mobinvasion.registry.ModEffects;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.render.LightmapTextureManager;
@@ -17,6 +19,7 @@ import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -24,7 +27,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.HashMap;
 import java.util.Map;
 
-/** L'étourdissement vu du client : étoiles autour de la tête, tête qui roule et commandes coupées. */
+/** L'étourdissement vu du client : étoiles autour de la tête, tête qui roule, commandes coupées et vue qui se trouble. */
 public final class StunClient {
 	/** Les deux textures se suivent autour de la tête, une étoile sur deux. */
 	private static final Identifier[] STAR_TEXTURES = {
@@ -37,10 +40,16 @@ public final class StunClient {
 	private static final float STAR_SIZE = 0.22F;
 	private static final float ABOVE_HEAD = 0.2F;
 	private static final float MIN_RADIUS = 0.4F;
+	/** Durée d'une alternance net, flou, net : deux par étourdissement de joueur. */
+	private static final float BLUR_PERIOD_TICKS = 15;
+	/** Derniers ticks pendant lesquels le flou retombe au lieu de disparaître d'un coup. */
+	private static final float BLUR_FADE_TICKS = 4;
 
 	/** Entités étourdies (id) et heure du monde à laquelle elles cessent de l'être. */
 	private static final Map<Integer, Long> STUNNED = new HashMap<>();
 	private static boolean keysReleased;
+	/** Heure du monde à laquelle le joueur local a été étourdi : les alternances partent d'une vue nette. */
+	private static long stunnedSince;
 
 	private StunClient() {
 	}
@@ -61,6 +70,9 @@ public final class StunClient {
 	/** Lève toutes les touches tant que le joueur est étourdi, puis relit celles qu'il tient encore. */
 	private static void holdKeys(MinecraftClient client) {
 		if (client.player != null && Stun.isStunned(client.player)) {
+			if (!keysReleased) {
+				stunnedSince = client.player.getWorld().getTime();
+			}
 			KeyBinding.unpressAll();
 			keysReleased = true;
 		} else if (keysReleased) {
@@ -69,6 +81,23 @@ public final class StunClient {
 				KeyBinding.updatePressedStates();
 			}
 		}
+	}
+
+	/** Rayon du flou à appliquer à cette image ; 0 si la vue doit rester nette. */
+	public static float blurRadius(float tickDelta) {
+		MinecraftClient client = MinecraftClient.getInstance();
+		if (client.player == null || !client.options.getPerspective().isFirstPerson()) {
+			return 0;
+		}
+		StatusEffectInstance stun = client.player.getStatusEffect(ModEffects.STUN);
+		if (stun == null) {
+			return 0;
+		}
+		float elapsed = client.player.getWorld().getTime() - stunnedSince + tickDelta;
+		float wave = (1 - MathHelper.cos(elapsed / BLUR_PERIOD_TICKS * MathHelper.TAU)) / 2;
+		float fade = stun.isInfinite() ? 1 : MathHelper.clamp((stun.getDuration() - tickDelta) / BLUR_FADE_TICKS, 0, 1);
+		// Au carré : les moments nets durent plus longtemps que les pics de flou
+		return ModConfig.get().stunBlurRadius() * wave * wave * fade;
 	}
 
 	private static void renderStars(WorldRenderContext context) {

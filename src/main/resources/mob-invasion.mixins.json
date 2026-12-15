@@ -21,7 +21,8 @@
 		"client.HeldItemFeatureRendererMixin",
 		"client.AbstractClientPlayerEntityMixin",
 		"client.ClientPlayerEntityMixin",
-		"client.EntityLookMixin"
+		"client.EntityLookMixin",
+		"client.GameRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

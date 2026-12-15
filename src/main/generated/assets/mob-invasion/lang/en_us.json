@@ -147,6 +147,8 @@
   "config.mob-invasion.stabilizer_fuel_interval_minutes.tooltip": "How long one portal shard keeps the stabilizer running",
   "config.mob-invasion.stabilizer_radius": "Stabilizer radius",
   "config.mob-invasion.stabilizer_radius.tooltip": "No natural portal this close to a lit stabilizer",
+  "config.mob-invasion.stun_blur_radius": "Stun: first-person blur",
+  "config.mob-invasion.stun_blur_radius.tooltip": "Peak blur strength while stunned, 0 to disable",
   "config.mob-invasion.stun_immunity_seconds": "Stun: immunity",
   "config.mob-invasion.stun_immunity_seconds.tooltip": "Seconds before being stunned again",
   "config.mob-invasion.stun_mob_damage_multiplier": "Stun: damage on mobs",

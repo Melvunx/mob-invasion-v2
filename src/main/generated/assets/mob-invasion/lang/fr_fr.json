@@ -147,6 +147,8 @@
   "config.mob-invasion.stabilizer_fuel_interval_minutes.tooltip": "Durée pendant laquelle un fragment de portail fait fonctionner le stabilisateur",
   "config.mob-invasion.stabilizer_radius": "Stabilisateur : rayon",
   "config.mob-invasion.stabilizer_radius.tooltip": "Aucun portail naturel à cette distance d'un stabilisateur allumé",
+  "config.mob-invasion.stun_blur_radius": "Étourdissement : flou à la première personne",
+  "config.mob-invasion.stun_blur_radius.tooltip": "Force maximale du flou, 0 pour le désactiver",
   "config.mob-invasion.stun_immunity_seconds": "Étourdissement : répit",
   "config.mob-invasion.stun_immunity_seconds.tooltip": "Secondes sans pouvoir être étourdi de nouveau",
   "config.mob-invasion.stun_mob_damage_multiplier": "Étourdissement : dégâts sur un mob",
