@@ -5,7 +5,25 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"CreeperEntityMixin",
-		"MilkBucketItemMixin"
+		"MilkBucketItemMixin",
+		"PlayerEntityShieldMixin",
+		"MobEntityAccessor",
+		"LivingEntityStunMixin",
+		"EndermanStunMixin"
+	],
+	"client": [
+		"client.ClientPlayNetworkHandlerMixin",
+		"client.ItemCooldownManagerAccessor",
+		"client.InGameHudMixin",
+		"client.WorldRendererAccessor",
+		"client.BipedEntityModelMixin",
+		"client.HeldItemRendererMixin",
+		"client.HeldItemFeatureRendererMixin",
+		"client.AbstractClientPlayerEntityMixin",
+		"client.ClientPlayerEntityMixin",
+		"client.EntityLookMixin",
+		"client.GameRendererMixin",
+		"client.DrawContextMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

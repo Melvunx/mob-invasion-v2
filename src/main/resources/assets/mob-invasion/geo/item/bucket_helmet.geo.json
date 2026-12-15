@@ -1,0 +1,104 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.bucket_helmet",
+        "texture_width": 64,
+        "texture_height": 32,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3.5,
+        "visible_bounds_offset": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "bipedHead",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "armorHead",
+          "parent": "bipedHead",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "bucket",
+          "parent": "armorHead",
+          "pivot": [
+            0,
+            30,
+            0
+          ],
+          "rotation": [
+            3,
+            0,
+            -6
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                29,
+                -5
+              ],
+              "size": [
+                10,
+                5,
+                10
+              ],
+              "uv": [
+                0,
+                0
+              ],
+              "inflate": 0.05
+            },
+            {
+              "origin": [
+                -5.5,
+                28.5,
+                -5.5
+              ],
+              "size": [
+                11.0,
+                1.0,
+                11.0
+              ],
+              "uv": [
+                0,
+                15
+              ],
+              "inflate": 0.1
+            },
+            {
+              "origin": [
+                -5,
+                26,
+                5.4
+              ],
+              "size": [
+                10,
+                3,
+                0.0
+              ],
+              "uv": [
+                0,
+                27
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

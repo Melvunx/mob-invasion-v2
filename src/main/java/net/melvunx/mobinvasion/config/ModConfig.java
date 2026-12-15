@@ -1,6 +1,7 @@
 package net.melvunx.mobinvasion.config;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -13,6 +14,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.DoublePredicate;
 
 /**
@@ -55,7 +58,59 @@ public record ModConfig(
 		int boundRecallEfficiencyStepSeconds,
 		int boundRecallFuelCapacity,
 		int boundRecallCapacityStep,
-		boolean portalCreeperBlockDamage
+		boolean portalCreeperBlockDamage,
+		int netherIgniterCooldownSeconds,
+		int netherIgniterEfficiencyStepSeconds,
+		int netherIgniterCloseDelaySeconds,
+		int netherIgniterUnusedSeconds,
+		int deathPortalInstabilityMinutes,
+		int deathPortalUrgentSeconds,
+		int deathPortalOpenSeconds,
+		boolean portalMobBreakBlocks,
+		List<String> portalMobBreakableBlocks,
+		int diverSuckMinDistance,
+		int diverSuckMaxDistance,
+		int diverSuckCooldownSeconds,
+		int diverSuckTicks,
+		double diverSuckPull,
+		double diverPanicHealth,
+		double diverPanicDamage,
+		int diverPanicAttackTicks,
+		double diverHelmetPullResistance,
+		double drillDamage,
+		int drillHitIntervalTicks,
+		int drillMaxTargets,
+		double drillSlowdown,
+		double drillKnockback,
+		double drillPiercingStep,
+		double drillServosStep,
+		double drillRangeReduction,
+		int drillConeAngle,
+		int drillDrawTicks,
+		int drillHolsterTicks,
+		int gatekeeperDoorHealth,
+		double gatekeeperBashKnockback,
+		double gatekeeperRunSpeedBonus,
+		double gatekeeperKnockbackResistance,
+		double doorShieldBashDamage,
+		double doorShieldBashKnockback,
+		double doorShieldBashCooldownSeconds,
+		int doorShieldBashWear,
+		double doorShieldBlockSlowdown,
+		double shieldKnockbackStep,
+		double stunMobSeconds,
+		double stunPlayerSeconds,
+		double stunMobDamageMultiplier,
+		double stunPlayerDamageMultiplier,
+		double stunImmunitySeconds,
+		double shieldStunChance,
+		double stunningChanceStep,
+		double gatekeeperStunChanceEasy,
+		double gatekeeperStunChanceNormal,
+		double gatekeeperStunChanceHard,
+		int stunBlurRadius,
+		double stunningMobSecondsStep,
+		double stunningPlayerSecondsStep
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -66,8 +121,10 @@ public record ModConfig(
 	/** Diviseur maximal de l'instabilité par le lait : au-delà, l'effet disparaît de toute façon. */
 	public static final int MAX_MILK_DIVISOR = 100;
 
-	/** Plafond des durées du rappel lié (ouverture, recharge, pas des enchantements) : 10 minutes. */
+	/** Plafond des durées du rappel lié et de l'Allumeur : 10 minutes. */
 	public static final int MAX_BOUND_RECALL_SECONDS = 600;
+	/** Plafond de l'instabilité après le Portail de point de mort : 1 heure. */
+	public static final int MAX_INSTABILITY_MINUTES = 60;
 	/** Plafond de la capacité en fragments du rappel lié (une pile de fragments en fait 64). */
 	public static final int MAX_BOUND_RECALL_FUEL = 1024;
 
@@ -75,6 +132,15 @@ public record ModConfig(
 	public static final int MAX_TARGET_RANGE = 128;
 	/** Taille d'une pile : un échange ne peut pas demander plus. */
 	public static final int MAX_TRADE_COUNT = 64;
+	/** Rayon maximal du flou de l'étourdissement (les menus vanilla montent à 10). */
+	public static final int MAX_BLUR_RADIUS = 20;
+
+	/** Blocs creusables par défaut : ni minerais précieux, ni obsidienne, ni blocs à inventaire. « # » = étiquette. */
+	public static final List<String> DEFAULT_BREAKABLE_BLOCKS = List.of(
+			"#minecraft:dirt", "#minecraft:sand", "#minecraft:base_stone_overworld", "#minecraft:planks",
+			"#minecraft:logs", "#minecraft:leaves", "#minecraft:wool",
+			"minecraft:gravel", "minecraft:cobblestone", "minecraft:mossy_cobblestone", "minecraft:clay",
+			"minecraft:glass", "minecraft:glass_pane", "minecraft:sandstone", "minecraft:netherrack");
 
 	public static final ModConfig DEFAULT = new ModConfig(
 			true, 0.4, 3, true, 0.05, false, 48, 64, 30, 0.1, 30, 32, 4, 10, 32, 10, 4, true, 0.3,
@@ -83,7 +149,14 @@ public record ModConfig(
 			1000, 3,
 			5, 5, 45, 5,
 			16, 8,
-			false);
+			false, 60, 10, 15, 60,
+			10, 120, 60,
+			false, DEFAULT_BREAKABLE_BLOCKS,
+			4, 10, 8, 50, 0.6, 0.5, 0.75, 12, 0.5,
+			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20, 12, 5,
+			30, 1.0, 0.5,
+			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
+			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -98,32 +171,56 @@ public record ModConfig(
 	public static void save(Path configDir, ModConfig config) {
 		current = config;
 		try {
-			write(configDir, config);
+			write(configDir, config.toJson());
 		} catch (IOException e) {
 			MobInvasion.LOGGER.warn("Impossible d'écrire la config dans {}", configDir, e);
 		}
 	}
 
-	private static void write(Path configDir, ModConfig config) throws IOException {
+	private static void write(Path configDir, JsonObject json) throws IOException {
 		Files.createDirectories(configDir);
-		Files.writeString(configDir.resolve(FILE_NAME), GSON.toJson(config.toJson()), StandardCharsets.UTF_8);
+		Files.writeString(configDir.resolve(FILE_NAME), GSON.toJson(json), StandardCharsets.UTF_8);
 	}
 
-	/** Charge le fichier de config, ou le crée avec les valeurs par défaut s'il manque. */
+	/**
+	 * Charge le fichier de config, ou le crée avec les valeurs par défaut s'il manque. Les options absentes d'un fichier
+	 * existant (ajoutées par une mise à jour) y sont écrites avec leur valeur par défaut.
+	 */
 	public static void load(Path configDir) {
 		Path file = configDir.resolve(FILE_NAME);
 		current = DEFAULT;
 		try {
 			if (Files.notExists(file)) {
-				write(configDir, DEFAULT);
+				write(configDir, DEFAULT.toJson());
 				return;
 			}
 			String content = Files.readString(file, StandardCharsets.UTF_8);
-			current = fromJson(JsonParser.parseString(content).getAsJsonObject());
+			JsonObject json = JsonParser.parseString(content).getAsJsonObject();
+			List<String> added = addMissing(json);
+			current = fromJson(json);
+			if (!added.isEmpty()) {
+				write(configDir, json);
+				MobInvasion.LOGGER.info("Config : options ajoutées à {} avec leur valeur par défaut : {}", file, added);
+			}
 		} catch (IOException | JsonParseException | IllegalStateException e) {
 			// Fichier illisible : on ne l'écrase pas, pour que le joueur puisse corriger sa faute
 			MobInvasion.LOGGER.warn("Config illisible ({}), valeurs par défaut utilisées", file, e);
 		}
+	}
+
+	/**
+	 * Ajoute les clés manquantes, et elles seules : une valeur invalide reste telle quelle dans le fichier, pour que le
+	 * joueur puisse corriger sa faute.
+	 */
+	private static List<String> addMissing(JsonObject json) {
+		List<String> added = new ArrayList<>();
+		for (var entry : DEFAULT.toJson().entrySet()) {
+			if (!json.has(entry.getKey())) {
+				json.add(entry.getKey(), entry.getValue());
+				added.add(entry.getKey());
+			}
+		}
+		return added;
 	}
 
 	public static ModConfig fromJson(JsonObject json) {
@@ -173,7 +270,59 @@ public record ModConfig(
 				readInt(json, "bound_recall_efficiency_step_seconds", d.boundRecallEfficiencyStepSeconds, 0, MAX_BOUND_RECALL_SECONDS),
 				readInt(json, "bound_recall_fuel_capacity", d.boundRecallFuelCapacity, 1, MAX_BOUND_RECALL_FUEL),
 				readInt(json, "bound_recall_capacity_step", d.boundRecallCapacityStep, 0, MAX_BOUND_RECALL_FUEL),
-				readBoolean(json, "portal_creeper_block_damage", d.portalCreeperBlockDamage));
+				readBoolean(json, "portal_creeper_block_damage", d.portalCreeperBlockDamage),
+				readInt(json, "nether_igniter_cooldown_seconds", d.netherIgniterCooldownSeconds, 0, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "nether_igniter_efficiency_step_seconds", d.netherIgniterEfficiencyStepSeconds, 0, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "nether_igniter_close_delay_seconds", d.netherIgniterCloseDelaySeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "nether_igniter_unused_seconds", d.netherIgniterUnusedSeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "death_portal_instability_minutes", d.deathPortalInstabilityMinutes, 1, MAX_INSTABILITY_MINUTES),
+				readInt(json, "death_portal_urgent_seconds", d.deathPortalUrgentSeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readInt(json, "death_portal_open_seconds", d.deathPortalOpenSeconds, 1, MAX_BOUND_RECALL_SECONDS),
+				readBoolean(json, "portal_mob_break_blocks", d.portalMobBreakBlocks),
+				readStrings(json, "portal_mob_breakable_blocks", d.portalMobBreakableBlocks),
+				readInt(json, "diver_suck_min_distance", d.diverSuckMinDistance, 2, 16),
+				readInt(json, "diver_suck_max_distance", d.diverSuckMaxDistance, 4, 20),
+				readInt(json, "diver_suck_cooldown_seconds", d.diverSuckCooldownSeconds, 1, 60),
+				readInt(json, "diver_suck_ticks", d.diverSuckTicks, 10, 200),
+				readChance(json, "diver_suck_pull", d.diverSuckPull),
+				readChance(json, "diver_panic_health", d.diverPanicHealth),
+				readChance(json, "diver_panic_damage", d.diverPanicDamage),
+				readInt(json, "diver_panic_attack_ticks", d.diverPanicAttackTicks, 10, 20),
+				readChance(json, "diver_helmet_pull_resistance", d.diverHelmetPullResistance),
+				readNumber(json, "drill_damage", d.drillDamage, value -> value >= 0 && value <= 20),
+				readInt(json, "drill_hit_interval_ticks", d.drillHitIntervalTicks, 2, 20),
+				readInt(json, "drill_max_targets", d.drillMaxTargets, 1, 10),
+				readChance(json, "drill_slowdown", d.drillSlowdown),
+				readChance(json, "drill_knockback", d.drillKnockback),
+				readNumber(json, "drill_piercing_step", d.drillPiercingStep, value -> value >= 0 && value <= 5),
+				readChance(json, "drill_servos_step", d.drillServosStep),
+				readNumber(json, "drill_range_reduction", d.drillRangeReduction, value -> value >= 0 && value <= 3),
+				readInt(json, "drill_cone_angle", d.drillConeAngle, 1, 90),
+				readInt(json, "drill_draw_ticks", d.drillDrawTicks, 0, 40),
+				readInt(json, "drill_holster_ticks", d.drillHolsterTicks, 1, 20),
+				readInt(json, "gatekeeper_door_health", d.gatekeeperDoorHealth, 1, 200),
+				readNumber(json, "gatekeeper_bash_knockback", d.gatekeeperBashKnockback, value -> value >= 0 && value <= 3),
+				readNumber(json, "gatekeeper_run_speed_bonus", d.gatekeeperRunSpeedBonus, value -> value >= 0 && value <= 2),
+				readChance(json, "gatekeeper_knockback_resistance", d.gatekeeperKnockbackResistance),
+				readNumber(json, "door_shield_bash_damage", d.doorShieldBashDamage, value -> value >= 0 && value <= 20),
+				readNumber(json, "door_shield_bash_knockback", d.doorShieldBashKnockback, value -> value >= 0 && value <= 3),
+				readNumber(json, "door_shield_bash_cooldown_seconds", d.doorShieldBashCooldownSeconds, value -> value >= 0 && value <= 60),
+				readInt(json, "door_shield_bash_wear", d.doorShieldBashWear, 0, 20),
+				readChance(json, "door_shield_block_slowdown", d.doorShieldBlockSlowdown),
+				readNumber(json, "shield_knockback_step", d.shieldKnockbackStep, value -> value >= 0 && value <= 2),
+				readNumber(json, "stun_mob_seconds", d.stunMobSeconds, value -> value >= 0 && value <= 10),
+				readNumber(json, "stun_player_seconds", d.stunPlayerSeconds, value -> value >= 0 && value <= 10),
+				readNumber(json, "stun_mob_damage_multiplier", d.stunMobDamageMultiplier, value -> value >= 1 && value <= 4),
+				readNumber(json, "stun_player_damage_multiplier", d.stunPlayerDamageMultiplier, value -> value >= 1 && value <= 4),
+				readNumber(json, "stun_immunity_seconds", d.stunImmunitySeconds, value -> value >= 0 && value <= 60),
+				readChance(json, "shield_stun_chance", d.shieldStunChance),
+				readChance(json, "stunning_chance_step", d.stunningChanceStep),
+				readChance(json, "gatekeeper_stun_chance_easy", d.gatekeeperStunChanceEasy),
+				readChance(json, "gatekeeper_stun_chance_normal", d.gatekeeperStunChanceNormal),
+				readChance(json, "gatekeeper_stun_chance_hard", d.gatekeeperStunChanceHard),
+				readInt(json, "stun_blur_radius", d.stunBlurRadius, 0, MAX_BLUR_RADIUS),
+				readNumber(json, "stunning_mob_seconds_step", d.stunningMobSecondsStep, value -> value >= 0 && value <= 5),
+				readNumber(json, "stunning_player_seconds_step", d.stunningPlayerSecondsStep, value -> value >= 0 && value <= 5));
 	}
 
 	public JsonObject toJson() {
@@ -214,6 +363,60 @@ public record ModConfig(
 		json.addProperty("bound_recall_fuel_capacity", boundRecallFuelCapacity);
 		json.addProperty("bound_recall_capacity_step", boundRecallCapacityStep);
 		json.addProperty("portal_creeper_block_damage", portalCreeperBlockDamage);
+		json.addProperty("nether_igniter_cooldown_seconds", netherIgniterCooldownSeconds);
+		json.addProperty("nether_igniter_efficiency_step_seconds", netherIgniterEfficiencyStepSeconds);
+		json.addProperty("nether_igniter_close_delay_seconds", netherIgniterCloseDelaySeconds);
+		json.addProperty("nether_igniter_unused_seconds", netherIgniterUnusedSeconds);
+		json.addProperty("death_portal_instability_minutes", deathPortalInstabilityMinutes);
+		json.addProperty("death_portal_urgent_seconds", deathPortalUrgentSeconds);
+		json.addProperty("death_portal_open_seconds", deathPortalOpenSeconds);
+		json.addProperty("portal_mob_break_blocks", portalMobBreakBlocks);
+		JsonArray breakable = new JsonArray();
+		portalMobBreakableBlocks.forEach(breakable::add);
+		json.add("portal_mob_breakable_blocks", breakable);
+		json.addProperty("diver_suck_min_distance", diverSuckMinDistance);
+		json.addProperty("diver_suck_max_distance", diverSuckMaxDistance);
+		json.addProperty("diver_suck_cooldown_seconds", diverSuckCooldownSeconds);
+		json.addProperty("diver_suck_ticks", diverSuckTicks);
+		json.addProperty("diver_suck_pull", diverSuckPull);
+		json.addProperty("diver_panic_health", diverPanicHealth);
+		json.addProperty("diver_panic_damage", diverPanicDamage);
+		json.addProperty("diver_panic_attack_ticks", diverPanicAttackTicks);
+		json.addProperty("diver_helmet_pull_resistance", diverHelmetPullResistance);
+		json.addProperty("drill_damage", drillDamage);
+		json.addProperty("drill_hit_interval_ticks", drillHitIntervalTicks);
+		json.addProperty("drill_max_targets", drillMaxTargets);
+		json.addProperty("drill_slowdown", drillSlowdown);
+		json.addProperty("drill_knockback", drillKnockback);
+		json.addProperty("drill_piercing_step", drillPiercingStep);
+		json.addProperty("drill_servos_step", drillServosStep);
+		json.addProperty("drill_range_reduction", drillRangeReduction);
+		json.addProperty("drill_cone_angle", drillConeAngle);
+		json.addProperty("drill_draw_ticks", drillDrawTicks);
+		json.addProperty("drill_holster_ticks", drillHolsterTicks);
+		json.addProperty("gatekeeper_door_health", gatekeeperDoorHealth);
+		json.addProperty("gatekeeper_bash_knockback", gatekeeperBashKnockback);
+		json.addProperty("gatekeeper_run_speed_bonus", gatekeeperRunSpeedBonus);
+		json.addProperty("gatekeeper_knockback_resistance", gatekeeperKnockbackResistance);
+		json.addProperty("door_shield_bash_damage", doorShieldBashDamage);
+		json.addProperty("door_shield_bash_knockback", doorShieldBashKnockback);
+		json.addProperty("door_shield_bash_cooldown_seconds", doorShieldBashCooldownSeconds);
+		json.addProperty("door_shield_bash_wear", doorShieldBashWear);
+		json.addProperty("door_shield_block_slowdown", doorShieldBlockSlowdown);
+		json.addProperty("shield_knockback_step", shieldKnockbackStep);
+		json.addProperty("stun_mob_seconds", stunMobSeconds);
+		json.addProperty("stun_player_seconds", stunPlayerSeconds);
+		json.addProperty("stun_mob_damage_multiplier", stunMobDamageMultiplier);
+		json.addProperty("stun_player_damage_multiplier", stunPlayerDamageMultiplier);
+		json.addProperty("stun_immunity_seconds", stunImmunitySeconds);
+		json.addProperty("shield_stun_chance", shieldStunChance);
+		json.addProperty("stunning_chance_step", stunningChanceStep);
+		json.addProperty("gatekeeper_stun_chance_easy", gatekeeperStunChanceEasy);
+		json.addProperty("gatekeeper_stun_chance_normal", gatekeeperStunChanceNormal);
+		json.addProperty("gatekeeper_stun_chance_hard", gatekeeperStunChanceHard);
+		json.addProperty("stun_blur_radius", stunBlurRadius);
+		json.addProperty("stunning_mob_seconds_step", stunningMobSecondsStep);
+		json.addProperty("stunning_player_seconds_step", stunningPlayerSecondsStep);
 		return json;
 	}
 
@@ -224,6 +427,24 @@ public record ModConfig(
 		}
 		warnInvalid(key, element, fallback);
 		return fallback;
+	}
+
+	/** Liste de chaînes ; une liste vide est valide (rien à casser), un élément qui n'est pas du texte est ignoré. */
+	private static List<String> readStrings(JsonObject json, String key, List<String> fallback) {
+		JsonElement element = json.get(key);
+		if (!(element instanceof JsonArray array)) {
+			warnInvalid(key, element, fallback);
+			return fallback;
+		}
+		List<String> values = new ArrayList<>();
+		for (JsonElement item : array) {
+			if (item instanceof JsonPrimitive value && value.isString()) {
+				values.add(value.getAsString().trim());
+			} else {
+				MobInvasion.LOGGER.warn("Config : élément {} de \"{}\" ignoré (texte attendu)", item, key);
+			}
+		}
+		return List.copyOf(values);
 	}
 
 	private static double readChance(JsonObject json, String key, double fallback) {

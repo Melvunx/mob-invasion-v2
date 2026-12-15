@@ -1,5 +1,12 @@
 package net.melvunx.mobinvasion.client;
 
+import net.melvunx.mobinvasion.client.render.GeoHelmetRenderer;
+import net.melvunx.mobinvasion.item.GeoHelmetItem;
+import net.minecraft.client.render.entity.model.BipedEntityModel;
+import net.minecraft.entity.EquipmentSlot;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -7,7 +14,8 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.melvunx.mobinvasion.client.compass.CompassClient;
 import net.melvunx.mobinvasion.client.render.BeaconRenderer;
 import net.melvunx.mobinvasion.client.render.BoundRecallRenderer;
-import net.melvunx.mobinvasion.client.render.CastoffRenderer;
+import net.melvunx.mobinvasion.client.render.NetherIgniterRenderer;
+import net.melvunx.mobinvasion.client.render.ZombieMobRenderer;
 import net.melvunx.mobinvasion.client.render.TemporaryPortalRenderer;
 import net.melvunx.mobinvasion.client.render.PortalRenderer;
 import net.melvunx.mobinvasion.client.render.StabilizerRenderer;
@@ -15,8 +23,11 @@ import net.melvunx.mobinvasion.client.screen.StabilizerScreen;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.item.BeaconItem;
 import net.melvunx.mobinvasion.item.BoundRecallItem;
+import net.melvunx.mobinvasion.item.NetherIgniterItem;
+import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.registry.ModBlocks;
 import net.melvunx.mobinvasion.registry.ModEntities;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.entity.CreeperEntityRenderer;
@@ -48,11 +59,24 @@ public class MobInvasionClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.PILLAGER_LORD, VindicatorEntityRenderer::new);
 		EntityRendererRegistry.register(ModEntities.LINKED_PORTAL, TemporaryPortalRenderer::new);
 		EntityRendererRegistry.register(ModEntities.NETHER_IGNITER_PORTAL, TemporaryPortalRenderer::new);
-		EntityRendererRegistry.register(ModEntities.CASTOFF, CastoffRenderer::new);
+		EntityRendererRegistry.register(ModEntities.DEATH_PORTAL, TemporaryPortalRenderer::new);
+		EntityRendererRegistry.register(ModEntities.CASTOFF, context -> new ZombieMobRenderer<>(context, 0.5F, false));
+		EntityRendererRegistry.register(ModEntities.WOODLOUSE, context -> new ZombieMobRenderer<>(context, 0.3F, false));
+		EntityRendererRegistry.register(ModEntities.SHOVELER, context -> new ZombieMobRenderer<>(context, 0.5F, true));
+		EntityRendererRegistry.register(ModEntities.DIVER, context -> new ZombieMobRenderer<>(context, 0.5F, true));
+		EntityRendererRegistry.register(ModEntities.GATEKEEPER, context -> new ZombieMobRenderer<>(context, 0.6F, true));
+		DiverPull.register();
+		registerGeoHelmets();
 		registerStabilizer();
 		registerBeacons();
 		registerBoundRecall();
+		PlayerGestures.register();
+		StunClient.register();
+		DoorShieldClient.register();
+		DrillClient.register();
+		DrillWalk.register();
 		CompassClient.register();
+		DeathPortalClient.register();
 	}
 
 	/** Stabilisateur : cristal GeckoLib et interface. */
@@ -63,6 +87,16 @@ public class MobInvasionClient implements ClientModInitializer {
 
 	/** Rappel lié : modèle 3D GeckoLib, animé près des portails. */
 	private static void registerBoundRecall() {
+		BoundRecallItem.setClientHooks(() -> {
+			var world = MinecraftClient.getInstance().world;
+			return world == null ? null : world.getRegistryKey();
+		}, () -> {
+			var player = MinecraftClient.getInstance().player;
+			return player != null && player.isCreative();
+		}, () -> {
+			var world = MinecraftClient.getInstance().world;
+			return world == null ? 0L : world.getTime();
+		});
 		BoundRecallItem.setClientRenderer((item, consumer) -> consumer.accept(new GeoRenderProvider() {
 			private BoundRecallRenderer renderer;
 
@@ -76,9 +110,25 @@ public class MobInvasionClient implements ClientModInitializer {
 		}));
 	}
 
+	private static void registerGeoHelmets() {
+		GeoHelmetItem.setClientHooks((item, consumer) -> consumer.accept(new GeoRenderProvider() {
+			private GeoHelmetRenderer renderer;
+
+			@Override
+			public <T extends LivingEntity> BipedEntityModel<?> getGeoArmorRenderer(@Nullable T entity, ItemStack stack,
+					@Nullable EquipmentSlot slot, @Nullable BipedEntityModel<T> original) {
+				if (renderer == null) {
+					renderer = new GeoHelmetRenderer();
+				}
+				return renderer;
+			}
+		}));
+	}
+
 	private static void registerBeacons() {
 		BeaconSignalDetector detector = new BeaconSignalDetector();
 		ClientTickEvents.END_CLIENT_TICK.register(detector::tick);
+		registerNetherIgniter(detector);
 		BeaconItem.setClientHooks(detector::signal, (item, consumer) -> consumer.accept(new GeoRenderProvider() {
 			private BeaconRenderer renderer;
 
@@ -87,6 +137,24 @@ public class MobInvasionClient implements ClientModInitializer {
 				// Créé au premier rendu : le jeu n'a pas fini de charger avant
 				if (renderer == null) {
 					renderer = new BeaconRenderer();
+				}
+				return renderer;
+			}
+		}));
+	}
+
+	/** Allumeur du Nether : la recharge suit celle du joueur local, les interférences celles des balises. */
+	private static void registerNetherIgniter(BeaconSignalDetector detector) {
+		NetherIgniterItem.setClientHooks(() -> {
+			var player = MinecraftClient.getInstance().player;
+			return player != null && player.getItemCooldownManager().isCoolingDown(ModItems.NETHER_IGNITER);
+		}, detector::signal, (item, consumer) -> consumer.accept(new GeoRenderProvider() {
+			private NetherIgniterRenderer renderer;
+
+			@Override
+			public BuiltinModelItemRenderer getGeoItemRenderer() {
+				if (renderer == null) {
+					renderer = new NetherIgniterRenderer();
 				}
 				return renderer;
 			}

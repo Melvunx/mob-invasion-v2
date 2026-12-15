@@ -9,17 +9,31 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.world.TeleportTarget;
 
-/** Retour au point de réapparition du joueur (lit, ancre, sinon spawn du monde). */
+/** Retour au point de réapparition du joueur (lit, ancre, sinon spawn du monde), sans changer de dimension. */
 public final class Recall {
 	public static final String MISSING_SPAWN_KEY = "message.mob-invasion.teleport.missing_spawn";
+	public static final String NO_SPAWN_HERE_KEY = "message.mob-invasion.teleport.no_spawn_here";
 	private static final int PARTICLES = 40;
 
 	private Recall() {
 	}
 
-	public static void toSpawnPoint(ServerPlayerEntity player) {
+	/**
+	 * Ramène le joueur à son point d'apparition, seulement s'il est dans la dimension où il se trouve.
+	 * Sans lit ni ancre, ce point est le spawn du monde, donc dans l'Overworld.
+	 *
+	 * @return faux si le rappel est refusé : rien ne s'est passé
+	 */
+	public static boolean toSpawnPoint(ServerPlayerEntity player) {
+		if (player.getSpawnPointDimension() != player.getServerWorld().getRegistryKey()) {
+			return false;
+		}
 		// « alive » à vrai : le jeu ne consomme pas de charge d'ancre de réapparition
 		TeleportTarget target = player.getRespawnTarget(true, TeleportTarget.NO_OP);
+		// Ancre détruite ou vide dans le Nether : le jeu renverrait au spawn de l'Overworld
+		if (target.world() != player.getServerWorld()) {
+			return false;
+		}
 		effects(player.getServerWorld(), player);
 		player.stopRiding();
 		player.teleportTo(target);
@@ -29,6 +43,7 @@ public final class Recall {
 		if (target.missingRespawnBlock()) {
 			player.sendMessage(Text.translatable(MISSING_SPAWN_KEY).formatted(Formatting.GRAY), false);
 		}
+		return true;
 	}
 
 	private static void effects(ServerWorld world, ServerPlayerEntity player) {

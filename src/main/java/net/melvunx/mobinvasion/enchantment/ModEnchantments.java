@@ -12,6 +12,8 @@ import net.minecraft.registry.Registerable;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
+import net.minecraft.registry.entry.RegistryEntryList;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.registry.RegistryEntryLookup;
 import net.minecraft.world.World;
 
@@ -27,11 +29,33 @@ public final class ModEnchantments {
 	public static final RegistryKey<Enchantment> DIMENSIONAL_EFFICIENCY = key("dimensional_efficiency");
 	public static final RegistryKey<Enchantment> DIMENSIONAL_CAPACITY = key("dimensional_capacity");
 
+	/** Foreuse : moins de ralentissement. Incompatible avec {@link #DRILL_PIERCING}. */
+	public static final RegistryKey<Enchantment> DRILL_SERVOS = key("drill_servos");
+	/** Foreuse : plus de dégâts. */
+	public static final RegistryKey<Enchantment> DRILL_PIERCING = key("drill_piercing");
+
+	/** Foreuse : mine une zone. Compatible avec les deux autres. */
+	public static final RegistryKey<Enchantment> DRILL_EXCAVATION = key("drill_excavation");
+
+	/** Bouclier-porte : le coup de bouclier repousse plus loin. */
+	public static final RegistryKey<Enchantment> SHIELD_KNOCKBACK = key("shield_knockback");
+
+	/** Armes qui étourdissent : augmente la chance d'étourdir. */
+	public static final RegistryKey<Enchantment> STUNNING = key("stunning");
+
+	/** Les enchantements de foreuse s'excluent : il faut choisir entre mobilité et dégâts. */
+	public static final TagKey<Enchantment> DRILL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
+			MobInvasion.id("exclusive_set/drill"));
+
 	/** Tous les enchantements du mod, dans l'ordre d'affichage. */
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
-			DIMENSIONAL_CAPACITY);
+			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
+			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING);
 
 	public static final int MAX_LEVEL = 3;
+	public static final int MAX_PIERCING_LEVEL = 4;
+	public static final int MAX_SHIELD_LEVEL = 2;
+	public static final int MAX_STUNNING_LEVEL = 3;
 	private static final int WEIGHT = 2;
 	private static final int ANVIL_COST = 4;
 
@@ -57,6 +81,30 @@ public final class ModEnchantments {
 				items.getOrThrow(ModItemTags.ENCHANTABLE_DIMENSIONAL_CAPACITY), WEIGHT, MAX_LEVEL,
 				Enchantment.leveledCost(15, 10), Enchantment.leveledCost(45, 10), ANVIL_COST,
 				AttributeModifierSlot.ANY)));
+
+		// Coûts plus bas que les enchantements dimensionnels, pour que le niveau IV reste obtenable à la table
+		RegistryEntryList<Enchantment> exclusive = registerable.getRegistryLookup(RegistryKeys.ENCHANTMENT)
+				.getOrThrow(DRILL_EXCLUSIVE_SET);
+		register(registerable, DRILL_SERVOS, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DRILL), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(exclusive));
+		register(registerable, DRILL_PIERCING, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DRILL), WEIGHT, MAX_PIERCING_LEVEL,
+				Enchantment.leveledCost(5, 9), Enchantment.leveledCost(30, 9), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(exclusive));
+		register(registerable, DRILL_EXCAVATION, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DRILL), 1, MAX_LEVEL,
+				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)));
+		register(registerable, SHIELD_KNOCKBACK, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_DOOR_SHIELD), WEIGHT, MAX_SHIELD_LEVEL,
+				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.HAND)));
+		register(registerable, STUNNING, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_STUNNING), WEIGHT, MAX_STUNNING_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
+				AttributeModifierSlot.HAND)));
 	}
 
 	private static void register(Registerable<Enchantment> registerable, RegistryKey<Enchantment> key,

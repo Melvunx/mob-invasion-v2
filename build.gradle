@@ -16,6 +16,18 @@ repositories {
 			includeGroupAndSubgroups("software.bernie.geckolib")
 		}
 	}
+	// Player Animation Library
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Redlance"
+				url = "https://repo.redlance.org/public"
+			}
+		}
+		filter {
+			includeGroupAndSubgroups("com.zigythebird")
+		}
+	}
 	// Mod Menu
 	exclusiveContent {
 		forRepository {
@@ -26,6 +38,18 @@ repositories {
 		}
 		filter {
 			includeGroup("com.terraformersmc")
+		}
+	}
+	// Modrinth : visualiseurs de recettes, pour le développement seulement
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		filter {
+			includeGroup("maven.modrinth")
 		}
 	}
 }
@@ -49,9 +73,23 @@ dependencies {
 	// GeckoLib : modèles et animations 3D des portails
 	modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
 
+	// Player Animation Library : gestes du joueur
+	modImplementation "com.zigythebird.playeranim:PlayerAnimationLibFabric:${project.pal_version}"
+
 	// Mod Menu : facultatif pour les joueurs, présent en développement pour tester l'écran de réglages
 	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 	modLocalRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	// JEI (recettes), JEED (effets) et JER (butins) : présents en test seulement, jamais exigés des joueurs
+	modLocalRuntime "maven.modrinth:jei:${project.jei_version}"
+	// Bibliothèque de configuration exigée par JEI
+	modLocalRuntime "maven.modrinth:mezzconfig:${project.mezz_config_version}"
+	modLocalRuntime "maven.modrinth:just-enough-effect-descriptions-jeed:${project.jeed_version}"
+	modLocalRuntime "maven.modrinth:just-enough-resources-jer:${project.jer_version}"
+	// Enchantment Descriptions (affiche nos clés « .desc » sur les livres) et ses deux bibliothèques
+	modLocalRuntime "maven.modrinth:enchantment-descriptions:${project.enchantment_descriptions_version}"
+	modLocalRuntime "maven.modrinth:bookshelf-lib:${project.bookshelf_version}"
+	modLocalRuntime "maven.modrinth:prickle:${project.prickle_version}"
 }
 
 processResources {

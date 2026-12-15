@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": {
+    "item": "mob-invasion:rusty_scrap"
+  },
+  "result": {
+    "id": "mob-invasion:steel_plate"
+  }
+}

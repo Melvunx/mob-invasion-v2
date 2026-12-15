@@ -1,5 +1,7 @@
 package net.melvunx.mobinvasion.datagen;
 
+import java.util.Optional;
+import net.minecraft.data.client.Model;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -39,6 +41,24 @@ public class ModModelProvider extends FabricModelProvider {
 		item(generator, ModItems.INVOCATION_AMULET, Items.TOTEM_OF_UNDYING);
 		item(generator, ModItems.RECALL_STONE, Items.ENDER_EYE);
 		// Le rappel lié est en 3D : son modèle models/item/bound_recall.json est fourni à la main
+		item(generator, ModItems.RUSTY_SCRAP, Items.IRON_NUGGET);
+		item(generator, ModItems.QUARRY_CABLE, Items.LEAD);
+		item(generator, ModItems.CYAN_COIL, Items.COPPER_INGOT);
+		item(generator, ModItems.UNLIT_CYAN_LAMP, Items.REDSTONE_LAMP);
+		item(generator, ModItems.AIR_PIPE, Items.LEAD);
+		item(generator, ModItems.STEEL_PLATE, Items.IRON_INGOT);
+		item(generator, ModItems.SLAG_PLATE, Items.IRON_INGOT);
+		item(generator, ModItems.DIVING_HELMET, Items.IRON_HELMET);
+		item(generator, ModItems.ABYSSAL_DIVING_HELMET, Items.TURTLE_HELMET);
+		item(generator, ModItems.BUCKET_HELMET, Items.BUCKET);
+		item(generator, ModItems.CYAN_LAMP, Items.REDSTONE_LAMP);
+		item(generator, ModItems.DRILL_HEAD, Items.IRON_PICKAXE);
+		item(generator, ModItems.DRILL_MOTOR, Items.PISTON);
+		item(generator, ModItems.DRILL_HANDLE, Items.STICK);
+		// La foreuse est en 3D : son modèle models/item/portable_drill.json est fourni à la main
+		// Les œufs partagent le modèle vanilla, coloré en jeu avec les deux couleurs de l'item
+		Model spawnEgg = new Model(Optional.of(Identifier.ofVanilla("item/template_spawn_egg")), Optional.empty());
+		ModItems.SPAWN_EGGS.forEach(egg -> generator.register(egg, spawnEgg));
 		compass(generator);
 	}
 

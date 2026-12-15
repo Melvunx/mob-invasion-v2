@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": {
+      "item": "mob-invasion:drill_handle"
+    },
+    "M": {
+      "item": "mob-invasion:drill_motor"
+    },
+    "T": {
+      "item": "mob-invasion:drill_head"
+    }
+  },
+  "pattern": [
+    "  T",
+    " M ",
+    "H  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:portable_drill"
+  }
+}

@@ -11,8 +11,13 @@ import net.melvunx.mobinvasion.boss.temp.EndermanLordEntity;
 import net.melvunx.mobinvasion.boss.temp.MixedLordEntity;
 import net.melvunx.mobinvasion.boss.temp.PillagerLordEntity;
 import net.melvunx.mobinvasion.mob.CastoffEntity;
+import net.melvunx.mobinvasion.mob.DiverEntity;
+import net.melvunx.mobinvasion.mob.GatekeeperEntity;
+import net.melvunx.mobinvasion.mob.ShovelerEntity;
+import net.melvunx.mobinvasion.mob.WoodlouseEntity;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.melvunx.mobinvasion.travel.LinkedPortalEntity;
+import net.melvunx.mobinvasion.travel.DeathPortalEntity;
 import net.melvunx.mobinvasion.travel.NetherIgniterPortalEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -55,6 +60,17 @@ public final class ModEntities {
 					.disableSummon()
 					.maxTrackingRange(8)
 					.build("nether_igniter_portal"));
+
+	/** Portail turquoise du point de mort : mêmes règles que celui de l'Allumeur, modèle et taille à part. */
+	public static final EntityType<DeathPortalEntity> DEATH_PORTAL = Registry.register(
+			Registries.ENTITY_TYPE, MobInvasion.id("death_portal"),
+			EntityType.Builder.<DeathPortalEntity>create(DeathPortalEntity::new, SpawnGroup.MISC)
+					.dimensions(DeathPortalEntity.WIDTH, DeathPortalEntity.HEIGHT)
+					.makeFireImmune()
+					.disableSaving()
+					.disableSummon()
+					.maxTrackingRange(8)
+					.build("death_portal"));
 
 	public static final EntityType<ZombieLordEntity> ZOMBIE_LORD = Registry.register(Registries.ENTITY_TYPE,
 			MobInvasion.id("zombie_lord"),
@@ -110,6 +126,38 @@ public final class ModEntities {
 					.maxTrackingRange(8)
 					.build("castoff"));
 
+	public static final EntityType<WoodlouseEntity> WOODLOUSE = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("woodlouse"),
+			EntityType.Builder.<WoodlouseEntity>create(WoodlouseEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.5F, 0.95F)
+					.eyeHeight(0.8F)
+					.maxTrackingRange(8)
+					.build("woodlouse"));
+
+	public static final EntityType<ShovelerEntity> SHOVELER = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("shoveler"),
+			EntityType.Builder.<ShovelerEntity>create(ShovelerEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 2.1F)
+					.eyeHeight(1.9F)
+					.maxTrackingRange(8)
+					.build("shoveler"));
+
+	public static final EntityType<DiverEntity> DIVER = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("diver"),
+			EntityType.Builder.<DiverEntity>create(DiverEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 2.0F)
+					.eyeHeight(1.75F)
+					.maxTrackingRange(8)
+					.build("diver"));
+
+	public static final EntityType<GatekeeperEntity> GATEKEEPER = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("gatekeeper"),
+			EntityType.Builder.<GatekeeperEntity>create(GatekeeperEntity::new, SpawnGroup.MONSTER)
+					.dimensions(0.6F, 2.1F)
+					.eyeHeight(1.9F)
+					.maxTrackingRange(8)
+					.build("gatekeeper"));
+
 	private ModEntities() {
 	}
 
@@ -119,6 +167,10 @@ public final class ModEntities {
 
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(CASTOFF, CastoffEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(WOODLOUSE, WoodlouseEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SHOVELER, ShovelerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(DIVER, DiverEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(GATEKEEPER, GatekeeperEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(ZOMBIE_LORD, ZombieLordEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SKELETON_LORD, SkeletonLordEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CREEPER_LORD, CreeperLordEntity.createAttributes());

@@ -7,6 +7,7 @@ import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.travel.BoundMark;
 import net.melvunx.mobinvasion.travel.LinkedPortalEntity;
 import net.melvunx.mobinvasion.travel.TeleportCheck;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.StackReference;
@@ -14,6 +15,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.screen.slot.Slot;
+import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ChunkTicketType;
 import net.minecraft.server.world.ServerWorld;
@@ -30,14 +32,22 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 import java.util.function.BiConsumer;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
+import java.util.function.LongSupplier;
+import java.util.function.Supplier;
 
 /**
  * Rappel lié : sneak + clic droit enregistre un lieu, clic droit ouvre un portail à ses pieds et un autre au lieu
@@ -45,7 +55,7 @@ import java.util.function.Consumer;
  * Chaque ouverture consomme un fragment de portail stocké dans l'objet et un point de durabilité ; on les y charge en cliquant avec un
  * fragment sur l'objet dans l'inventaire.
  */
-public class BoundRecallItem extends Item implements GeoItem {
+public class BoundRecallItem extends Item implements GeoItem, ItemTextureState {
 	public static final String TOOLTIP_KEY = "item.mob-invasion.bound_recall.tooltip";
 	public static final String MARK_KEY = "tooltip.mob-invasion.bound_recall.mark";
 	public static final String NO_MARK_KEY = "tooltip.mob-invasion.bound_recall.no_mark";
@@ -68,13 +78,34 @@ public class BoundRecallItem extends Item implements GeoItem {
 	private static final int TICKS_PER_SECOND = 20;
 	private static final int TICKET_LEVEL = 3;
 
+	private static final String MAIN = "main";
+	private static final String ACTION = "action";
+	private static final String USE_TRIGGER = "use";
+	private static final String PREFIX = "animation.bound_recall.";
+	/** Fondu entre états : c'est lui qui donne l'ouverture progressive aux interférences. */
+	private static final int TRANSITION_TICKS = 10;
+
 	private static BiConsumer<BoundRecallItem, Consumer<GeoRenderProvider>> renderers = (item, consumer) -> {
 	};
+	/** Fournis par le client : dimension du joueur local, et s'il est en créatif (ouverture sans fragment). */
+	private static Supplier<RegistryKey<World>> clientDimension = () -> null;
+	private static BooleanSupplier clientCreative = () -> false;
+	private static LongSupplier clientTime = () -> 0L;
 
 	private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 
 	public BoundRecallItem(Settings settings) {
 		super(settings);
+		// Nécessaire pour que le serveur puisse déclencher « use » chez les clients
+		SingletonGeoAnimatable.registerSyncedAnimatable(this);
+	}
+
+	/** Appelée une fois par le client : ni la dimension ni le mode de jeu du joueur local ne sont connus du serveur. */
+	public static void setClientHooks(Supplier<RegistryKey<World>> dimensionSource, BooleanSupplier creativeSource,
+									  LongSupplier timeSource) {
+		clientDimension = dimensionSource;
+		clientCreative = creativeSource;
+		clientTime = timeSource;
 	}
 
 	/** Appelée une fois par le client : cette classe tourne aussi sur serveur, le rendu vient du client. */
@@ -87,10 +118,60 @@ public class BoundRecallItem extends Item implements GeoItem {
 		renderers.accept(this, consumer);
 	}
 
-	/** Mêmes interférences que les balises ; au repos, l'animation « idle » ne bouge pas. */
+	/** Le cristal brille quand un lieu est enregistré et qu'il reste un fragment (ou en créatif). */
+	public static boolean isLit(ItemStack stack) {
+		return stack.get(ModComponents.BOUND_MARK) != null && (fuel(stack) > 0 || clientCreative.getAsBoolean());
+	}
+
+	/** Des portails du rappel lié sont encore ouverts (heure du monde côté client, donc valable hors du serveur). */
+	private static boolean isOpen(ItemStack stack) {
+		return stack.getOrDefault(ModComponents.BOUND_OPEN_UNTIL, 0L) > clientTime.getAsLong();
+	}
+
+	@Override
+	public String textureSuffix(ItemStack stack) {
+		return isLit(stack) ? "" : "_empty";
+	}
+
+	/**
+	 * Priorité : « use » (déclenchée, sur son propre controller), « active » (portails ouverts), interférences des portails proches, puis l'état de
+	 * l'objet : éteint (sans lieu ou sans fragment), « unreachable » (lieu dans une autre dimension) ou « marked ».
+	 * Le contrôleur principal lit la pile affichée : chaque objet a son identifiant (voir {@link #inventoryTick}).
+	 */
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-		controllers.add(BeaconItem.signalController(this));
+		controllers.add(new AnimationController<>(this, MAIN, TRANSITION_TICKS, state -> {
+			ItemStack stack = state.getData(DataTickets.ITEMSTACK);
+			String name;
+			if (stack != null && isOpen(stack)) {
+				name = "active";
+			} else if (BeaconItem.signalActive()) {
+				name = BeaconItem.signalName();
+			} else if (stack == null || !isLit(stack)) {
+				name = "idle";
+			} else {
+				BoundMark mark = stack.get(ModComponents.BOUND_MARK);
+				name = mark != null && !mark.pos().dimension().equals(clientDimension.get()) ? "unreachable" : "marked";
+			}
+			return state.setAndContinue(RawAnimation.begin().thenLoop(PREFIX + name));
+		}));
+		// Sans fondu : sinon les 10 ticks de transition retarderaient le pic de la pulsation
+		controllers.add(new AnimationController<>(this, ACTION, 0, state -> PlayState.STOP)
+				.triggerableAnim(USE_TRIGGER, RawAnimation.begin().thenPlay(PREFIX + USE_TRIGGER)));
+	}
+
+	/** Un identifiant par objet : sans lui, tous les rappels liés partageraient le même état d'animation. */
+	@Override
+	public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
+		if (world instanceof ServerWorld serverWorld) {
+			GeoItem.getOrAssignId(stack, serverWorld);
+		}
+	}
+
+	/** Méthode Fabric : sans cela, chaque point de durabilité ou fragment relancerait l'animation de changement d'objet. */
+	@Override
+	public boolean allowComponentsUpdateAnimation(PlayerEntity player, Hand hand, ItemStack oldStack, ItemStack newStack) {
+		return !oldStack.isOf(newStack.getItem());
 	}
 
 	@Override
@@ -196,6 +277,10 @@ public class BoundRecallItem extends Item implements GeoItem {
 		LinkedPortalEntity end = LinkedPortalEntity.spawn(world, targetPortal, mark.yaw(), expire);
 		LinkedPortalEntity.link(start, end);
 
+		// L'identifiant est lu avant l'usure : si l'objet casse, la pile est vide
+		long instanceId = GeoItem.getOrAssignId(stack, world);
+		triggerAnim(player, instanceId, ACTION, USE_TRIGGER);
+		stack.set(ModComponents.BOUND_OPEN_UNTIL, expire);
 		if (!free) {
 			stack.set(ModComponents.BOUND_FUEL, fuel(stack) - 1);
 		}

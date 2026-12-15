@@ -1,5 +1,9 @@
 {
   "values": [
-    "mob-invasion:castoff"
+    "mob-invasion:castoff",
+    "mob-invasion:woodlouse",
+    "mob-invasion:shoveler",
+    "mob-invasion:diver",
+    "mob-invasion:gatekeeper"
   ]
 }

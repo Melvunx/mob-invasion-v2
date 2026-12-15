@@ -1,5 +1,6 @@
 package net.melvunx.mobinvasion.registry;
 
+import com.mojang.serialization.Codec;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.item.compass.CompassMode;
 import net.melvunx.mobinvasion.travel.BoundMark;
@@ -24,6 +25,11 @@ public final class ModComponents {
 	public static final ComponentType<Integer> BOUND_FUEL = Registry.register(Registries.DATA_COMPONENT_TYPE,
 			MobInvasion.id("bound_fuel"),
 			ComponentType.<Integer>builder().codec(Codecs.NONNEGATIVE_INT).packetCodec(PacketCodecs.VAR_INT).build());
+
+	/** Heure du monde jusqu'à laquelle les portails du rappel lié sont ouverts : le client en tire l'animation « active ». */
+	public static final ComponentType<Long> BOUND_OPEN_UNTIL = Registry.register(Registries.DATA_COMPONENT_TYPE,
+			MobInvasion.id("bound_open_until"),
+			ComponentType.<Long>builder().codec(Codec.LONG).packetCodec(PacketCodecs.VAR_LONG).build());
 
 	private ModComponents() {
 	}

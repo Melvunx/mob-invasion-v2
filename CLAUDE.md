@@ -33,7 +33,7 @@ Ce fichier guide Claude (et tout contributeur) sur le projet. À lire avant tout
 - **Blocs** : confiés à la session « Confection Bloc pour Mob Invasion » (pas à la session Item).
 - **Portail zombie, mobs vanilla et `zombie_lord`** : ce n'étaient que des tests, pour pouvoir ajouter ensuite les nouveaux zombies. Ils seront remplacés par les mobs custom de `MOB.md`. Quand tous les types de portail existeront, chaque type aura son boss.
 - **Natifs de l'Entre-Monde** : ceux des boards (`MOB.md`). La section « Écosystème natif » ci-dessous reste comme historique.
-- **Recettes** : toutes provisoires. Melvin les passe en revue et les valide une par une ; rien n'est définitif sans lui.
+- **Recettes** : Melvin les valide ; rien n'est définitif sans lui. Celles des objets dimensionnels ont été validées le 2026-12-15 (grilles dans `ITEM.md`), ajustables après essai en jeu.
 - **Portail zombie** : testé en jeu par Melvin, il fonctionne.
 
 ## Le projet en une phrase
@@ -145,22 +145,22 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 - Ceux qui ne brûlent pas (husk, champ `despawns_after_dawn` du JSON) disparaissent après l'aube s'ils ne visent plus de joueur depuis 30 s (`portal_mob_despawn_delay_seconds`). Un mob renommé est épargné.
 - La nuit, ils prennent pour cible le joueur le plus proche à 64 blocs (`portal_mob_target_range`), même sans le voir (`PortalMobUpkeep`).
 
-## Objets dimensionnels (validés — recettes provisoires)
+## Objets dimensionnels (validés — recettes validées)
 
-Les ingrédients ci-dessous sont indicatifs : la forme exacte des recettes sera fixée plus tard. Ne pas écrire de recette définitive sans demande. **Toutes les recettes du projet (ici et dans `ITEM.md`) sont provisoires** : Melvin les passe en revue et les valide une par une.
+Recettes validées par Melvin le 2026-12-15 et codées dans `ModRecipeProvider` (grilles exactes dans `ITEM.md`), ajustables après essai en jeu. La balise dimensionnelle n'a **pas** de recette (butin seulement). Ne pas écrire de nouvelle recette définitive sans demande.
 
 **Règle « hors combat »** (pierres de rappel, `travel/TeleportCheck`, réglages `recall_combat_*`) : l'objet est refusé (message + son d'échec, objet non consommé) si le joueur a pris des dégâts dans les 10 dernières secondes **ou** si un mob hostile dans un rayon de 32 blocs le cible (`MobEntity#getTarget() == player`). Ces objets servent à l'exploration, pas à fuir un combat.
 
 **Instabilité dimensionnelle** (effet de statut custom, `dimensional_instability`) : le lait **divise sa durée restante par `instability_milk_divisor`** (3 par défaut, mixin `MilkBucketItemMixin` ; totem et `/effect clear` l'effacent toujours) ; bloque toute téléportation pendant sa durée — ender pearl, fruit de chorus, pierres de rappel, portails jumeaux, Allumeur du Nether, portail de point de mort.
 
-| Objet | Ingrédients (provisoires) | Règles |
+| Objet | Ingrédients | Règles |
 |---|---|---|
-| **Pierre de rappel** | balise dimensionnelle + ender pearl | Usage unique. Téléporte au point de spawn du joueur (lit, sinon spawn du monde). Règle hors combat. |
-| **Rappel lié** (mid game) | poudre lumineuse, lingot de fer, ender pearl, fragment de portail, balise dimensionnelle | Réutilisable. Sneak + clic droit : enregistre la position (dimension comprise). Clic droit : **ouvre un portail à la position actuelle du joueur (A) et un second au lieu enregistré (B)**, à la taille du joueur, **dans la même dimension**. Les deux restent **5 s** et se repassent dans les deux sens, **retour gratuit** tant qu'ils sont ouverts. **Carburant : 1 fragment de portail par ouverture** (valeur fixe), stocké dans l'objet (data component) comme dans un sac : clic droit avec des fragments sur l'objet dans l'inventaire, **capacité 16** (validée), augmentée par **Capacité dimensionnelle** (`mob-invasion:dimensional_capacity`, niveaux I à III, **+8 par niveau**). Règle hors combat. **Recharge de 45 s** après usage (`ItemCooldownManager`). Portail **jaune** (comme les portails jumeaux : deux portails d'une même dimension), modèle distinct de celui de l'Allumeur (violet). **Durabilité 300**, 1 point par ouverture. Enchantable (table d'enchantement, Solidité, Raccommodage) : **Persistance dimensionnelle** (`mob-invasion:dimensional_persistence`, niveaux I à III, **+5 s d'ouverture par niveau**) et Efficacité dimensionnelle (**−5 s de recharge par niveau** : 45 → 40 → 35 → 30 s). Différence avec la Pierre de rappel : elle est une urgence, sans vrai portail (un minuscule portail laisse seulement passer une ender pearl vers le point de spawn). |
-| **Boussole dimensionnelle** | à définir | Pointe vers le portail jumeau actif le plus proche et vers le portail d'invasion le plus proche (sneak + clic droit pour changer de cible). |
-| **Balise dimensionnelle infernale** | balise dimensionnelle, poudre de blaze, 2 répéteurs de redstone | Ingrédient de l'Allumeur du Nether. |
-| **Allumeur du Nether** | balise infernale, fragments de portail, ender pearl, pépites d'or | Objet **réutilisable avec durabilité** (1 point par portail ouvert). Dans l'Overworld il ouvre un portail temporaire vers le Nether ; **dans le Nether, vers l'Overworld** (coordonnées ×8 / ÷8 comme le vanilla, sol sûr cherché à l'arrivée). Entité GeckoLib, sans obsidienne, sans toucher au portail vanilla. **Aller simple** : le portail (**violet**, comme celui du Nether, modèle distinct de celui du rappel lié) se ferme 15 s après que le joueur l'a franchi et ne peut pas être repris. Recharge de 60 s (`ItemCooldownManager`), réduite par Efficacité dimensionnelle. Enchantable : Solidité, Raccommodage, Efficacité dimensionnelle. |
-| **Portail de point de mort** | fragments de portail, boussole de récupération, rappel lié | Ouvre un portail vers la dernière position de mort, de jour comme de nuit. Usage unique : le portail se ferme dès que le joueur l'a traversé. L'objet ne peut ouvrir le portail que **dans un délai maximum après la mort** (config, 10 min par défaut) ; au-delà, refus avec message. Après le passage : **10 min d'instabilité dimensionnelle**. |
+| **Pierre de rappel** | balise dimensionnelle, 4 ender pearls (donne 4 pierres) | Usage unique. Téléporte au point de spawn du joueur **seulement s'il est dans la dimension où il se trouve** (lit ou spawn du monde dans l'Overworld, ancre de réapparition dans le Nether) : jamais de changement de dimension. Sinon refus, objet non consommé. Règle hors combat. |
+| **Rappel lié** (mid game) | balise dimensionnelle, fragment de portail, 2 ender pearls, 2 poudres lumineuses, 2 bobines cyan, lingot de fer | Réutilisable. Sneak + clic droit : enregistre la position (dimension comprise). Clic droit : **ouvre un portail à la position actuelle du joueur (A) et un second au lieu enregistré (B)**, à la taille du joueur, **dans la même dimension**. Les deux restent **5 s** et se repassent dans les deux sens, **retour gratuit** tant qu'ils sont ouverts. **Carburant : 1 fragment de portail par ouverture** (valeur fixe), stocké dans l'objet (data component) comme dans un sac : clic droit avec des fragments sur l'objet dans l'inventaire, **capacité 16** (validée), augmentée par **Capacité dimensionnelle** (`mob-invasion:dimensional_capacity`, niveaux I à III, **+8 par niveau**). Règle hors combat. **Recharge de 45 s** après usage (`ItemCooldownManager`). Portail **jaune** (comme les portails jumeaux : deux portails d'une même dimension), modèle distinct de celui de l'Allumeur (violet). **Durabilité 300**, 1 point par ouverture. Enchantable (table d'enchantement, Solidité, Raccommodage) : **Persistance dimensionnelle** (`mob-invasion:dimensional_persistence`, niveaux I à III, **+5 s d'ouverture par niveau**) et Efficacité dimensionnelle (**−5 s de recharge par niveau** : 45 → 40 → 35 → 30 s). Différence avec la Pierre de rappel : elle est une urgence, sans vrai portail (un minuscule portail laisse seulement passer une ender pearl vers le point de spawn). |
+| **Boussole dimensionnelle** | boussole, 3 câbles de carrière, fragment de portail | Pointe vers le portail jumeau actif le plus proche et vers le portail d'invasion le plus proche (sneak + clic droit pour changer de cible). |
+| **Balise dimensionnelle infernale** | balise dimensionnelle, 2 poudres de blaze, 2 répéteurs | Ingrédient de l'Allumeur du Nether. |
+| **Allumeur du Nether** | balise infernale, fragment de portail, ender pearl, pépite d'or, plaque de métal | Objet **réutilisable avec durabilité** (1 point par portail ouvert). Dans l'Overworld il ouvre un portail temporaire vers le Nether ; **dans le Nether, vers l'Overworld** (coordonnées ×8 / ÷8 comme le vanilla, sol sûr cherché à l'arrivée). Entité GeckoLib, sans obsidienne, sans toucher au portail vanilla. **Aller simple** : le portail (**violet**, comme celui du Nether, modèle distinct de celui du rappel lié) se ferme 15 s après le premier passage et ne peut pas être repris ; d'autres joueurs peuvent suivre pendant ce délai. Un **portail de sortie**, non traversable, apparaît à l'arrivée en même temps que l'entrée et se ferme avec elle. Recharge de 60 s (`ItemCooldownManager`), réduite par Efficacité dimensionnelle. Enchantable : Solidité, Raccommodage, Efficacité dimensionnelle. |
+| **Portail de point de mort** | 3 fragments de portail, boussole de récupération, pierre de rappel | Ouvre un portail vers la dernière position de mort, de jour comme de nuit. Usage unique : le portail se ferme dès que le joueur l'a traversé. L'objet ne peut ouvrir le portail que **dans un délai maximum après la mort** (config, 10 min par défaut) ; au-delà, refus avec message. Après le passage : **10 min d'instabilité dimensionnelle**. | **Codé le 2026-12-11** : portail et sortie turquoise avec leur propre modèle (`travel/DeathPortalEntity`, 1,6 × 2,4, animation `expire` si le délai passe sans traversée), réservé au joueur qui l'ouvre, arrivée cherchée dans un rayon de 8 blocs autour du point de mort (eau permise), instabilité et temps d'ouverture dans la config. Le portail s'ouvre à 0,5 s et l'objet est consommé à 1,2 s, à la fin de l'animation.
 
 ### Enchantement « Efficacité dimensionnelle »
 
@@ -196,7 +196,7 @@ D'autres objets sont validés sans règles détaillées pour l'instant : Lantern
 
 ## Configuration
 
-Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (déjà fourni par Minecraft, aucune dépendance), recréé avec les valeurs par défaut s'il manque. Représenté par un record `ModConfig` avec des valeurs par défaut ; une valeur invalide est remplacée par sa valeur par défaut avec un warning dans le log.
+Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (déjà fourni par Minecraft, aucune dépendance), recréé avec les valeurs par défaut s'il manque ; les clés absentes d'un fichier existant y sont ajoutées au chargement (les autres valeurs, même invalides, ne sont pas réécrites). Représenté par un record `ModConfig` avec des valeurs par défaut ; une valeur invalide est remplacée par sa valeur par défaut avec un warning dans le log.
 
 ```json
 {
@@ -229,7 +229,59 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "stabilizer_radius": 64,
   "stabilizer_fuel_interval_minutes": 10,
   "compass_max_range": 1000,
-  "instability_milk_divisor": 3
+  "instability_milk_divisor": 3,
+  "nether_igniter_cooldown_seconds": 60,
+  "nether_igniter_efficiency_step_seconds": 10,
+  "nether_igniter_close_delay_seconds": 15,
+  "nether_igniter_unused_seconds": 60,
+  "death_portal_instability_minutes": 10,
+  "death_portal_urgent_seconds": 120,
+  "death_portal_open_seconds": 60,
+  "portal_mob_break_blocks": false,
+  "portal_mob_breakable_blocks": ["#minecraft:dirt", "#minecraft:sand", "#minecraft:base_stone_overworld", "#minecraft:planks", "#minecraft:logs", "#minecraft:leaves", "#minecraft:wool", "minecraft:gravel", "minecraft:cobblestone", "minecraft:mossy_cobblestone", "minecraft:clay", "minecraft:glass", "minecraft:glass_pane", "minecraft:sandstone", "minecraft:netherrack"],
+  "diver_suck_min_distance": 4,
+  "diver_suck_max_distance": 10,
+  "diver_suck_cooldown_seconds": 8,
+  "diver_suck_ticks": 50,
+  "diver_suck_pull": 0.6,
+  "diver_panic_health": 0.5,
+  "diver_panic_damage": 0.75,
+  "diver_panic_attack_ticks": 12,
+  "diver_helmet_pull_resistance": 0.5,
+  "drill_damage": 1,
+  "drill_hit_interval_ticks": 5,
+  "drill_max_targets": 3,
+  "drill_slowdown": 0.5,
+  "drill_knockback": 0.1,
+  "drill_piercing_step": 0.25,
+  "drill_servos_step": 0.1,
+  "drill_range_reduction": 0.5,
+  "drill_cone_angle": 20,
+  "drill_draw_ticks": 12,
+  "drill_holster_ticks": 5,
+  "gatekeeper_door_health": 30,
+  "gatekeeper_bash_knockback": 1.0,
+  "gatekeeper_run_speed_bonus": 0.5,
+  "gatekeeper_knockback_resistance": 0.33,
+  "door_shield_bash_damage": 2.0,
+  "door_shield_bash_knockback": 0.6,
+  "door_shield_bash_cooldown_seconds": 3.0,
+  "door_shield_bash_wear": 2,
+  "door_shield_block_slowdown": 0.25,
+  "shield_knockback_step": 0.4,
+  "stun_mob_seconds": 2.0,
+  "stun_player_seconds": 1.5,
+  "stun_mob_damage_multiplier": 1.5,
+  "stun_player_damage_multiplier": 1.25,
+  "stun_immunity_seconds": 5.0,
+  "shield_stun_chance": 0.08,
+  "stunning_chance_step": 0.06,
+  "gatekeeper_stun_chance_easy": 0.1,
+  "gatekeeper_stun_chance_normal": 0.15,
+  "gatekeeper_stun_chance_hard": 0.2,
+  "stun_blur_radius": 7,
+  "stunning_mob_seconds_step": 0.5,
+  "stunning_player_seconds_step": 0.25
 }
 ```
 
@@ -411,7 +463,7 @@ Ne pas modifier ces fichiers à la main : la source est `Documents\projet-blockb
 | `portal_shard` | 2D animé | **livré** ; remplace la texture provisoire `echo_shard` ; feuille 16×192 + `.png.mcmeta` |
 | `invocation_amulet` | 2D animé | remplace la texture provisoire `totem_of_undying` ; feuille 16×384 + `.mcmeta`, **livré**. Variantes `invocation_amulet_<type>` (zombie, skeleton, creeper, drowned, nether, enderman) prêtes pour l'« accord de l'amulette » (règles à définir, ne pas coder ; violet = non accordée) |
 | Boussole dimensionnelle (`dimensional_compass`) | 2D | voir « Boussole dimensionnelle » ci-dessous ; **codée, à vérifier en jeu** |
-| Pierre de rappel (`recall_stone`, id validé) | 2D animé | **livrée et codée** (`RecallStoneItem`, pile de 16, pas encore de recette) ; feuille 16×288 + `.mcmeta` |
+| Pierre de rappel (`recall_stone`, id validé) | 2D animé | **livrée et codée** (`RecallStoneItem`, pile de 16) ; feuille 16×288 + `.mcmeta` |
 | Rappel lié (`bound_recall`, id validé) | **3D** | **codé** (`BoundRecallItem`, `travel/LinkedPortalEntity`) avec modèle 3D statique livré et branché (`BoundRecallItem` est un `GeoItem` sans animation, `client/render/BoundRecallRenderer` + `ItemGeoModel` partagé avec les balises ; **à vérifier en jeu**) ; portail jaune livré et branché (`TemporaryPortalEntity` / `TemporaryPortalRenderer`, partagés avec le portail violet de l'Allumeur, dont l'entité `nether_igniter_portal` existe sans traversée) ; à vérifier en jeu. Les fragments se chargent en cliquant avec un fragment sur l'objet dans l'inventaire (capacité 16, durabilité 300) |
 | Lanterne dimensionnelle, portail de point de mort | **3D** (outils) | GeckoLib ou non : à définir |
 | `dimensional_beacon` | **3D GeckoLib** | cube qui lévite ; **livrée et codée** |
@@ -419,7 +471,7 @@ Ne pas modifier ces fichiers à la main : la source est `Documents\projet-blockb
 | Allumeur du Nether | **3D** (GeckoLib s'il est animé) | animations à définir |
 | Brise-portail, Fendeuse | à définir | |
 
-**Boussole dimensionnelle** (**design validé, en 32×32** ; **codée le 2026-12-05, à vérifier en jeu** (`item/compass/`, `client/compass/`). Pas de recette définie : test avec `/give`)
+**Boussole dimensionnelle** (**design validé, en 32×32** ; **codée le 2026-12-05, à vérifier en jeu** (`item/compass/`, `client/compass/`). Recette validée le 2026-12-15)
 - Boussole ronde ; **éteinte** sans cible (pas de rotation folle : aucune énergie à capter).
 - Aiguille **violette** pour les portails d'invasion, **jaune** pour les portails jumeaux, **cyan** pour les portails rituels. 32 directions par couleur : `00` = vers le haut, puis sens horaire par pas de 11,25° (convention différente de la boussole vanilla). **Textures en 32×32** (cadran 16×16 agrandi, aiguilles centrées).
 - Fichiers livrés : `textures/item/dimensional_compass.png` (éteinte), `dimensional_compass_{invasion,twin,ritual}_{00..31}.png` (96 fichiers), et sept cartouches 24×16 dans `textures/gui/` : `compass_invasion`, `compass_invasion_dark_head`, `compass_invasion_mixed`, `compass_invasion_off`, `compass_ritual`, `compass_twin`, `compass_twin_off`. Les modèles d'item (choix de l'aiguille par prédicat) sont à générer par la session de code. Les portails jumeaux n'étant pas codés, prévoir seulement leur place.

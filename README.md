@@ -56,9 +56,9 @@ Un style proche du Minecraft vanilla, avec des objets **futuristes et spatiaux**
 | Zombie | zombies et variantes | propre |
 | Squelette | squelettes et variantes | propre |
 | Creeper | creepers, parfois chargés | propre |
-| Drowned | noyés, parfois armés d'un trident | emprunté au portail zombie |
-| Nether | mobs du Nether | emprunté au portail zombie |
-| Enderman | endermen | emprunté au portail zombie |
+| Drowned | noyés, parfois armés d'un trident | propre |
+| Nether | mobs du Nether | propre |
+| Enderman | endermen | porte disloquée en obsidienne autour d'une déchirure de vide |
 | Mixte | plusieurs familles | emprunté au portail zombie |
 | Pillager | mini-raid d'illagers | emprunté au portail zombie |
 
@@ -119,20 +119,34 @@ Réservées aux opérateurs :
 |---|---|---|
 | **Fragment de portail** | Ressource rare, carburant et ingrédient. | 10 % sur un mob de portail tué par un joueur ; coffres de donjons et de structures. |
 | **Balise dimensionnelle** | Objet rare. Réagit aux portails proches. | Ancient city, bastion, trial chambers, boss de portail, coffre de récompense, marchand ambulant. |
-| **Balise infernale** | Variante du Nether, futur ingrédient. | Créatif seulement pour l'instant. |
+| **Balise infernale** | Variante du Nether, futur ingrédient. | Établi : 1 balise dimensionnelle, 2 poudres de blaze, 2 répéteurs. |
 | **Amulette d'invocation** | Ouvre un portail rituel. | Fabrication : 6 fragments, 1 balise, 2 pépites d'or. |
-| **Pierre de rappel** | Retour au point de spawn, usage unique, refusée en combat. | Créatif seulement pour l'instant. |
-| **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. | Créatif seulement pour l'instant. |
-| **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
+| **Pierre de rappel** | Retour au point de spawn **de la dimension où tu es** (jamais de changement de dimension), usage unique, refusée en combat. | Établi : 1 balise dimensionnelle et 4 ender pearls donnent 4 pierres. |
+| **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. Le cristal montre son état : éteint sans lieu ou sans fragment, il brille quand un lieu est enregistré, vacille si ce lieu est dans une autre dimension, et pulse à l'ouverture. | Établi : balise dimensionnelle, fragment de portail, 2 ender pearls, 2 poudres lumineuses, 2 bobines cyan, 1 lingot de fer. |
+| **Portail de point de mort** | Une montre qui ouvre un portail à sens unique vers ton dernier lieu de mort, dans les 10 minutes qui suivent. Usage unique, réservé à celui qui l'ouvre ; le portail se ferme dès que tu le franchis, puis 10 minutes d'instabilité dimensionnelle. La montre est éteinte sans mort récente et passe en « urgent » sur la fin du délai. | Établi : boussole de récupération, 3 fragments de portail, 1 pierre de rappel. |
+| **Casque de plongée** | Respiration I, voile de hublot, retient son porteur face au Plongeur. Réparable avec des plaques de métal (ferraille rouillée cuite au four). | Établi : 4 plaques de métal, 1 lingot de cuivre, 1 vitre, 2 tuyaux d'air (provisoire). |
+| **Scaphandre des abysses** | Meilleure protection, Respiration II et vision de nuit sous l'eau. | Lâché usé par le Plongeur (5 %). |
+| **Casque-seau** | Le seau du Cloporte sur la tête : protège un peu. Réparable au lingot de fer. | Lâché par le Cloporte (3 %). |
+| **Foreuse portative** | Pioche de niveau fer, rapide (500 utilisations), tenue à deux mains : la main secondaire ne sert plus, sauf le totem. En maintenant la touche d'attaque, elle blesse en continu ce qui est devant sa pointe, et ralentit son porteur ; les bras et le bloc miné tremblent. Lourde, elle met un moment à être dégainée. Sa bobine s'éteint quand elle est presque usée. | Établi : tête, moteur et manche en diagonale. La tête est lâchée par le Pelleteur (5 %). |
+| **Marche avec la foreuse** | En avançant pendant qu'on fore, le personnage marche lourdement, penché en avant ; à la première personne, la foreuse s'affaisse à chaque pas. | Automatique. |
+| **Enchantements de la foreuse** | **Servomoteurs** I à III : ralentissement réduit à 40, 30 puis 20 %. **Tête perforante** I à IV : 1,25 à 2 dégâts par coup au lieu de 1. Ces deux-là sont incompatibles. **Excavation** I à III, compatible avec les deux : mine 2 × 1, 2 × 2 puis 3 × 3 blocs (accroupi : un seul bloc). | Table d'enchantement, livres, enclume. Elle accepte aussi les enchantements de pioche : Efficacité, Fortune, Toucher de soie, Solidité, Raccommodage. |
+| **Bouclier-porte** | Bouclier plus solide que le vanilla (672 utilisations), mais plus lourd : on avance moins vite en bloquant. **Clic gauche pendant le blocage** : coup de bouclier (1 cœur, fort recul, recharge de 3 s). La recharge se voit sur l'icône du bouclier. Enchantement **Recul de bouclier** I et II, Solidité, Raccommodage. Le Garde-porte est trop massif pour être repoussé, sauf un peu avec Recul de bouclier II. Se répare avec des plaques de scories. | Établi : 4 plaques de scories, 1 lingot de fer et un bouclier, dont les enchantements sont gardés. Parfois lâché, usé, par le Garde-porte (5 %). |
+| **Plaque de scories** | Matériau du Bouclier-porte. | Lâchée par le Garde-porte (1 à 2). |
+| **Étourdissement** | Effet : l'entité ne bouge plus, ne tourne plus la tête et n'agit plus, et elle reçoit plus de dégâts (×1,5 pour un mob pendant 2 s, ×1,25 pour un joueur pendant 1,5 s). Quatre étoiles tournent autour de sa tête ; à la première personne, la vue du joueur se trouble par vagues. Chaque niveau d'**Étourdissement** ajoute 0,5 s sur un mob et 0,25 s sur un joueur. Ensuite 5 s de répit. Bloquer le coup avec un bouclier l'évite. Boss vanilla immunisés, boss du mod deux fois moins longtemps. | Coup de bouclier (8 %, puis 14, 20 et 26 % avec l'enchantement **Étourdissement** I à III) et coup de porte du Garde-porte (10, 15 ou 20 % selon la difficulté). |
+| **Pièces de la foreuse** | Moteur (câble de carrière, 2 plaques de métal, bobine cyan, lampe cyan), manche (plaque de métal sur 2 planches), lampe cyan (lampe cassée + redstone). | Établi (provisoire). |
+| **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Établi : balise infernale, fragments de portail, ender pearl, pépite d'or, plaque de métal. |
+| **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Établi : boussole, 3 câbles de carrière, fragment de portail. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
 
 Le **Stabilisateur** consomme un fragment toutes les 10 minutes. Un signal de redstone de 8 ou plus le met en pause, et un comparateur lit son stock.
+
+Avec le mod [Enchantment Descriptions](https://modrinth.com/mod/enchantment-descriptions) (facultatif), chaque livre enchanté du mod affiche à quoi il sert.
 
 **Enchantements** (livres) :
 
 | Enchantement | Effet |
 |---|---|
-| **Efficacité dimensionnelle** (I à III) | Stabilisateur : 10 / 20 / 30 % de chance de ne pas consommer de fragment. Rappel lié : −5 s de recharge par niveau. |
+| **Efficacité dimensionnelle** (I à III) | Stabilisateur : 10 / 20 / 30 % de chance de ne pas consommer de fragment. Rappel lié : −5 s de recharge par niveau. Allumeur : −10 s par niveau. |
 | **Persistance dimensionnelle** (I à III) | Rappel lié : portails ouverts 5 s de plus par niveau. |
 | **Capacité dimensionnelle** (I à III) | Rappel lié : 8 fragments de stockage en plus par niveau. |
 
@@ -143,12 +157,20 @@ L'effet **Instabilité dimensionnelle** bloque toute téléportation. Le lait di
 | Mob | Particularité | Statut |
 |---|---|---|
 | **Le Rebut** (`mob-invasion:castoff`) | Zombie lent dont la plaque d'épaule absorbe le premier coup. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Cloporte** (`mob-invasion:woodlouse`) | Petit zombie rapide et fragile, un seau sur la tête. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Pelleteur** (`mob-invasion:shoveler`) | Zombie de carrière dont le bras est une foreuse à bobine cyan. Sa foreuse tourne pendant qu'il poursuit un joueur ; un coup sur quatre est une chaîne (4 touches en 2 s, puis 1 s de répit) ; il creuse les blocs de la liste si `portal_mob_break_blocks` est activé (un seul Pelleteur par bloc). Lâche du câble de carrière et parfois une bobine cyan ou une tête de foreuse. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Garde-porte** (`mob-invasion:gatekeeper`) | Abrité derrière une porte de cabine de foreuse : de face, elle bloque coups et flèches (le feu et les potions passent), et son coup de porte repousse fort. Fissurée à mi-résistance, elle finit par éclater : il perd de l'armure, court et frappe à mains nues. Massif, il recule un tiers de moins. Lâche de la chair putréfiée, des plaques de scories, parfois une bobine cyan et rarement son bouclier. | Jouable avec `/summon`, pas encore dans les vagues. |
+| **Le Plongeur** (`mob-invasion:diver`) | Zombie en scaphandre. Il aspire le joueur vers lui (le frapper, se cacher ou sprinter l'interrompt) ; sous la moitié de ses PV, son casque se brise et il panique. À sa mort, une rafale repousse tout autour et transmet ses effets de potion. | Jouable avec `/summon`, pas encore dans les vagues. |
+
+Chaque mob a trois apparences, plusieurs variantes d'animation et son œuf d'apparition (onglet du mod et onglet des œufs en créatif).
 
 Les autres mobs, répartis en factions (zombies, squelettes, creepers, endermen, Nether, parasites), sont décrits dans [`MOB.md`](MOB.md).
 
 ### Prévus
 
-Allumeur du Nether, Portail de point de mort, Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
+Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
+
+Recyclage : un câble de carrière redonne un lingot de cuivre, un tuyau d'air redonne 4 pépites de fer. La balise dimensionnelle ne se fabrique pas.
 
 > Les recettes de fabrication sont encore provisoires.
 
@@ -156,7 +178,7 @@ Allumeur du Nether, Portail de point de mort, Lanterne dimensionnelle, Brise-por
 
 ## 4. Configuration
 
-Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur. Avec [Mod Menu](https://modrinth.com/mod/modmenu) (facultatif), les principaux réglages se modifient aussi en jeu. Les options des portails jumeaux et du portail de point de mort sont réservées : elles n'ont pas encore d'effet.
+Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur. Après une mise à jour, les nouvelles options y sont ajoutées au démarrage, sans toucher à tes réglages. Avec [Mod Menu](https://modrinth.com/mod/modmenu) (facultatif), les principaux réglages se modifient aussi en jeu. Les options des portails jumeaux et du portail de point de mort sont réservées : elles n'ont pas encore d'effet.
 
 | Option | Défaut | Description |
 |---|---|---|
@@ -185,10 +207,59 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `twin_portal_min_distance` / `twin_portal_max_distance` | `500` / `1000` | Distance entre les deux portails jumeaux. |
 | `twin_portal_max_active_pairs` | `2` | Nombre maximum de paires actives par monde. |
 | `death_portal_time_limit_minutes` | `10` | Délai maximum après la mort pour ouvrir le portail de point de mort. |
+| `death_portal_instability_minutes` | `10` | Instabilité dimensionnelle après avoir franchi le portail de point de mort. |
+| `death_portal_urgent_seconds` | `120` | Temps restant sous lequel la montre passe en « urgent ». |
+| `death_portal_open_seconds` | `60` | Temps pendant lequel le portail attend d'être franchi. |
+| `portal_mob_break_blocks` | `false` | Les mobs de portail (le Pelleteur pour l'instant) creusent, sans drop, quand un mur les sépare de leur cible. Demande aussi la règle `mobGriefing`. |
+| `portal_mob_breakable_blocks` | terre, sable, pierre, bois, feuilles, laine, verre… | Liste de ce qu'ils peuvent creuser : ids de blocs (`minecraft:gravel`) ou étiquettes précédées de `#` (`#minecraft:planks`), blocs d'autres mods compris. Modifiable aussi depuis Mod Menu. Les blocs à données (coffres…) et incassables sont toujours épargnés. |
+| `diver_suck_min_distance` / `diver_suck_max_distance` | `4` / `10` | Distances (blocs) entre lesquelles le Plongeur commence à aspirer. |
+| `diver_suck_cooldown_seconds` / `diver_suck_ticks` | `8` / `50` | Recharge et durée maximale de l'aspiration. |
+| `diver_suck_pull` | `0.6` | Force de l'aspiration, en part de la vitesse de sprint. |
+| `diver_panic_health` | `0.5` | Part des PV sous laquelle son casque se brise. |
+| `diver_panic_damage` / `diver_panic_attack_ticks` | `0.75` / `12` | Dégâts et délai entre deux coups pendant la panique. |
+| `diver_helmet_pull_resistance` | `0.5` | Part de l'aspiration annulée par un casque de plongée. |
+| `drill_damage` | `1` | Dégâts de chaque coup de la foreuse (en demi-cœurs). |
+| `drill_hit_interval_ticks` | `5` | Ticks entre deux coups tant que la touche d'attaque est tenue. |
+| `drill_max_targets` | `3` | Cibles touchées par coup : la créature visée, puis les monstres juste devant. |
+| `drill_slowdown` | `0.5` | Part de vitesse perdue tant que la foreuse tourne (minage ou attaque). |
+| `drill_knockback` | `0.1` | Recul de chaque coup. |
+| `drill_piercing_step` | `0.25` | Dégâts ajoutés à chaque coup par niveau de Tête perforante. |
+| `drill_servos_step` | `0.1` | Ralentissement retiré par niveau de Servomoteurs. |
+| `drill_range_reduction` | `0.5` | Blocs retirés à la portée d'attaque avec la foreuse. |
+| `drill_cone_angle` | `20` | Demi-angle, en degrés, dans lequel la foreuse touche d'autres monstres que celui visé. |
+| `drill_draw_ticks` | `12` | Ticks pour dégainer la foreuse ; elle ne mine pas et ne blesse pas pendant ce temps (`0` : immédiat). |
+| `drill_holster_ticks` | `5` | Ticks pour la ranger (première personne). |
+| `gatekeeper_door_health` | `30` | Dégâts que la porte du Garde-porte encaisse de face avant de casser (la hache compte double). |
+| `gatekeeper_bash_knockback` | `1.0` | Recul du coup de porte. |
+| `gatekeeper_run_speed_bonus` | `0.5` | Vitesse gagnée par le Garde-porte une fois sa porte brisée. |
+| `gatekeeper_knockback_resistance` | `0.33` | Part du recul que le Garde-porte ignore. |
+| `door_shield_bash_damage` | `2.0` | Dégâts du coup de bouclier, en demi-cœurs. |
+| `door_shield_bash_knockback` | `0.6` | Recul du coup de bouclier, sans enchantement. |
+| `door_shield_bash_cooldown_seconds` | `3.0` | Recharge du coup de bouclier. |
+| `door_shield_bash_wear` | `2` | Durabilité perdue par coup de bouclier qui touche. |
+| `door_shield_block_slowdown` | `0.25` | Lenteur ajoutée en bloquant avec le Bouclier-porte. |
+| `shield_knockback_step` | `0.4` | Recul ajouté par niveau de Recul de bouclier. |
+| `stun_mob_seconds` | `2.0` | Durée de l'étourdissement sur un mob. |
+| `stun_player_seconds` | `1.5` | Durée sur un joueur. |
+| `stun_mob_damage_multiplier` | `1.5` | Dégâts reçus par un mob étourdi. |
+| `stun_player_damage_multiplier` | `1.25` | Dégâts reçus par un joueur étourdi. |
+| `stun_immunity_seconds` | `5.0` | Répit avant de pouvoir être étourdi à nouveau. |
+| `shield_stun_chance` | `0.08` | Chance d'étourdir d'un coup de bouclier sans enchantement. |
+| `stunning_chance_step` | `0.06` | Chance ajoutée par niveau d'Étourdissement. |
+| `gatekeeper_stun_chance_easy` | `0.1` | Chance du coup de porte en Facile. |
+| `gatekeeper_stun_chance_normal` | `0.15` | En Normal. |
+| `gatekeeper_stun_chance_hard` | `0.2` | En Difficile. |
+| `stun_blur_radius` | `7` | Force du flou à la première personne quand on est étourdi (`0` : désactivé). |
+| `stunning_mob_seconds_step` | `0.5` | Secondes d'étourdissement ajoutées sur un mob par niveau d'Étourdissement. |
+| `stunning_player_seconds_step` | `0.25` | La même chose sur un joueur. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
 | `instability_milk_divisor` | `3` | Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (`1` = le lait ne change rien). |
+| `nether_igniter_cooldown_seconds` | `60` | Recharge de l'Allumeur du Nether, sans enchantement. |
+| `nether_igniter_efficiency_step_seconds` | `10` | Secondes retirées de cette recharge par niveau d'Efficacité dimensionnelle. |
+| `nether_igniter_close_delay_seconds` | `15` | Durée d'ouverture du portail après le premier passage. |
+| `nether_igniter_unused_seconds` | `60` | Fermeture d'un portail que personne n'a franchi. |
 | `bound_recall_open_seconds` | `5` | Durée d'ouverture des portails du rappel lié, sans enchantement. |
 | `bound_recall_persistence_step_seconds` | `5` | Secondes ajoutées à l'ouverture par niveau de Persistance dimensionnelle. |
 | `bound_recall_cooldown_seconds` | `45` | Recharge du rappel lié après usage, sans enchantement. |
@@ -207,7 +278,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | 2 | Vagues data-driven (JSON), boss bar, apparition naturelle | ✅ Terminé |
 | 3 | Difficulté : vagues par difficulté ; Cauchemar, armures et effets de potion | 🚧 En partie |
 | 4 | Portail rituel, boss, récompenses, fragments et balises | ✅ Terminé (boss provisoires) |
-| 5 | Nouveaux portails, grottes | 🚧 Vagues faites, 5 modèles à créer |
+| 5 | Nouveaux portails, grottes | 🚧 Vagues faites, 3 modèles à créer |
 | — | Objets dimensionnels, mobs du mod, portails jumeaux | 🚧 En cours |
 | 6 | Polish et v1.0 : traductions, tests, équilibrage, publication | ⏳ À faire |
 | 7 | Portage NeoForge 1.21.1 (Architectury) | ⏳ À faire |
@@ -226,7 +297,7 @@ Plus tard : compatibilité **Lootr** (butin par joueur en multijoueur), donjon �
 | Loader | Fabric Loader + Fabric API |
 | Java | JDK 21 |
 | Mappings | Yarn |
-| Animations | GeckoLib 4.9.6 ou plus (**requis**, modèles Blockbench) |
+| Animations | GeckoLib 4.9.6 ou plus (**requis**, modèles Blockbench) et [Player Animation Library](https://modrinth.com/mod/player-animation-library) 1.1.6 ou plus (**requis**, gestes du joueur) |
 | Facultatif | Mod Menu, pour l'écran de réglages |
 | IDE | IntelliJ IDEA |
 

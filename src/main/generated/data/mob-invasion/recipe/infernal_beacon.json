@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "mob-invasion:dimensional_beacon"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    },
+    "R": {
+      "item": "minecraft:repeater"
+    }
+  },
+  "pattern": [
+    " P ",
+    "RBR",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:infernal_beacon"
+  }
+}

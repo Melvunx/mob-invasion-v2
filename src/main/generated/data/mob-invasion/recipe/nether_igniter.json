@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "F": {
+      "item": "mob-invasion:portal_shard"
+    },
+    "I": {
+      "item": "mob-invasion:infernal_beacon"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    },
+    "S": {
+      "item": "mob-invasion:steel_plate"
+    }
+  },
+  "pattern": [
+    " FE",
+    "NIF",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:nether_igniter"
+  }
+}

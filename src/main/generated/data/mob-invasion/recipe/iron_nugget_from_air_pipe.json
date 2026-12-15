@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "mob-invasion:air_pipe"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft:iron_nugget"
+  }
+}

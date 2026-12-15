@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "mob-invasion:steel_plate"
+    }
+  },
+  "pattern": [
+    "S",
+    "P",
+    "P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:drill_handle"
+  }
+}

@@ -3,7 +3,12 @@ package net.melvunx.mobinvasion.registry;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.melvunx.mobinvasion.item.DeathPortalItem;
+import net.melvunx.mobinvasion.travel.DeathPoints;
+import net.melvunx.mobinvasion.travel.Delayed;
+import net.melvunx.mobinvasion.travel.NetherIgniterLaunch;
 import net.melvunx.mobinvasion.travel.RecentDamage;
 import net.melvunx.mobinvasion.travel.TeleportCheck;
 import net.minecraft.item.ItemStack;
@@ -28,8 +33,21 @@ public final class ModTravel {
 			if (!alive) {
 				RecentDamage.forget(newPlayer);
 			}
+			DeathPoints.sync(newPlayer);
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> RecentDamage.clear());
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof ServerPlayerEntity player) {
+				DeathPoints.record(player);
+			}
+		});
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			RecentDamage.clear();
+			NetherIgniterLaunch.clear();
+			Delayed.clear();
+			DeathPortalItem.clear();
+		});
+		ServerTickEvents.END_SERVER_TICK.register(NetherIgniterLaunch::tick);
+		ServerTickEvents.END_SERVER_TICK.register(Delayed::tick);
 
 		// Téléportations vanilla : on refuse l'usage de l'objet, ce qui évite un mixin
 		UseItemCallback.EVENT.register((player, world, hand) -> {

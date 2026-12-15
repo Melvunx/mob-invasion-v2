@@ -38,7 +38,7 @@ Placement : partout dans le monde, sauf le portail Nether (désert, badlands, mo
 
 | Id | Bloc | Rôle | État | Phase |
 |---|---|---|---|---|
-| `stabilizer` | Stabilisateur | bloc à interface (fragments + livre d'Efficacité dimensionnelle) qui empêche les portails naturels autour de la base ; règles : `CLAUDE.md`, « Stabilisateur » (rôle et id validés le 2026-12-10). Modèle JSON fixe, texture animée, deux états : allumé et éteint (`lit`) | **fait** : assets livrés le 2026-12-10 (concept « pylône d'ancrage », lumière 7), codé le 2026-12-11, recette et redstone comprises ; pas testé en jeu | 3 |
+| `stabilizer` | Stabilisateur | bloc à interface (fragments + livre d'Efficacité dimensionnelle) qui empêche les portails naturels autour de la base ; règles : `CLAUDE.md`, « Stabilisateur » (rôle et id validés le 2026-12-10). Modèle JSON fixe, texture animée, deux états : allumé et éteint (`lit`) | **fait** : assets livrés le 2026-12-10 (concept « pylône d'ancrage », lumière 7), codé le 2026-12-11, recette et redstone comprises ; **testé en jeu par Melvin le 2026-12-11 : fonctionne** | 3 |
 
 ## 2. Minerais
 
@@ -85,6 +85,7 @@ Emprise : 40 % maximum hors citadelles (validé). Pas de refuge froid dans l'Ent
 | `horde_standard` | Étendard de la horde | butin de Morvak (25 %) | planté au centre de l'arène de Morvak ; bannière décorative | à faire | 6 |
 | `scrap_blocks` | tas de ferraille, rebuts | décor des plaines de scories | décor (grues, foreuses mortes) | à faire | 4 |
 | `grave_stele`, `mausoleum` | stèles et mausolées | cimetière des anciens, citadelle de Morvak | décor, tombes piégées | à faire | 4 |
+| id à définir | Bloc de désoxydation (idée de Melvin, 2026-12-11) | à définir | retire la rouille de `rusty_scrap` pour redonner des bouts de métal propre ; apparence, fonctionnement, recette et nom **à discuter avec Melvin** avant toute création | à faire | à fixer |
 
 Le **nodule** zombie n'existe pas : le nodule est un bloc parasite (§9).
 
@@ -166,7 +167,7 @@ La flore est détaillée **par biome** dans le board Écosystème (non transcrit
 |---|---|---|---|
 | Portail zombie (blocs) | oui | — | 1 |
 | Autres portails (cadres, vortex) | — | oui | 2 à 4 |
-| Stabilisateur | assets, code, recette | test en jeu | 3 |
+| Stabilisateur | assets, code, recette, test en jeu | — | 3 |
 | 9 minerais | — | oui | 4 |
 | Terrain des 10 biomes | — | oui | 4 à 5 |
 | Rouet à relais | — | oui | 3 |
@@ -186,6 +187,7 @@ La flore est détaillée **par biome** dans le board Écosystème (non transcrit
 7. **Phase en cours** (relevé le 2026-12-10) : ce fichier n'en indique aucune. À fixer par Melvin avant toute création.
 8. **Stabilisateur** : tranché le 2026-12-10, rôle de `CLAUDE.md`, id `stabilizer` (§1 bis). La phase 3 est reprise d'`ITEM.md`. Apparence validée : concept « pylône d'ancrage » ; lumière 7 quand il est allumé. Validé le 2026-12-10 : pioche en fer minimum, résiste aux explosions, **un fragment toutes les 5 minutes** (au lieu de 20). Restent à définir : la recette (à décider maintenant) et le fait de consommer ou non le jour (codé en attendant : il consomme de jour comme de nuit). **Mise à jour du 2026-12-11** : l'intervalle passe à **10 minutes** (remplace les 5 ci-dessus). Recette validée : ligne 1 `_ A _`, ligne 2 `F B F`, ligne 3 `O I O` (A = `minecraft:amethyst_shard`, F = `portal_shard`, B = `dimensional_beacon`, O = `minecraft:obsidian`, I = `minecraft:iron_block`), 1 Stabilisateur. Redstone validée : désactivé par un signal reçu ≥ 8, comparateur = stock de fragments (voir la demande à la session Code).
 9. **Cadres et vortex (§1)** : les portails livrés (zombie, squelette, autel rituel) sont des entités GeckoLib complètes, faites par la session « Model Portal », et le code n'enregistre aucun bloc. Les lignes `<faction>_portal_frame` / `_vortex`, `corrupted_portal_frame`, `ritual_portal_frame` et `between_worlds_portal` semblent dépassées (voir `PORTAL.md`, points 9 et 10) ; la ligne « blocs du portail zombie : fait » ne correspond à aucun bloc. À confirmer avant de les retirer.
+10. **Rouet à relais** (ouvert le 2026-12-11) : « 1 flèche + 1 potion + 1 fil de relais » et « 4 flèches par potion » ne disent pas combien de flèches et de fils entrent pour 4 flèches ; sort de la fiole vide ; usage (interface ou clic) ; apparence ; recette, dureté et outil du bloc. `relay_wire` et `relay_arrow` ne sont pas encore livrés.
 
 ## Journal de passation
 
@@ -206,3 +208,4 @@ Demandes d'une session à une autre (changement d'id, info manquante, dépendanc
 | 2026-12-10 | Bloc | Code | Passer la valeur par défaut de `stabilizer_fuel_interval_minutes` de **20 à 5** (`ModConfig`, `README.md`, `CLAUDE.md`), validé par Melvin. Un `config/mob-invasion.json` déjà créé garde 20 : le modifier à la main. | **fait** le 2026-12-11 |
 | 2026-12-11 | Bloc | Code | Stabilisateur, validé par Melvin : intervalle par défaut **10 minutes** (remplace 5) et recette du point 8 à générer par datagen. Redstone validée le 2026-12-11, voir la ligne suivante. | **fait** le 2026-12-11, pas testé en jeu |
 | 2026-12-11 | Bloc | Code | **Redstone du Stabilisateur**, validée par Melvin. **Entrée** : `world.getReceivedRedstonePower(pos) >= 8` désactive le bloc : `lit=false` (la protection suit déjà `lit`), `burnTicks` **en pause** (conservé), aucun fragment consommé ni allumé ; reprise dès que le signal repasse sous 8. Seuil dans une constante nommée ou la config. **Sortie** : `hasComparatorOutput` + `getComparatorOutput` = stock de l'emplacement carburant seul : `n == 0 ? 0 : 1 + n * 14 / 64` (1 fragment → 1, 64 → 15). Ne pas utiliser `ScreenHandler.calculateComparatorOutput` sur tout l'inventaire (le livre compterait). Le stock reste affiché quand le bloc est désactivé ; `0` peut vouloir dire « dernier fragment en train de brûler ». Appeler `world.updateComparators` quand le stock change (à vérifier : `markDirty` du block entity le fait peut-être déjà). Mentionner la redstone dans l'interface ou la description si utile. **À tester** : capteur solaire posé contre le bloc (désactivé le jour, actif au crépuscule dès 13000), levier, comparateur, et un montage où la sortie reboucle sur l'entrée. | **fait** le 2026-12-11, pas testé en jeu |
+| 2026-12-11 | Item | Bloc | **Bloc de désoxydation** (demande de Melvin) : voir §4. `rusty_scrap` est conservé ; ce bloc le nettoie en métal sans rouille. À discuter avec Melvin au moment de faire les zombies : nom et id, métal obtenu (le même que le `scrap` des creepers, ou un autre ?), interface ou simple clic, carburant éventuel, durée | à faire |

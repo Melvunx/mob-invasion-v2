@@ -1,0 +1,112 @@
+package net.melvunx.mobinvasion.effect;
+
+import net.melvunx.mobinvasion.boss.PortalBoss;
+import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.mixin.MobEntityAccessor;
+import net.melvunx.mobinvasion.registry.ModEffects;
+import net.melvunx.mobinvasion.registry.ModNetworking;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.boss.WitherEntity;
+import net.minecraft.entity.boss.dragon.EnderDragonEntity;
+import net.minecraft.entity.decoration.ArmorStandEntity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.mob.CreeperEntity;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.WardenEntity;
+import net.minecraft.entity.passive.SquidEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/** Règles de l'étourdissement, côté serveur : qui peut l'être, combien de temps et ce que ça interrompt. */
+public final class Stun {
+	static final int SYNC_INTERVAL_TICKS = 4;
+	/** Un peu plus que l'intervalle : les étoiles ne clignotent pas, et partent vite si l'effet est retiré. */
+	private static final int SYNC_DURATION_TICKS = 6;
+	private static final int TICKS_PER_SECOND = 20;
+
+	/** Tick serveur avant lequel une entité ne peut pas être étourdie à nouveau. */
+	private static final Map<UUID, Integer> IMMUNE_UNTIL = new HashMap<>();
+
+	private Stun() {
+	}
+
+	public static boolean isStunned(LivingEntity entity) {
+		return entity.hasStatusEffect(ModEffects.STUN);
+	}
+
+	/**
+	 * Tire l'étourdissement ; à appeler après un coup qui a porté, pour qu'il ne profite pas du bonus.
+	 *
+	 * @param level niveau de l'enchantement Étourdissement de l'arme (0 sans), qui allonge la durée
+	 */
+	public static void tryApply(LivingEntity target, double chance, int level, @Nullable Entity source) {
+		if (!canBeStunned(target) || target.getRandom().nextDouble() >= chance) {
+			return;
+		}
+		ModConfig config = ModConfig.get();
+		boolean player = target instanceof PlayerEntity;
+		double seconds = (player ? config.stunPlayerSeconds() : config.stunMobSeconds())
+				+ level * (player ? config.stunningPlayerSecondsStep() : config.stunningMobSecondsStep());
+		// Les boss du mod résistent : deux fois moins longtemps
+		if (target instanceof PortalBoss) {
+			seconds /= 2;
+		}
+		int ticks = (int) Math.round(seconds * TICKS_PER_SECOND);
+		if (ticks <= 0) {
+			return;
+		}
+		int now = target.getServer().getTicks();
+		IMMUNE_UNTIL.values().removeIf(until -> until <= now);
+		IMMUNE_UNTIL.put(target.getUuid(), now + ticks + (int) (config.stunImmunitySeconds() * TICKS_PER_SECOND));
+		// Sans particules : les étoiles les remplacent
+		target.addStatusEffect(new StatusEffectInstance(ModEffects.STUN, ticks, 0, false, false, true), source);
+	}
+
+	public static void reset() {
+		IMMUNE_UNTIL.clear();
+	}
+
+	private static boolean canBeStunned(LivingEntity target) {
+		if (!target.isAlive() || target.isSpectator() || target instanceof ArmorStandEntity
+				|| target instanceof WardenEntity || target instanceof WitherEntity
+				|| target instanceof EnderDragonEntity || isStunned(target)
+				|| target instanceof PlayerEntity player && player.getAbilities().invulnerable) {
+			return false;
+		}
+		return target.getServer() != null && target.getServer().getTicks() >= IMMUNE_UNTIL.getOrDefault(target.getUuid(), 0);
+	}
+
+	/** Coupe tout ce que l'entité était en train de faire. */
+	static void interrupt(LivingEntity entity) {
+		entity.stopUsingItem();
+		if (entity instanceof MobEntity mob) {
+			// stop() de chaque objectif en cours remet son état à zéro (aspiration, minage, sort…)
+			((MobEntityAccessor) mob).mobInvasion$goalSelector().getGoals().forEach(goal -> {
+				if (goal.isRunning()) {
+					goal.stop();
+				}
+			});
+			mob.getNavigation().stop();
+		}
+		if (entity instanceof Interruptible interruptible) {
+			interruptible.interrupt();
+		}
+		if (entity instanceof CreeperEntity creeper) {
+			creeper.setFuseSpeed(-1);
+		}
+		// Le calmar avance tout seul d'après ce vecteur, même sans IA : on l'annule, il en reprendra un après
+		if (entity instanceof SquidEntity squid) {
+			squid.setSwimmingVector(0, 0, 0);
+		}
+		sync(entity);
+	}
+
+	static void sync(LivingEntity entity) {
+		ModNetworking.sendStun(entity, SYNC_DURATION_TICKS);
+	}
+}

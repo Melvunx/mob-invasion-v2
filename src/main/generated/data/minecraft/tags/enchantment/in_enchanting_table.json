@@ -2,6 +2,11 @@
   "values": [
     "mob-invasion:dimensional_persistence",
     "mob-invasion:dimensional_efficiency",
-    "mob-invasion:dimensional_capacity"
+    "mob-invasion:dimensional_capacity",
+    "mob-invasion:drill_servos",
+    "mob-invasion:drill_piercing",
+    "mob-invasion:drill_excavation",
+    "mob-invasion:shield_knockback",
+    "mob-invasion:stunning"
   ]
 }
