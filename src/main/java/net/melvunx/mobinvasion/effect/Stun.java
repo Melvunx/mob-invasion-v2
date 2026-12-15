@@ -14,6 +14,7 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.mob.CreeperEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.WardenEntity;
+import net.minecraft.entity.passive.SquidEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import org.jetbrains.annotations.Nullable;
 
@@ -91,6 +92,10 @@ public final class Stun {
 		}
 		if (entity instanceof CreeperEntity creeper) {
 			creeper.setFuseSpeed(-1);
+		}
+		// Le calmar avance tout seul d'après ce vecteur, même sans IA : on l'annule, il en reprendra un après
+		if (entity instanceof SquidEntity squid) {
+			squid.setSwimmingVector(0, 0, 0);
 		}
 		sync(entity);
 	}

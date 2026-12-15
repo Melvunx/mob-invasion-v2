@@ -1,5 +1,6 @@
 package net.melvunx.mobinvasion.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.effect.Stun;
@@ -15,6 +16,16 @@ public abstract class LivingEntityStunMixin {
 	/** « Immobile » : ni déplacement, ni saut, ni IA, mais la gravité et le recul s'appliquent toujours. */
 	@ModifyReturnValue(method = "isImmobile", at = @At("RETURN"))
 	private boolean mobInvasion$freeze(boolean immobile) {
+		return immobile || Stun.isStunned((LivingEntity) (Object) this);
+	}
+
+	/**
+	 * Les chevaux, ânes, mules, dromadaires, lamas et renards redéfinissent {@code isImmobile} et ignorent la
+	 * réponse ci-dessus : on la corrige aussi là où le mouvement la lit, quelle que soit la classe.
+	 */
+	@ModifyExpressionValue(method = "tickMovement",
+			at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;isImmobile()Z"))
+	private boolean mobInvasion$freezeOverrides(boolean immobile) {
 		return immobile || Stun.isStunned((LivingEntity) (Object) this);
 	}
 
