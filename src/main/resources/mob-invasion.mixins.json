@@ -22,7 +22,8 @@
 		"client.AbstractClientPlayerEntityMixin",
 		"client.ClientPlayerEntityMixin",
 		"client.EntityLookMixin",
-		"client.GameRendererMixin"
+		"client.GameRendererMixin",
+		"client.DrawContextMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

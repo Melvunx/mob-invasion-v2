@@ -260,7 +260,7 @@ public class GatekeeperEntity extends ModZombieEntity {
 				case NORMAL -> config.gatekeeperStunChanceNormal();
 				case HARD -> config.gatekeeperStunChanceHard();
 			};
-			Stun.tryApply(target, chance, this);
+			Stun.tryApply(target, chance, 0, this);
 		}
 	}
 

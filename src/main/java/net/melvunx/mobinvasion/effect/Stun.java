@@ -39,13 +39,19 @@ public final class Stun {
 		return entity.hasStatusEffect(ModEffects.STUN);
 	}
 
-	/** Tire l'étourdissement ; à appeler après un coup qui a porté, pour qu'il ne profite pas du bonus. */
-	public static void tryApply(LivingEntity target, double chance, @Nullable Entity source) {
+	/**
+	 * Tire l'étourdissement ; à appeler après un coup qui a porté, pour qu'il ne profite pas du bonus.
+	 *
+	 * @param level niveau de l'enchantement Étourdissement de l'arme (0 sans), qui allonge la durée
+	 */
+	public static void tryApply(LivingEntity target, double chance, int level, @Nullable Entity source) {
 		if (!canBeStunned(target) || target.getRandom().nextDouble() >= chance) {
 			return;
 		}
 		ModConfig config = ModConfig.get();
-		double seconds = target instanceof PlayerEntity ? config.stunPlayerSeconds() : config.stunMobSeconds();
+		boolean player = target instanceof PlayerEntity;
+		double seconds = (player ? config.stunPlayerSeconds() : config.stunMobSeconds())
+				+ level * (player ? config.stunningPlayerSecondsStep() : config.stunningMobSecondsStep());
 		// Les boss du mod résistent : deux fois moins longtemps
 		if (target instanceof PortalBoss) {
 			seconds /= 2;

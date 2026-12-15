@@ -108,7 +108,9 @@ public record ModConfig(
 		double gatekeeperStunChanceEasy,
 		double gatekeeperStunChanceNormal,
 		double gatekeeperStunChanceHard,
-		int stunBlurRadius
+		int stunBlurRadius,
+		double stunningMobSecondsStep,
+		double stunningPlayerSecondsStep
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -154,7 +156,7 @@ public record ModConfig(
 			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20, 12, 5,
 			30, 1.0, 0.5,
 			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
-			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7);
+			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -318,7 +320,9 @@ public record ModConfig(
 				readChance(json, "gatekeeper_stun_chance_easy", d.gatekeeperStunChanceEasy),
 				readChance(json, "gatekeeper_stun_chance_normal", d.gatekeeperStunChanceNormal),
 				readChance(json, "gatekeeper_stun_chance_hard", d.gatekeeperStunChanceHard),
-				readInt(json, "stun_blur_radius", d.stunBlurRadius, 0, MAX_BLUR_RADIUS));
+				readInt(json, "stun_blur_radius", d.stunBlurRadius, 0, MAX_BLUR_RADIUS),
+				readNumber(json, "stunning_mob_seconds_step", d.stunningMobSecondsStep, value -> value >= 0 && value <= 5),
+				readNumber(json, "stunning_player_seconds_step", d.stunningPlayerSecondsStep, value -> value >= 0 && value <= 5));
 	}
 
 	public JsonObject toJson() {
@@ -411,6 +415,8 @@ public record ModConfig(
 		json.addProperty("gatekeeper_stun_chance_normal", gatekeeperStunChanceNormal);
 		json.addProperty("gatekeeper_stun_chance_hard", gatekeeperStunChanceHard);
 		json.addProperty("stun_blur_radius", stunBlurRadius);
+		json.addProperty("stunning_mob_seconds_step", stunningMobSecondsStep);
+		json.addProperty("stunning_player_seconds_step", stunningPlayerSecondsStep);
 		return json;
 	}
 

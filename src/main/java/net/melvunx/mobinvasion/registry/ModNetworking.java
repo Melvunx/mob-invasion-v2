@@ -13,6 +13,7 @@ import net.melvunx.mobinvasion.network.DeathPortalPayload;
 import net.melvunx.mobinvasion.network.DoorShieldBashPayload;
 import net.melvunx.mobinvasion.network.DrillInputPayload;
 import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
+import net.melvunx.mobinvasion.network.ShieldCooldownPayload;
 import net.melvunx.mobinvasion.network.StunPayload;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -45,6 +46,7 @@ public final class ModNetworking {
 		PayloadTypeRegistry.playS2C().register(DeathPortalPayload.ID, DeathPortalPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(PlayerAnimationPayload.ID, PlayerAnimationPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(StunPayload.ID, StunPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(ShieldCooldownPayload.ID, ShieldCooldownPayload.CODEC);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Stun.reset());
 		PayloadTypeRegistry.playC2S().register(DrillInputPayload.ID, DrillInputPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(DrillInputPayload.ID,
@@ -73,6 +75,12 @@ public final class ModNetworking {
 			if (ServerPlayNetworking.canSend(viewer, PlayerAnimationPayload.ID)) {
 				ServerPlayNetworking.send(viewer, payload);
 			}
+		}
+	}
+
+	public static void sendShieldCooldown(ServerPlayerEntity player, int ticks) {
+		if (ServerPlayNetworking.canSend(player, ShieldCooldownPayload.ID)) {
+			ServerPlayNetworking.send(player, new ShieldCooldownPayload(ticks));
 		}
 	}
 

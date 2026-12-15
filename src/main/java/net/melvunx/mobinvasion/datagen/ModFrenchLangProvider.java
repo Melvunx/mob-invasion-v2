@@ -176,7 +176,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add("effect.mob-invasion.stun", "Étourdissement");
 		translations.add("effect.mob-invasion.stun.description", "Immobile et sans défense : les dégâts reçus sont augmentés.");
 		translations.add("enchantment.mob-invasion.stunning", "Étourdissement");
-		translations.add("enchantment.mob-invasion.stunning.desc", "Le coup de bouclier étourdit plus souvent.");
+		translations.add("enchantment.mob-invasion.stunning.desc", "Le coup de bouclier étourdit plus souvent et plus longtemps.");
 		translations.add("effect.mob-invasion.dimensional_instability.description", "Aucune téléportation volontaire tant que dure l'effet.");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds", "Étourdissement : durée sur un mob");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "En secondes");
@@ -200,6 +200,10 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_hard" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance par coup de porte");
 		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius", "Étourdissement : flou à la première personne");
 		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Force maximale du flou, 0 pour le désactiver");
+		translations.add(ModConfigScreen.PREFIX + "stunning_mob_seconds_step", "Étourdissement : secondes par niveau (mob)");
+		translations.add(ModConfigScreen.PREFIX + "stunning_mob_seconds_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Ajoutées à la durée par niveau de l'enchantement");
+		translations.add(ModConfigScreen.PREFIX + "stunning_player_seconds_step", "Étourdissement : secondes par niveau (joueur)");
+		translations.add(ModConfigScreen.PREFIX + "stunning_player_seconds_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Ajoutées à la durée par niveau de l'enchantement");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Barre de progression");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche la progression d'un portail aux joueurs proches");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Distance de la barre");

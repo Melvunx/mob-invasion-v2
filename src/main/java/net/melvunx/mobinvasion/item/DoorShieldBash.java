@@ -26,7 +26,8 @@ import java.util.UUID;
  * Le coup de bouclier, côté serveur : le client demande, le serveur vérifie, joue le geste et frappe au
  * quatrième tick, quand le bras est tendu.
  *
- * <p>La recharge n'utilise pas {@code ItemCooldownManager} : il empêcherait aussi de relever le bouclier.
+ * <p>La recharge n'utilise pas {@code ItemCooldownManager} : il empêcherait aussi de relever le bouclier. Le voile
+ * sur l'icône est donc dessiné par le mod ({@code DrawContextMixin}).
  */
 public final class DoorShieldBash {
 	public static final Identifier ANIMATION = MobInvasion.id("door_shield_bash");
@@ -54,7 +55,10 @@ public final class DoorShieldBash {
 			return;
 		}
 		Hand hand = player.getActiveHand();
-		READY_AT.put(player.getUuid(), now + (int) (ModConfig.get().doorShieldBashCooldownSeconds() * TICKS_PER_SECOND));
+		int cooldown = (int) (ModConfig.get().doorShieldBashCooldownSeconds() * TICKS_PER_SECOND);
+		READY_AT.put(player.getUuid(), now + cooldown);
+		// Le client n'a que ce message pour dessiner la recharge sur l'icône
+		ModNetworking.sendShieldCooldown(player, cooldown);
 		PENDING.put(player.getUuid(), new Pending(hand, now + IMPACT_TICK));
 		ModNetworking.playAnimation(player, ANIMATION, hand);
 	}
@@ -99,8 +103,8 @@ public final class DoorShieldBash {
 		}
 		target.velocityModified = true;
 		player.onAttacking(target);
-		Stun.tryApply(target, config.shieldStunChance()
-				+ ModEnchantments.level(player.getWorld(), ModEnchantments.STUNNING, shield) * config.stunningChanceStep(), player);
+		int stunning = ModEnchantments.level(player.getWorld(), ModEnchantments.STUNNING, shield);
+		Stun.tryApply(target, config.shieldStunChance() + stunning * config.stunningChanceStep(), stunning, player);
 		shield.damage(config.doorShieldBashWear(), player, LivingEntity.getSlotForHand(hand));
 		player.getWorld().playSound(null, target.getX(), target.getY(), target.getZ(),
 				SoundEvents.ITEM_SHIELD_BLOCK, SoundCategory.PLAYERS, 1.0F, 0.7F);

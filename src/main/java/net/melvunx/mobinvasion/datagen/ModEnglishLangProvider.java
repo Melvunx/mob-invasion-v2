@@ -176,7 +176,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add("effect.mob-invasion.stun", "Stun");
 		translations.add("effect.mob-invasion.stun.description", "Unable to move or act: damage taken is increased.");
 		translations.add("enchantment.mob-invasion.stunning", "Stunning");
-		translations.add("enchantment.mob-invasion.stunning.desc", "The shield bash stuns more often.");
+		translations.add("enchantment.mob-invasion.stunning.desc", "The shield bash stuns more often and for longer.");
 		translations.add("effect.mob-invasion.dimensional_instability.description", "No voluntary teleportation while the effect lasts.");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds", "Stun: duration on mobs");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "In seconds");
@@ -200,6 +200,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_stun_chance_hard" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance per door bash");
 		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius", "Stun: first-person blur");
 		translations.add(ModConfigScreen.PREFIX + "stun_blur_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Peak blur strength while stunned, 0 to disable");
+		translations.add(ModConfigScreen.PREFIX + "stunning_mob_seconds_step", "Stunning: mob seconds per level");
+		translations.add(ModConfigScreen.PREFIX + "stunning_mob_seconds_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Added to the stun duration per enchantment level");
+		translations.add(ModConfigScreen.PREFIX + "stunning_player_seconds_step", "Stunning: player seconds per level");
+		translations.add(ModConfigScreen.PREFIX + "stunning_player_seconds_step" + ModConfigScreen.TOOLTIP_SUFFIX, "Added to the stun duration per enchantment level");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled", "Progress bar");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Shows a portal progress bar to nearby players");
 		translations.add(ModConfigScreen.PREFIX + "portal_boss_bar_radius", "Bar distance");
