@@ -127,6 +127,8 @@ public final class DrillFirstPerson {
 			Vector2f offset = DrillTremble.offset(player.age + tickDelta, player.getId());
 			tremble.set(offset.x * TREMBLE, offset.y * TREMBLE, 0.0F);
 		}
+		// Le poids à chaque pas suit le même chemin que la vibration : foreuse et mains bougent ensemble
+		tremble.add(DrillWalk.firstPersonOffset(tickDelta));
 		matrices.push();
 		matrices.translate(tremble.x, tremble.y, tremble.z);
 		matrices.multiply(RotationAxis.POSITIVE_X.rotation(-lowered * LOWERED_TILT));
