@@ -86,6 +86,10 @@ dependencies {
 	modLocalRuntime "maven.modrinth:mezzconfig:${project.mezz_config_version}"
 	modLocalRuntime "maven.modrinth:just-enough-effect-descriptions-jeed:${project.jeed_version}"
 	modLocalRuntime "maven.modrinth:just-enough-resources-jer:${project.jer_version}"
+	// Enchantment Descriptions (affiche nos clés « .desc » sur les livres) et ses deux bibliothèques
+	modLocalRuntime "maven.modrinth:enchantment-descriptions:${project.enchantment_descriptions_version}"
+	modLocalRuntime "maven.modrinth:bookshelf-lib:${project.bookshelf_version}"
+	modLocalRuntime "maven.modrinth:prickle:${project.prickle_version}"
 }
 
 processResources {

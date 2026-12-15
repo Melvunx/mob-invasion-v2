@@ -139,6 +139,8 @@ Réservées aux opérateurs :
 
 Le **Stabilisateur** consomme un fragment toutes les 10 minutes. Un signal de redstone de 8 ou plus le met en pause, et un comparateur lit son stock.
 
+Avec le mod [Enchantment Descriptions](https://modrinth.com/mod/enchantment-descriptions) (facultatif), chaque livre enchanté du mod affiche à quoi il sert.
+
 **Enchantements** (livres) :
 
 | Enchantement | Effet |

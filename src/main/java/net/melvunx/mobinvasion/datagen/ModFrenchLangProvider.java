@@ -158,6 +158,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add("item.mob-invasion.slag_plate", "Plaque de scories");
 		translations.add("item.mob-invasion.door_shield", "Bouclier-porte");
 		translations.add("enchantment.mob-invasion.shield_knockback", "Recul de bouclier");
+		translations.add("enchantment.mob-invasion.shield_knockback.desc", "Le coup de bouclier repousse plus loin.");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance", "Garde-porte : résistance au recul");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance" + ModConfigScreen.TOOLTIP_SUFFIX, "Part du recul qu'il ignore");
 		translations.add(ModConfigScreen.PREFIX + "door_shield_bash_damage", "Coup de bouclier : dégâts");
@@ -175,6 +176,7 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add("effect.mob-invasion.stun", "Étourdissement");
 		translations.add("effect.mob-invasion.stun.description", "Immobile et sans défense : les dégâts reçus sont augmentés.");
 		translations.add("enchantment.mob-invasion.stunning", "Étourdissement");
+		translations.add("enchantment.mob-invasion.stunning.desc", "Le coup de bouclier étourdit plus souvent.");
 		translations.add("effect.mob-invasion.dimensional_instability.description", "Aucune téléportation volontaire tant que dure l'effet.");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds", "Étourdissement : durée sur un mob");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "En secondes");
@@ -259,11 +261,17 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "stabilizer_fuel_interval_minutes", "Stabilisateur : minutes par fragment");
 		translations.add(ModConfigScreen.PREFIX + "stabilizer_fuel_interval_minutes" + ModConfigScreen.TOOLTIP_SUFFIX, "Durée pendant laquelle un fragment de portail fait fonctionner le stabilisateur");
 		translations.add("enchantment.mob-invasion.dimensional_persistence", "Persistance dimensionnelle");
+		translations.add("enchantment.mob-invasion.dimensional_persistence.desc", "Les portails du Rappel lié restent ouverts plus longtemps.");
 		translations.add("enchantment.mob-invasion.dimensional_efficiency", "Efficacité dimensionnelle");
+		translations.add("enchantment.mob-invasion.dimensional_efficiency.desc", "Recharge plus courte pour le Rappel lié et l'Allumeur du Nether. Dans le Stabilisateur, économise des fragments.");
 		translations.add("enchantment.mob-invasion.drill_servos", "Servomoteurs");
+		translations.add("enchantment.mob-invasion.drill_servos.desc", "La foreuse te ralentit moins.");
 		translations.add("enchantment.mob-invasion.drill_excavation", "Excavation");
+		translations.add("enchantment.mob-invasion.drill_excavation.desc", "La foreuse creuse une zone plus large. Accroupi : un seul bloc.");
 		translations.add("enchantment.mob-invasion.drill_piercing", "Tête perforante");
+		translations.add("enchantment.mob-invasion.drill_piercing.desc", "Chaque coup de foreuse fait plus de dégâts.");
 		translations.add("enchantment.mob-invasion.dimensional_capacity", "Capacité dimensionnelle");
+		translations.add("enchantment.mob-invasion.dimensional_capacity.desc", "Le Rappel lié stocke plus de fragments.");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Balise : portée");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Les balises réagissent à un portail à cette distance");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Balise : ouverture");

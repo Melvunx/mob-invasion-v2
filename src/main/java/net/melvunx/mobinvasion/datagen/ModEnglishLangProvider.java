@@ -158,6 +158,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add("item.mob-invasion.slag_plate", "Slag Plate");
 		translations.add("item.mob-invasion.door_shield", "Door Shield");
 		translations.add("enchantment.mob-invasion.shield_knockback", "Shield Knockback");
+		translations.add("enchantment.mob-invasion.shield_knockback.desc", "The shield bash pushes targets further.");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance", "Gatekeeper: knockback resistance");
 		translations.add(ModConfigScreen.PREFIX + "gatekeeper_knockback_resistance" + ModConfigScreen.TOOLTIP_SUFFIX, "Share of knockback it ignores");
 		translations.add(ModConfigScreen.PREFIX + "door_shield_bash_damage", "Shield bash: damage");
@@ -175,6 +176,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add("effect.mob-invasion.stun", "Stun");
 		translations.add("effect.mob-invasion.stun.description", "Unable to move or act: damage taken is increased.");
 		translations.add("enchantment.mob-invasion.stunning", "Stunning");
+		translations.add("enchantment.mob-invasion.stunning.desc", "The shield bash stuns more often.");
 		translations.add("effect.mob-invasion.dimensional_instability.description", "No voluntary teleportation while the effect lasts.");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds", "Stun: duration on mobs");
 		translations.add(ModConfigScreen.PREFIX + "stun_mob_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "In seconds");
@@ -259,11 +261,17 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "stabilizer_fuel_interval_minutes", "Stabilizer minutes per shard");
 		translations.add(ModConfigScreen.PREFIX + "stabilizer_fuel_interval_minutes" + ModConfigScreen.TOOLTIP_SUFFIX, "How long one portal shard keeps the stabilizer running");
 		translations.add("enchantment.mob-invasion.dimensional_persistence", "Dimensional Persistence");
+		translations.add("enchantment.mob-invasion.dimensional_persistence.desc", "Bound Recall portals stay open longer.");
 		translations.add("enchantment.mob-invasion.dimensional_efficiency", "Dimensional Efficiency");
+		translations.add("enchantment.mob-invasion.dimensional_efficiency.desc", "Shorter cooldown for the Bound Recall and the Nether Igniter. In the Stabilizer, saves portal shards.");
 		translations.add("enchantment.mob-invasion.drill_servos", "Servomotors");
+		translations.add("enchantment.mob-invasion.drill_servos.desc", "The drill slows you down less.");
 		translations.add("enchantment.mob-invasion.drill_excavation", "Excavation");
+		translations.add("enchantment.mob-invasion.drill_excavation.desc", "The drill digs a wider area. Sneak to dig a single block.");
 		translations.add("enchantment.mob-invasion.drill_piercing", "Piercing Head");
+		translations.add("enchantment.mob-invasion.drill_piercing.desc", "Each drill hit deals more damage.");
 		translations.add("enchantment.mob-invasion.dimensional_capacity", "Dimensional Capacity");
+		translations.add("enchantment.mob-invasion.dimensional_capacity.desc", "The Bound Recall stores more portal shards.");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius", "Beacon: interference range");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Beacons react to a portal within this distance");
 		translations.add(ModConfigScreen.PREFIX + "beacon_interference_open_radius", "Beacon: opening range");
