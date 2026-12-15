@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "mob-invasion:portal_shard"
+    },
+    "R": {
+      "item": "minecraft:recovery_compass"
+    },
+    "S": {
+      "item": "mob-invasion:recall_stone"
+    }
+  },
+  "pattern": [
+    " F ",
+    "FRF",
+    " S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:death_portal"
+  }
+}

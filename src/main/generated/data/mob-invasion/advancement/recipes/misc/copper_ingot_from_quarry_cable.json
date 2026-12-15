@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_quarry_cable": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mob-invasion:quarry_cable"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "mob-invasion:copper_ingot_from_quarry_cable"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_quarry_cable"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mob-invasion:copper_ingot_from_quarry_cable"
+    ]
+  }
+}

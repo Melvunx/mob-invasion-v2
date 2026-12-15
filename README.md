@@ -119,11 +119,11 @@ Réservées aux opérateurs :
 |---|---|---|
 | **Fragment de portail** | Ressource rare, carburant et ingrédient. | 10 % sur un mob de portail tué par un joueur ; coffres de donjons et de structures. |
 | **Balise dimensionnelle** | Objet rare. Réagit aux portails proches. | Ancient city, bastion, trial chambers, boss de portail, coffre de récompense, marchand ambulant. |
-| **Balise infernale** | Variante du Nether, futur ingrédient. | Créatif seulement pour l'instant. |
+| **Balise infernale** | Variante du Nether, futur ingrédient. | Établi : 1 balise dimensionnelle, 2 poudres de blaze, 2 répéteurs. |
 | **Amulette d'invocation** | Ouvre un portail rituel. | Fabrication : 6 fragments, 1 balise, 2 pépites d'or. |
-| **Pierre de rappel** | Retour au point de spawn **de la dimension où tu es** (jamais de changement de dimension), usage unique, refusée en combat. | Créatif seulement pour l'instant. |
-| **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. Le cristal montre son état : éteint sans lieu ou sans fragment, il brille quand un lieu est enregistré, vacille si ce lieu est dans une autre dimension, et pulse à l'ouverture. | Créatif seulement pour l'instant. |
-| **Portail de point de mort** | Une montre qui ouvre un portail à sens unique vers ton dernier lieu de mort, dans les 10 minutes qui suivent. Usage unique, réservé à celui qui l'ouvre ; le portail se ferme dès que tu le franchis, puis 10 minutes d'instabilité dimensionnelle. La montre est éteinte sans mort récente et passe en « urgent » sur la fin du délai. | Créatif seulement pour l'instant. |
+| **Pierre de rappel** | Retour au point de spawn **de la dimension où tu es** (jamais de changement de dimension), usage unique, refusée en combat. | Établi : 1 balise dimensionnelle et 4 ender pearls donnent 4 pierres. |
+| **Rappel lié** | Ouvre deux portails reliant le joueur à un lieu enregistré. Carburant : fragments. Refusé en combat. Le cristal montre son état : éteint sans lieu ou sans fragment, il brille quand un lieu est enregistré, vacille si ce lieu est dans une autre dimension, et pulse à l'ouverture. | Établi : balise dimensionnelle, fragment de portail, 2 ender pearls, 2 poudres lumineuses, 2 bobines cyan, 1 lingot de fer. |
+| **Portail de point de mort** | Une montre qui ouvre un portail à sens unique vers ton dernier lieu de mort, dans les 10 minutes qui suivent. Usage unique, réservé à celui qui l'ouvre ; le portail se ferme dès que tu le franchis, puis 10 minutes d'instabilité dimensionnelle. La montre est éteinte sans mort récente et passe en « urgent » sur la fin du délai. | Établi : boussole de récupération, 3 fragments de portail, 1 pierre de rappel. |
 | **Casque de plongée** | Respiration I, voile de hublot, retient son porteur face au Plongeur. Réparable avec des plaques de métal (ferraille rouillée cuite au four). | Établi : 4 plaques de métal, 1 lingot de cuivre, 1 vitre, 2 tuyaux d'air (provisoire). |
 | **Scaphandre des abysses** | Meilleure protection, Respiration II et vision de nuit sous l'eau. | Lâché usé par le Plongeur (5 %). |
 | **Casque-seau** | Le seau du Cloporte sur la tête : protège un peu. Réparable au lingot de fer. | Lâché par le Cloporte (3 %). |
@@ -133,8 +133,8 @@ Réservées aux opérateurs :
 | **Plaque de scories** | Matériau du Bouclier-porte. | Lâchée par le Garde-porte (1 à 2). |
 | **Étourdissement** | Effet : l'entité ne bouge plus, ne tourne plus la tête et n'agit plus, et elle reçoit plus de dégâts (×1,5 pour un mob pendant 2 s, ×1,25 pour un joueur pendant 1,5 s). Quatre étoiles tournent autour de sa tête ; à la première personne, la vue du joueur se trouble par vagues. Ensuite 5 s de répit. Bloquer le coup avec un bouclier l'évite. Boss vanilla immunisés, boss du mod deux fois moins longtemps. | Coup de bouclier (8 %, puis 14, 20 et 26 % avec l'enchantement **Étourdissement** I à III) et coup de porte du Garde-porte (10, 15 ou 20 % selon la difficulté). |
 | **Pièces de la foreuse** | Moteur (câble de carrière, 2 plaques de métal, bobine cyan, lampe cyan), manche (plaque de métal sur 2 planches), lampe cyan (lampe cassée + redstone). | Établi (provisoire). |
-| **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Créatif seulement pour l'instant. |
-| **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Créatif seulement pour l'instant. |
+| **Allumeur du Nether** | Ouvre un portail à sens unique entre l'Overworld et le Nether, sans obsidienne, avec un portail de sortie visible à l'arrivée. D'autres joueurs peuvent suivre tant qu'il est ouvert. Durabilité 64, recharge de 60 s. | Établi : balise infernale, fragments de portail, ender pearl, pépite d'or, plaque de métal. |
+| **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Établi : boussole, 3 câbles de carrière, fragment de portail. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
 
 Le **Stabilisateur** consomme un fragment toutes les 10 minutes. Un signal de redstone de 8 ou plus le met en pause, et un comparateur lit son stock.
@@ -166,6 +166,8 @@ Les autres mobs, répartis en factions (zombies, squelettes, creepers, endermen,
 ### Prévus
 
 Lanterne dimensionnelle, Brise-portail, arme « Fendeuse », nouvelles ressources et nouveaux butins (voir [`ITEM.md`](ITEM.md) et [`BLOCK.md`](BLOCK.md)).
+
+Recyclage : un câble de carrière redonne un lingot de cuivre, un tuyau d'air redonne 4 pépites de fer. La balise dimensionnelle ne se fabrique pas.
 
 > Les recettes de fabrication sont encore provisoires.
 
