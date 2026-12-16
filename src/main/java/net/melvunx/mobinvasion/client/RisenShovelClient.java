@@ -49,8 +49,12 @@ public final class RisenShovelClient {
 	/** Pendant un coup de pelle, vanilla ne balance plus l'objet : le geste ci-dessous le remplace. */
 	public static float swingProgress(float vanilla) {
 		AbstractClientPlayerEntity player = MinecraftClient.getInstance().player;
-		return player != null && player.getStackInHand(player.preferredHand).getItem() instanceof RisenShovelItem
-				? 0 : vanilla;
+		if (player == null) {
+			return vanilla;
+		}
+		// preferredHand vaut null tant que le joueur n'a rien swingé : même repli que vanilla
+		Hand hand = player.preferredHand != null ? player.preferredHand : Hand.MAIN_HAND;
+		return player.getStackInHand(hand).getItem() instanceof RisenShovelItem ? 0 : vanilla;
 	}
 
 	/** Appelée par le mixin juste avant que vanilla dessine l'objet tenu. */
