@@ -14,6 +14,7 @@ public class MobInvasionDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModChestLootProvider::new);
 		pack.addProvider(ModEntityLootProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
+		pack.addProvider(ModBlockTagProvider::new);
 		pack.addProvider(ModItemTagProvider::new);
 		pack.addProvider(ModEntityTagProvider::new);
 		pack.addProvider(ModEnchantmentTagProvider::new);

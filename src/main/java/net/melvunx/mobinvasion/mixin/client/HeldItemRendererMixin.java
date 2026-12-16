@@ -3,6 +3,7 @@ package net.melvunx.mobinvasion.mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.melvunx.mobinvasion.client.DoorShieldFirstPerson;
 import net.melvunx.mobinvasion.client.DrillFirstPerson;
+import net.melvunx.mobinvasion.client.RisenShovelClient;
 import net.melvunx.mobinvasion.item.DoorShieldItem;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -16,6 +17,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Remplace le rendu en première personne quand le joueur tient un objet à deux mains. */
@@ -41,12 +43,19 @@ public abstract class HeldItemRendererMixin {
 		}
 	}
 
+	/** La Pelle du déterré a son propre coup : on retire le balancement vanilla pour ne pas les additionner. */
+	@ModifyVariable(method = "renderFirstPersonItem", at = @At("HEAD"), argsOnly = true, ordinal = 2)
+	private float mobinvasion$replaceVanillaSwing(float swingProgress) {
+		return RisenShovelClient.swingProgress(swingProgress);
+	}
+
 	@Inject(method = "renderFirstPersonItem", at = @At(value = "INVOKE", target =
 			"Lnet/minecraft/client/render/item/HeldItemRenderer;renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/client/render/model/json/ModelTransformationMode;ZLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"))
 	private void mobinvasion$animateDoorShield(AbstractClientPlayerEntity player, float tickDelta, float pitch,
 			Hand hand, float swingProgress, ItemStack stack, float equipProgress, MatrixStack matrices,
 			VertexConsumerProvider vertices, int light, CallbackInfo ci) {
 		DoorShieldFirstPerson.transform(player, hand, stack, tickDelta, matrices);
+		RisenShovelClient.transform(player, hand, stack, tickDelta, matrices);
 	}
 
 	/** Lever le Bouclier-porte le ferait d'abord plonger sous l'écran, comme un objet qu'on change. */

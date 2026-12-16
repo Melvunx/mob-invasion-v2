@@ -132,7 +132,11 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("gatekeeper_stun_chance_hard"),
 				slider("stun_blur_radius", 0, ModConfig.MAX_BLUR_RADIUS),
 				quarters("stunning_mob_seconds_step", 5),
-				quarters("stunning_player_seconds_step", 5)
+				quarters("stunning_player_seconds_step", 5),
+				quarters("sap_slow_seconds", 10),
+				slider("sap_slow_amplifier", 0, ModConfig.MAX_SAP_AMPLIFIER),
+				quarters("deep_sap_seconds_step", 5),
+				quarters("sap_dig_speed_bonus", 4)
 		});
 	}
 

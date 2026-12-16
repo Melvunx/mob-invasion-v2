@@ -110,7 +110,11 @@ public record ModConfig(
 		double gatekeeperStunChanceHard,
 		int stunBlurRadius,
 		double stunningMobSecondsStep,
-		double stunningPlayerSecondsStep
+		double stunningPlayerSecondsStep,
+		double sapSlowSeconds,
+		int sapSlowAmplifier,
+		double deepSapSecondsStep,
+		double sapDigSpeedBonus
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -134,6 +138,8 @@ public record ModConfig(
 	public static final int MAX_TRADE_COUNT = 64;
 	/** Rayon maximal du flou de l'étourdissement (les menus vanilla montent à 10). */
 	public static final int MAX_BLUR_RADIUS = 20;
+	/** Lenteur maximale de la Sape : le niveau V ferait presque arrêter la cible. */
+	public static final int MAX_SAP_AMPLIFIER = 4;
 
 	/** Blocs creusables par défaut : ni minerais précieux, ni obsidienne, ni blocs à inventaire. « # » = étiquette. */
 	public static final List<String> DEFAULT_BREAKABLE_BLOCKS = List.of(
@@ -156,7 +162,8 @@ public record ModConfig(
 			1, 5, 3, 0.5, 0.1, 0.25, 0.1, 0.5, 20, 12, 5,
 			30, 1.0, 0.5,
 			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
-			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25);
+			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25,
+			1.5, 0, 0.5, 0.5);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -322,7 +329,11 @@ public record ModConfig(
 				readChance(json, "gatekeeper_stun_chance_hard", d.gatekeeperStunChanceHard),
 				readInt(json, "stun_blur_radius", d.stunBlurRadius, 0, MAX_BLUR_RADIUS),
 				readNumber(json, "stunning_mob_seconds_step", d.stunningMobSecondsStep, value -> value >= 0 && value <= 5),
-				readNumber(json, "stunning_player_seconds_step", d.stunningPlayerSecondsStep, value -> value >= 0 && value <= 5));
+				readNumber(json, "stunning_player_seconds_step", d.stunningPlayerSecondsStep, value -> value >= 0 && value <= 5),
+				readNumber(json, "sap_slow_seconds", d.sapSlowSeconds, value -> value >= 0 && value <= 10),
+				readInt(json, "sap_slow_amplifier", d.sapSlowAmplifier, 0, MAX_SAP_AMPLIFIER),
+				readNumber(json, "deep_sap_seconds_step", d.deepSapSecondsStep, value -> value >= 0 && value <= 5),
+				readNumber(json, "sap_dig_speed_bonus", d.sapDigSpeedBonus, value -> value >= 0 && value <= 4));
 	}
 
 	public JsonObject toJson() {
@@ -417,6 +428,10 @@ public record ModConfig(
 		json.addProperty("stun_blur_radius", stunBlurRadius);
 		json.addProperty("stunning_mob_seconds_step", stunningMobSecondsStep);
 		json.addProperty("stunning_player_seconds_step", stunningPlayerSecondsStep);
+		json.addProperty("sap_slow_seconds", sapSlowSeconds);
+		json.addProperty("sap_slow_amplifier", sapSlowAmplifier);
+		json.addProperty("deep_sap_seconds_step", deepSapSecondsStep);
+		json.addProperty("sap_dig_speed_bonus", sapDigSpeedBonus);
 		return json;
 	}
 

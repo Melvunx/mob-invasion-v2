@@ -27,7 +27,9 @@ public class ModEnchantmentTagProvider extends FabricTagProvider<Enchantment> {
 				.add(ModEnchantments.DRILL_PIERCING)
 				.add(ModEnchantments.DRILL_EXCAVATION)
 				.add(ModEnchantments.SHIELD_KNOCKBACK)
-				.add(ModEnchantments.STUNNING);
+				.add(ModEnchantments.STUNNING)
+				.add(ModEnchantments.DEEP_SAP)
+				.add(ModEnchantments.FINISHER);
 		getOrCreateTagBuilder(ModEnchantments.DRILL_EXCLUSIVE_SET)
 				.add(ModEnchantments.DRILL_SERVOS)
 				.add(ModEnchantments.DRILL_PIERCING);

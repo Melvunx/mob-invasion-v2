@@ -1,7 +1,19 @@
 package net.melvunx.mobinvasion.enchantment;
 
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.registry.ModEffects;
 import net.melvunx.mobinvasion.registry.ModItemTags;
+
+import net.minecraft.enchantment.EnchantmentLevelBasedValue;
+import net.minecraft.enchantment.effect.value.AddEnchantmentEffect;
+import net.minecraft.component.EnchantmentEffectComponentTypes;
+import net.minecraft.entity.effect.StatusEffects;
+import net.minecraft.loot.condition.AnyOfLootCondition;
+import net.minecraft.loot.condition.EntityPropertiesLootCondition;
+import net.minecraft.loot.condition.LootCondition;
+import net.minecraft.loot.context.LootContext;
+import net.minecraft.predicate.entity.EntityEffectPredicate;
+import net.minecraft.predicate.entity.EntityPredicate;
 import net.minecraft.component.type.AttributeModifierSlot;
 import net.minecraft.component.type.ItemEnchantmentsComponent;
 import net.minecraft.enchantment.Enchantment;
@@ -43,6 +55,11 @@ public final class ModEnchantments {
 	/** Armes qui étourdissent : augmente la chance d'étourdir. */
 	public static final RegistryKey<Enchantment> STUNNING = key("stunning");
 
+	/** Pelle du déterré : la Sape ralentit plus longtemps et plus fort. */
+	public static final RegistryKey<Enchantment> DEEP_SAP = key("deep_sap");
+	/** Pelle du déterré : dégâts bonus sur une cible ralentie ou étourdie. */
+	public static final RegistryKey<Enchantment> FINISHER = key("finisher");
+
 	/** Les enchantements de foreuse s'excluent : il faut choisir entre mobilité et dégâts. */
 	public static final TagKey<Enchantment> DRILL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/drill"));
@@ -50,7 +67,7 @@ public final class ModEnchantments {
 	/** Tous les enchantements du mod, dans l'ordre d'affichage. */
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
 			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
-			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING);
+			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING, DEEP_SAP, FINISHER);
 
 	public static final int MAX_LEVEL = 3;
 	public static final int MAX_PIERCING_LEVEL = 4;
@@ -58,6 +75,9 @@ public final class ModEnchantments {
 	public static final int MAX_STUNNING_LEVEL = 3;
 	private static final int WEIGHT = 2;
 	private static final int ANVIL_COST = 4;
+	/** Dégâts bonus du Coup de grâce : 1,5 au niveau I, puis +1 par niveau (provisoire, à régler en jeu). */
+	private static final float FINISHER_BASE_DAMAGE = 1.5F;
+	private static final float FINISHER_DAMAGE_STEP = 1.0F;
 
 	private ModEnchantments() {
 	}
@@ -105,6 +125,29 @@ public final class ModEnchantments {
 				items.getOrThrow(ModItemTags.ENCHANTABLE_STUNNING), WEIGHT, MAX_STUNNING_LEVEL,
 				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
 				AttributeModifierSlot.HAND)));
+		bootstrapRisen(registerable, items);
+	}
+
+	/** Enchantements des armes du déterré (ajoutés au fil des armes). */
+	private static void bootstrapRisen(Registerable<Enchantment> registerable, RegistryEntryLookup<Item> items) {
+		register(registerable, DEEP_SAP, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_SHOVEL), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)));
+		// Coup de grâce : l'effet « damage » est le même que Tranchant, mais il ne joue que si la cible a l'un des
+		// deux effets. La condition se lit sur la victime (THIS) au moment où les dégâts sont calculés.
+		LootCondition.Builder slowedOrStunned = AnyOfLootCondition.builder(
+				EntityPropertiesLootCondition.builder(LootContext.EntityTarget.THIS, EntityPredicate.Builder.create()
+						.effects(EntityEffectPredicate.Builder.create().addEffect(StatusEffects.SLOWNESS))),
+				EntityPropertiesLootCondition.builder(LootContext.EntityTarget.THIS, EntityPredicate.Builder.create()
+						.effects(EntityEffectPredicate.Builder.create().addEffect(ModEffects.STUN))));
+		register(registerable, FINISHER, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_SHOVEL), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND))
+				.addEffect(EnchantmentEffectComponentTypes.DAMAGE,
+						new AddEnchantmentEffect(EnchantmentLevelBasedValue.linear(FINISHER_BASE_DAMAGE, FINISHER_DAMAGE_STEP)),
+						slowedOrStunned));
 	}
 
 	private static void register(Registerable<Enchantment> registerable, RegistryKey<Enchantment> key,

@@ -58,6 +58,11 @@ final class PlayerGestures {
 		}
 	}
 
+	/** Geste joué sur place (sans passer par le serveur) : le coup de pelle suit le swing que le client voit déjà. */
+	static void playLocal(AbstractClientPlayerEntity player, Identifier animation, boolean leftArm) {
+		play(player, animation, leftArm);
+	}
+
 	private static void play(AbstractClientPlayerEntity player, Identifier animation, boolean leftArm) {
 		if (!(PlayerAnimationAccess.getPlayerAnimationLayer(player, LAYER) instanceof PlayerAnimationController controller)) {
 			return;

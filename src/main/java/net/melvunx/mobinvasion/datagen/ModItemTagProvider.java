@@ -26,6 +26,9 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DRILL).add(ModItems.PORTABLE_DRILL);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DOOR_SHIELD).add(ModItems.DOOR_SHIELD);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_STUNNING).add(ModItems.DOOR_SHIELD);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_SHOVEL).add(ModItems.RISEN_SHOVEL);
+		// Étiquette vanilla des pelles : Efficacité, Toucher de soie, Solidité, Raccommodage…
+		getOrCreateTagBuilder(ItemTags.SHOVELS).add(ModItems.RISEN_SHOVEL);
 		// Casques : Respiration, Protection, Solidité… passent par l'étiquette vanilla
 		getOrCreateTagBuilder(ItemTags.HEAD_ARMOR).add(ModItems.DIVING_HELMET, ModItems.ABYSSAL_DIVING_HELMET,
 				ModItems.BUCKET_HELMET);

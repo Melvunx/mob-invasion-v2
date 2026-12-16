@@ -179,6 +179,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 				.criterion(hasItem(ModItems.INFERNAL_BEACON), conditionsFromItem(ModItems.INFERNAL_BEACON))
 				.offerTo(exporter);
 
+		// Armes des guerriers déterrés (grilles validées le 2026-12-16)
+		ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.RISEN_SHOVEL)
+				.pattern(" S ")
+				.pattern("SCS")
+				.pattern(" BQ")
+				.input('S', ModItems.SLAG_PLATE)
+				.input('C', ModItems.CYAN_COIL)
+				.input('B', Items.BONE)
+				.input('Q', ModItems.QUARRY_CABLE)
+				.criterion(hasItem(ModItems.SLAG_PLATE), conditionsFromItem(ModItems.SLAG_PLATE))
+				.offerTo(exporter);
+
 		ShapedRecipeJsonBuilder.create(RecipeCategory.TRANSPORTATION, ModItems.DEATH_PORTAL)
 				.pattern(" F ")
 				.pattern("FRF")

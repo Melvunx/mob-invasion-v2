@@ -23,6 +23,8 @@ import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.minecraft.item.PickaxeItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.item.RisenShovelItem;
+import net.minecraft.item.ShovelItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentLevelEntry;
@@ -79,6 +81,12 @@ public final class ModItems {
 	public static final Item PORTABLE_DRILL = register("portable_drill", new PortableDrillItem(new Item.Settings()
 			.attributeModifiers(PickaxeItem.createAttributeModifiers(ModToolMaterials.DRILL, 1.0F, -2.8F))
 			.rarity(Rarity.UNCOMMON)));
+
+	/** Armes des guerriers déterrés : craftables, et lâchées usées par leurs porteurs. */
+	public static final Item RISEN_SHOVEL = register("risen_shovel", new RisenShovelItem(ModToolMaterials.RISEN,
+			new Item.Settings().maxDamage(ModToolMaterials.RISEN.getDurability())
+					.attributeModifiers(ShovelItem.createAttributeModifiers(ModToolMaterials.RISEN, 1.5F, -3.0F))
+					.rarity(Rarity.UNCOMMON)));
 
 	/** Œufs d'apparition des zombies du mod : couleur de fond puis couleur des taches, reprises de leur texture. */
 	public static final Item CASTOFF_SPAWN_EGG = spawnEgg("castoff", ModEntities.CASTOFF, 0x9A9187, 0xCC7220);
@@ -142,6 +150,7 @@ public final class ModItems {
 						entries.add(PORTABLE_DRILL);
 						entries.add(SLAG_PLATE);
 						entries.add(DOOR_SHIELD);
+						entries.add(RISEN_SHOVEL);
 						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})

@@ -281,7 +281,11 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "gatekeeper_stun_chance_hard": 0.2,
   "stun_blur_radius": 7,
   "stunning_mob_seconds_step": 0.5,
-  "stunning_player_seconds_step": 0.25
+  "stunning_player_seconds_step": 0.25,
+  "sap_slow_seconds": 1.5,
+  "sap_slow_amplifier": 0,
+  "deep_sap_seconds_step": 0.5,
+  "sap_dig_speed_bonus": 0.5
 }
 ```
 

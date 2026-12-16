@@ -7,6 +7,8 @@
     "mob-invasion:drill_piercing",
     "mob-invasion:drill_excavation",
     "mob-invasion:shield_knockback",
-    "mob-invasion:stunning"
+    "mob-invasion:stunning",
+    "mob-invasion:deep_sap",
+    "mob-invasion:finisher"
   ]
 }

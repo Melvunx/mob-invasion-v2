@@ -23,6 +23,9 @@ public final class ModItemTags {
 	/** Armes qui peuvent étourdir : le Bouclier-porte, plus tard le marteau. */
 	public static final TagKey<Item> ENCHANTABLE_STUNNING = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/stunning"));
 
+	/** Pelle du déterré : Sape profonde et Coup de grâce. */
+	public static final TagKey<Item> ENCHANTABLE_RISEN_SHOVEL = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/risen_shovel"));
+
 	private ModItemTags() {
 	}
 }
