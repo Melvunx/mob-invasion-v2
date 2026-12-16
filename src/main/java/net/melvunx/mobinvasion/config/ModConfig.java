@@ -114,7 +114,12 @@ public record ModConfig(
 		double sapSlowSeconds,
 		int sapSlowAmplifier,
 		double deepSapSecondsStep,
-		double sapDigSpeedBonus
+		double sapDigSpeedBonus,
+		double lungeDistance,
+		double lungeCooldownSeconds,
+		double lungeKnockback,
+		double lungeKnockbackStep,
+		double lungeDamageStep
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -139,6 +144,8 @@ public record ModConfig(
 	/** Rayon maximal du flou de l'étourdissement (les menus vanilla montent à 10). */
 	public static final int MAX_BLUR_RADIUS = 20;
 	/** Lenteur maximale de la Sape : le niveau V ferait presque arrêter la cible. */
+	/** Plafond de la distance de la Fente : au-delà, l'élan traverserait trop de chunks en trois ticks. */
+	public static final int MAX_LUNGE_DISTANCE = 10;
 	public static final int MAX_SAP_AMPLIFIER = 4;
 
 	/** Blocs creusables par défaut : ni minerais précieux, ni obsidienne, ni blocs à inventaire. « # » = étiquette. */
@@ -163,7 +170,8 @@ public record ModConfig(
 			30, 1.0, 0.5,
 			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
 			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25,
-			1.5, 0, 0.5, 0.5);
+			1.5, 0, 0.5, 0.5,
+			4.5, 8.0, 0.8, 0.4, 0.2);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -333,7 +341,12 @@ public record ModConfig(
 				readNumber(json, "sap_slow_seconds", d.sapSlowSeconds, value -> value >= 0 && value <= 10),
 				readInt(json, "sap_slow_amplifier", d.sapSlowAmplifier, 0, MAX_SAP_AMPLIFIER),
 				readNumber(json, "deep_sap_seconds_step", d.deepSapSecondsStep, value -> value >= 0 && value <= 5),
-				readNumber(json, "sap_dig_speed_bonus", d.sapDigSpeedBonus, value -> value >= 0 && value <= 4));
+				readNumber(json, "sap_dig_speed_bonus", d.sapDigSpeedBonus, value -> value >= 0 && value <= 4),
+				readNumber(json, "lunge_distance", d.lungeDistance, value -> value >= 1 && value <= MAX_LUNGE_DISTANCE),
+				readNumber(json, "lunge_cooldown_seconds", d.lungeCooldownSeconds, value -> value >= 0 && value <= 60),
+				readNumber(json, "lunge_knockback", d.lungeKnockback, value -> value >= 0 && value <= 3),
+				readNumber(json, "lunge_knockback_step", d.lungeKnockbackStep, value -> value >= 0 && value <= 2),
+				readNumber(json, "lunge_damage_step", d.lungeDamageStep, value -> value >= 0 && value <= 2));
 	}
 
 	public JsonObject toJson() {
@@ -432,6 +445,11 @@ public record ModConfig(
 		json.addProperty("sap_slow_amplifier", sapSlowAmplifier);
 		json.addProperty("deep_sap_seconds_step", deepSapSecondsStep);
 		json.addProperty("sap_dig_speed_bonus", sapDigSpeedBonus);
+		json.addProperty("lunge_distance", lungeDistance);
+		json.addProperty("lunge_cooldown_seconds", lungeCooldownSeconds);
+		json.addProperty("lunge_knockback", lungeKnockback);
+		json.addProperty("lunge_knockback_step", lungeKnockbackStep);
+		json.addProperty("lunge_damage_step", lungeDamageStep);
 		return json;
 	}
 

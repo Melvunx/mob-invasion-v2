@@ -27,6 +27,9 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DOOR_SHIELD).add(ModItems.DOOR_SHIELD);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_STUNNING).add(ModItems.DOOR_SHIELD);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_SHOVEL).add(ModItems.RISEN_SHOVEL);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_BLADE).add(ModItems.RISEN_BLADE);
+		// Étiquette vanilla des épées : Tranchant, Châtiment, Aura de feu, Solidité, Raccommodage…
+		getOrCreateTagBuilder(ItemTags.SWORDS).add(ModItems.RISEN_BLADE);
 		// Étiquette vanilla des pelles : Efficacité, Toucher de soie, Solidité, Raccommodage…
 		getOrCreateTagBuilder(ItemTags.SHOVELS).add(ModItems.RISEN_SHOVEL);
 		// Casques : Respiration, Protection, Solidité… passent par l'étiquette vanilla

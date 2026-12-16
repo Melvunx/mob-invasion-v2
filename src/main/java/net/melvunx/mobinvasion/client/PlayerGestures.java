@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.item.DoorShieldBash;
+import net.melvunx.mobinvasion.item.RisenBladeLunge;
 import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
@@ -37,6 +38,9 @@ final class PlayerGestures {
 				play(player, payload.animation(), payload.leftArm());
 				if (player == context.player() && payload.animation().equals(DoorShieldBash.ANIMATION)) {
 					DoorShieldFirstPerson.startBash(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
+				}
+				if (player == context.player() && payload.animation().equals(RisenBladeLunge.ANIMATION)) {
+					RisenBladeClient.startLunge(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
 				}
 			}
 		});

@@ -23,8 +23,10 @@ import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.minecraft.item.PickaxeItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.item.RisenBladeItem;
 import net.melvunx.mobinvasion.item.RisenShovelItem;
 import net.minecraft.item.ShovelItem;
+import net.minecraft.item.SwordItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentLevelEntry;
@@ -86,6 +88,11 @@ public final class ModItems {
 	public static final Item RISEN_SHOVEL = register("risen_shovel", new RisenShovelItem(ModToolMaterials.RISEN,
 			new Item.Settings().maxDamage(ModToolMaterials.RISEN.getDurability())
 					.attributeModifiers(ShovelItem.createAttributeModifiers(ModToolMaterials.RISEN, 1.5F, -3.0F))
+					.rarity(Rarity.UNCOMMON)));
+
+	public static final Item RISEN_BLADE = register("risen_blade", new RisenBladeItem(ModToolMaterials.RISEN,
+			new Item.Settings().maxDamage(ModToolMaterials.RISEN.getDurability())
+					.attributeModifiers(SwordItem.createAttributeModifiers(ModToolMaterials.RISEN, 3, -2.4F))
 					.rarity(Rarity.UNCOMMON)));
 
 	/** Œufs d'apparition des zombies du mod : couleur de fond puis couleur des taches, reprises de leur texture. */
@@ -151,6 +158,7 @@ public final class ModItems {
 						entries.add(SLAG_PLATE);
 						entries.add(DOOR_SHIELD);
 						entries.add(RISEN_SHOVEL);
+						entries.add(RISEN_BLADE);
 						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})

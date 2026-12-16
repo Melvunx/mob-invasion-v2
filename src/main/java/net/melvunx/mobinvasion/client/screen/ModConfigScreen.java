@@ -136,7 +136,12 @@ public class ModConfigScreen extends GameOptionsScreen {
 				quarters("sap_slow_seconds", 10),
 				slider("sap_slow_amplifier", 0, ModConfig.MAX_SAP_AMPLIFIER),
 				quarters("deep_sap_seconds_step", 5),
-				quarters("sap_dig_speed_bonus", 4)
+				quarters("sap_dig_speed_bonus", 4),
+				quarters("lunge_distance", ModConfig.MAX_LUNGE_DISTANCE),
+				slider("lunge_cooldown_seconds", 0, 60),
+				quarters("lunge_knockback", 3),
+				quarters("lunge_knockback_step", 2),
+				percent("lunge_damage_step")
 		});
 	}
 

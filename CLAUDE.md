@@ -285,7 +285,12 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "sap_slow_seconds": 1.5,
   "sap_slow_amplifier": 0,
   "deep_sap_seconds_step": 0.5,
-  "sap_dig_speed_bonus": 0.5
+  "sap_dig_speed_bonus": 0.5,
+  "lunge_distance": 4.5,
+  "lunge_cooldown_seconds": 8.0,
+  "lunge_knockback": 0.8,
+  "lunge_knockback_step": 0.4,
+  "lunge_damage_step": 0.2
 }
 ```
 

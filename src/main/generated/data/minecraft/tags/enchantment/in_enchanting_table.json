@@ -9,6 +9,8 @@
     "mob-invasion:shield_knockback",
     "mob-invasion:stunning",
     "mob-invasion:deep_sap",
-    "mob-invasion:finisher"
+    "mob-invasion:finisher",
+    "mob-invasion:lunge_knockback",
+    "mob-invasion:lunge_damage"
   ]
 }

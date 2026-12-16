@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "C": {
+      "item": "mob-invasion:cyan_coil"
+    },
+    "P": {
+      "item": "mob-invasion:steel_plate"
+    },
+    "S": {
+      "item": "mob-invasion:slag_plate"
+    }
+  },
+  "pattern": [
+    " P ",
+    " P ",
+    "SBC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:risen_blade"
+  }
+}

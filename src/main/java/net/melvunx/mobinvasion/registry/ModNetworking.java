@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.melvunx.mobinvasion.item.DoorShieldBash;
+import net.melvunx.mobinvasion.item.RisenBladeLunge;
 import net.melvunx.mobinvasion.item.DrillWork;
 import net.melvunx.mobinvasion.item.compass.CompassTargets;
 import net.melvunx.mobinvasion.network.CompassTargetsPayload;
@@ -60,6 +61,9 @@ public final class ModNetworking {
 		ServerTickEvents.END_SERVER_TICK.register(server ->
 				server.getPlayerManager().getPlayerList().forEach(DoorShieldBash::tick));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> DoorShieldBash.forget(handler.player.getUuid()));
+		ServerTickEvents.END_SERVER_TICK.register(server ->
+				server.getPlayerManager().getPlayerList().forEach(RisenBladeLunge::tick));
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> RisenBladeLunge.forget(handler.player.getUuid()));
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> DeathPoints.sync(handler.player));
 		ServerTickEvents.END_SERVER_TICK.register(ModNetworking::sendCompassTargets);
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> SENT.remove(handler.player.getUuid()));

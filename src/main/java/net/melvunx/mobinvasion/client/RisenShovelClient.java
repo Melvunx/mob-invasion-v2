@@ -7,8 +7,6 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.RotationAxis;
 
 /**
  * Le coup de la Pelle du déterré : à chaque swing, animation PAL vue de l'extérieur, et à la première
@@ -63,30 +61,9 @@ public final class RisenShovelClient {
 		}
 		Arm arm = hand == Hand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
 		float time = (player.age - swingStart + tickDelta) / TICKS_PER_SECOND;
-		if (arm != swingArm || time < 0 || time >= SWING[SWING.length - 1][0]) {
+		if (arm != swingArm) {
 			return;
 		}
-		int next = 1;
-		while (SWING[next][0] < time) {
-			next++;
-		}
-		float[] from = SWING[next - 1];
-		float[] to = SWING[next];
-		float t = smooth((time - from[0]) / (to[0] - from[0]));
-		float[] value = new float[6];
-		for (int i = 1; i < 6; i++) {
-			value[i] = MathHelper.lerp(t, from[i], to[i]);
-		}
-		// « Vers le centre » : vers la gauche en main droite, vers la droite en main gauche ; le lacet suit le même sens
-		int side = arm == Arm.LEFT ? 1 : -1;
-		matrices.translate(side * value[1], value[2], value[3]);
-		// Tangage négatif : la pointe part vers l'avant
-		matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(value[4]));
-		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-side * value[5]));
-	}
-
-	/** Départ et arrivée en douceur. */
-	private static float smooth(float t) {
-		return t * t * (3 - 2 * t);
+		HeldKeyframes.apply(SWING, time, arm, matrices);
 	}
 }

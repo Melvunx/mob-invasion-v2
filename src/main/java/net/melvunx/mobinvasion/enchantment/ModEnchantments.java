@@ -60,6 +60,13 @@ public final class ModEnchantments {
 	/** Pelle du déterré : dégâts bonus sur une cible ralentie ou étourdie. */
 	public static final RegistryKey<Enchantment> FINISHER = key("finisher");
 
+	/** Lame du déterré : la Fente repousse plus loin. Incompatible avec {@link #LUNGE_DAMAGE}. */
+	public static final RegistryKey<Enchantment> LUNGE_KNOCKBACK = key("lunge_knockback");
+	/** Lame du déterré : la Fente fait plus de dégâts. */
+	public static final RegistryKey<Enchantment> LUNGE_DAMAGE = key("lunge_damage");
+	public static final TagKey<Enchantment> LUNGE_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
+			MobInvasion.id("exclusive_set/lunge"));
+
 	/** Les enchantements de foreuse s'excluent : il faut choisir entre mobilité et dégâts. */
 	public static final TagKey<Enchantment> DRILL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/drill"));
@@ -67,12 +74,14 @@ public final class ModEnchantments {
 	/** Tous les enchantements du mod, dans l'ordre d'affichage. */
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
 			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
-			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING, DEEP_SAP, FINISHER);
+			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING, DEEP_SAP, FINISHER,
+			LUNGE_KNOCKBACK, LUNGE_DAMAGE);
 
 	public static final int MAX_LEVEL = 3;
 	public static final int MAX_PIERCING_LEVEL = 4;
 	public static final int MAX_SHIELD_LEVEL = 2;
 	public static final int MAX_STUNNING_LEVEL = 3;
+	public static final int MAX_LUNGE_KNOCKBACK_LEVEL = 2;
 	private static final int WEIGHT = 2;
 	private static final int ANVIL_COST = 4;
 	/** Dégâts bonus du Coup de grâce : 1,5 au niveau I, puis +1 par niveau (provisoire, à régler en jeu). */
@@ -148,6 +157,19 @@ public final class ModEnchantments {
 				.addEffect(EnchantmentEffectComponentTypes.DAMAGE,
 						new AddEnchantmentEffect(EnchantmentLevelBasedValue.linear(FINISHER_BASE_DAMAGE, FINISHER_DAMAGE_STEP)),
 						slowedOrStunned));
+
+		// Lame : les deux enchantements de Fente s'excluent (reculer plus loin ou frapper plus fort). Leur niveau est
+		// lu par la Fente elle-même, pas par un effet de dégâts : un coup normal de l'épée n'en profite pas
+		RegistryEntryList<Enchantment> lungeExclusive = registerable.getRegistryLookup(RegistryKeys.ENCHANTMENT)
+				.getOrThrow(LUNGE_EXCLUSIVE_SET);
+		register(registerable, LUNGE_KNOCKBACK, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_BLADE), WEIGHT, MAX_LUNGE_KNOCKBACK_LEVEL,
+				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(lungeExclusive));
+		register(registerable, LUNGE_DAMAGE, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_BLADE), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(lungeExclusive));
 	}
 
 	private static void register(Registerable<Enchantment> registerable, RegistryKey<Enchantment> key,
