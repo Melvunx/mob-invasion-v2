@@ -11,6 +11,8 @@
     "mob-invasion:deep_sap",
     "mob-invasion:finisher",
     "mob-invasion:lunge_knockback",
-    "mob-invasion:lunge_damage"
+    "mob-invasion:lunge_damage",
+    "mob-invasion:whirl_duration",
+    "mob-invasion:whirl_tornado"
   ]
 }

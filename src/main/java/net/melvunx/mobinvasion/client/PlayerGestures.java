@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.item.DoorShieldBash;
+import net.melvunx.mobinvasion.item.RisenAxeWhirl;
 import net.melvunx.mobinvasion.item.RisenBladeLunge;
 import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
 import net.minecraft.client.MinecraftClient;
@@ -39,6 +40,9 @@ final class PlayerGestures {
 				if (player == context.player() && payload.animation().equals(DoorShieldBash.ANIMATION)) {
 					DoorShieldFirstPerson.startBash(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
 				}
+				if (player == context.player()) {
+					RisenAxeClient.onGesture(payload.animation(), payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
+				}
 				if (player == context.player() && payload.animation().equals(RisenBladeLunge.ANIMATION)) {
 					RisenBladeClient.startLunge(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
 				}
@@ -69,6 +73,10 @@ final class PlayerGestures {
 
 	private static void play(AbstractClientPlayerEntity player, Identifier animation, boolean leftArm) {
 		if (!(PlayerAnimationAccess.getPlayerAnimationLayer(player, LAYER) instanceof PlayerAnimationController controller)) {
+			return;
+		}
+		if (animation.equals(RisenAxeWhirl.STOP)) {
+			controller.stopTriggeredAnimation();
 			return;
 		}
 		controller.triggerAnimation(leftArm ? animation.withSuffixedPath(LEFT_SUFFIX) : animation);

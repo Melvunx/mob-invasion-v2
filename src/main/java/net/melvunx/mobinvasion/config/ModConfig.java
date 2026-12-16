@@ -119,7 +119,14 @@ public record ModConfig(
 		double lungeCooldownSeconds,
 		double lungeKnockback,
 		double lungeKnockbackStep,
-		double lungeDamageStep
+		double lungeDamageStep,
+		double whirlRadius,
+		double whirlCooldownSeconds,
+		double whirlDamageMultiplier,
+		double whirlKnockback,
+		int whirlWear,
+		double tornadoRadius,
+		double tornadoKnockback
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -171,7 +178,8 @@ public record ModConfig(
 			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
 			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25,
 			1.5, 0, 0.5, 0.5,
-			4.5, 8.0, 0.8, 0.4, 0.2);
+			4.5, 8.0, 0.8, 0.4, 0.2,
+			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -346,7 +354,14 @@ public record ModConfig(
 				readNumber(json, "lunge_cooldown_seconds", d.lungeCooldownSeconds, value -> value >= 0 && value <= 60),
 				readNumber(json, "lunge_knockback", d.lungeKnockback, value -> value >= 0 && value <= 3),
 				readNumber(json, "lunge_knockback_step", d.lungeKnockbackStep, value -> value >= 0 && value <= 2),
-				readNumber(json, "lunge_damage_step", d.lungeDamageStep, value -> value >= 0 && value <= 2));
+				readNumber(json, "lunge_damage_step", d.lungeDamageStep, value -> value >= 0 && value <= 2),
+				readNumber(json, "whirl_radius", d.whirlRadius, value -> value >= 1 && value <= 8),
+				readNumber(json, "whirl_cooldown_seconds", d.whirlCooldownSeconds, value -> value >= 0 && value <= 120),
+				readNumber(json, "whirl_damage_multiplier", d.whirlDamageMultiplier, value -> value >= 0 && value <= 4),
+				readNumber(json, "whirl_knockback", d.whirlKnockback, value -> value >= 0 && value <= 3),
+				readInt(json, "whirl_wear", d.whirlWear, 0, 20),
+				readNumber(json, "tornado_radius", d.tornadoRadius, value -> value >= 1 && value <= 12),
+				readNumber(json, "tornado_knockback", d.tornadoKnockback, value -> value >= 0 && value <= 4));
 	}
 
 	public JsonObject toJson() {
@@ -450,6 +465,13 @@ public record ModConfig(
 		json.addProperty("lunge_knockback", lungeKnockback);
 		json.addProperty("lunge_knockback_step", lungeKnockbackStep);
 		json.addProperty("lunge_damage_step", lungeDamageStep);
+		json.addProperty("whirl_radius", whirlRadius);
+		json.addProperty("whirl_cooldown_seconds", whirlCooldownSeconds);
+		json.addProperty("whirl_damage_multiplier", whirlDamageMultiplier);
+		json.addProperty("whirl_knockback", whirlKnockback);
+		json.addProperty("whirl_wear", whirlWear);
+		json.addProperty("tornado_radius", tornadoRadius);
+		json.addProperty("tornado_knockback", tornadoKnockback);
 		return json;
 	}
 

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "C": {
+      "item": "mob-invasion:cyan_coil"
+    },
+    "P": {
+      "item": "mob-invasion:steel_plate"
+    },
+    "Q": {
+      "item": "mob-invasion:quarry_cable"
+    },
+    "S": {
+      "item": "mob-invasion:slag_plate"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "PBP",
+    "SBQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:risen_axe"
+  }
+}

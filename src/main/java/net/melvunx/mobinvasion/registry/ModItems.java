@@ -23,8 +23,10 @@ import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.minecraft.item.PickaxeItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.item.RisenAxeItem;
 import net.melvunx.mobinvasion.item.RisenBladeItem;
 import net.melvunx.mobinvasion.item.RisenShovelItem;
+import net.minecraft.item.AxeItem;
 import net.minecraft.item.ShovelItem;
 import net.minecraft.item.SwordItem;
 import net.melvunx.mobinvasion.item.compass.DimensionalCompassItem;
@@ -95,6 +97,11 @@ public final class ModItems {
 					.attributeModifiers(SwordItem.createAttributeModifiers(ModToolMaterials.RISEN, 3, -2.4F))
 					.rarity(Rarity.UNCOMMON)));
 
+	public static final Item RISEN_AXE = register("risen_axe", new RisenAxeItem(ModToolMaterials.RISEN,
+			new Item.Settings().maxDamage(ModToolMaterials.RISEN.getDurability())
+					.attributeModifiers(AxeItem.createAttributeModifiers(ModToolMaterials.RISEN, 5.0F, -3.0F))
+					.rarity(Rarity.UNCOMMON)));
+
 	/** Œufs d'apparition des zombies du mod : couleur de fond puis couleur des taches, reprises de leur texture. */
 	public static final Item CASTOFF_SPAWN_EGG = spawnEgg("castoff", ModEntities.CASTOFF, 0x9A9187, 0xCC7220);
 	public static final Item WOODLOUSE_SPAWN_EGG = spawnEgg("woodlouse", ModEntities.WOODLOUSE, 0x5B6472, 0xC9A227);
@@ -159,6 +166,7 @@ public final class ModItems {
 						entries.add(DOOR_SHIELD);
 						entries.add(RISEN_SHOVEL);
 						entries.add(RISEN_BLADE);
+						entries.add(RISEN_AXE);
 						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})

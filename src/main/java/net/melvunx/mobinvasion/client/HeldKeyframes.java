@@ -10,7 +10,7 @@ import net.minecraft.util.math.RotationAxis;
  * déterré : chacune fournit sa table, et ce code fait l'interpolation et gère la main gauche.
  *
  * <p>Une ligne de la table : temps en secondes, vers le centre, vers le haut, profondeur en blocs (négatif :
- * devant), tangage et lacet en degrés. Pivot : la poignée.
+ * devant), tangage, lacet et (facultatif) roulis en degrés. Pivot : la poignée.
  */
 final class HeldKeyframes {
 	private HeldKeyframes() {
@@ -18,9 +18,18 @@ final class HeldKeyframes {
 
 	/** @return {@code false} si le geste est fini (rien n'a été appliqué). */
 	static boolean apply(float[][] keys, float time, Arm arm, MatrixStack matrices) {
-		if (time < 0 || time >= keys[keys.length - 1][0]) {
+		return apply(keys, time, arm, matrices, false);
+	}
+
+	/**
+	 * @param hold garde la dernière pose une fois le temps dépassé (une charge qu'on tient), au lieu de s'arrêter
+	 */
+	static boolean apply(float[][] keys, float time, Arm arm, MatrixStack matrices, boolean hold) {
+		float end = keys[keys.length - 1][0];
+		if (time < 0 || (time >= end && !hold)) {
 			return false;
 		}
+		time = Math.min(time, end - 0.0001F);
 		int next = 1;
 		while (keys[next][0] < time) {
 			next++;
@@ -28,8 +37,8 @@ final class HeldKeyframes {
 		float[] from = keys[next - 1];
 		float[] to = keys[next];
 		float t = smooth((time - from[0]) / (to[0] - from[0]));
-		float[] value = new float[6];
-		for (int i = 1; i < 6; i++) {
+		float[] value = new float[7];
+		for (int i = 1; i < from.length; i++) {
 			value[i] = MathHelper.lerp(t, from[i], to[i]);
 		}
 		// « Vers le centre » : vers la gauche en main droite, vers la droite en main gauche ; le lacet suit le même sens
@@ -38,6 +47,8 @@ final class HeldKeyframes {
 		// Tangage négatif : la pointe part vers l'avant
 		matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(value[4]));
 		matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-side * value[5]));
+		// Roulis (colonne facultative) : même sens que le lacet
+		matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(-side * value[6]));
 		return true;
 	}
 

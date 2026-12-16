@@ -290,7 +290,14 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "lunge_cooldown_seconds": 8.0,
   "lunge_knockback": 0.8,
   "lunge_knockback_step": 0.4,
-  "lunge_damage_step": 0.2
+  "lunge_damage_step": 0.2,
+  "whirl_radius": 3.0,
+  "whirl_cooldown_seconds": 10.0,
+  "whirl_damage_multiplier": 0.75,
+  "whirl_knockback": 1.0,
+  "whirl_wear": 3,
+  "tornado_radius": 5.0,
+  "tornado_knockback": 1.6
 }
 ```
 

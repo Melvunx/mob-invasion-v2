@@ -141,7 +141,14 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("lunge_cooldown_seconds", 0, 60),
 				quarters("lunge_knockback", 3),
 				quarters("lunge_knockback_step", 2),
-				percent("lunge_damage_step")
+				percent("lunge_damage_step"),
+				quarters("whirl_radius", 8),
+				slider("whirl_cooldown_seconds", 0, 120),
+				quarters("whirl_damage_multiplier", 4),
+				quarters("whirl_knockback", 3),
+				slider("whirl_wear", 0, 20),
+				quarters("tornado_radius", 12),
+				quarters("tornado_knockback", 4)
 		});
 	}
 

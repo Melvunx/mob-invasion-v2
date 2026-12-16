@@ -202,6 +202,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 				.criterion(hasItem(ModItems.STEEL_PLATE), conditionsFromItem(ModItems.STEEL_PLATE))
 				.offerTo(exporter);
 
+		ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.RISEN_AXE)
+				.pattern("PCP")
+				.pattern("PBP")
+				.pattern("SBQ")
+				.input('P', ModItems.STEEL_PLATE)
+				.input('C', ModItems.CYAN_COIL)
+				.input('B', Items.BONE)
+				.input('S', ModItems.SLAG_PLATE)
+				.input('Q', ModItems.QUARRY_CABLE)
+				.criterion(hasItem(ModItems.STEEL_PLATE), conditionsFromItem(ModItems.STEEL_PLATE))
+				.offerTo(exporter);
+
 		ShapedRecipeJsonBuilder.create(RecipeCategory.TRANSPORTATION, ModItems.DEATH_PORTAL)
 				.pattern(" F ")
 				.pattern("FRF")

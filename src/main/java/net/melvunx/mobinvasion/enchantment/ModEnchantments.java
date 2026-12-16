@@ -67,6 +67,13 @@ public final class ModEnchantments {
 	public static final TagKey<Enchantment> LUNGE_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/lunge"));
 
+	/** Hache du déterré : le Tourbillon dure plus de tours. Incompatible avec {@link #WHIRL_TORNADO}. */
+	public static final RegistryKey<Enchantment> WHIRL_DURATION = key("whirl_duration");
+	/** Hache du déterré : le Tourbillon se termine par une rafale qui repousse les mobs hostiles. */
+	public static final RegistryKey<Enchantment> WHIRL_TORNADO = key("whirl_tornado");
+	public static final TagKey<Enchantment> WHIRL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
+			MobInvasion.id("exclusive_set/whirl"));
+
 	/** Les enchantements de foreuse s'excluent : il faut choisir entre mobilité et dégâts. */
 	public static final TagKey<Enchantment> DRILL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/drill"));
@@ -75,13 +82,14 @@ public final class ModEnchantments {
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
 			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
 			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING, DEEP_SAP, FINISHER,
-			LUNGE_KNOCKBACK, LUNGE_DAMAGE);
+			LUNGE_KNOCKBACK, LUNGE_DAMAGE, WHIRL_DURATION, WHIRL_TORNADO);
 
 	public static final int MAX_LEVEL = 3;
 	public static final int MAX_PIERCING_LEVEL = 4;
 	public static final int MAX_SHIELD_LEVEL = 2;
 	public static final int MAX_STUNNING_LEVEL = 3;
 	public static final int MAX_LUNGE_KNOCKBACK_LEVEL = 2;
+	public static final int MAX_WHIRL_DURATION_LEVEL = 2;
 	private static final int WEIGHT = 2;
 	private static final int ANVIL_COST = 4;
 	/** Dégâts bonus du Coup de grâce : 1,5 au niveau I, puis +1 par niveau (provisoire, à régler en jeu). */
@@ -170,6 +178,18 @@ public final class ModEnchantments {
 				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_BLADE), WEIGHT, MAX_LEVEL,
 				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
 				AttributeModifierSlot.MAINHAND)).exclusiveSet(lungeExclusive));
+
+		// Hache : choisir entre plus de tours et la rafale finale. Niveaux lus par le Tourbillon lui-même
+		RegistryEntryList<Enchantment> whirlExclusive = registerable.getRegistryLookup(RegistryKeys.ENCHANTMENT)
+				.getOrThrow(WHIRL_EXCLUSIVE_SET);
+		register(registerable, WHIRL_DURATION, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_AXE), WEIGHT, MAX_WHIRL_DURATION_LEVEL,
+				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(whirlExclusive));
+		register(registerable, WHIRL_TORNADO, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_AXE), 1, 1,
+				Enchantment.leveledCost(20, 0), Enchantment.leveledCost(50, 0), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(whirlExclusive));
 	}
 
 	private static void register(Registerable<Enchantment> registerable, RegistryKey<Enchantment> key,
