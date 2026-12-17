@@ -19,10 +19,20 @@ public final class RisenAxeClient {
 	private static final float LOOP_SECONDS = 0.44F;
 	/** Colonnes : temps (s), centre, haut, profondeur, tangage°, lacet°, roulis° (voir {@link HeldKeyframes}). */
 	private static final float[] HELD = {0, -0.06F, 0.10F, 0.12F, 16, -8, 0};
-	private static final float[] P_011 = {0.11F, 0, 0.06F, -0.06F, -55, -35, 70};
-	private static final float[] P_022 = {0.22F, 0.22F, 0.10F, -0.16F, -62, 0, 90};
-	private static final float[] P_033 = {0.33F, 0.45F, 0.08F, -0.12F, -58, 40, 90};
-	private static final float[] P_044 = {0.44F, 0.55F, -0.02F, -0.12F, -30, 60, 40};
+	/**
+	 * Le tour vu du porteur : la hache reste à plat (roulis 90°, tangage fixe, donc la lame est horizontale) et
+	 * c'est le lacet seul qui la fait tourner autour de la poignée, de 0° à 360° en un tour.
+	 */
+	private static final float CENTER = 0.30F;
+	private static final float UP = 0.02F;
+	private static final float DEPTH = -0.30F;
+	private static final float PITCH = -12;
+	private static final float ROLL = 90;
+
+	private static float[] flat(float time, float yaw) {
+		return new float[]{time, CENTER, UP, DEPTH, PITCH, yaw, ROLL};
+	}
+
 	/** Valeurs simulées par la session Item, les moins fiables : à régler en jeu. */
 	private static final float[][] CHARGE = {
 			{0.00F, 0, 0, 0, 0, 0, 0},
@@ -32,23 +42,19 @@ public final class RisenAxeClient {
 	};
 	private static final float[][] WHIRL = {
 			{0.00F, -0.06F, 0.10F, 0.12F, 16, -8, 0},
-			P_011, P_022, P_033, P_044,
-			{0.55F, 0, 0, 0, 0, 0, 0}
+			flat(0.11F, 0), flat(0.22F, 90), flat(0.33F, 180), flat(0.44F, 270),
+			// 360° de lacet = identité : le tour se termine sans retour en arrière
+			{0.55F, 0, 0, 0, 0, 360, 0}
 	};
 	/** Entrée de la boucle : de la pose de charge à la première pose du tour. */
-	private static final float[][] START = {HELD, P_011};
-	/** Un tour : de la pose à 0,11 s jusqu'à sa répétition, à 0,44 s plus tard. */
+	private static final float[][] START = {HELD, flat(0.11F, 0)};
+	/** Un tour complet (0,44 s) à vitesse constante : 360° de lacet. */
 	private static final float[][] LOOP = {
-			{0.00F, 0, 0.06F, -0.06F, -55, -35, 70},
-			{0.11F, 0.22F, 0.10F, -0.16F, -62, 0, 90},
-			{0.22F, 0.45F, 0.08F, -0.12F, -58, 40, 90},
-			{0.33F, 0.55F, -0.02F, -0.12F, -30, 60, 40},
-			{0.44F, 0, 0.06F, -0.06F, -55, -35, 70}
+			flat(0.00F, 0), flat(0.11F, 90), flat(0.22F, 180), flat(0.33F, 270), flat(0.44F, 360)
 	};
-	/** Sortie : de la pose du tour vers le repos. */
+	/** Sortie : la hache finit son tour tout en revenant au repos. */
 	private static final float[][] END = {
-			{0.00F, 0, 0.06F, -0.06F, -55, -35, 70},
-			{0.33F, 0, 0, 0, 0, 0, 0}
+			flat(0.00F, 0), {0.33F, 0, 0, 0, 0, 360, 0}
 	};
 
 	private enum Phase {NONE, CHARGE, WHIRL, START, LOOP, END}
@@ -97,11 +103,11 @@ public final class RisenAxeClient {
 		float time = (player.age - phaseStart + tickDelta) / TICKS_PER_SECOND;
 		switch (phase) {
 			case CHARGE -> HeldKeyframes.apply(CHARGE, time, arm, matrices, true);
-			case WHIRL -> HeldKeyframes.apply(WHIRL, time, arm, matrices);
+			case WHIRL -> HeldKeyframes.apply(WHIRL, time, arm, matrices, false, true);
 			case START -> HeldKeyframes.apply(START, time, arm, matrices, true);
 			// La boucle tourne tant que le serveur n'a pas envoyé la sortie
-			case LOOP -> HeldKeyframes.apply(LOOP, time % LOOP_SECONDS, arm, matrices);
-			case END -> HeldKeyframes.apply(END, time, arm, matrices);
+			case LOOP -> HeldKeyframes.apply(LOOP, time % LOOP_SECONDS, arm, matrices, false, true);
+			case END -> HeldKeyframes.apply(END, time, arm, matrices, false, true);
 			default -> {
 			}
 		}

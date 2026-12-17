@@ -7,6 +7,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Hand;
+import net.minecraft.util.hit.HitResult;
 
 /**
  * Le coup de la Pelle du déterré : à chaque swing, animation PAL vue de l'extérieur, et à la première
@@ -27,8 +28,28 @@ public final class RisenShovelClient {
 			{0.52F, 0, 0, 0, 0, 0}
 	};
 
+	/**
+	 * Creuser, vu du porteur : la pelle passe à plat (lacet 90° autour du manche, puis tangage vers l'avant : la
+	 * partie plate devient parallèle au sol), s'enfonce, puis la terre est jetée par-dessus l'épaule.
+	 */
+	private static final float[][] DIG = {
+			{0.00F, 0, 0, 0, 0, 0},
+			{0.09F, 0.00F, 0.08F, 0.04F, -45, 40},
+			{0.18F, 0.05F, -0.12F, -0.18F, -100, 90},
+			{0.25F, 0.05F, -0.13F, -0.18F, -104, 90},
+			{0.37F, -0.08F, 0.14F, 0.06F, -40, 90},
+			{0.50F, 0, 0, 0, 0, 0}
+	};
+	/** Durée du geste en première personne (0,5 s) : assez court pour suivre le rythme du minage. */
+	private static final int DIG_FIRST_PERSON_TICKS = 10;
+	/** Durée de l'animation vue des autres (1,0 s) : plus lente, pour rester lisible. */
+	private static final int DIG_TICKS = 20;
+
 	private static int swingStart = Integer.MIN_VALUE;
 	private static Arm swingArm;
+	private static boolean swingIsDig;
+	/** Âge du joueur au dernier départ d'un geste de creusage : un nouveau swing de minage ne le relance pas. */
+	private static final java.util.Map<java.util.UUID, Integer> DIG_STARTS = new java.util.HashMap<>();
 
 	private RisenShovelClient() {
 	}
@@ -39,11 +60,39 @@ public final class RisenShovelClient {
 			return;
 		}
 		Arm arm = hand == Hand.MAIN_HAND ? player.getMainArm() : player.getMainArm().getOpposite();
-		PlayerGestures.playLocal(player, RisenShovelItem.SWING_ANIMATION, arm == Arm.LEFT);
-		if (player == MinecraftClient.getInstance().player) {
-			swingStart = player.age;
-			swingArm = arm;
+		boolean dig = isDigging(player);
+		boolean playGesture = true;
+		if (dig) {
+			// Casser un bloc fait swinguer toutes les 2-3 ticks : le geste de creusage va jusqu'au bout avant de recommencer
+			Integer started = DIG_STARTS.get(player.getUuid());
+			playGesture = started == null || player.age < started || player.age - started >= DIG_TICKS;
+			if (playGesture) {
+				DIG_STARTS.put(player.getUuid(), player.age);
+			}
 		}
+		if (playGesture) {
+			PlayerGestures.playLocal(player, dig ? RisenShovelItem.DIG_ANIMATION : RisenShovelItem.SWING_ANIMATION,
+					arm == Arm.LEFT);
+		}
+		if (player == MinecraftClient.getInstance().player) {
+			// Le geste en première personne est plus court que celui des autres : il redémarre à son propre rythme
+			boolean running = dig && swingIsDig && swingArm == arm && player.age >= swingStart
+					&& player.age - swingStart < DIG_FIRST_PERSON_TICKS;
+			if (!running) {
+				swingIsDig = dig;
+				swingArm = arm;
+				swingStart = player.age;
+			}
+		}
+	}
+
+	/** Le coup vise un bloc (on creuse) plutôt qu'un mob ou le vide (on frappe). */
+	private static boolean isDigging(AbstractClientPlayerEntity player) {
+		MinecraftClient client = MinecraftClient.getInstance();
+		if (player == client.player) {
+			return client.crosshairTarget != null && client.crosshairTarget.getType() == HitResult.Type.BLOCK;
+		}
+		return player.raycast(player.getBlockInteractionRange(), 1.0F, false).getType() == HitResult.Type.BLOCK;
 	}
 
 	/** Pendant un coup de pelle, vanilla ne balance plus l'objet : le geste ci-dessous le remplace. */
@@ -68,6 +117,6 @@ public final class RisenShovelClient {
 		if (arm != swingArm) {
 			return;
 		}
-		HeldKeyframes.apply(SWING, time, arm, matrices);
+		HeldKeyframes.apply(swingIsDig ? DIG : SWING, time, arm, matrices);
 	}
 }

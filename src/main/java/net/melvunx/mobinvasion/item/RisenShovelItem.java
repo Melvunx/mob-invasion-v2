@@ -27,6 +27,8 @@ public class RisenShovelItem extends ShovelItem {
 	public static final String TOOLTIP_KEY = "item.mob-invasion.risen_shovel.tooltip";
 	/** Animation PAL (player_animations/risen_shovel.json) : le coup de pelle lourd, joué à chaque swing. */
 	public static final Identifier SWING_ANIMATION = MobInvasion.id("risen_shovel_swing");
+	/** Animation PAL : le geste de creuser, joué quand le joueur casse un bloc (la pelle à plat, qui jette la terre). */
+	public static final Identifier DIG_ANIMATION = MobInvasion.id("risen_shovel_dig");
 	private static final int TICKS_PER_SECOND = 20;
 
 	public RisenShovelItem(ToolMaterial material, Settings settings) {

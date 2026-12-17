@@ -25,6 +25,14 @@ final class HeldKeyframes {
 	 * @param hold garde la dernière pose une fois le temps dépassé (une charge qu'on tient), au lieu de s'arrêter
 	 */
 	static boolean apply(float[][] keys, float time, Arm arm, MatrixStack matrices, boolean hold) {
+		return apply(keys, time, arm, matrices, hold, false);
+	}
+
+	/**
+	 * @param linear interpole en ligne droite au lieu d'adoucir chaque segment : pour une rotation continue
+	 *               (le tourbillon), l'adoucissement ferait pulser la vitesse à chaque image clé
+	 */
+	static boolean apply(float[][] keys, float time, Arm arm, MatrixStack matrices, boolean hold, boolean linear) {
 		float end = keys[keys.length - 1][0];
 		if (time < 0 || (time >= end && !hold)) {
 			return false;
@@ -36,7 +44,10 @@ final class HeldKeyframes {
 		}
 		float[] from = keys[next - 1];
 		float[] to = keys[next];
-		float t = smooth((time - from[0]) / (to[0] - from[0]));
+		float t = (time - from[0]) / (to[0] - from[0]);
+		if (!linear) {
+			t = smooth(t);
+		}
 		float[] value = new float[7];
 		for (int i = 1; i < from.length; i++) {
 			value[i] = MathHelper.lerp(t, from[i], to[i]);
