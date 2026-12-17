@@ -121,6 +121,12 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "tornado_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Radius of the gust that ends a whirl with Tornado");
 		translations.add(ModConfigScreen.PREFIX + "tornado_knockback", "Tornado: knockback");
 		translations.add(ModConfigScreen.PREFIX + "tornado_knockback" + ModConfigScreen.TOOLTIP_SUFFIX, "Strength of the gust (hostile mobs only, no damage)");
+		translations.add(ModConfigScreen.PREFIX + "whirl_base_turns", "Whirl: base turns");
+		translations.add(ModConfigScreen.PREFIX + "whirl_base_turns" + ModConfigScreen.TOOLTIP_SUFFIX, "Number of turns of the Risen Axe whirl without enchantment (Prolonged Whirl adds one per level)");
+		translations.add(ModConfigScreen.PREFIX + "tornado_orbit_radius", "Tornado: orbit radius");
+		translations.add(ModConfigScreen.PREFIX + "tornado_orbit_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance at which the Tornado keeps hostile mobs around you, in blocks (keep it above their attack reach)");
+		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed", "Tornado: pull speed");
+		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed" + ModConfigScreen.TOOLTIP_SUFFIX, "Speed (blocks per tick) at which the Tornado pulls hostile mobs in and makes them circle you");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage", "Rib launcher: shard damage");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Damage of each shard (3 shards per shot)");
 		translations.add(ModConfigScreen.PREFIX + "rib_range", "Rib launcher: range");

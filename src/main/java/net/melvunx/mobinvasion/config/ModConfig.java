@@ -127,6 +127,9 @@ public record ModConfig(
 		int whirlWear,
 		double tornadoRadius,
 		double tornadoKnockback,
+		int whirlBaseTurns,
+		double tornadoOrbitRadius,
+		double tornadoPullSpeed,
 		double ribDamage,
 		double ribRange,
 		double ribRangeStep,
@@ -188,7 +191,7 @@ public record ModConfig(
 			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25,
 			1.5, 0, 0.5, 0.5,
 			5.0, 8.0, 0.8, 0.4, 0.2,
-			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6,
+			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6, 2, 2.5, 0.3,
 			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -372,6 +375,9 @@ public record ModConfig(
 				readInt(json, "whirl_wear", d.whirlWear, 0, 20),
 				readNumber(json, "tornado_radius", d.tornadoRadius, value -> value >= 1 && value <= 12),
 				readNumber(json, "tornado_knockback", d.tornadoKnockback, value -> value >= 0 && value <= 4),
+				readInt(json, "whirl_base_turns", d.whirlBaseTurns, 1, 10),
+				readNumber(json, "tornado_orbit_radius", d.tornadoOrbitRadius, value -> value >= 1 && value <= 8),
+				readNumber(json, "tornado_pull_speed", d.tornadoPullSpeed, value -> value >= 0 && value <= 1),
 				readNumber(json, "rib_damage", d.ribDamage, value -> value >= 0 && value <= 20),
 				readNumber(json, "rib_range", d.ribRange, value -> value >= 2 && value <= 48),
 				readNumber(json, "rib_range_step", d.ribRangeStep, value -> value >= 0 && value <= 16),
@@ -491,6 +497,9 @@ public record ModConfig(
 		json.addProperty("whirl_wear", whirlWear);
 		json.addProperty("tornado_radius", tornadoRadius);
 		json.addProperty("tornado_knockback", tornadoKnockback);
+		json.addProperty("whirl_base_turns", whirlBaseTurns);
+		json.addProperty("tornado_orbit_radius", tornadoOrbitRadius);
+		json.addProperty("tornado_pull_speed", tornadoPullSpeed);
 		json.addProperty("rib_damage", ribDamage);
 		json.addProperty("rib_range", ribRange);
 		json.addProperty("rib_range_step", ribRangeStep);

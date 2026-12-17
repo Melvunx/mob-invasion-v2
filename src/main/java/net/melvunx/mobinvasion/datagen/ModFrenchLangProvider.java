@@ -121,6 +121,12 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "tornado_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Rayon de la rafale qui termine un Tourbillon avec Tornade");
 		translations.add(ModConfigScreen.PREFIX + "tornado_knockback", "Tornade : recul");
 		translations.add(ModConfigScreen.PREFIX + "tornado_knockback" + ModConfigScreen.TOOLTIP_SUFFIX, "Force de la rafale (mobs hostiles seulement, sans dégâts)");
+		translations.add(ModConfigScreen.PREFIX + "whirl_base_turns", "Tourbillon : tours de base");
+		translations.add(ModConfigScreen.PREFIX + "whirl_base_turns" + ModConfigScreen.TOOLTIP_SUFFIX, "Nombre de tours du Tourbillon de la Hache du déterré sans enchantement (Tourbillon prolongé en ajoute un par niveau)");
+		translations.add(ModConfigScreen.PREFIX + "tornado_orbit_radius", "Tornade : rayon d'orbite");
+		translations.add(ModConfigScreen.PREFIX + "tornado_orbit_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance à laquelle la Tornade garde les mobs hostiles autour de toi, en blocs (au-dessus de leur allonge d'attaque)");
+		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed", "Tornade : vitesse d'attraction");
+		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed" + ModConfigScreen.TOOLTIP_SUFFIX, "Vitesse (blocs par tick) à laquelle la Tornade attire les mobs hostiles et les fait tourner autour de toi");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage", "Lance-côtes : dégâts par éclat");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Dégâts de chaque éclat (3 éclats par tir)");
 		translations.add(ModConfigScreen.PREFIX + "rib_range", "Lance-côtes : portée");

@@ -40,12 +40,6 @@ public final class RisenAxeClient {
 			{0.70F, -0.05F, 0.08F, 0.10F, 14, -5, 0},
 			{1.00F, -0.06F, 0.10F, 0.12F, 16, -8, 0}
 	};
-	private static final float[][] WHIRL = {
-			{0.00F, -0.06F, 0.10F, 0.12F, 16, -8, 0},
-			flat(0.11F, 0), flat(0.22F, 90), flat(0.33F, 180), flat(0.44F, 270),
-			// 360° de lacet = identité : le tour se termine sans retour en arrière
-			{0.55F, 0, 0, 0, 0, 360, 0}
-	};
 	/** Entrée de la boucle : de la pose de charge à la première pose du tour. */
 	private static final float[][] START = {HELD, flat(0.11F, 0)};
 	/** Un tour complet (0,44 s) à vitesse constante : 360° de lacet. */
@@ -57,7 +51,7 @@ public final class RisenAxeClient {
 			flat(0.00F, 0), {0.33F, 0, 0, 0, 0, 360, 0}
 	};
 
-	private enum Phase {NONE, CHARGE, WHIRL, START, LOOP, END}
+	private enum Phase {NONE, CHARGE, START, LOOP, END}
 
 	private static Phase phase = Phase.NONE;
 	private static int phaseStart;
@@ -71,8 +65,6 @@ public final class RisenAxeClient {
 		Phase next;
 		if (animation.equals(RisenAxeWhirl.CHARGE)) {
 			next = Phase.CHARGE;
-		} else if (animation.equals(RisenAxeWhirl.WHIRL)) {
-			next = Phase.WHIRL;
 		} else if (animation.equals(RisenAxeWhirl.WHIRL_START)) {
 			next = Phase.START;
 		} else if (animation.equals(RisenAxeWhirl.WHIRL_LOOP)) {
@@ -103,7 +95,6 @@ public final class RisenAxeClient {
 		float time = (player.age - phaseStart + tickDelta) / TICKS_PER_SECOND;
 		switch (phase) {
 			case CHARGE -> HeldKeyframes.apply(CHARGE, time, arm, matrices, true);
-			case WHIRL -> HeldKeyframes.apply(WHIRL, time, arm, matrices, false, true);
 			case START -> HeldKeyframes.apply(START, time, arm, matrices, true);
 			// La boucle tourne tant que le serveur n'a pas envoyé la sortie
 			case LOOP -> HeldKeyframes.apply(LOOP, time % LOOP_SECONDS, arm, matrices, false, true);
