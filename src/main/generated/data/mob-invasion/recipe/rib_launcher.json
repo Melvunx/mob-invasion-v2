@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "C": {
+      "item": "mob-invasion:cyan_coil"
+    },
+    "P": {
+      "item": "mob-invasion:steel_plate"
+    },
+    "Q": {
+      "item": "mob-invasion:quarry_cable"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "QPQ",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mob-invasion:rib_launcher"
+  }
+}

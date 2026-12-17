@@ -3,6 +3,7 @@ package net.melvunx.mobinvasion.mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.melvunx.mobinvasion.client.DoorShieldFirstPerson;
 import net.melvunx.mobinvasion.client.DrillFirstPerson;
+import net.melvunx.mobinvasion.client.RibLauncherClient;
 import net.melvunx.mobinvasion.client.RisenAxeClient;
 import net.melvunx.mobinvasion.client.RisenBladeClient;
 import net.melvunx.mobinvasion.client.RisenShovelClient;
@@ -60,6 +61,7 @@ public abstract class HeldItemRendererMixin {
 		RisenShovelClient.transform(player, hand, stack, tickDelta, matrices);
 		RisenBladeClient.transform(player, hand, stack, tickDelta, matrices);
 		RisenAxeClient.transform(player, hand, stack, tickDelta, matrices);
+		RibLauncherClient.transform(player, hand, stack, tickDelta, matrices);
 	}
 
 	/** Lever le Bouclier-porte le ferait d'abord plonger sous l'écran, comme un objet qu'on change. */

@@ -286,7 +286,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "sap_slow_amplifier": 0,
   "deep_sap_seconds_step": 0.5,
   "sap_dig_speed_bonus": 0.5,
-  "lunge_distance": 4.5,
+  "lunge_distance": 5.0,
   "lunge_cooldown_seconds": 8.0,
   "lunge_knockback": 0.8,
   "lunge_knockback_step": 0.4,
@@ -297,7 +297,16 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "whirl_knockback": 1.0,
   "whirl_wear": 3,
   "tornado_radius": 5.0,
-  "tornado_knockback": 1.6
+  "tornado_knockback": 1.6,
+  "rib_damage": 3.5,
+  "rib_range": 12.0,
+  "rib_range_step": 4.0,
+  "rib_spread": 14.0,
+  "rib_spread_step": 6.0,
+  "rib_damage_step": 0.15,
+  "rib_stun_chance": 0.35,
+  "rib_cooldown_seconds": 0.6,
+  "rib_wear": 1
 }
 ```
 

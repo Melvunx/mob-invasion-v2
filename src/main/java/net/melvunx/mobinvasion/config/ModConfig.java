@@ -126,7 +126,16 @@ public record ModConfig(
 		double whirlKnockback,
 		int whirlWear,
 		double tornadoRadius,
-		double tornadoKnockback
+		double tornadoKnockback,
+		double ribDamage,
+		double ribRange,
+		double ribRangeStep,
+		double ribSpread,
+		double ribSpreadStep,
+		double ribDamageStep,
+		double ribStunChance,
+		double ribCooldownSeconds,
+		int ribWear
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -178,8 +187,9 @@ public record ModConfig(
 			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
 			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25,
 			1.5, 0, 0.5, 0.5,
-			4.5, 8.0, 0.8, 0.4, 0.2,
-			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6);
+			5.0, 8.0, 0.8, 0.4, 0.2,
+			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6,
+			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -361,7 +371,16 @@ public record ModConfig(
 				readNumber(json, "whirl_knockback", d.whirlKnockback, value -> value >= 0 && value <= 3),
 				readInt(json, "whirl_wear", d.whirlWear, 0, 20),
 				readNumber(json, "tornado_radius", d.tornadoRadius, value -> value >= 1 && value <= 12),
-				readNumber(json, "tornado_knockback", d.tornadoKnockback, value -> value >= 0 && value <= 4));
+				readNumber(json, "tornado_knockback", d.tornadoKnockback, value -> value >= 0 && value <= 4),
+				readNumber(json, "rib_damage", d.ribDamage, value -> value >= 0 && value <= 20),
+				readNumber(json, "rib_range", d.ribRange, value -> value >= 2 && value <= 48),
+				readNumber(json, "rib_range_step", d.ribRangeStep, value -> value >= 0 && value <= 16),
+				readNumber(json, "rib_spread", d.ribSpread, value -> value >= 2 && value <= 45),
+				readNumber(json, "rib_spread_step", d.ribSpreadStep, value -> value >= 0 && value <= 20),
+				readNumber(json, "rib_damage_step", d.ribDamageStep, value -> value >= 0 && value <= 0.4),
+				readChance(json, "rib_stun_chance", d.ribStunChance),
+				readNumber(json, "rib_cooldown_seconds", d.ribCooldownSeconds, value -> value >= 0 && value <= 10),
+				readInt(json, "rib_wear", d.ribWear, 0, 20));
 	}
 
 	public JsonObject toJson() {
@@ -472,6 +491,15 @@ public record ModConfig(
 		json.addProperty("whirl_wear", whirlWear);
 		json.addProperty("tornado_radius", tornadoRadius);
 		json.addProperty("tornado_knockback", tornadoKnockback);
+		json.addProperty("rib_damage", ribDamage);
+		json.addProperty("rib_range", ribRange);
+		json.addProperty("rib_range_step", ribRangeStep);
+		json.addProperty("rib_spread", ribSpread);
+		json.addProperty("rib_spread_step", ribSpreadStep);
+		json.addProperty("rib_damage_step", ribDamageStep);
+		json.addProperty("rib_stun_chance", ribStunChance);
+		json.addProperty("rib_cooldown_seconds", ribCooldownSeconds);
+		json.addProperty("rib_wear", ribWear);
 		return json;
 	}
 

@@ -42,6 +42,10 @@ public class ModModelProvider extends FabricModelProvider {
 		item(generator, ModItems.RECALL_STONE, Items.ENDER_EYE);
 		// Le rappel lié est en 3D : son modèle models/item/bound_recall.json est fourni à la main
 		item(generator, ModItems.RUSTY_SCRAP, Items.IRON_NUGGET);
+		item(generator, ModItems.BONE_SHARD, Items.BONE_MEAL);
+		item(generator, ModItems.SCRAP_SHARD, Items.IRON_NUGGET);
+		item(generator, ModItems.COIL_SHARD, Items.COPPER_INGOT);
+		// Le Lance-côtes est en 3D : ses modèles models/item/rib_launcher(_empty).json sont fournis à la main
 		item(generator, ModItems.QUARRY_CABLE, Items.LEAD);
 		item(generator, ModItems.CYAN_COIL, Items.COPPER_INGOT);
 		item(generator, ModItems.UNLIT_CYAN_LAMP, Items.REDSTONE_LAMP);

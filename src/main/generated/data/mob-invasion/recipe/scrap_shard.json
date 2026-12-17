@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "mob-invasion:rusty_scrap"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "mob-invasion:scrap_shard"
+  }
+}

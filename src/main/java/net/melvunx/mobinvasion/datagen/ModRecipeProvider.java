@@ -214,6 +214,31 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 				.criterion(hasItem(ModItems.STEEL_PLATE), conditionsFromItem(ModItems.STEEL_PLATE))
 				.offerTo(exporter);
 
+		ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.RIB_LAUNCHER)
+				.pattern("BCB")
+				.pattern("QPQ")
+				.pattern(" B ")
+				.input('B', Items.BONE)
+				.input('C', ModItems.CYAN_COIL)
+				.input('Q', ModItems.QUARRY_CABLE)
+				.input('P', ModItems.STEEL_PLATE)
+				.criterion(hasItem(ModItems.STEEL_PLATE), conditionsFromItem(ModItems.STEEL_PLATE))
+				.offerTo(exporter);
+		// Munitions : sans forme, plusieurs éclats par matériau (rendements à régler en jeu)
+		ShapelessRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.BONE_SHARD, 4)
+				.input(Items.BONE)
+				.criterion(hasItem(Items.BONE), conditionsFromItem(Items.BONE))
+				.offerTo(exporter);
+		ShapelessRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.SCRAP_SHARD, 4)
+				.input(ModItems.RUSTY_SCRAP)
+				.criterion(hasItem(ModItems.RUSTY_SCRAP), conditionsFromItem(ModItems.RUSTY_SCRAP))
+				.offerTo(exporter);
+		ShapelessRecipeJsonBuilder.create(RecipeCategory.COMBAT, ModItems.COIL_SHARD, 2)
+				.input(ModItems.CYAN_COIL)
+				.input(ModItems.BONE_SHARD)
+				.criterion(hasItem(ModItems.CYAN_COIL), conditionsFromItem(ModItems.CYAN_COIL))
+				.offerTo(exporter);
+
 		ShapedRecipeJsonBuilder.create(RecipeCategory.TRANSPORTATION, ModItems.DEATH_PORTAL)
 				.pattern(" F ")
 				.pattern("FRF")

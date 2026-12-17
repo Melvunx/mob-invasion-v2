@@ -32,6 +32,9 @@ public final class ModItemTags {
 	/** Hache du déterré : Tourbillon prolongé et Tornade. */
 	public static final TagKey<Item> ENCHANTABLE_RISEN_AXE = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/risen_axe"));
 
+	/** Lance-côtes : Portée osseuse, Éventail large, Concentration, Tambour étendu. */
+	public static final TagKey<Item> ENCHANTABLE_RIB_LAUNCHER = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/rib_launcher"));
+
 	private ModItemTags() {
 	}
 }

@@ -23,6 +23,8 @@ import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.minecraft.item.PickaxeItem;
 import net.melvunx.mobinvasion.item.RecallStoneItem;
+import net.melvunx.mobinvasion.item.RibAmmoItem;
+import net.melvunx.mobinvasion.item.RibLauncherItem;
 import net.melvunx.mobinvasion.item.RisenAxeItem;
 import net.melvunx.mobinvasion.item.RisenBladeItem;
 import net.melvunx.mobinvasion.item.RisenShovelItem;
@@ -102,6 +104,14 @@ public final class ModItems {
 					.attributeModifiers(AxeItem.createAttributeModifiers(ModToolMaterials.RISEN, 5.0F, -3.0F))
 					.rarity(Rarity.UNCOMMON)));
 
+	/** Lance-côtes et ses munitions : arme à distance à tambour, éclats d'os, de ferraille ou de bobine. */
+	public static final Item BONE_SHARD = register("bone_shard", new RibAmmoItem(RibAmmoItem.Kind.BONE, new Item.Settings()));
+	public static final Item SCRAP_SHARD = register("scrap_shard", new RibAmmoItem(RibAmmoItem.Kind.SCRAP, new Item.Settings()));
+	public static final Item COIL_SHARD = register("coil_shard",
+			new RibAmmoItem(RibAmmoItem.Kind.COIL, new Item.Settings().rarity(Rarity.UNCOMMON)));
+	public static final Item RIB_LAUNCHER = register("rib_launcher", new RibLauncherItem(
+			new Item.Settings().maxDamage(ModToolMaterials.RISEN.getDurability()).maxCount(1).rarity(Rarity.UNCOMMON)));
+
 	/** Œufs d'apparition des zombies du mod : couleur de fond puis couleur des taches, reprises de leur texture. */
 	public static final Item CASTOFF_SPAWN_EGG = spawnEgg("castoff", ModEntities.CASTOFF, 0x9A9187, 0xCC7220);
 	public static final Item WOODLOUSE_SPAWN_EGG = spawnEgg("woodlouse", ModEntities.WOODLOUSE, 0x5B6472, 0xC9A227);
@@ -167,6 +177,10 @@ public final class ModItems {
 						entries.add(RISEN_SHOVEL);
 						entries.add(RISEN_BLADE);
 						entries.add(RISEN_AXE);
+						entries.add(RIB_LAUNCHER);
+						entries.add(BONE_SHARD);
+						entries.add(SCRAP_SHARD);
+						entries.add(COIL_SHARD);
 						SPAWN_EGGS.forEach(entries::add);
 						addEnchantedBooks(context, entries);
 					})

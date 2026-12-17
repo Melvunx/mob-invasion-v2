@@ -29,6 +29,7 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_SHOVEL).add(ModItems.RISEN_SHOVEL);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_BLADE).add(ModItems.RISEN_BLADE);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_AXE).add(ModItems.RISEN_AXE);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RIB_LAUNCHER).add(ModItems.RIB_LAUNCHER);
 		// Étiquette vanilla des haches : Tranchant, Efficacité, Solidité… (et elle brise les boucliers)
 		getOrCreateTagBuilder(ItemTags.AXES).add(ModItems.RISEN_AXE);
 		// Étiquette vanilla des épées : Tranchant, Châtiment, Aura de feu, Solidité, Raccommodage…
@@ -42,6 +43,6 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 		getOrCreateTagBuilder(ItemTags.PICKAXES).add(ModItems.PORTABLE_DRILL);
 		// Solidité et Raccommodage lisent cette étiquette vanilla : l'ajouter suffit à les accepter
 		getOrCreateTagBuilder(ItemTags.DURABILITY_ENCHANTABLE).add(ModItems.BOUND_RECALL, ModItems.NETHER_IGNITER,
-				ModItems.DOOR_SHIELD);
+				ModItems.DOOR_SHIELD, ModItems.RIB_LAUNCHER);
 	}
 }

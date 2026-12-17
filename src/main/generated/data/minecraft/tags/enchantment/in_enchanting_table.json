@@ -13,6 +13,10 @@
     "mob-invasion:lunge_knockback",
     "mob-invasion:lunge_damage",
     "mob-invasion:whirl_duration",
-    "mob-invasion:whirl_tornado"
+    "mob-invasion:whirl_tornado",
+    "mob-invasion:ribcage_range",
+    "mob-invasion:ribcage_spread",
+    "mob-invasion:ribcage_focus",
+    "mob-invasion:ribcage_drum"
   ]
 }

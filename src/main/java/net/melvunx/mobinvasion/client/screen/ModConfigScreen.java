@@ -148,7 +148,16 @@ public class ModConfigScreen extends GameOptionsScreen {
 				quarters("whirl_knockback", 3),
 				slider("whirl_wear", 0, 20),
 				quarters("tornado_radius", 12),
-				quarters("tornado_knockback", 4)
+				quarters("tornado_knockback", 4),
+				quarters("rib_damage", 20),
+				slider("rib_range", 2, 48),
+				slider("rib_range_step", 0, 16),
+				slider("rib_spread", 2, 45),
+				slider("rib_spread_step", 0, 20),
+				percent("rib_damage_step"),
+				percent("rib_stun_chance"),
+				quarters("rib_cooldown_seconds", 10),
+				slider("rib_wear", 0, 20)
 		});
 	}
 

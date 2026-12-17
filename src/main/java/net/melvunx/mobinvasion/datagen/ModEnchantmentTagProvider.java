@@ -33,7 +33,11 @@ public class ModEnchantmentTagProvider extends FabricTagProvider<Enchantment> {
 				.add(ModEnchantments.LUNGE_KNOCKBACK)
 				.add(ModEnchantments.LUNGE_DAMAGE)
 				.add(ModEnchantments.WHIRL_DURATION)
-				.add(ModEnchantments.WHIRL_TORNADO);
+				.add(ModEnchantments.WHIRL_TORNADO)
+				.add(ModEnchantments.RIBCAGE_RANGE)
+				.add(ModEnchantments.RIBCAGE_SPREAD)
+				.add(ModEnchantments.RIBCAGE_FOCUS)
+				.add(ModEnchantments.RIBCAGE_DRUM);
 		getOrCreateTagBuilder(ModEnchantments.DRILL_EXCLUSIVE_SET)
 				.add(ModEnchantments.DRILL_SERVOS)
 				.add(ModEnchantments.DRILL_PIERCING);
@@ -43,5 +47,8 @@ public class ModEnchantmentTagProvider extends FabricTagProvider<Enchantment> {
 		getOrCreateTagBuilder(ModEnchantments.WHIRL_EXCLUSIVE_SET)
 				.add(ModEnchantments.WHIRL_DURATION)
 				.add(ModEnchantments.WHIRL_TORNADO);
+		getOrCreateTagBuilder(ModEnchantments.RIBCAGE_EXCLUSIVE_SET)
+				.add(ModEnchantments.RIBCAGE_SPREAD)
+				.add(ModEnchantments.RIBCAGE_FOCUS);
 	}
 }

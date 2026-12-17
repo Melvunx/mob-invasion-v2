@@ -74,6 +74,17 @@ public final class ModEnchantments {
 	public static final TagKey<Enchantment> WHIRL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/whirl"));
 
+	/** Lance-côtes : les éclats vont plus loin. */
+	public static final RegistryKey<Enchantment> RIBCAGE_RANGE = key("ribcage_range");
+	/** Lance-côtes : cône plus large, éclats moins forts. Incompatible avec {@link #RIBCAGE_FOCUS}. */
+	public static final RegistryKey<Enchantment> RIBCAGE_SPREAD = key("ribcage_spread");
+	/** Lance-côtes : cône resserré, éclats plus forts. */
+	public static final RegistryKey<Enchantment> RIBCAGE_FOCUS = key("ribcage_focus");
+	/** Lance-côtes : un cran de plus dans le tambour par niveau. */
+	public static final RegistryKey<Enchantment> RIBCAGE_DRUM = key("ribcage_drum");
+	public static final TagKey<Enchantment> RIBCAGE_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
+			MobInvasion.id("exclusive_set/ribcage"));
+
 	/** Les enchantements de foreuse s'excluent : il faut choisir entre mobilité et dégâts. */
 	public static final TagKey<Enchantment> DRILL_EXCLUSIVE_SET = TagKey.of(RegistryKeys.ENCHANTMENT,
 			MobInvasion.id("exclusive_set/drill"));
@@ -82,7 +93,8 @@ public final class ModEnchantments {
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
 			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
 			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING, DEEP_SAP, FINISHER,
-			LUNGE_KNOCKBACK, LUNGE_DAMAGE, WHIRL_DURATION, WHIRL_TORNADO);
+			LUNGE_KNOCKBACK, LUNGE_DAMAGE, WHIRL_DURATION, WHIRL_TORNADO,
+			RIBCAGE_RANGE, RIBCAGE_SPREAD, RIBCAGE_FOCUS, RIBCAGE_DRUM);
 
 	public static final int MAX_LEVEL = 3;
 	public static final int MAX_PIERCING_LEVEL = 4;
@@ -90,6 +102,7 @@ public final class ModEnchantments {
 	public static final int MAX_STUNNING_LEVEL = 3;
 	public static final int MAX_LUNGE_KNOCKBACK_LEVEL = 2;
 	public static final int MAX_WHIRL_DURATION_LEVEL = 2;
+	public static final int MAX_RIBCAGE_SPREAD_LEVEL = 2;
 	private static final int WEIGHT = 2;
 	private static final int ANVIL_COST = 4;
 	/** Dégâts bonus du Coup de grâce : 1,5 au niveau I, puis +1 par niveau (provisoire, à régler en jeu). */
@@ -190,6 +203,26 @@ public final class ModEnchantments {
 				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_AXE), 1, 1,
 				Enchantment.leveledCost(20, 0), Enchantment.leveledCost(50, 0), ANVIL_COST,
 				AttributeModifierSlot.MAINHAND)).exclusiveSet(whirlExclusive));
+
+		// Lance-côtes : niveaux lus par le tir (portée, cône, dégâts) et par le tambour (capacité)
+		RegistryEntryList<Enchantment> ribcageExclusive = registerable.getRegistryLookup(RegistryKeys.ENCHANTMENT)
+				.getOrThrow(RIBCAGE_EXCLUSIVE_SET);
+		register(registerable, RIBCAGE_RANGE, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RIB_LAUNCHER), WEIGHT, MAX_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)));
+		register(registerable, RIBCAGE_SPREAD, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RIB_LAUNCHER), WEIGHT, MAX_RIBCAGE_SPREAD_LEVEL,
+				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(ribcageExclusive));
+		register(registerable, RIBCAGE_FOCUS, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RIB_LAUNCHER), WEIGHT, MAX_RIBCAGE_SPREAD_LEVEL,
+				Enchantment.leveledCost(10, 12), Enchantment.leveledCost(40, 12), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)).exclusiveSet(ribcageExclusive));
+		register(registerable, RIBCAGE_DRUM, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ModItemTags.ENCHANTABLE_RIB_LAUNCHER), WEIGHT, MAX_RIBCAGE_SPREAD_LEVEL,
+				Enchantment.leveledCost(15, 10), Enchantment.leveledCost(45, 10), ANVIL_COST,
+				AttributeModifierSlot.MAINHAND)));
 	}
 
 	private static void register(Registerable<Enchantment> registerable, RegistryKey<Enchantment> key,

@@ -10,6 +10,8 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.dynamic.Codecs;
 
+import java.util.List;
+
 /** Données stockées dans les objets (« data components », depuis la 1.20.5). */
 public final class ModComponents {
 	public static final ComponentType<CompassMode> COMPASS_MODE = Registry.register(Registries.DATA_COMPONENT_TYPE,
@@ -30,6 +32,12 @@ public final class ModComponents {
 	public static final ComponentType<Long> BOUND_OPEN_UNTIL = Registry.register(Registries.DATA_COMPONENT_TYPE,
 			MobInvasion.id("bound_open_until"),
 			ComponentType.<Long>builder().codec(Codec.LONG).packetCodec(PacketCodecs.VAR_LONG).build());
+
+	/** Tambour du Lance-côtes : le type de chaque munition chargée, dans l'ordre de tir (voir RibAmmoItem.Kind). */
+	public static final ComponentType<List<Integer>> RIB_DRUM = Registry.register(Registries.DATA_COMPONENT_TYPE,
+			MobInvasion.id("rib_drum"),
+			ComponentType.<List<Integer>>builder().codec(Codec.INT.listOf())
+					.packetCodec(PacketCodecs.VAR_INT.collect(PacketCodecs.toList())).build());
 
 	private ModComponents() {
 	}

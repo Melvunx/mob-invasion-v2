@@ -41,7 +41,9 @@ final class PlayerGestures {
 					DoorShieldFirstPerson.startBash(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
 				}
 				if (player == context.player()) {
-					RisenAxeClient.onGesture(payload.animation(), payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
+					Arm gestureArm = payload.leftArm() ? Arm.LEFT : Arm.RIGHT;
+					RisenAxeClient.onGesture(payload.animation(), gestureArm, player.age);
+					RibLauncherClient.onGesture(payload.animation(), gestureArm, player.age);
 				}
 				if (player == context.player() && payload.animation().equals(RisenBladeLunge.ANIMATION)) {
 					RisenBladeClient.startLunge(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
