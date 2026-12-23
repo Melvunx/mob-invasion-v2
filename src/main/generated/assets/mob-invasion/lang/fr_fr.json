@@ -239,6 +239,8 @@
   "config.mob-invasion.tornado_knockback.tooltip": "Force de la rafale (mobs hostiles seulement, sans dégâts)",
   "config.mob-invasion.tornado_orbit_radius": "Tornade : rayon d'orbite",
   "config.mob-invasion.tornado_orbit_radius.tooltip": "Distance à laquelle la Tornade garde les mobs hostiles autour de toi, en blocs (au-dessus de leur allonge d'attaque)",
+  "config.mob-invasion.tornado_particles_enabled": "Particules de la Tornade",
+  "config.mob-invasion.tornado_particles_enabled.tooltip": "Affiche les volutes, la poussière et les débris du sol pendant la Tornade",
   "config.mob-invasion.tornado_pull_speed": "Tornade : vitesse d'attraction",
   "config.mob-invasion.tornado_pull_speed.tooltip": "Vitesse (blocs par tick) à laquelle la Tornade attire les mobs hostiles et les fait tourner autour de toi",
   "config.mob-invasion.tornado_radius": "Tornade : rayon",

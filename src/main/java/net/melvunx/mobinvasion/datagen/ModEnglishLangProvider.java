@@ -127,6 +127,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "tornado_orbit_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance at which the Tornado keeps hostile mobs around you, in blocks (keep it above their attack reach)");
 		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed", "Tornado: pull speed");
 		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed" + ModConfigScreen.TOOLTIP_SUFFIX, "Speed (blocks per tick) at which the Tornado pulls hostile mobs in and makes them circle you");
+		translations.add(ModConfigScreen.PREFIX + "tornado_particles_enabled", "Tornado particles");
+		translations.add(ModConfigScreen.PREFIX + "tornado_particles_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Show the swirls, dust and ground debris during the Tornado whirl");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage", "Rib launcher: shard damage");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Damage of each shard (3 shards per shot)");
 		translations.add(ModConfigScreen.PREFIX + "rib_range", "Rib launcher: range");

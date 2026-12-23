@@ -152,6 +152,7 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("whirl_base_turns", 1, 10),
 				quarters("tornado_orbit_radius", 8),
 				quarters("tornado_pull_speed", 4),
+				toggle("tornado_particles_enabled"),
 				quarters("rib_damage", 20),
 				slider("rib_range", 2, 48),
 				slider("rib_range_step", 0, 16),

@@ -127,6 +127,8 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "tornado_orbit_radius" + ModConfigScreen.TOOLTIP_SUFFIX, "Distance à laquelle la Tornade garde les mobs hostiles autour de toi, en blocs (au-dessus de leur allonge d'attaque)");
 		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed", "Tornade : vitesse d'attraction");
 		translations.add(ModConfigScreen.PREFIX + "tornado_pull_speed" + ModConfigScreen.TOOLTIP_SUFFIX, "Vitesse (blocs par tick) à laquelle la Tornade attire les mobs hostiles et les fait tourner autour de toi");
+		translations.add(ModConfigScreen.PREFIX + "tornado_particles_enabled", "Particules de la Tornade");
+		translations.add(ModConfigScreen.PREFIX + "tornado_particles_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche les volutes, la poussière et les débris du sol pendant la Tornade");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage", "Lance-côtes : dégâts par éclat");
 		translations.add(ModConfigScreen.PREFIX + "rib_damage" + ModConfigScreen.TOOLTIP_SUFFIX, "Dégâts de chaque éclat (3 éclats par tir)");
 		translations.add(ModConfigScreen.PREFIX + "rib_range", "Lance-côtes : portée");

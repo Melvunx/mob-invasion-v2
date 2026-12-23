@@ -130,6 +130,7 @@ public record ModConfig(
 		int whirlBaseTurns,
 		double tornadoOrbitRadius,
 		double tornadoPullSpeed,
+		boolean tornadoParticlesEnabled,
 		double ribDamage,
 		double ribRange,
 		double ribRangeStep,
@@ -207,7 +208,7 @@ public record ModConfig(
 			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25,
 			1.5, 0, 0.5, 0.3,
 			5.0, 8.0, 0.8, 0.4, 0.2,
-			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6, 2, 2.5, 0.3,
+			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6, 2, 2.5, 0.3, true,
 			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1,
 			0.03, 0.06, 0.08, 0.12, 0.10, 0.12, 1.0, 1.25, 1.5, 1.75, 1.75, 2.0, 0.75, true, false, 1.5);
 
@@ -395,6 +396,7 @@ public record ModConfig(
 				readInt(json, "whirl_base_turns", d.whirlBaseTurns, 1, 10),
 				readNumber(json, "tornado_orbit_radius", d.tornadoOrbitRadius, value -> value >= 1 && value <= 8),
 				readNumber(json, "tornado_pull_speed", d.tornadoPullSpeed, value -> value >= 0 && value <= 1),
+				readBoolean(json, "tornado_particles_enabled", d.tornadoParticlesEnabled),
 				readNumber(json, "rib_damage", d.ribDamage, value -> value >= 0 && value <= 20),
 				readNumber(json, "rib_range", d.ribRange, value -> value >= 2 && value <= 48),
 				readNumber(json, "rib_range_step", d.ribRangeStep, value -> value >= 0 && value <= 16),
@@ -533,6 +535,7 @@ public record ModConfig(
 		json.addProperty("whirl_base_turns", whirlBaseTurns);
 		json.addProperty("tornado_orbit_radius", tornadoOrbitRadius);
 		json.addProperty("tornado_pull_speed", tornadoPullSpeed);
+		json.addProperty("tornado_particles_enabled", tornadoParticlesEnabled);
 		json.addProperty("rib_damage", ribDamage);
 		json.addProperty("rib_range", ribRange);
 		json.addProperty("rib_range_step", ribRangeStep);

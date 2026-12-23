@@ -239,6 +239,8 @@
   "config.mob-invasion.tornado_knockback.tooltip": "Strength of the gust (hostile mobs only, no damage)",
   "config.mob-invasion.tornado_orbit_radius": "Tornado: orbit radius",
   "config.mob-invasion.tornado_orbit_radius.tooltip": "Distance at which the Tornado keeps hostile mobs around you, in blocks (keep it above their attack reach)",
+  "config.mob-invasion.tornado_particles_enabled": "Tornado particles",
+  "config.mob-invasion.tornado_particles_enabled.tooltip": "Show the swirls, dust and ground debris during the Tornado whirl",
   "config.mob-invasion.tornado_pull_speed": "Tornado: pull speed",
   "config.mob-invasion.tornado_pull_speed.tooltip": "Speed (blocks per tick) at which the Tornado pulls hostile mobs in and makes them circle you",
   "config.mob-invasion.tornado_radius": "Tornado: radius",

@@ -15,6 +15,12 @@ public final class ModParticles {
 	public static final SimpleParticleType BONUS_HIT = Registry.register(Registries.PARTICLE_TYPE,
 			MobInvasion.id("bonus_hit"), FabricParticleTypes.simple());
 
+	/** Tornade de la Hache du déterré : volutes et poussière, voir {@code item/TornadoEffects}. */
+	public static final SimpleParticleType TORNADO_WISP = Registry.register(Registries.PARTICLE_TYPE,
+			MobInvasion.id("tornado_wisp"), FabricParticleTypes.simple());
+	public static final SimpleParticleType TORNADO_DUST = Registry.register(Registries.PARTICLE_TYPE,
+			MobInvasion.id("tornado_dust"), FabricParticleTypes.simple());
+
 	private ModParticles() {
 	}
 

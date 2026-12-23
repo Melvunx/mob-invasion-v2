@@ -301,6 +301,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "whirl_base_turns": 2,
   "tornado_orbit_radius": 2.5,
   "tornado_pull_speed": 0.3,
+  "tornado_particles_enabled": true,
   "rib_damage": 3.5,
   "rib_range": 12.0,
   "rib_range_step": 4.0,

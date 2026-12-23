@@ -132,7 +132,8 @@ public final class RisenAxeWhirl {
 		}
 		int finish = endAt + END_TICKS;
 		if (whirl.tornado()) {
-			pull(player, elapsed);
+			pull(player);
+			TornadoEffects.spawn(player, elapsed);
 		}
 		if (elapsed >= finish) {
 			WHIRLS.remove(player.getUuid());
@@ -191,7 +192,7 @@ public final class RisenAxeWhirl {
 	 * <p>On fixe la vitesse horizontale du mob (comme un recul) et on garde sa vitesse verticale, pour que la
 	 * gravité et les sauts continuent de fonctionner.
 	 */
-	private static void pull(ServerPlayerEntity player, int elapsed) {
+	private static void pull(ServerPlayerEntity player) {
 		ServerWorld world = player.getServerWorld();
 		ModConfig config = ModConfig.get();
 		double radius = config.tornadoRadius();
@@ -217,17 +218,9 @@ public final class RisenAxeWhirl {
 			// Composante qui ramène vers l'orbite (vers l'intérieur si trop loin, vers l'extérieur si trop près)
 			double radial = MathHelper.clamp((orbit - distance) * ORBIT_CORRECTION, -speed, speed);
 			Vec3d velocity = target.getVelocity();
-			// (-nz, nx) est la tangente : le mob tourne autour du joueur
-			target.setVelocity(-nz * speed + nx * radial, velocity.y, nx * speed + nz * radial);
+			// (nz, -nx) est la tangente : le mob tourne dans le même sens que la hache (antihoraire vu de dessus)
+			target.setVelocity(nz * speed + nx * radial, velocity.y, -nx * speed + nz * radial);
 			target.velocityModified = true;
-		}
-		if (elapsed % 2 == 0) {
-			double angle = elapsed * 0.7;
-			for (int i = 0; i < 3; i++) {
-				double a = angle + i * 2 * Math.PI / 3;
-				world.spawnParticles(ParticleTypes.CLOUD, player.getX() + Math.cos(a) * orbit,
-						player.getY() + 0.2 + i * 0.5, player.getZ() + Math.sin(a) * orbit, 1, 0.1, 0.1, 0.1, 0.02);
-			}
 		}
 	}
 

@@ -275,6 +275,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `whirl_base_turns` | `2` | Nombre de tours du Tourbillon sans enchantement (1 à 10) ; Tourbillon prolongé en ajoute un par niveau. |
 | `tornado_orbit_radius` | `2.5` | Distance (en blocs) à laquelle la Tornade garde les mobs hostiles autour du porteur. |
 | `tornado_pull_speed` | `0.3` | Vitesse (blocs par tick) d'attraction et de rotation des mobs pendant la Tornade. |
+| `tornado_particles_enabled` | `true` | Volutes, poussière et débris du sol pendant la Tornade. |
 | `rib_damage` | `3.5` | Dégâts de chaque éclat du Lance-côtes (3 éclats par tir). |
 | `rib_range` | `12` | Portée de base des éclats, en blocs. |
 | `rib_range_step` | `4` | Blocs de portée en plus par niveau de Portée osseuse. |
