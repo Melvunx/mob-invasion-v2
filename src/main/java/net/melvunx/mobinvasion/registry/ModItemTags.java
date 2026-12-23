@@ -26,6 +26,9 @@ public final class ModItemTags {
 	/** Pelle du déterré : Sape profonde et Coup de grâce. */
 	public static final TagKey<Item> ENCHANTABLE_RISEN_SHOVEL = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/risen_shovel"));
 
+	/** Coup de grâce : toutes les pelles, vanilla comprises (étiquette vanilla des pelles). */
+	public static final TagKey<Item> ENCHANTABLE_FINISHER = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/finisher"));
+
 	/** Lame du déterré : Recul de fente et Fente acérée. */
 	public static final TagKey<Item> ENCHANTABLE_RISEN_BLADE = TagKey.of(RegistryKeys.ITEM, MobInvasion.id("enchantable/risen_blade"));
 

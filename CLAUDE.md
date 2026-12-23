@@ -285,7 +285,7 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "sap_slow_seconds": 1.5,
   "sap_slow_amplifier": 0,
   "deep_sap_seconds_step": 0.5,
-  "sap_dig_speed_bonus": 0.5,
+  "sap_dig_speed_bonus": 0.3,
   "lunge_distance": 5.0,
   "lunge_cooldown_seconds": 8.0,
   "lunge_knockback": 0.8,
@@ -309,7 +309,23 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "rib_damage_step": 0.15,
   "rib_stun_chance": 0.35,
   "rib_cooldown_seconds": 0.6,
-  "rib_wear": 1
+  "rib_wear": 1,
+  "shovel_stun_chance_wood": 0.03,
+  "shovel_stun_chance_stone": 0.06,
+  "shovel_stun_chance_iron": 0.08,
+  "shovel_stun_chance_gold": 0.12,
+  "shovel_stun_chance_diamond": 0.1,
+  "shovel_stun_chance_netherite": 0.12,
+  "shovel_stun_seconds_wood": 1.0,
+  "shovel_stun_seconds_stone": 1.25,
+  "shovel_stun_seconds_iron": 1.5,
+  "shovel_stun_seconds_gold": 1.75,
+  "shovel_stun_seconds_diamond": 1.75,
+  "shovel_stun_seconds_netherite": 2.0,
+  "shovel_stun_player_factor": 0.75,
+  "bonus_hit_enabled": true,
+  "bonus_hit_on_players": false,
+  "bonus_hit_min_camera_distance": 1.5
 }
 ```
 

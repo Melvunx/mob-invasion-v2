@@ -52,6 +52,6 @@
   "slots": [
     "mainhand"
   ],
-  "supported_items": "#mob-invasion:enchantable/risen_shovel",
+  "supported_items": "#mob-invasion:enchantable/finisher",
   "weight": 2
 }

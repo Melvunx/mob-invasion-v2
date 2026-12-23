@@ -172,7 +172,7 @@ public final class ModEnchantments {
 				EntityPropertiesLootCondition.builder(LootContext.EntityTarget.THIS, EntityPredicate.Builder.create()
 						.effects(EntityEffectPredicate.Builder.create().addEffect(ModEffects.STUN))));
 		register(registerable, FINISHER, Enchantment.builder(Enchantment.definition(
-				items.getOrThrow(ModItemTags.ENCHANTABLE_RISEN_SHOVEL), WEIGHT, MAX_LEVEL,
+				items.getOrThrow(ModItemTags.ENCHANTABLE_FINISHER), WEIGHT, MAX_LEVEL,
 				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
 				AttributeModifierSlot.MAINHAND))
 				.addEffect(EnchantmentEffectComponentTypes.DAMAGE,

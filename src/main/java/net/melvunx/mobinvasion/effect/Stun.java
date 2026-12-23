@@ -45,13 +45,19 @@ public final class Stun {
 	 * @param level niveau de l'enchantement Étourdissement de l'arme (0 sans), qui allonge la durée
 	 */
 	public static void tryApply(LivingEntity target, double chance, int level, @Nullable Entity source) {
-		if (!canBeStunned(target) || target.getRandom().nextDouble() >= chance) {
-			return;
-		}
 		ModConfig config = ModConfig.get();
 		boolean player = target instanceof PlayerEntity;
 		double seconds = (player ? config.stunPlayerSeconds() : config.stunMobSeconds())
 				+ level * (player ? config.stunningPlayerSecondsStep() : config.stunningMobSecondsStep());
+		tryApplySeconds(target, chance, seconds, source);
+	}
+
+	/** Comme {@link #tryApply}, avec une durée imposée par l'appelant (pelles vanilla : elle dépend du matériau). */
+	public static void tryApplySeconds(LivingEntity target, double chance, double seconds, @Nullable Entity source) {
+		if (!canBeStunned(target) || target.getRandom().nextDouble() >= chance) {
+			return;
+		}
+		ModConfig config = ModConfig.get();
 		// Les boss du mod résistent : deux fois moins longtemps
 		if (target instanceof PortalBoss) {
 			seconds /= 2;

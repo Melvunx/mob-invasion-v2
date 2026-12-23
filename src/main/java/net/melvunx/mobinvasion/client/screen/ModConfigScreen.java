@@ -160,7 +160,23 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("rib_damage_step"),
 				percent("rib_stun_chance"),
 				quarters("rib_cooldown_seconds", 10),
-				slider("rib_wear", 0, 20)
+				slider("rib_wear", 0, 20),
+				percent("shovel_stun_chance_wood"),
+				percent("shovel_stun_chance_stone"),
+				percent("shovel_stun_chance_iron"),
+				percent("shovel_stun_chance_gold"),
+				percent("shovel_stun_chance_diamond"),
+				percent("shovel_stun_chance_netherite"),
+				quarters("shovel_stun_seconds_wood", 10),
+				quarters("shovel_stun_seconds_stone", 10),
+				quarters("shovel_stun_seconds_iron", 10),
+				quarters("shovel_stun_seconds_gold", 10),
+				quarters("shovel_stun_seconds_diamond", 10),
+				quarters("shovel_stun_seconds_netherite", 10),
+				percent("shovel_stun_player_factor"),
+				toggle("bonus_hit_enabled"),
+				toggle("bonus_hit_on_players"),
+				quarters("bonus_hit_min_camera_distance", 8)
 		});
 	}
 

@@ -27,6 +27,7 @@ public class ModItemTagProvider extends FabricTagProvider<Item> {
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_DOOR_SHIELD).add(ModItems.DOOR_SHIELD);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_STUNNING).add(ModItems.DOOR_SHIELD);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_SHOVEL).add(ModItems.RISEN_SHOVEL);
+		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_FINISHER).addOptionalTag(ItemTags.SHOVELS);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_BLADE).add(ModItems.RISEN_BLADE);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RISEN_AXE).add(ModItems.RISEN_AXE);
 		getOrCreateTagBuilder(ModItemTags.ENCHANTABLE_RIB_LAUNCHER).add(ModItems.RIB_LAUNCHER);

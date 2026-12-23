@@ -1,0 +1,23 @@
+package net.melvunx.mobinvasion.registry;
+
+import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.melvunx.mobinvasion.MobInvasion;
+import net.minecraft.particle.SimpleParticleType;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+
+/**
+ * Particules du mod. Le type est enregistré des deux côtés (le serveur l'envoie par son identifiant) ; son rendu
+ * (sprites, teinte) est branché côté client dans {@code client/BonusHitParticle}.
+ */
+public final class ModParticles {
+	/** Coup bonus : la couleur (jaune, bleu, rouge) voyage dans la « vitesse » de la particule, voir {@code item/ShovelHits}. */
+	public static final SimpleParticleType BONUS_HIT = Registry.register(Registries.PARTICLE_TYPE,
+			MobInvasion.id("bonus_hit"), FabricParticleTypes.simple());
+
+	private ModParticles() {
+	}
+
+	public static void register() {
+	}
+}

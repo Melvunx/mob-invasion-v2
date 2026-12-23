@@ -37,6 +37,10 @@ public final class ModEvents {
 		refuseWhileStunned();
 		PortalMobUpkeep mobUpkeep = new PortalMobUpkeep();
 		ServerTickEvents.END_WORLD_TICK.register(mobUpkeep::tick);
+		// La particule d'abord : elle lit l'état de la cible avant qu'un étourdissement ne soit tiré
+		ServerLivingEntityEvents.AFTER_DAMAGE.register(net.melvunx.mobinvasion.item.BonusHits::onDamage);
+		ServerLivingEntityEvents.AFTER_DAMAGE.register(net.melvunx.mobinvasion.item.ShovelHits::onDamage);
+		ServerLivingEntityEvents.AFTER_DEATH.register(net.melvunx.mobinvasion.item.BonusHits::onDeath);
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> PortalShardDrops.onDeath(entity));
 		LootTableEvents.MODIFY.register((key, table, source, registries) -> {
 			// On ne touche pas aux tables remplacées par un datapack

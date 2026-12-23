@@ -74,6 +74,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		StunClient.register();
 		DoorShieldClient.register();
 		RibLauncherKeys.register();
+		BonusHitParticle.register();
 		RibLauncherClient.register();
 		DrillClient.register();
 		DrillWalk.register();

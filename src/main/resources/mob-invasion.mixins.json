@@ -9,7 +9,8 @@
 		"PlayerEntityShieldMixin",
 		"MobEntityAccessor",
 		"LivingEntityStunMixin",
-		"EndermanStunMixin"
+		"EndermanStunMixin",
+		"PlayerCritMixin"
 	],
 	"client": [
 		"client.ClientPlayNetworkHandlerMixin",

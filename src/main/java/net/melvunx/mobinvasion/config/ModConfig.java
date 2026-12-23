@@ -138,7 +138,23 @@ public record ModConfig(
 		double ribDamageStep,
 		double ribStunChance,
 		double ribCooldownSeconds,
-		int ribWear
+		int ribWear,
+		double shovelStunChanceWood,
+		double shovelStunChanceStone,
+		double shovelStunChanceIron,
+		double shovelStunChanceGold,
+		double shovelStunChanceDiamond,
+		double shovelStunChanceNetherite,
+		double shovelStunSecondsWood,
+		double shovelStunSecondsStone,
+		double shovelStunSecondsIron,
+		double shovelStunSecondsGold,
+		double shovelStunSecondsDiamond,
+		double shovelStunSecondsNetherite,
+		double shovelStunPlayerFactor,
+		boolean bonusHitEnabled,
+		boolean bonusHitOnPlayers,
+		double bonusHitMinCameraDistance
 ) {
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
@@ -189,10 +205,11 @@ public record ModConfig(
 			30, 1.0, 0.5,
 			0.33, 2.0, 0.6, 3.0, 2, 0.25, 0.4,
 			2.0, 1.5, 1.5, 1.25, 5.0, 0.08, 0.06, 0.1, 0.15, 0.2, 7, 0.5, 0.25,
-			1.5, 0, 0.5, 0.5,
+			1.5, 0, 0.5, 0.3,
 			5.0, 8.0, 0.8, 0.4, 0.2,
 			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6, 2, 2.5, 0.3,
-			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1);
+			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1,
+			0.03, 0.06, 0.08, 0.12, 0.10, 0.12, 1.0, 1.25, 1.5, 1.75, 1.75, 2.0, 0.75, true, false, 1.5);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -386,7 +403,23 @@ public record ModConfig(
 				readNumber(json, "rib_damage_step", d.ribDamageStep, value -> value >= 0 && value <= 0.4),
 				readChance(json, "rib_stun_chance", d.ribStunChance),
 				readNumber(json, "rib_cooldown_seconds", d.ribCooldownSeconds, value -> value >= 0 && value <= 10),
-				readInt(json, "rib_wear", d.ribWear, 0, 20));
+				readInt(json, "rib_wear", d.ribWear, 0, 20),
+				readChance(json, "shovel_stun_chance_wood", d.shovelStunChanceWood),
+				readChance(json, "shovel_stun_chance_stone", d.shovelStunChanceStone),
+				readChance(json, "shovel_stun_chance_iron", d.shovelStunChanceIron),
+				readChance(json, "shovel_stun_chance_gold", d.shovelStunChanceGold),
+				readChance(json, "shovel_stun_chance_diamond", d.shovelStunChanceDiamond),
+				readChance(json, "shovel_stun_chance_netherite", d.shovelStunChanceNetherite),
+				readNumber(json, "shovel_stun_seconds_wood", d.shovelStunSecondsWood, value -> value >= 0 && value <= 10),
+				readNumber(json, "shovel_stun_seconds_stone", d.shovelStunSecondsStone, value -> value >= 0 && value <= 10),
+				readNumber(json, "shovel_stun_seconds_iron", d.shovelStunSecondsIron, value -> value >= 0 && value <= 10),
+				readNumber(json, "shovel_stun_seconds_gold", d.shovelStunSecondsGold, value -> value >= 0 && value <= 10),
+				readNumber(json, "shovel_stun_seconds_diamond", d.shovelStunSecondsDiamond, value -> value >= 0 && value <= 10),
+				readNumber(json, "shovel_stun_seconds_netherite", d.shovelStunSecondsNetherite, value -> value >= 0 && value <= 10),
+				readNumber(json, "shovel_stun_player_factor", d.shovelStunPlayerFactor, value -> value >= 0 && value <= 1),
+				readBoolean(json, "bonus_hit_enabled", d.bonusHitEnabled),
+				readBoolean(json, "bonus_hit_on_players", d.bonusHitOnPlayers),
+				readNumber(json, "bonus_hit_min_camera_distance", d.bonusHitMinCameraDistance, value -> value >= 0 && value <= 8));
 	}
 
 	public JsonObject toJson() {
@@ -509,6 +542,22 @@ public record ModConfig(
 		json.addProperty("rib_stun_chance", ribStunChance);
 		json.addProperty("rib_cooldown_seconds", ribCooldownSeconds);
 		json.addProperty("rib_wear", ribWear);
+		json.addProperty("shovel_stun_chance_wood", shovelStunChanceWood);
+		json.addProperty("shovel_stun_chance_stone", shovelStunChanceStone);
+		json.addProperty("shovel_stun_chance_iron", shovelStunChanceIron);
+		json.addProperty("shovel_stun_chance_gold", shovelStunChanceGold);
+		json.addProperty("shovel_stun_chance_diamond", shovelStunChanceDiamond);
+		json.addProperty("shovel_stun_chance_netherite", shovelStunChanceNetherite);
+		json.addProperty("shovel_stun_seconds_wood", shovelStunSecondsWood);
+		json.addProperty("shovel_stun_seconds_stone", shovelStunSecondsStone);
+		json.addProperty("shovel_stun_seconds_iron", shovelStunSecondsIron);
+		json.addProperty("shovel_stun_seconds_gold", shovelStunSecondsGold);
+		json.addProperty("shovel_stun_seconds_diamond", shovelStunSecondsDiamond);
+		json.addProperty("shovel_stun_seconds_netherite", shovelStunSecondsNetherite);
+		json.addProperty("shovel_stun_player_factor", shovelStunPlayerFactor);
+		json.addProperty("bonus_hit_enabled", bonusHitEnabled);
+		json.addProperty("bonus_hit_on_players", bonusHitOnPlayers);
+		json.addProperty("bonus_hit_min_camera_distance", bonusHitMinCameraDistance);
 		return json;
 	}
 
