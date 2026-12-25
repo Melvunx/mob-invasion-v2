@@ -39,6 +39,11 @@ public final class ModComponents {
 			ComponentType.<List<Integer>>builder().codec(Codec.INT.listOf())
 					.packetCodec(PacketCodecs.VAR_INT.collect(PacketCodecs.toList())).build());
 
+	/** Munition choisie à la roue : le type que la prochaine recharge cherchera d'abord. */
+	public static final ComponentType<Integer> RIB_CHOICE = Registry.register(Registries.DATA_COMPONENT_TYPE,
+			MobInvasion.id("rib_choice"),
+			ComponentType.<Integer>builder().codec(Codec.INT).packetCodec(PacketCodecs.VAR_INT).build());
+
 	private ModComponents() {
 	}
 

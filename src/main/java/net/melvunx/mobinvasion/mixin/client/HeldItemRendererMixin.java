@@ -8,6 +8,7 @@ import net.melvunx.mobinvasion.client.RisenAxeClient;
 import net.melvunx.mobinvasion.client.RisenBladeClient;
 import net.melvunx.mobinvasion.client.RisenShovelClient;
 import net.melvunx.mobinvasion.item.DoorShieldItem;
+import net.melvunx.mobinvasion.item.RibLauncherItem;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
@@ -28,6 +29,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class HeldItemRendererMixin {
 	@Shadow
 	private ItemStack mainHand;
+
+	/**
+	 * Clic droit maintenu sur un Lance-côtes vide : le jeu répète l'usage toutes les 4 ticks et ferait plonger
+	 * l'arme à chaque fois pendant la recharge.
+	 */
+	@Inject(method = "resetEquipProgress", at = @At("HEAD"), cancellable = true)
+	private void mobinvasion$keepEmptyLauncherUp(Hand hand, CallbackInfo ci) {
+		ClientPlayerEntity player = MinecraftClient.getInstance().player;
+		if (player != null && player.getStackInHand(hand).getItem() instanceof RibLauncherItem
+				&& RibLauncherItem.drum(player.getStackInHand(hand)).isEmpty()) {
+			ci.cancel();
+		}
+	}
 
 	/** Troisième « clamp » : la hauteur de l'objet principal hors d'un bateau qu'on rame. */
 	@ModifyExpressionValue(method = "updateHeldItems", at = @At(value = "INVOKE",

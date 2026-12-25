@@ -27,7 +27,8 @@
 		"client.GameRendererMixin",
 		"client.DrawContextMixin",
 		"client.LivingEntitySwingMixin",
-		"client.EntityRenderDispatcherMixin"
+		"client.EntityRenderDispatcherMixin",
+		"client.MouseMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

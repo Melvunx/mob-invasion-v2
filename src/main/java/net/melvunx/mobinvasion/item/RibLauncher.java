@@ -5,11 +5,13 @@ import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModComponents;
+import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -53,7 +55,7 @@ public final class RibLauncher {
 	/** Les recharges en cours : la main qui tient le lance-côtes et le tick serveur du départ. */
 	private static final Map<UUID, Reload> RELOADS = new HashMap<>();
 
-	private record Reload(Hand hand, int startTick) {
+	private record Reload(Hand hand, int startTick, RibAmmoItem.Kind kind) {
 	}
 
 	private RibLauncher() {
@@ -85,24 +87,52 @@ public final class RibLauncher {
 	}
 
 	/**
-	 * Touche de recharge : lance la recharge si le tambour a de la place, s'il y a de quoi le remplir et si le
-	 * joueur n'est pas déjà en train de viser ou de recharger. Elle se fait sans rien maintenir : le serveur la
-	 * mène à terme tant que le joueur garde le lance-côtes en main.
+	 * Recharge (touche R, ou clic droit sur un tambour vide) : elle part si le tambour a de la place ou doit changer
+	 * de munition, s'il y a de quoi le remplir et si le joueur n'est pas déjà en train de viser ou de recharger. Elle
+	 * se fait sans rien maintenir : le serveur la mène à terme tant que le joueur garde le lance-côtes en main.
 	 */
 	public static void requestReload(ServerPlayerEntity player) {
-		Hand hand = player.getMainHandStack().getItem() instanceof RibLauncherItem ? Hand.MAIN_HAND
-				: player.getOffHandStack().getItem() instanceof RibLauncherItem ? Hand.OFF_HAND : null;
+		Hand hand = launcherHand(player);
 		if (hand == null || isReloading(player) || player.isUsingItem() || Stun.isStunned(player)) {
 			return;
 		}
 		ItemStack stack = player.getStackInHand(hand);
-		if (RibLauncherItem.drum(stack).size() >= RibLauncherItem.capacity(stack) || !hasAmmo(player, drumKind(stack))) {
+		RibAmmoItem.Kind kind = nextKind(player, stack);
+		boolean swap = drumKind(stack) != null && drumKind(stack) != kind;
+		if (!swap && RibLauncherItem.drum(stack).size() >= RibLauncherItem.capacity(stack) || !hasAmmo(player, kind)) {
 			return;
 		}
-		RELOADS.put(player.getUuid(), new Reload(hand, player.server.getTicks()));
+		RELOADS.put(player.getUuid(), new Reload(hand, player.server.getTicks(), kind));
 		ModNetworking.playAnimation(player, RELOAD, hand);
 		player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(),
 				SoundEvents.ITEM_CROSSBOW_LOADING_START.value(), SoundCategory.PLAYERS, 0.8F, 0.9F);
+	}
+
+	/**
+	 * Munition choisie à la roue : on la retient sur l'arme, puis on recharge avec elle. Une recharge en cours vers
+	 * une autre munition repart de zéro.
+	 */
+	public static void select(ServerPlayerEntity player, int ordinal) {
+		Hand hand = launcherHand(player);
+		RibAmmoItem.Kind kind = RibAmmoItem.Kind.byOrdinal(ordinal);
+		if (hand == null || !hasAmmo(player, kind)) {
+			return;
+		}
+		player.getStackInHand(hand).set(ModComponents.RIB_CHOICE, kind.ordinal());
+		Reload current = RELOADS.get(player.getUuid());
+		if (current != null) {
+			if (current.kind() == kind) {
+				return;
+			}
+			RELOADS.remove(player.getUuid());
+			ModNetworking.playAnimation(player, RisenAxeWhirl.STOP, current.hand());
+		}
+		requestReload(player);
+	}
+
+	private static Hand launcherHand(PlayerEntity player) {
+		return player.getMainHandStack().getItem() instanceof RibLauncherItem ? Hand.MAIN_HAND
+				: player.getOffHandStack().getItem() instanceof RibLauncherItem ? Hand.OFF_HAND : null;
 	}
 
 	/** Chaque tick serveur : mène la recharge à terme, ou l'annule si le joueur lâche le lance-côtes. */
@@ -132,7 +162,7 @@ public final class RibLauncher {
 		}
 		if (elapsed >= RELOAD_TICKS) {
 			RELOADS.remove(player.getUuid());
-			reload(player, stack);
+			reload(player, stack, reload.kind());
 		}
 	}
 
@@ -147,14 +177,24 @@ public final class RibLauncher {
 		return drum.isEmpty() ? null : RibAmmoItem.Kind.byOrdinal(drum.getFirst());
 	}
 
-	/** Le type qu'aura le tambour après la recharge ; le client s'en sert pour montrer le bon pendant le geste. */
+	/**
+	 * Le type qu'aura le tambour après la recharge : la munition choisie à la roue s'il en reste, sinon celle déjà
+	 * dans le tambour, sinon la première trouvée. Le client s'en sert aussi pour montrer le bon pendant le geste.
+	 */
 	public static RibAmmoItem.Kind nextKind(PlayerEntity player, ItemStack launcher) {
+		Integer choice = launcher.get(ModComponents.RIB_CHOICE);
+		if (choice != null && hasAmmo(player, RibAmmoItem.Kind.byOrdinal(choice))) {
+			return RibAmmoItem.Kind.byOrdinal(choice);
+		}
 		RibAmmoItem.Kind kind = drumKind(launcher);
 		if (kind != null) {
 			return kind;
 		}
 		ItemStack ammo = findAmmo(player, null);
-		return ammo == null ? RibAmmoItem.Kind.BONE : ((RibAmmoItem) ammo.getItem()).kind();
+		if (ammo != null) {
+			return ((RibAmmoItem) ammo.getItem()).kind();
+		}
+		return choice == null ? RibAmmoItem.Kind.BONE : RibAmmoItem.Kind.byOrdinal(choice);
 	}
 
 	/** Il y a de quoi recharger : une munition du bon type ({@code null} : n'importe lequel), ou le créatif. */
@@ -212,29 +252,47 @@ public final class RibLauncher {
 		}
 	}
 
-	/** Remplit le tambour : une munition par cran libre, prise dans l'inventaire (rien n'est pris en créatif). */
-	private static void reload(ServerPlayerEntity player, ItemStack launcher) {
+	/**
+	 * Remplit le tambour : une munition par cran libre, prise dans l'inventaire (rien n'est pris en créatif). Si le
+	 * type change, les éclats restants sont d'abord rendus au joueur.
+	 */
+	private static void reload(ServerPlayerEntity player, ItemStack launcher, RibAmmoItem.Kind kind) {
+		// L'inventaire a pu changer pendant le geste : sans munition, on garde le tambour tel quel
+		if (!hasAmmo(player, kind)) {
+			return;
+		}
 		List<Integer> drum = new ArrayList<>(RibLauncherItem.drum(launcher));
+		if (drumKind(launcher) != null && drumKind(launcher) != kind) {
+			if (!player.isCreative()) {
+				player.getInventory().offerOrDrop(new ItemStack(ammoItem(drumKind(launcher)), drum.size()));
+			}
+			drum.clear();
+		}
 		int capacity = RibLauncherItem.capacity(launcher);
-		// Tambour vide : la première munition trouvée choisit le type de tout le chargeur
-		RibAmmoItem.Kind kind = drumKind(launcher);
 		while (drum.size() < capacity) {
 			ItemStack ammo = findAmmo(player, kind);
 			if (ammo != null) {
-				kind = ((RibAmmoItem) ammo.getItem()).kind();
 				if (!player.isCreative()) {
 					ammo.decrement(1);
 				}
-			} else if (player.isCreative()) {
-				kind = kind == null ? RibAmmoItem.Kind.BONE : kind;
-			} else {
+			} else if (!player.isCreative()) {
 				break;
 			}
 			drum.add(kind.ordinal());
 		}
 		launcher.set(ModComponents.RIB_DRUM, List.copyOf(drum));
+		launcher.set(ModComponents.RIB_CHOICE, kind.ordinal());
 		player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(),
 				SoundEvents.ITEM_CROSSBOW_LOADING_END.value(), SoundCategory.PLAYERS, 0.8F, 1.0F);
+	}
+
+	/** L'objet munition d'un type. */
+	public static Item ammoItem(RibAmmoItem.Kind kind) {
+		return switch (kind) {
+			case BONE -> ModItems.BONE_SHARD;
+			case SCRAP -> ModItems.SCRAP_SHARD;
+			case COIL -> ModItems.COIL_SHARD;
+		};
 	}
 
 	/**

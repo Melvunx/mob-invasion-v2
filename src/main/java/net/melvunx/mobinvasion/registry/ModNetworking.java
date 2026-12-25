@@ -21,6 +21,7 @@ import net.melvunx.mobinvasion.network.DoorShieldBashPayload;
 import net.melvunx.mobinvasion.network.DrillInputPayload;
 import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
 import net.melvunx.mobinvasion.network.RibReloadPayload;
+import net.melvunx.mobinvasion.network.RibSelectPayload;
 import net.melvunx.mobinvasion.network.ShieldCooldownPayload;
 import net.melvunx.mobinvasion.network.StunPayload;
 import net.melvunx.mobinvasion.effect.Stun;
@@ -84,6 +85,9 @@ public final class ModNetworking {
 		PayloadTypeRegistry.playC2S().register(RibReloadPayload.ID, RibReloadPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(RibReloadPayload.ID,
 				(payload, context) -> RibLauncher.requestReload(context.player()));
+		PayloadTypeRegistry.playC2S().register(RibSelectPayload.ID, RibSelectPayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(RibSelectPayload.ID,
+				(payload, context) -> RibLauncher.select(context.player(), payload.kind()));
 		ServerTickEvents.END_SERVER_TICK.register(server ->
 				server.getPlayerManager().getPlayerList().forEach(RibLauncher::tick));
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> RibLauncher.forget(handler.player.getUuid()));

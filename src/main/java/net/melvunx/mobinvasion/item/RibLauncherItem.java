@@ -23,7 +23,7 @@ import java.util.List;
 
 /**
  * Lance-côtes : une arme à distance à tambour. Clic droit maintenu = viser, relâcher = tirer un éventail de
- * trois éclats ; Maj + clic droit = recharger le tambour. Le contenu du tambour (le type de chaque cran, dans
+ * trois éclats ; R (ou un clic droit sur un tambour vide) = recharger, V maintenu = choisir la munition. Le contenu du tambour (le type de chaque cran, dans
  * l'ordre de tir) est un composant de l'objet ; la mécanique est dans {@link RibLauncher}.
  */
 public class RibLauncherItem extends Item {
@@ -49,14 +49,25 @@ public class RibLauncherItem extends Item {
 	@Override
 	public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
 		ItemStack stack = user.getStackInHand(hand);
-		if (user.getItemCooldownManager().isCoolingDown(this) || Stun.isStunned(user) || RibLauncher.isReloading(user)) {
+		if (user.getItemCooldownManager().isCoolingDown(this) || Stun.isStunned(user)) {
 			return TypedActionResult.fail(stack);
 		}
 		if (drum(stack).isEmpty()) {
+			// Tambour vide : le clic recharge. « consume » empêche la main gauche (un bouclier, par exemple) de
+			// réagir au même clic, ce qui annulerait la recharge
+			if (RibLauncher.hasAmmo(user, null)) {
+				if (user instanceof ServerPlayerEntity player) {
+					RibLauncher.requestReload(player);
+				}
+				return TypedActionResult.consume(stack);
+			}
 			// Clic sec : rien ne part, il faut recharger
 			world.playSound(user, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_DISPENSER_FAIL,
 					SoundCategory.PLAYERS, 0.8F, 1.6F);
 			user.getItemCooldownManager().set(this, DRY_CLICK_COOLDOWN_TICKS);
+			return TypedActionResult.fail(stack);
+		}
+		if (RibLauncher.isReloading(user)) {
 			return TypedActionResult.fail(stack);
 		}
 		user.setCurrentHand(hand);

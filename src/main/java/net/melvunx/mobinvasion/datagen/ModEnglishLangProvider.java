@@ -73,9 +73,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.BONE_SHARD, "Bone Shard");
 		translations.add(ModItems.SCRAP_SHARD, "Scrap Shard");
 		translations.add(ModItems.COIL_SHARD, "Coil Shard");
-		translations.add("item.mob-invasion.rib_launcher.tooltip", "Hold right-click to aim, release to fire a fan of three shards. Press R to reload the drum (no need to hold it).");
+		translations.add("item.mob-invasion.rib_launcher.tooltip", "Hold right-click to aim, release to fire a fan of three shards. Press R (or right-click when empty) to reload the drum. Hold V to open the ammo wheel.");
 		translations.add("key.categories.mob-invasion", "Mob Invasion !");
 		translations.add("key.mob-invasion.rib_reload", "Reload the rib launcher");
+		translations.add("key.mob-invasion.rib_wheel", "Rib Launcher ammo wheel");
 		translations.add("item.mob-invasion.rib_launcher.drum", "Drum: %s/%s");
 		translations.add("item.mob-invasion.rib_launcher.ammo.bone", "Bone shard");
 		translations.add("item.mob-invasion.rib_launcher.ammo.scrap", "Scrap shard");

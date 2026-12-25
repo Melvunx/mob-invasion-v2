@@ -73,9 +73,10 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModItems.BONE_SHARD, "Éclat d'os");
 		translations.add(ModItems.SCRAP_SHARD, "Éclat de ferraille");
 		translations.add(ModItems.COIL_SHARD, "Éclat de bobine");
-		translations.add("item.mob-invasion.rib_launcher.tooltip", "Clic droit maintenu pour viser, relâcher pour tirer un éventail de trois éclats. R recharge le tambour (pas besoin de maintenir).");
+		translations.add("item.mob-invasion.rib_launcher.tooltip", "Clic droit maintenu pour viser, relâcher pour tirer un éventail de trois éclats. R recharge le tambour (ou un clic droit quand il est vide). Maintenir V ouvre la roue de munitions.");
 		translations.add("key.categories.mob-invasion", "Mob Invasion !");
 		translations.add("key.mob-invasion.rib_reload", "Recharger le Lance-côtes");
+		translations.add("key.mob-invasion.rib_wheel", "Roue de munitions du Lance-côtes");
 		translations.add("item.mob-invasion.rib_launcher.drum", "Tambour : %s/%s");
 		translations.add("item.mob-invasion.rib_launcher.ammo.bone", "Éclat d'os");
 		translations.add("item.mob-invasion.rib_launcher.ammo.scrap", "Éclat de ferraille");
