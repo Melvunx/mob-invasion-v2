@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.travel;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.minecraft.entity.EntityType;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -67,7 +67,7 @@ public class NetherIgniterPortalEntity extends TemporaryPortalEntity {
 	 */
 	public static void open(ServerWorld world, Vec3d pos, float yaw, ServerWorld destination, long expireTime) {
 		open(world, pos, yaw, destination, NetherArrival.find(world, destination, pos).orElse(null), null,
-				expireTime, ModConfig.get().netherIgniterCloseDelaySeconds() * TICKS_PER_SECOND, null, null);
+				expireTime, Balance.NETHER_IGNITER_CLOSE_DELAY_SECONDS * TICKS_PER_SECOND, null, null);
 	}
 
 	/**

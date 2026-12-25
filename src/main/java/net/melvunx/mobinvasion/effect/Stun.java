@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.effect;
 
 import net.melvunx.mobinvasion.boss.PortalBoss;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.mixin.MobEntityAccessor;
 import net.melvunx.mobinvasion.registry.ModEffects;
 import net.melvunx.mobinvasion.registry.ModNetworking;
@@ -69,10 +69,9 @@ public final class Stun {
 	 * @param level niveau de l'enchantement Étourdissement de l'arme (0 sans), qui allonge la durée
 	 */
 	public static void tryApply(LivingEntity target, double chance, int level, @Nullable Entity source) {
-		ModConfig config = ModConfig.get();
 		boolean player = target instanceof PlayerEntity;
-		double seconds = (player ? config.stunPlayerSeconds() : config.stunMobSeconds())
-				+ level * (player ? config.stunningPlayerSecondsStep() : config.stunningMobSecondsStep());
+		double seconds = (player ? Balance.STUN_PLAYER_SECONDS : Balance.STUN_MOB_SECONDS)
+				+ level * (player ? Balance.STUNNING_PLAYER_SECONDS_STEP : Balance.STUNNING_MOB_SECONDS_STEP);
 		tryApplySeconds(target, chance, seconds, source);
 	}
 
@@ -82,7 +81,6 @@ public final class Stun {
 		if (!canBeStunned(target) || target.getRandom().nextDouble() >= chance * StunHelmet.chanceFactor(target)) {
 			return;
 		}
-		ModConfig config = ModConfig.get();
 		seconds = Math.max(MIN_SECONDS, seconds - StunHelmet.secondsRemoved(target));
 		// Les boss du mod résistent : deux fois moins longtemps
 		if (target instanceof PortalBoss) {
@@ -94,7 +92,7 @@ public final class Stun {
 		}
 		int now = target.getServer().getTicks();
 		IMMUNE_UNTIL.values().removeIf(until -> until <= now);
-		IMMUNE_UNTIL.put(target.getUuid(), now + ticks + (int) (config.stunImmunitySeconds() * TICKS_PER_SECOND));
+		IMMUNE_UNTIL.put(target.getUuid(), now + ticks + (int) (Balance.STUN_IMMUNITY_SECONDS * TICKS_PER_SECOND));
 		// Sans particules : les étoiles les remplacent
 		target.addStatusEffect(new StatusEffectInstance(ModEffects.STUN, ticks, 0, false, false, true), source);
 		coolHead(target, ticks);
@@ -109,8 +107,7 @@ public final class Stun {
 		if (level <= 0) {
 			return;
 		}
-		ModConfig config = ModConfig.get();
-		double seconds = config.coolHeadSpeedSeconds() + (level - 1) * config.coolHeadSpeedSecondsStep();
+		double seconds = Balance.COOL_HEAD_SPEED_SECONDS + (level - 1) * Balance.COOL_HEAD_SPEED_SECONDS_STEP;
 		target.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, stunTicks + (int) Math.round(seconds * TICKS_PER_SECOND), 0));
 	}
 

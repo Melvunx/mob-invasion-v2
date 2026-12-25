@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.travel;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -81,7 +81,7 @@ public final class NetherIgniterLaunch {
 				continue;
 			}
 			iterator.remove();
-			long unused = (long) ModConfig.get().netherIgniterUnusedSeconds() * TICKS_PER_SECOND;
+			long unused = (long) Balance.NETHER_IGNITER_UNUSED_SECONDS * TICKS_PER_SECOND;
 			NetherIgniterPortalEntity.open(pending.world, pending.pos, pending.yaw,
 					pending.destination, pending.world.getTime() + unused);
 			pending.world.playSound(null, pending.pos.x, pending.pos.y, pending.pos.z,

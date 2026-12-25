@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.client;
 
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.registry.ModParticles;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.particle.Particle;
@@ -75,7 +75,7 @@ public final class BonusHitParticle extends SpriteBillboardParticle {
 			BonusHitParticle particle = new BonusHitParticle(world, x, y, z, sprites);
 			// Près de la caméra elle rétrécit, pour ne pas masquer la vue. Elle n'est jamais supprimée : au corps à
 			// corps, le point touché est souvent à moins d'un bloc et demi
-			double minDistance = ModConfig.get().bonusHitMinCameraDistance();
+			double minDistance = Balance.BONUS_HIT_MIN_CAMERA_DISTANCE;
 			if (minDistance > 0) {
 				double distance = MinecraftClient.getInstance().gameRenderer.getCamera().getPos().distanceTo(new Vec3d(x, y, z));
 				particle.scale *= (float) MathHelper.clamp(distance / minDistance, MIN_SHRINK, 1.0);

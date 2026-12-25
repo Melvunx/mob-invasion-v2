@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.travel;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.item.DeathPortalItem;
 import net.melvunx.mobinvasion.item.NetherIgniterItem;
 import net.melvunx.mobinvasion.registry.ModEffects;
@@ -65,12 +65,11 @@ public final class DeathPortalLaunch {
 
 	/** Fait apparaître le portail : fermé dès que son propriétaire l'a franchi, suivi d'une période d'instabilité. */
 	public static void open(ServerPlayerEntity player, Plan plan) {
-		ModConfig config = ModConfig.get();
-		long expire = plan.world.getTime() + (long) config.deathPortalOpenSeconds() * TICKS_PER_SECOND;
+		long expire = plan.world.getTime() + (long) Balance.DEATH_PORTAL_OPEN_SECONDS * TICKS_PER_SECOND;
 		NetherIgniterPortalEntity.open(ModEntities.DEATH_PORTAL, plan.world, plan.pos, plan.yaw, plan.destination, plan.arrival, plan.aim,
 				expire, 0, player.getUuid(), crossing -> crossing.addStatusEffect(new StatusEffectInstance(
 						ModEffects.DIMENSIONAL_INSTABILITY,
-						config.deathPortalInstabilityMinutes() * TICKS_PER_MINUTE, 0, false, true, true)));
+						Balance.DEATH_PORTAL_INSTABILITY_MINUTES * TICKS_PER_MINUTE, 0, false, true, true)));
 		plan.world.playSound(null, plan.pos.x, plan.pos.y, plan.pos.z,
 				SoundEvents.BLOCK_PORTAL_TRIGGER, SoundCategory.PLAYERS, 0.5F, 1.0F);
 	}

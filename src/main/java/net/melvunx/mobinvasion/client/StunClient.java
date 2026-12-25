@@ -6,7 +6,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.network.StunPayload;
 import net.melvunx.mobinvasion.registry.ModEffects;
@@ -97,7 +97,7 @@ public final class StunClient {
 		float wave = (1 - MathHelper.cos(elapsed / BLUR_PERIOD_TICKS * MathHelper.TAU)) / 2;
 		float fade = stun.isInfinite() ? 1 : MathHelper.clamp((stun.getDuration() - tickDelta) / BLUR_FADE_TICKS, 0, 1);
 		// Au carré : les moments nets durent plus longtemps que les pics de flou
-		return ModConfig.get().stunBlurRadius() * wave * wave * fade;
+		return Balance.STUN_BLUR_RADIUS * wave * wave * fade;
 	}
 
 	private static void renderStars(WorldRenderContext context) {

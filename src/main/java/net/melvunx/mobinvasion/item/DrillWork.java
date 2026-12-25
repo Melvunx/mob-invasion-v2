@@ -1,6 +1,7 @@
 package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
@@ -79,8 +80,8 @@ public final class DrillWork {
 				&& !DrillEquip.isDrawing(player);
 		ModConfig config = ModConfig.get();
 		int servos = ModEnchantments.level(ModEnchantments.DRILL_SERVOS, player.getMainHandStack());
-		applyWeight(player, working, Math.max(0, config.drillSlowdown() - servos * config.drillServosStep()));
-		if (working && player.age % config.drillHitIntervalTicks() == 0) {
+		applyWeight(player, working, Math.max(0, Balance.DRILL_SLOWDOWN - servos * Balance.DRILL_SERVOS_STEP));
+		if (working && player.age % Balance.DRILL_HIT_INTERVAL_TICKS == 0) {
 			strike(player, config);
 		}
 	}
@@ -110,7 +111,7 @@ public final class DrillWork {
 		ServerWorld world = player.getServerWorld();
 		boolean touched = false;
 		int piercing = ModEnchantments.level(ModEnchantments.DRILL_PIERCING, player.getMainHandStack());
-		float damage = (float) (config.drillDamage() + piercing * config.drillPiercingStep());
+		float damage = (float) (Balance.DRILL_DAMAGE + piercing * Balance.DRILL_PIERCING_STEP);
 		for (LivingEntity target : targets(player, config)) {
 			Vec3d velocity = target.getVelocity();
 			// Sans cela, les 10 ticks d'invulnérabilité après un coup avaleraient un coup sur deux
@@ -122,8 +123,8 @@ public final class DrillWork {
 			player.onAttacking(target);
 			// Le recul vanilla enverrait la cible hors de portée au premier coup : on le remplace par le nôtre
 			target.setVelocity(velocity);
-			if (config.drillKnockback() > 0) {
-				target.takeKnockback(config.drillKnockback(), player.getX() - target.getX(), player.getZ() - target.getZ());
+			if (Balance.DRILL_KNOCKBACK > 0) {
+				target.takeKnockback(Balance.DRILL_KNOCKBACK, player.getX() - target.getX(), player.getZ() - target.getZ());
 			}
 			target.velocityModified = true;
 			world.spawnParticles(ParticleTypes.CRIT, target.getX(), target.getBodyY(0.6), target.getZ(),
@@ -131,7 +132,7 @@ public final class DrillWork {
 		}
 		if (touched) {
 			player.addExhaustion(EXHAUSTION_PER_HIT);
-			if (player.age % WEAR_INTERVAL_TICKS < config.drillHitIntervalTicks()) {
+			if (player.age % WEAR_INTERVAL_TICKS < Balance.DRILL_HIT_INTERVAL_TICKS) {
 				player.getMainHandStack().damage(1, player, EquipmentSlot.MAINHAND);
 			}
 		}
@@ -140,8 +141,8 @@ public final class DrillWork {
 	/** La créature visée (quelle qu'elle soit), puis les monstres les plus proches dans le cône devant le joueur. */
 	private static List<LivingEntity> targets(ServerPlayerEntity player, ModConfig config) {
 		// La pointe porte un peu moins loin qu'une épée
-		double reach = Math.max(0, player.getEntityInteractionRange() - config.drillRangeReduction());
-		double coneCos = Math.cos(Math.toRadians(config.drillConeAngle()));
+		double reach = Math.max(0, player.getEntityInteractionRange() - Balance.DRILL_RANGE_REDUCTION);
+		double coneCos = Math.cos(Math.toRadians(Balance.DRILL_CONE_ANGLE));
 		Vec3d eye = player.getEyePos();
 		Vec3d look = player.getRotationVec(1.0F);
 		Vec3d end = eye.add(look.multiply(reach));
@@ -162,7 +163,7 @@ public final class DrillWork {
 			}
 		}
 		for (LivingEntity entity : inReach) {
-			if (targets.size() >= config.drillMaxTargets()) {
+			if (targets.size() >= Balance.DRILL_MAX_TARGETS) {
 				break;
 			}
 			if (entity instanceof Monster && !targets.contains(entity) && isInCone(entity, eye, look, coneCos)) {

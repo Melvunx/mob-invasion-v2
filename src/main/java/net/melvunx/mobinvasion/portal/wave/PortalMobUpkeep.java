@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.portal.wave;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.portal.NightCycle;
 import net.minecraft.entity.ai.brain.MemoryModuleType;
 import net.minecraft.entity.mob.Angerable;
@@ -47,7 +47,7 @@ public class PortalMobUpkeep {
 	 * la portée du mod doit donc désigner la cible elle-même, et la retirer elle-même.
 	 */
 	static void updateTarget(ServerWorld world, MobEntity mob, boolean night) {
-		double range = ModConfig.get().portalMobTargetRange();
+		double range = Balance.PORTAL_MOB_TARGET_RANGE;
 		if (mob.getTarget() instanceof PlayerEntity target) {
 			// De jour, on revient à un comportement normal : un joueur hors de vue est perdu
 			if (!isValidTarget(target) || !mob.isInRange(target, range) || (!night && !mob.canSee(target))) {
@@ -91,7 +91,7 @@ public class PortalMobUpkeep {
 			return;
 		}
 		long since = lostSince.computeIfAbsent(mob, key -> world.getTime());
-		if (world.getTime() - since >= (long) ModConfig.get().portalMobDespawnDelaySeconds() * TICKS_PER_SECOND) {
+		if (world.getTime() - since >= (long) Balance.PORTAL_MOB_DESPAWN_DELAY_SECONDS * TICKS_PER_SECOND) {
 			world.spawnParticles(ParticleTypes.POOF, mob.getX(), mob.getBodyY(0.5), mob.getZ(),
 					POOF_PARTICLES, 0.3, 0.5, 0.3, 0.02);
 			lostSince.remove(mob);

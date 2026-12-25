@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModComponents;
@@ -61,9 +61,8 @@ public final class RibLauncher {
 
 	/** Durée de l'armement complet, en ticks. Concentration l'allonge : c'est le prix de son cône serré. */
 	public static int drawTicks(World world, ItemStack launcher) {
-		ModConfig config = ModConfig.get();
 		int focus = ModEnchantments.level(world, ModEnchantments.RIBCAGE_FOCUS, launcher);
-		double seconds = config.ribDrawSeconds() + focus * config.rib().focusDrawStep();
+		double seconds = Balance.RIB_DRAW_SECONDS + focus * Balance.RIB_FOCUS_DRAW_STEP;
 		return Math.max(1, (int) Math.round(seconds * TICKS_PER_SECOND));
 	}
 
@@ -206,7 +205,7 @@ public final class RibLauncher {
 			return;
 		}
 		float power = power(used, drawTicks(player.getWorld(), stack));
-		if (power >= ModConfig.get().ribMinPower() && !Stun.isStunned(player) && !RibLauncherItem.drum(stack).isEmpty()) {
+		if (power >= Balance.RIB_MIN_POWER && !Stun.isStunned(player) && !RibLauncherItem.drum(stack).isEmpty()) {
 			fire(player, stack, power);
 		} else {
 			ModNetworking.playAnimation(player, RisenAxeWhirl.STOP, player.getActiveHand());
@@ -248,29 +247,28 @@ public final class RibLauncher {
 		launcher.set(ModComponents.RIB_DRUM, List.copyOf(drum));
 
 		ServerWorld world = player.getServerWorld();
-		ModConfig config = ModConfig.get();
 		int rangeLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_RANGE, launcher);
 		int spreadLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_SPREAD, launcher);
 		int focusLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_FOCUS, launcher);
 		// Les dégâts baissent entre ces deux distances ; Portée osseuse les repousse toutes les deux
-		double falloffStart = config.ribFalloffStart() + rangeLevel * config.ribRangeStep();
-		double falloffEnd = config.ribRange() + rangeLevel * config.ribRangeStep();
+		double falloffStart = Balance.RIB_FALLOFF_START + rangeLevel * Balance.RIB_RANGE_STEP;
+		double falloffEnd = Balance.RIB_RANGE + rangeLevel * Balance.RIB_RANGE_STEP;
 		// Éventail large : cône plus ouvert, éclats moins forts. Concentration : cône resserré (jamais moins de 2°),
 		// éclats plus forts
-		double angle = Math.max(2.0, config.ribSpread() + spreadLevel * config.ribSpreadStep()
-				- focusLevel * config.rib().focusStep());
-		double damage = config.ribDamage() * (1.0 + (focusLevel - spreadLevel) * config.ribDamageStep()) * power;
+		double angle = Math.max(2.0, Balance.RIB_SPREAD + spreadLevel * Balance.RIB_SPREAD_STEP
+				- focusLevel * Balance.RIB_FOCUS_STEP);
+		double damage = Balance.RIB_DAMAGE * (1.0 + (focusLevel - spreadLevel) * Balance.RIB_DAMAGE_STEP) * power;
 
 		double speed = switch (kind) {
-			case BONE -> config.ribSpeedBone();
-			case SCRAP -> config.ribSpeedScrap();
-			case COIL -> config.ribSpeedCoil();
+			case BONE -> Balance.RIB_SPEED_BONE;
+			case SCRAP -> Balance.RIB_SPEED_SCRAP;
+			case COIL -> Balance.RIB_SPEED_COIL;
 		};
 		Set<LivingEntity> stunnedByVolley = new HashSet<>();
 		for (int pellet = -1; pellet <= 1; pellet++) {
 			Vec3d direction = Vec3d.fromPolar(player.getPitch(), player.getHeadYaw() + (float) (pellet * angle));
 			RibShardEntity shard = new RibShardEntity(world, player, kind);
-			shard.arm((float) damage, config.ribStunChance() * power, falloffStart, falloffEnd, stunnedByVolley);
+			shard.arm((float) damage, Balance.RIB_STUN_CHANCE * power, falloffStart, falloffEnd, stunnedByVolley);
 			// Un tir peu armé part plus lentement, donc tombe plus tôt
 			shard.setVelocity(direction.multiply(speed * (0.35 + 0.65 * power)));
 			world.spawnEntity(shard);
@@ -278,9 +276,9 @@ public final class RibLauncher {
 
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_SKELETON_SHOOT,
 				SoundCategory.PLAYERS, 1.0F, 1.5F);
-		launcher.damage(config.ribWear(), player, LivingEntity.getSlotForHand(player.getActiveHand()));
+		launcher.damage(Balance.RIB_WEAR, player, LivingEntity.getSlotForHand(player.getActiveHand()));
 		player.getItemCooldownManager().set(launcher.getItem(),
-				(int) Math.round(config.ribCooldownSeconds() * TICKS_PER_SECOND));
+				(int) Math.round(Balance.RIB_COOLDOWN_SECONDS * TICKS_PER_SECOND));
 		ModNetworking.playAnimation(player, SHOOT, player.getActiveHand());
 	}
 

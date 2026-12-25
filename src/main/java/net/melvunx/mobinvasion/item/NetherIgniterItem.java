@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.melvunx.mobinvasion.travel.NetherIgniterLaunch;
@@ -108,8 +108,7 @@ public class NetherIgniterItem extends Item implements GeoItem {
 	}
 
 	public static int cooldownSeconds(World world, ItemStack stack) {
-		ModConfig config = ModConfig.get();
-		int seconds = config.netherIgniterCooldownSeconds() - config.netherIgniterEfficiencyStepSeconds()
+		int seconds = Balance.NETHER_IGNITER_COOLDOWN_SECONDS - Balance.NETHER_IGNITER_EFFICIENCY_STEP_SECONDS
 				* ModEnchantments.level(world, ModEnchantments.DIMENSIONAL_EFFICIENCY, stack);
 		return Math.max(0, seconds);
 	}

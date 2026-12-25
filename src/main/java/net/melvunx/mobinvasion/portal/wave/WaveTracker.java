@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.portal.wave;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -76,7 +76,7 @@ class WaveTracker {
 			}
 		}
 
-		glowing |= ticksSinceKill >= ModConfig.get().ritualMobGlowDelaySeconds() * TICKS_PER_SECOND;
+		glowing |= ticksSinceKill >= Balance.RITUAL_MOB_GLOW_DELAY_SECONDS * TICKS_PER_SECOND;
 		if (glowing) {
 			for (UUID id : mobs.keySet()) {
 				if (world.getEntity(id) instanceof LivingEntity mob) {

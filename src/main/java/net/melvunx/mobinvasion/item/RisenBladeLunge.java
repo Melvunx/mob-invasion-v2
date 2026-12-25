@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -84,7 +84,7 @@ public final class RisenBladeLunge {
 			return false;
 		}
 		ItemStack stack = player.getStackInHand(hand);
-		int cooldown = (int) Math.round(ModConfig.get().lungeCooldownSeconds() * TICKS_PER_SECOND);
+		int cooldown = (int) Math.round(Balance.LUNGE_COOLDOWN_SECONDS * TICKS_PER_SECOND);
 		player.getItemCooldownManager().set(stack.getItem(), cooldown);
 		LUNGES.put(player.getUuid(), new Lunge(hand, player.server.getTicks()));
 		ModNetworking.playAnimation(player, ANIMATION, hand);
@@ -152,7 +152,7 @@ public final class RisenBladeLunge {
 	 * friction normale du client qui le freine. La distance totale vaut donc environ 1,25 × {@code lunge_distance}.
 	 */
 	static double speed(int index) {
-		double distance = ModConfig.get().lungeDistance();
+		double distance = Balance.LUNGE_DISTANCE;
 		return distance * share(Math.min(index, DASH_TICKS / 2));
 	}
 
@@ -190,12 +190,11 @@ public final class RisenBladeLunge {
 	/** Frappe les entités que le corps du joueur touche ce tick-ci (une seule fois chacune). */
 	private static void strike(ServerPlayerEntity player, Lunge lunge, ItemStack stack) {
 		ServerWorld world = player.getServerWorld();
-		ModConfig config = ModConfig.get();
 		int damageLevel = ModEnchantments.level(world, ModEnchantments.LUNGE_DAMAGE, stack);
 		int knockbackLevel = ModEnchantments.level(world, ModEnchantments.LUNGE_KNOCKBACK, stack);
-		double knockback = config.lungeKnockback() + knockbackLevel * config.lungeKnockbackStep();
+		double knockback = Balance.LUNGE_KNOCKBACK + knockbackLevel * Balance.LUNGE_KNOCKBACK_STEP;
 		float base = (float) (player.getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE)
-				* (1.0 + damageLevel * config.lungeDamageStep()));
+				* (1.0 + damageLevel * Balance.LUNGE_DAMAGE_STEP));
 		DamageSource source = player.getDamageSources().playerAttack(player);
 
 		Box zone = player.getBoundingBox().expand(HIT_MARGIN, 0.3, HIT_MARGIN);

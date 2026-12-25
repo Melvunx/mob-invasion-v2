@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModNetworking;
@@ -92,15 +92,14 @@ public final class RisenAxeWhirl {
 	public static void begin(ServerPlayerEntity player, Hand hand) {
 		ItemStack stack = player.getStackInHand(hand);
 		ServerWorld world = player.getServerWorld();
-		ModConfig config = ModConfig.get();
 		int durationLevel = ModEnchantments.level(world, ModEnchantments.WHIRL_DURATION, stack);
 		boolean tornado = ModEnchantments.level(world, ModEnchantments.WHIRL_TORNADO, stack) > 0;
 		// Base + un tour par niveau de Tourbillon prolongé (2, 3 puis 4 tours) ; la Tornade ajoute un tour
-		int loops = config.whirlBaseTurns() + durationLevel + (tornado ? TORNADO_EXTRA_TURNS : 0);
+		int loops = Balance.WHIRL_BASE_TURNS + durationLevel + (tornado ? TORNADO_EXTRA_TURNS : 0);
 		WHIRLS.put(player.getUuid(), new Whirl(hand, player.server.getTicks(), loops, tornado));
 		player.getItemCooldownManager().set(stack.getItem(),
-				(int) Math.round(config.whirlCooldownSeconds() * TICKS_PER_SECOND));
-		stack.damage(config.whirlWear(), player, LivingEntity.getSlotForHand(hand));
+				(int) Math.round(Balance.WHIRL_COOLDOWN_SECONDS * TICKS_PER_SECOND));
+		stack.damage(Balance.WHIRL_WEAR, player, LivingEntity.getSlotForHand(hand));
 		ModNetworking.playAnimation(player, WHIRL_START, hand);
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_TRIDENT_RIPTIDE_2.value(),
 				SoundCategory.PLAYERS, 0.8F, 1.2F);
@@ -151,10 +150,9 @@ public final class RisenAxeWhirl {
 	private static void strike(ServerPlayerEntity player, Whirl whirl, boolean last) {
 		ItemStack stack = player.getStackInHand(whirl.hand());
 		ServerWorld world = player.getServerWorld();
-		ModConfig config = ModConfig.get();
-		double radius = config.whirlRadius();
+		double radius = Balance.WHIRL_RADIUS;
 		float base = (float) (player.getAttributeValue(EntityAttributes.GENERIC_ATTACK_DAMAGE)
-				* config.whirlDamageMultiplier());
+				* Balance.WHIRL_DAMAGE_MULTIPLIER);
 		DamageSource source = player.getDamageSources().playerAttack(player);
 		Box area = player.getBoundingBox().expand(radius, 0.5, radius);
 		for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, area, candidate -> canHit(player, candidate))) {
@@ -173,7 +171,7 @@ public final class RisenAxeWhirl {
 				target.setVelocity(velocity);
 				if (last && !whirl.tornado()) {
 					// Loin du joueur, dans toutes les directions : la résistance au recul de la cible s'applique
-					target.takeKnockback(config.whirlKnockback(), player.getX() - target.getX(), player.getZ() - target.getZ());
+					target.takeKnockback(Balance.WHIRL_KNOCKBACK, player.getX() - target.getX(), player.getZ() - target.getZ());
 				}
 				target.velocityModified = true;
 				player.onAttacking(target);
@@ -194,10 +192,9 @@ public final class RisenAxeWhirl {
 	 */
 	private static void pull(ServerPlayerEntity player) {
 		ServerWorld world = player.getServerWorld();
-		ModConfig config = ModConfig.get();
-		double radius = config.tornadoRadius();
-		double orbit = config.tornadoOrbitRadius();
-		double speed = config.tornadoPullSpeed();
+		double radius = Balance.TORNADO_RADIUS;
+		double orbit = Balance.TORNADO_ORBIT_RADIUS;
+		double speed = Balance.TORNADO_PULL_SPEED;
 		Box area = player.getBoundingBox().expand(radius, PULL_HEIGHT, radius);
 		for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, area,
 				candidate -> candidate instanceof Monster && candidate.isAlive() && !candidate.isSpectator())) {
@@ -231,15 +228,14 @@ public final class RisenAxeWhirl {
 	 */
 	private static void gust(ServerPlayerEntity player) {
 		ServerWorld world = player.getServerWorld();
-		ModConfig config = ModConfig.get();
-		double radius = config.tornadoRadius();
+		double radius = Balance.TORNADO_RADIUS;
 		Box area = player.getBoundingBox().expand(radius);
 		for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class, area,
 				candidate -> candidate instanceof Monster && candidate.isAlive() && !candidate.isSpectator())) {
 			if (target.squaredDistanceTo(player) > Math.pow(radius + target.getWidth() / 2, 2)) {
 				continue;
 			}
-			target.takeKnockback(config.tornadoKnockback(), player.getX() - target.getX(), player.getZ() - target.getZ());
+			target.takeKnockback(Balance.TORNADO_KNOCKBACK, player.getX() - target.getX(), player.getZ() - target.getZ());
 			target.velocityModified = true;
 		}
 		world.spawnParticles(ParticleTypes.GUST_EMITTER_LARGE, player.getX(), player.getBodyY(0.5), player.getZ(), 1, 0, 0, 0, 0);

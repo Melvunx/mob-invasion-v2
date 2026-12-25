@@ -2,7 +2,7 @@ package net.melvunx.mobinvasion.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.effect.StunHelmet;
 import net.minecraft.entity.LivingEntity;
@@ -37,8 +37,7 @@ public abstract class LivingEntityStunMixin {
 		if (!Stun.hasDamageBonus(entity) || StunHelmet.removesDamageBonus(entity)) {
 			return amount;
 		}
-		ModConfig config = ModConfig.get();
 		return amount * (float) (entity instanceof PlayerEntity
-				? config.stunPlayerDamageMultiplier() : config.stunMobDamageMultiplier());
+				? Balance.STUN_PLAYER_DAMAGE_MULTIPLIER : Balance.STUN_MOB_DAMAGE_MULTIPLIER);
 	}
 }

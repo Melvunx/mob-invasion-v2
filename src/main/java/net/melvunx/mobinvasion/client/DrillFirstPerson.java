@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.client;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.item.DrillEquip;
 import net.melvunx.mobinvasion.item.PortableDrillItem;
 import net.melvunx.mobinvasion.item.TwoHandedItem;
@@ -77,7 +77,7 @@ public final class DrillFirstPerson {
 		if (player == null || !(shown.getItem() instanceof PortableDrillItem) || isHeld(player, shown)) {
 			return step;
 		}
-		return Math.max(step, -1.0F / ModConfig.get().drillHolsterTicks());
+		return Math.max(step, -1.0F / Balance.DRILL_HOLSTER_TICKS);
 	}
 
 	/** Vrai si cet objet affiché est bien la foreuse actuellement en main (et pas celle qu'on est en train de ranger). */

@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.item;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModComponents;
 import net.melvunx.mobinvasion.registry.ModItems;
@@ -185,8 +185,7 @@ public class BoundRecallItem extends Item implements GeoItem, ItemTextureState {
 
 	/** Fragments stockables : base + un palier par niveau de Capacité dimensionnelle. */
 	public static int fuelCapacity(ItemStack stack) {
-		ModConfig config = ModConfig.get();
-		return config.boundRecallFuelCapacity() + config.boundRecallCapacityStep()
+		return Balance.BOUND_RECALL_FUEL_CAPACITY + Balance.BOUND_RECALL_CAPACITY_STEP
 				* ModEnchantments.level(ModEnchantments.DIMENSIONAL_CAPACITY, stack);
 	}
 
@@ -197,15 +196,13 @@ public class BoundRecallItem extends Item implements GeoItem, ItemTextureState {
 
 	/** Secondes d'ouverture : base + un palier par niveau de Persistance dimensionnelle. */
 	public static int openSeconds(World world, ItemStack stack) {
-		ModConfig config = ModConfig.get();
-		return config.boundRecallOpenSeconds() + config.boundRecallPersistenceStepSeconds()
+		return Balance.BOUND_RECALL_OPEN_SECONDS + Balance.BOUND_RECALL_PERSISTENCE_STEP_SECONDS
 				* ModEnchantments.level(world, ModEnchantments.DIMENSIONAL_PERSISTENCE, stack);
 	}
 
 	/** Secondes de recharge : base moins un palier par niveau d'Efficacité dimensionnelle, jamais négative. */
 	public static int cooldownSeconds(World world, ItemStack stack) {
-		ModConfig config = ModConfig.get();
-		int seconds = config.boundRecallCooldownSeconds() - config.boundRecallEfficiencyStepSeconds()
+		int seconds = Balance.BOUND_RECALL_COOLDOWN_SECONDS - Balance.BOUND_RECALL_EFFICIENCY_STEP_SECONDS
 				* ModEnchantments.level(world, ModEnchantments.DIMENSIONAL_EFFICIENCY, stack);
 		return Math.max(0, seconds);
 	}

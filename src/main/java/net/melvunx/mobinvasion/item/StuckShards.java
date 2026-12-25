@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.item;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.network.StuckShardsPayload;
 import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.minecraft.entity.LivingEntity;
@@ -45,9 +45,8 @@ public final class StuckShards {
 	 * @param flight sens du tir
 	 */
 	public static void add(LivingEntity target, RibAmmoItem.Kind kind, boolean mark, Vec3d at, Vec3d flight) {
-		ModConfig config = ModConfig.get();
-		int max = mark ? config.rib().markMax() : config.rib().stuckMax();
-		double seconds = mark ? config.rib().markSeconds() : config.rib().stuckPlayerSeconds();
+		int max = mark ? Balance.RIB_MARK_MAX : Balance.RIB_STUCK_MAX;
+		double seconds = mark ? Balance.RIB_MARK_SECONDS : Balance.RIB_STUCK_PLAYER_SECONDS;
 		if (max <= 0 || !target.isAlive()) {
 			return;
 		}

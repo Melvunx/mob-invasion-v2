@@ -193,157 +193,24 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `natural_boss_chance` | `0.05` | Chance de boss sur un portail naturel. |
 | `portal_creeper_block_damage` | `false` | Les creepers sortis d'un portail détruisent les blocs en explosant. |
 | `portal_boss_bar_enabled` | `false` | Affiche une barre de progression aux joueurs proches d'un portail. |
-| `portal_boss_bar_radius` | `48` | Distance d'affichage de cette barre. |
-| `portal_mob_target_range` | `64` | Distance à laquelle les mobs de portail traquent les joueurs la nuit. |
-| `portal_mob_despawn_delay_seconds` | `30` | Délai sans cible avant la disparition des husks après l'aube. |
 | `portal_shard_drop_chance` | `0.1` | Chance qu'un mob de portail tué par un joueur lâche un fragment. |
-| `ritual_mob_glow_delay_seconds` | `30` | Délai sans mort avant que les mobs restants d'un rituel brillent. |
 | `beacon_trade_emeralds` | `32` | Émeraudes demandées par le marchand ambulant pour une balise. |
 | `beacon_trade_shards` | `4` | Fragments demandés pour cette même balise. |
 | `recall_combat_cooldown_seconds` | `10` | Secondes après des dégâts pendant lesquelles les pierres de rappel sont refusées. |
 | `recall_combat_radius` | `32` | Rayon dans lequel un mob qui cible le joueur bloque les pierres de rappel. |
-| `beacon_interference_radius` | `10` | Distance à partir de laquelle les balises réagissent à un portail (affichage). |
-| `beacon_interference_open_radius` | `4` | Distance sous laquelle les balises s'ouvrent près d'un portail (affichage). |
 | `cave_portals_enabled` | `true` | Autorise les portails dans les grottes. |
 | `cave_portal_ratio` | `0.3` | Part des portails naturels qui apparaissent en grotte. |
 | `twin_portals_enabled` | `true` | Active les portails jumeaux. |
 | `twin_portal_chance_per_day` | `0.05` | Chance d'apparition d'une paire par jour. |
-| `twin_portal_min_distance` / `twin_portal_max_distance` | `500` / `1000` | Distance entre les deux portails jumeaux. |
-| `twin_portal_max_active_pairs` | `2` | Nombre maximum de paires actives par monde. |
 | `death_portal_time_limit_minutes` | `10` | Délai maximum après la mort pour ouvrir le portail de point de mort. |
-| `death_portal_instability_minutes` | `10` | Instabilité dimensionnelle après avoir franchi le portail de point de mort. |
-| `death_portal_urgent_seconds` | `120` | Temps restant sous lequel la montre passe en « urgent ». |
-| `death_portal_open_seconds` | `60` | Temps pendant lequel le portail attend d'être franchi. |
 | `portal_mob_break_blocks` | `false` | Les mobs de portail (le Pelleteur pour l'instant) creusent, sans drop, quand un mur les sépare de leur cible. Demande aussi la règle `mobGriefing`. |
 | `portal_mob_breakable_blocks` | terre, sable, pierre, bois, feuilles, laine, verre… | Liste de ce qu'ils peuvent creuser : ids de blocs (`minecraft:gravel`) ou étiquettes précédées de `#` (`#minecraft:planks`), blocs d'autres mods compris. Modifiable aussi depuis Mod Menu. Les blocs à données (coffres…) et incassables sont toujours épargnés. |
-| `diver_suck_min_distance` / `diver_suck_max_distance` | `4` / `10` | Distances (blocs) entre lesquelles le Plongeur commence à aspirer. |
-| `diver_suck_cooldown_seconds` / `diver_suck_ticks` | `8` / `50` | Recharge et durée maximale de l'aspiration. |
-| `diver_suck_pull` | `0.6` | Force de l'aspiration, en part de la vitesse de sprint. |
-| `diver_panic_health` | `0.5` | Part des PV sous laquelle son casque se brise. |
-| `diver_panic_damage` / `diver_panic_attack_ticks` | `0.75` / `12` | Dégâts et délai entre deux coups pendant la panique. |
-| `diver_helmet_pull_resistance` | `0.5` | Part de l'aspiration annulée par un casque de plongée. |
-| `drill_damage` | `1` | Dégâts de chaque coup de la foreuse (en demi-cœurs). |
-| `drill_hit_interval_ticks` | `5` | Ticks entre deux coups tant que la touche d'attaque est tenue. |
-| `drill_max_targets` | `3` | Cibles touchées par coup : la créature visée, puis les monstres juste devant. |
-| `drill_slowdown` | `0.5` | Part de vitesse perdue tant que la foreuse tourne (minage ou attaque). |
-| `drill_knockback` | `0.1` | Recul de chaque coup. |
-| `drill_piercing_step` | `0.25` | Dégâts ajoutés à chaque coup par niveau de Tête perforante. |
-| `drill_servos_step` | `0.1` | Ralentissement retiré par niveau de Servomoteurs. |
-| `drill_range_reduction` | `0.5` | Blocs retirés à la portée d'attaque avec la foreuse. |
-| `drill_cone_angle` | `20` | Demi-angle, en degrés, dans lequel la foreuse touche d'autres monstres que celui visé. |
-| `drill_draw_ticks` | `12` | Ticks pour dégainer la foreuse ; elle ne mine pas et ne blesse pas pendant ce temps (`0` : immédiat). |
-| `drill_holster_ticks` | `5` | Ticks pour la ranger (première personne). |
-| `gatekeeper_door_health` | `30` | Dégâts que la porte du Garde-porte encaisse de face avant de casser (la hache compte double). |
-| `gatekeeper_bash_knockback` | `1.0` | Recul du coup de porte. |
-| `gatekeeper_run_speed_bonus` | `0.5` | Vitesse gagnée par le Garde-porte une fois sa porte brisée. |
-| `gatekeeper_knockback_resistance` | `0.33` | Part du recul que le Garde-porte ignore. |
-| `door_shield_bash_damage` | `2.0` | Dégâts du coup de bouclier, en demi-cœurs. |
-| `door_shield_bash_knockback` | `0.6` | Recul du coup de bouclier, sans enchantement. |
-| `door_shield_bash_cooldown_seconds` | `3.0` | Recharge du coup de bouclier. |
-| `door_shield_bash_wear` | `2` | Durabilité perdue par coup de bouclier qui touche. |
-| `door_shield_block_slowdown` | `0.25` | Lenteur ajoutée en bloquant avec le Bouclier-porte. |
-| `shield_knockback_step` | `0.4` | Recul ajouté par niveau de Recul de bouclier. |
-| `stun_mob_seconds` | `2.0` | Durée de l'étourdissement sur un mob. |
-| `stun_player_seconds` | `1.5` | Durée sur un joueur. |
-| `stun_mob_damage_multiplier` | `1.5` | Dégâts reçus par un mob étourdi. |
-| `stun_player_damage_multiplier` | `1.25` | Dégâts reçus par un joueur étourdi. |
-| `stun_immunity_seconds` | `5.0` | Répit avant de pouvoir être étourdi à nouveau. |
-| `shield_stun_chance` | `0.08` | Chance d'étourdir d'un coup de bouclier sans enchantement. |
-| `stunning_chance_step` | `0.06` | Chance ajoutée par niveau d'Étourdissement. |
-| `gatekeeper_stun_chance_easy` | `0.1` | Chance du coup de porte en Facile. |
-| `gatekeeper_stun_chance_normal` | `0.15` | En Normal. |
-| `gatekeeper_stun_chance_hard` | `0.2` | En Difficile. |
-| `stun_blur_radius` | `7` | Force du flou à la première personne quand on est étourdi (`0` : désactivé). |
-| `stunning_mob_seconds_step` | `0.5` | Secondes d'étourdissement ajoutées sur un mob par niveau d'Étourdissement. |
-| `stunning_player_seconds_step` | `0.25` | La même chose sur un joueur. |
-| `sap_slow_seconds` | `1.5` | Durée de la lenteur infligée par un coup de Pelle du déterré (Sape). |
-| `sap_slow_amplifier` | `0` | Niveau de cette lenteur (`0` = Lenteur I). |
-| `deep_sap_seconds_step` | `0.5` | Secondes ajoutées à la lenteur par niveau de Sape profonde (qui ajoute aussi un cran de lenteur dès le niveau II). |
-| `sap_dig_speed_bonus` | `0.3` | Vitesse de minage en plus de la Pelle du déterré sur la terre, le sable et le gravier (`1` = deux fois plus vite). |
-| `lunge_distance` | `5.0` | Distance (en blocs, 1 à 10) de la Fente de la Lame du déterré ; l'élan s'arrête au premier obstacle. |
-| `lunge_cooldown_seconds` | `8` | Recharge de la Fente, en secondes. |
-| `lunge_knockback` | `0.8` | Recul infligé par la Fente à chaque cible touchée. |
-| `lunge_knockback_step` | `0.4` | Recul en plus par niveau de Recul de fente. |
-| `lunge_damage_step` | `0.2` | Part des dégâts de l'arme ajoutée par niveau de Fente acérée (`0.2` = +20 %). |
-| `whirl_radius` | `3` | Rayon (en blocs) du Tourbillon de la Hache du déterré. |
-| `whirl_cooldown_seconds` | `10` | Recharge du Tourbillon, en secondes. |
-| `whirl_damage_multiplier` | `0.75` | Part des dégâts de la hache infligée à chaque cible par tour du Tourbillon. |
-| `whirl_knockback` | `1` | Recul du Tourbillon (seulement au dernier tour ; coupé par Tornade). |
-| `whirl_wear` | `3` | Durabilité perdue par Tourbillon. |
-| `tornado_radius` | `5` | Rayon de la rafale de fin de Tornade. |
-| `tornado_knockback` | `1.6` | Force de la rafale de Tornade : repousse seulement les mobs hostiles, sans dégâts. |
-| `whirl_base_turns` | `2` | Nombre de tours du Tourbillon sans enchantement (1 à 10) ; Tourbillon prolongé en ajoute un par niveau. |
-| `tornado_orbit_radius` | `2.5` | Distance (en blocs) à laquelle la Tornade garde les mobs hostiles autour du porteur. |
-| `tornado_pull_speed` | `0.3` | Vitesse (blocs par tick) d'attraction et de rotation des mobs pendant la Tornade. |
 | `tornado_particles_enabled` | `true` | Volutes, poussière et débris du sol pendant la Tornade. |
-| `rib_damage` | `3.5` | Dégâts de chaque éclat du Lance-côtes (3 éclats par tir). |
-| `rib_range` | `12` | Distance (blocs) où les dégâts des éclats atteignent leur minimum ; ils continuent ensuite leur vol. |
-| `rib_range_step` | `4` | Blocs de portée en plus par niveau de Portée osseuse. |
-| `rib_spread` | `14` | Angle (en degrés) entre l'éclat central et chaque éclat latéral. |
-| `rib_spread_step` | `6` | Degrés ajoutés par niveau d'Éventail large. |
-| `rib_damage_step` | `0.15` | Part des dégâts perdue (Éventail large) ou gagnée (Concentration) par niveau. |
-| `rib_stun_chance` | `0.35` | Chance qu'un éclat de bobine étourdisse la cible touchée. |
-| `rib_cooldown_seconds` | `0.6` | Délai entre deux tirs du Lance-côtes, en secondes. |
-| `rib_wear` | `1` | Durabilité perdue par tir. |
-| `rib_draw_seconds` | `0.75` | Durée d'armement du Lance-côtes pour un tir à pleine puissance, en secondes. |
-| `rib_min_power` | `0.3` | Puissance (0 à 1) sous laquelle relâcher ne tire pas. |
-| `rib_falloff_start` | `6.0` | Les dégâts commencent à baisser au-delà de cette distance, en blocs. |
-| `rib_falloff_min` | `0.4` | Part des dégâts restante une fois la portée atteinte. |
-| `rib_speed_bone` | `3.0` | Blocs par tick à pleine puissance. |
-| `rib_gravity_bone` | `0.05` | Chute ajoutée à chaque tick, en blocs. |
-| `rib_speed_scrap` | `3.0` | Blocs par tick à pleine puissance. |
-| `rib_gravity_scrap` | `0.05` | Chute ajoutée à chaque tick, en blocs. |
-| `rib_speed_coil` | `3.0` | Blocs par tick à pleine puissance. |
-| `rib_gravity_coil` | `0.05` | Chute ajoutée à chaque tick, en blocs. |
-| `rib_stuck_max` | `6` | Nombre maximal d'éclats plantés dans une cible ; le plus ancien disparaît. |
-| `rib_stuck_block_seconds` | `10.0` | Durée pendant laquelle un éclat reste planté dans un bloc, en secondes. |
-| `rib_stuck_player_seconds` | `30.0` | Durée d'un éclat planté dans un joueur, en secondes (un mob le garde jusqu'à sa mort). |
-| `rib_scrap_pierce` | `3` | Cibles que la ferraille traverse avant de se planter dans la suivante. |
-| `rib_mark_seconds` | `5.0` | Durée de la marque sur une cible traversée, en secondes. |
-| `rib_mark_max` | `3` | Nombre maximal de marques sur une cible. |
-| `rib_focus_step` | `4.5` | Degrés retirés à l'ouverture par niveau de Concentration. |
-| `rib_focus_draw_step` | `0.2` | Secondes ajoutées à l'armement par niveau de Concentration. |
-| `rib_trail_step` | `1.5` | Blocs entre deux particules de la traînée, 0 pour la désactiver. |
-| `shovel_stun_chance_wood` | `0.03` | Chance qu'un coup de pelle vanilla en bois étourdisse la cible. |
-| `shovel_stun_chance_stone` | `0.06` | Chance qu'un coup de pelle vanilla en pierre étourdisse la cible. |
-| `shovel_stun_chance_iron` | `0.08` | Chance qu'un coup de pelle vanilla en fer étourdisse la cible. |
-| `shovel_stun_chance_gold` | `0.12` | Chance qu'un coup de pelle vanilla en or étourdisse la cible. |
-| `shovel_stun_chance_diamond` | `0.1` | Chance qu'un coup de pelle vanilla en diamant étourdisse la cible. |
-| `shovel_stun_chance_netherite` | `0.12` | Chance qu'un coup de pelle vanilla en netherite étourdisse la cible. |
-| `shovel_stun_seconds_wood` | `1.0` | Durée (s) de l'étourdissement des mobs par une pelle en bois. |
-| `shovel_stun_seconds_stone` | `1.25` | Durée (s) de l'étourdissement des mobs par une pelle en pierre. |
-| `shovel_stun_seconds_iron` | `1.5` | Durée (s) de l'étourdissement des mobs par une pelle en fer. |
-| `shovel_stun_seconds_gold` | `1.75` | Durée (s) de l'étourdissement des mobs par une pelle en or. |
-| `shovel_stun_seconds_diamond` | `1.75` | Durée (s) de l'étourdissement des mobs par une pelle en diamant. |
-| `shovel_stun_seconds_netherite` | `2.0` | Durée (s) de l'étourdissement des mobs par une pelle en netherite. |
-| `shovel_stun_player_factor` | `0.75` | Part de cette durée appliquée aux joueurs. |
 | `bonus_hit_enabled` | `true` | Particule affichée quand un coup reçoit un bonus de dégâts ou est critique. |
 | `bonus_hit_on_players` | `false` | Affiche aussi la particule quand la cible est un joueur. |
-| `bonus_hit_min_camera_distance` | `1.5` | Distance (blocs) sous laquelle la particule rétrécit pour ne pas cacher la vue (0 = jamais). |
-| `stun_helmet_seconds_iron` | `0.25` | Secondes retirées à l'étourdissement par un casque en fer (joueurs et mobs). |
-| `stun_helmet_seconds_gold` | `0.5` | Idem, casque en or (réduit seulement la durée, pas la chance). |
-| `stun_helmet_seconds_diamond` | `0.33` | Idem, casque en diamant. |
-| `stun_helmet_seconds_netherite` | `0.5` | Idem, casque en netherite. |
-| `stun_helmet_chance_iron` | `0.95` | Facteur sur la chance d'être étourdi avec un casque en fer (1 = aucun effet). |
-| `stun_helmet_chance_diamond` | `0.85` | Idem, casque en diamant. |
-| `stun_helmet_chance_netherite` | `0.7` | Idem, casque en netherite. |
-| `stun_helmet_netherite_no_bonus` | `true` | Un porteur de casque en netherite étourdi subit des dégâts normaux (sans multiplicateur). |
-| `cool_head_speed_seconds` | `3.0` | Secondes de Vitesse données après un étourdissement par Tête froide niveau I (en plus de la durée de l'étourdissement). |
-| `cool_head_speed_seconds_step` | `1.5` | Secondes ajoutées par niveau supplémentaire de Tête froide. |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |
-| `instability_milk_divisor` | `3` | Boire du lait divise l'instabilité dimensionnelle restante par cette valeur (`1` = le lait ne change rien). |
-| `nether_igniter_cooldown_seconds` | `60` | Recharge de l'Allumeur du Nether, sans enchantement. |
-| `nether_igniter_efficiency_step_seconds` | `10` | Secondes retirées de cette recharge par niveau d'Efficacité dimensionnelle. |
-| `nether_igniter_close_delay_seconds` | `15` | Durée d'ouverture du portail après le premier passage. |
-| `nether_igniter_unused_seconds` | `60` | Fermeture d'un portail que personne n'a franchi. |
-| `bound_recall_open_seconds` | `5` | Durée d'ouverture des portails du rappel lié, sans enchantement. |
-| `bound_recall_persistence_step_seconds` | `5` | Secondes ajoutées à l'ouverture par niveau de Persistance dimensionnelle. |
-| `bound_recall_cooldown_seconds` | `45` | Recharge du rappel lié après usage, sans enchantement. |
-| `bound_recall_efficiency_step_seconds` | `5` | Secondes retirées de la recharge du rappel lié par niveau d'Efficacité dimensionnelle. |
-| `bound_recall_fuel_capacity` | `16` | Fragments de portail que le rappel lié peut stocker, sans enchantement. |
-| `bound_recall_capacity_step` | `8` | Fragments ajoutés à la capacité par niveau de Capacité dimensionnelle. |
 
 ---
 

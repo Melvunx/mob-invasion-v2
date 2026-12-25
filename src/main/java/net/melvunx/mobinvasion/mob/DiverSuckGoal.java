@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.mob;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.item.DivingHelmetItem;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
@@ -56,12 +56,11 @@ class DiverSuckGoal extends Goal {
 			cooldown -= 2;
 			return false;
 		}
-		ModConfig config = ModConfig.get();
 		if (diver.isPanicking() || diver.isBusy() || !(diver.getTarget() instanceof PlayerEntity player) || !player.isAlive()) {
 			return false;
 		}
 		double distance = diver.distanceTo(player);
-		return distance >= config.diverSuckMinDistance() && distance <= config.diverSuckMaxDistance()
+		return distance >= Balance.DIVER_SUCK_MIN_DISTANCE && distance <= Balance.DIVER_SUCK_MAX_DISTANCE
 				&& diver.getVisibilityCache().canSee(player);
 	}
 
@@ -113,7 +112,7 @@ class DiverSuckGoal extends Goal {
 				diver.setAction(DiverEntity.Action.SUCK);
 				diver.setSuckTarget(target.getId(), pull(target));
 			}
-		} else if (ticks >= ModConfig.get().diverSuckTicks() || diver.distanceTo(target) <= STOP_DISTANCE) {
+		} else if (ticks >= Balance.DIVER_SUCK_TICKS || diver.distanceTo(target) <= STOP_DISTANCE) {
 			endSuck();
 		} else {
 			// Recalculée à chaque tick : le casque peut être mis en pleine aspiration
@@ -126,16 +125,15 @@ class DiverSuckGoal extends Goal {
 
 	private boolean canPull(LivingEntity target) {
 		return target != null && target.isAlive() && !target.isRemoved()
-				&& diver.distanceTo(target) <= ModConfig.get().diverSuckMaxDistance() + ESCAPE_MARGIN
+				&& diver.distanceTo(target) <= Balance.DIVER_SUCK_MAX_DISTANCE + ESCAPE_MARGIN
 				&& diver.getVisibilityCache().canSee(target);
 	}
 
 	/** Un casque de plongée, quel qu'il soit, retient son porteur. */
 	private static float pull(LivingEntity target) {
-		ModConfig config = ModConfig.get();
-		double pull = config.diverSuckPull() * SPRINT_BLOCKS_PER_TICK;
+		double pull = Balance.DIVER_SUCK_PULL * SPRINT_BLOCKS_PER_TICK;
 		if (target.getEquippedStack(EquipmentSlot.HEAD).getItem() instanceof DivingHelmetItem) {
-			pull *= 1 - config.diverHelmetPullResistance();
+			pull *= 1 - Balance.DIVER_HELMET_PULL_RESISTANCE;
 		}
 		return (float) pull;
 	}
@@ -169,6 +167,6 @@ class DiverSuckGoal extends Goal {
 	public void stop() {
 		diver.setSuckTarget(0, 0);
 		diver.setAction(DiverEntity.Action.NONE);
-		cooldown = ModConfig.get().diverSuckCooldownSeconds() * 20;
+		cooldown = Balance.DIVER_SUCK_COOLDOWN_SECONDS * 20;
 	}
 }

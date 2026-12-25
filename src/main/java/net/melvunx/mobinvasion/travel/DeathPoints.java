@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.travel;
 
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.network.DeathPortalPayload;
 import net.minecraft.nbt.NbtCompound;
@@ -84,7 +85,7 @@ public class DeathPoints extends PersistentState {
 		}
 		Point point = last(player.server, player.getUuid());
 		ServerPlayNetworking.send(player, new DeathPortalPayload(point == null ? DeathPortalPayload.NONE : point.expireTime(),
-				ModConfig.get().deathPortalUrgentSeconds() * TICKS_PER_SECOND));
+				Balance.DEATH_PORTAL_URGENT_SECONDS * TICKS_PER_SECOND));
 	}
 
 	@Override

@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.client;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.item.BeaconSignal;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.minecraft.client.MinecraftClient;
@@ -28,9 +28,8 @@ public class BeaconSignalDetector {
 		if (player == null) {
 			return BeaconSignal.IDLE;
 		}
-		ModConfig config = ModConfig.get();
-		double radius = config.beaconInterferenceRadius();
-		double openRadius = Math.min(config.beaconInterferenceOpenRadius(), radius);
+		double radius = Balance.BEACON_INTERFERENCE_RADIUS;
+		double openRadius = Math.min(Balance.BEACON_INTERFERENCE_OPEN_RADIUS, radius);
 		double nearest = player.getWorld()
 				.getEntitiesByClass(PortalEntity.class, player.getBoundingBox().expand(radius + HYSTERESIS), portal -> true)
 				.stream()

@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.mob;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -86,7 +86,7 @@ public class GatekeeperEntity extends ModZombieEntity {
 		EntityAttributeInstance resistance = getAttributeInstance(EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE);
 		if (resistance != null) {
 			resistance.addTemporaryModifier(new EntityAttributeModifier(KNOCKBACK_RESISTANCE_ID,
-					ModConfig.get().gatekeeperKnockbackResistance(), EntityAttributeModifier.Operation.ADD_VALUE));
+					Balance.GATEKEEPER_KNOCKBACK_RESISTANCE, EntityAttributeModifier.Operation.ADD_VALUE));
 		}
 	}
 
@@ -163,7 +163,7 @@ public class GatekeeperEntity extends ModZombieEntity {
 
 	private void absorb(float amount) {
 		doorDamage += amount;
-		int health = ModConfig.get().gatekeeperDoorHealth();
+		int health = Balance.GATEKEEPER_DOOR_HEALTH;
 		dataTracker.set(CRACKED, doorDamage >= health / 2.0F);
 		if (doorDamage >= health) {
 			breakDoor();
@@ -183,7 +183,7 @@ public class GatekeeperEntity extends ModZombieEntity {
 	}
 
 	private void weaken() {
-		addModifier(EntityAttributes.GENERIC_MOVEMENT_SPEED, RUN_SPEED_ID, ModConfig.get().gatekeeperRunSpeedBonus(),
+		addModifier(EntityAttributes.GENERIC_MOVEMENT_SPEED, RUN_SPEED_ID, Balance.GATEKEEPER_RUN_SPEED_BONUS,
 				EntityAttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 		addModifier(EntityAttributes.GENERIC_ARMOR, BROKEN_ARMOR_ID, -BROKEN_ARMOR_LOSS,
 				EntityAttributeModifier.Operation.ADD_VALUE);
@@ -246,19 +246,18 @@ public class GatekeeperEntity extends ModZombieEntity {
 	/** La charge de porte repousse fort. */
 	@Override
 	protected void onHit(LivingEntity target) {
-		double knockback = ModConfig.get().gatekeeperBashKnockback();
+		double knockback = Balance.GATEKEEPER_BASH_KNOCKBACK;
 		if (door() == Door.INTACT && knockback > 0) {
 			target.takeKnockback(knockback, getX() - target.getX(), getZ() - target.getZ());
 			target.velocityModified = true;
 		}
 		// Seul le coup de porte étourdit, et pas à travers un bouclier : on n'arrive ici que si le coup a blessé
 		if (door() == Door.INTACT) {
-			ModConfig config = ModConfig.get();
 			double chance = switch (getWorld().getDifficulty()) {
 				case PEACEFUL -> 0;
-				case EASY -> config.gatekeeperStunChanceEasy();
-				case NORMAL -> config.gatekeeperStunChanceNormal();
-				case HARD -> config.gatekeeperStunChanceHard();
+				case EASY -> Balance.GATEKEEPER_STUN_CHANCE_EASY;
+				case NORMAL -> Balance.GATEKEEPER_STUN_CHANCE_NORMAL;
+				case HARD -> Balance.GATEKEEPER_STUN_CHANCE_HARD;
 			};
 			Stun.tryApply(target, chance, 0, this);
 		}
@@ -290,7 +289,7 @@ public class GatekeeperEntity extends ModZombieEntity {
 	public void readCustomDataFromNbt(NbtCompound nbt) {
 		super.readCustomDataFromNbt(nbt);
 		doorDamage = nbt.getFloat(NBT_DOOR_DAMAGE);
-		dataTracker.set(CRACKED, doorDamage >= ModConfig.get().gatekeeperDoorHealth() / 2.0F);
+		dataTracker.set(CRACKED, doorDamage >= Balance.GATEKEEPER_DOOR_HEALTH / 2.0F);
 		if (nbt.getBoolean(NBT_DOOR_BROKEN)) {
 			// L'animation de casse ne se rejoue pas après un rechargement
 			dataTracker.set(DOOR, Door.BROKEN.ordinal());

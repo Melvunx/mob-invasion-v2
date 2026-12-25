@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.effect;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.registry.ModEffects;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -23,7 +23,7 @@ public final class MilkInstability {
 		if (instability == null) {
 			return cleared;
 		}
-		int duration = instability.getDuration() / ModConfig.get().instabilityMilkDivisor();
+		int duration = instability.getDuration() / Balance.INSTABILITY_MILK_DIVISOR;
 		// Durée infinie (-1) ou réduite à rien : rien à reposer
 		if (duration > 0) {
 			entity.addStatusEffect(new StatusEffectInstance(instability.getEffectType(), duration,

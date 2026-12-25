@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.mob;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.minecraft.entity.AreaEffectCloudEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -105,7 +105,7 @@ public class DiverEntity extends ModZombieEntity {
 			@Override
 			protected boolean isCooledDown() {
 				int shortened = isPanicking()
-						? getMaxCooldown() - getTickCount(ModConfig.get().diverPanicAttackTicks()) : 0;
+						? getMaxCooldown() - getTickCount(Balance.DIVER_PANIC_ATTACK_TICKS) : 0;
 				return getCooldown() <= Math.max(0, shortened);
 			}
 		});
@@ -156,7 +156,7 @@ public class DiverEntity extends ModZombieEntity {
 
 	@Override
 	protected boolean onWounded() {
-		if (!isPanicking() && getHealth() <= getMaxHealth() * ModConfig.get().diverPanicHealth()) {
+		if (!isPanicking() && getHealth() <= getMaxHealth() * Balance.DIVER_PANIC_HEALTH) {
 			breakHelmet();
 			return false;
 		}
@@ -172,7 +172,7 @@ public class DiverEntity extends ModZombieEntity {
 		setAction(Action.HELMET_BREAK);
 		breakTicks = BREAK_TICKS;
 		addModifier(EntityAttributes.GENERIC_MOVEMENT_SPEED, PANIC_SPEED_ID, PANIC_SPEED_BONUS);
-		addModifier(EntityAttributes.GENERIC_ATTACK_DAMAGE, PANIC_DAMAGE_ID, ModConfig.get().diverPanicDamage() - 1);
+		addModifier(EntityAttributes.GENERIC_ATTACK_DAMAGE, PANIC_DAMAGE_ID, Balance.DIVER_PANIC_DAMAGE - 1);
 		playSound(SoundEvents.BLOCK_GLASS_BREAK, 1.0F, 0.8F);
 	}
 

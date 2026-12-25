@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -50,13 +50,12 @@ public class RisenShovelItem extends ShovelItem {
 
 	/** Durée de la lenteur : la base, plus un palier par niveau de Sape profonde. */
 	public static int slowTicks(int deepSapLevel) {
-		ModConfig config = ModConfig.get();
-		return (int) Math.round((config.sapSlowSeconds() + deepSapLevel * config.deepSapSecondsStep()) * TICKS_PER_SECOND);
+		return (int) Math.round((Balance.SAP_SLOW_SECONDS + deepSapLevel * Balance.DEEP_SAP_SECONDS_STEP) * TICKS_PER_SECOND);
 	}
 
 	/** Force de la lenteur : la base, plus un cran à partir du niveau II de Sape profonde. */
 	public static int slowAmplifier(int deepSapLevel) {
-		return ModConfig.get().sapSlowAmplifier() + Math.max(0, deepSapLevel - 1);
+		return Balance.SAP_SLOW_AMPLIFIER + Math.max(0, deepSapLevel - 1);
 	}
 
 	/** Méthode d'{@code Item} : la vitesse de minage vanilla, augmentée sur les blocs meubles. */
@@ -64,7 +63,7 @@ public class RisenShovelItem extends ShovelItem {
 	public float getMiningSpeed(ItemStack stack, BlockState state) {
 		float speed = super.getMiningSpeed(stack, state);
 		if (state.isIn(BlockTags.DIRT) || state.isIn(BlockTags.SAND) || state.isOf(Blocks.GRAVEL)) {
-			speed *= 1.0F + (float) ModConfig.get().sapDigSpeedBonus();
+			speed *= 1.0F + (float) Balance.SAP_DIG_SPEED_BONUS;
 		}
 		return speed;
 	}

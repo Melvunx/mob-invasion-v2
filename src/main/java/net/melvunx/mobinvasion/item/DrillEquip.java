@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.item;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -55,11 +55,10 @@ public final class DrillEquip {
 			state.remaining = Math.max(0, state.remaining - 1);
 			return;
 		}
-		ModConfig config = ModConfig.get();
-		int ticks = config.drillDrawTicks();
+		int ticks = Balance.DRILL_DRAW_TICKS;
 		// D'une foreuse à l'autre, il faut d'abord ranger la première
 		if (state != null && ticks > 0) {
-			ticks += config.drillHolsterTicks();
+			ticks += Balance.DRILL_HOLSTER_TICKS;
 		}
 		if (!player.getWorld().isClient()) {
 			ticks = Math.max(0, ticks - SERVER_TOLERANCE_TICKS);
@@ -78,7 +77,7 @@ public final class DrillEquip {
 	/** Vrai si le joueur tient une foreuse qu'il n'a pas fini de dégainer. */
 	public static boolean isDrawing(PlayerEntity player) {
 		ItemStack stack = player.getMainHandStack();
-		if (!(stack.getItem() instanceof PortableDrillItem) || ModConfig.get().drillDrawTicks() == 0) {
+		if (!(stack.getItem() instanceof PortableDrillItem) || Balance.DRILL_DRAW_TICKS == 0) {
 			return false;
 		}
 		State state = states(player).get(player.getUuid());
@@ -87,7 +86,7 @@ public final class DrillEquip {
 
 	/** @return avancement du dégainage, de 0 (pas encore commencé) à 1 (foreuse en position) */
 	public static float progress(LivingEntity entity, float tickDelta) {
-		int total = ModConfig.get().drillDrawTicks();
+		int total = Balance.DRILL_DRAW_TICKS;
 		if (!(entity instanceof PlayerEntity player) || total == 0) {
 			return 1.0F;
 		}
@@ -105,7 +104,7 @@ public final class DrillEquip {
 	 * 80 premiers pour cent.
 	 */
 	public static float lowering(LivingEntity entity, float tickDelta) {
-		if (!(entity instanceof PlayerEntity player) || ModConfig.get().drillDrawTicks() == 0) {
+		if (!(entity instanceof PlayerEntity player) || Balance.DRILL_DRAW_TICKS == 0) {
 			return 0.0F;
 		}
 		State state = states(player).get(player.getUuid());
@@ -113,8 +112,8 @@ public final class DrillEquip {
 			// Changement pas encore compté : l'ancienne foreuse est toujours en position
 			return 0.0F;
 		}
-		int holster = ModConfig.get().drillHolsterTicks();
-		int beforeDraw = state == null ? 0 : state.remaining - ModConfig.get().drillDrawTicks();
+		int holster = Balance.DRILL_HOLSTER_TICKS;
+		int beforeDraw = state == null ? 0 : state.remaining - Balance.DRILL_DRAW_TICKS;
 		if (beforeDraw > 0 && state.previous != null) {
 			return MathHelper.clamp((holster - beforeDraw + tickDelta) / holster, 0.0F, 1.0F);
 		}
@@ -132,7 +131,7 @@ public final class DrillEquip {
 		if (state.drillId != GeoItem.getId(held)) {
 			return state.drill;
 		}
-		return state.previous != null && state.remaining > ModConfig.get().drillDrawTicks() ? state.previous : held;
+		return state.previous != null && state.remaining > Balance.DRILL_DRAW_TICKS ? state.previous : held;
 	}
 
 	private static Map<UUID, State> states(PlayerEntity player) {

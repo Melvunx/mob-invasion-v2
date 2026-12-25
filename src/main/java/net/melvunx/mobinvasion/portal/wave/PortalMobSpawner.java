@@ -2,7 +2,7 @@ package net.melvunx.mobinvasion.portal.wave;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.boss.PortalBoss;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.portal.NightCycle;
 import net.melvunx.mobinvasion.portal.PortalEntity;
 import net.minecraft.entity.Entity;
@@ -111,7 +111,7 @@ public final class PortalMobSpawner {
 	private static void extendFollowRange(MobEntity mob) {
 		EntityAttributeInstance range = mob.getAttributeInstance(EntityAttributes.GENERIC_FOLLOW_RANGE);
 		if (range != null) {
-			range.setBaseValue(Math.max(range.getBaseValue(), ModConfig.get().portalMobTargetRange()));
+			range.setBaseValue(Math.max(range.getBaseValue(), Balance.PORTAL_MOB_TARGET_RANGE));
 		}
 	}
 

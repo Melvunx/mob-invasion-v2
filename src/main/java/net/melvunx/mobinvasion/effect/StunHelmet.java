@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.effect;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ArmorItem;
@@ -38,30 +38,28 @@ public final class StunHelmet {
 
 	/** Secondes retirées de la durée de l'étourdissement. */
 	public static double secondsRemoved(LivingEntity entity) {
-		ModConfig config = ModConfig.get();
 		return switch (kind(entity)) {
-			case IRON -> config.stunHelmetSecondsIron();
-			case GOLD -> config.stunHelmetSecondsGold();
-			case DIAMOND -> config.stunHelmetSecondsDiamond();
-			case NETHERITE -> config.stunHelmetSecondsNetherite();
+			case IRON -> Balance.STUN_HELMET_SECONDS_IRON;
+			case GOLD -> Balance.STUN_HELMET_SECONDS_GOLD;
+			case DIAMOND -> Balance.STUN_HELMET_SECONDS_DIAMOND;
+			case NETHERITE -> Balance.STUN_HELMET_SECONDS_NETHERITE;
 			case NONE -> 0;
 		};
 	}
 
 	/** Facteur multiplié à la chance d'être étourdi (1 = inchangée ; l'or ne la réduit pas). */
 	public static double chanceFactor(LivingEntity entity) {
-		ModConfig config = ModConfig.get();
 		return switch (kind(entity)) {
-			case IRON -> config.stunHelmetChanceIron();
-			case DIAMOND -> config.stunHelmetChanceDiamond();
-			case NETHERITE -> config.stunHelmetChanceNetherite();
+			case IRON -> Balance.STUN_HELMET_CHANCE_IRON;
+			case DIAMOND -> Balance.STUN_HELMET_CHANCE_DIAMOND;
+			case NETHERITE -> Balance.STUN_HELMET_CHANCE_NETHERITE;
 			case GOLD, NONE -> 1;
 		};
 	}
 
 	/** Vrai si le porteur étourdi ne subit plus le multiplicateur de dégâts (netherite). */
 	public static boolean removesDamageBonus(LivingEntity entity) {
-		return ModConfig.get().stunHelmetNetheriteNoBonus() && kind(entity) == Kind.NETHERITE;
+		return Balance.STUN_HELMET_NETHERITE_NO_BONUS && kind(entity) == Kind.NETHERITE;
 	}
 
 	private enum Kind {

@@ -106,7 +106,7 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 - Le portail **disparaît dès que le dernier mob de la dernière vague est invoqué** (ou dès que le boss est sorti s'il y en a un), avec l'animation `close`.
 - **Au lever du jour, le portail disparaît**, même au milieu d'une vague.
 - Portail zombie : **uniquement des zombies** (zombie, zombie-villageois, bébé zombie, husk), 3 vagues de 3-4, 4-6 puis 6-9 mobs.
-- Barre de progression montrée aux joueurs proches : **option désactivée par défaut** (`portal_boss_bar_enabled`, `portal_boss_bar_radius`). Sans elle, c'est le portail qui gonfle qui prévient le joueur.
+- Barre de progression montrée aux joueurs proches : **option désactivée par défaut** (`portal_boss_bar_enabled`, `Balance.PORTAL_BOSS_BAR_RADIUS`). Sans elle, c'est le portail qui gonfle qui prévient le joueur.
 
 **Portail rituel (invoqué par le joueur)**
 - C'est un portail **visuellement différent** du portail naturel (son propre modèle, façon autel d'invocation de boss de RPG).
@@ -142,8 +142,8 @@ Ces règles sont des décisions de design : ne pas les changer sans demande expl
 
 **Mobs invoqués (tous portails)**
 - Ils restent dans le monde après la fermeture du portail et **brûlent au soleil** comme les mobs vanilla (pas de protection contre le soleil).
-- Ceux qui ne brûlent pas (husk, champ `despawns_after_dawn` du JSON) disparaissent après l'aube s'ils ne visent plus de joueur depuis 30 s (`portal_mob_despawn_delay_seconds`). Un mob renommé est épargné.
-- La nuit, ils prennent pour cible le joueur le plus proche à 64 blocs (`portal_mob_target_range`), même sans le voir (`PortalMobUpkeep`).
+- Ceux qui ne brûlent pas (husk, champ `despawns_after_dawn` du JSON) disparaissent après l'aube s'ils ne visent plus de joueur depuis 30 s (`Balance.PORTAL_MOB_DESPAWN_DELAY_SECONDS`). Un mob renommé est épargné.
+- La nuit, ils prennent pour cible le joueur le plus proche à 64 blocs (`Balance.PORTAL_MOB_TARGET_RANGE`), même sans le voir (`PortalMobUpkeep`).
 
 ## Objets dimensionnels (validés — recettes validées)
 
@@ -151,7 +151,7 @@ Recettes validées par Melvin le 2026-12-15 et codées dans `ModRecipeProvider` 
 
 **Règle « hors combat »** (pierres de rappel, `travel/TeleportCheck`, réglages `recall_combat_*`) : l'objet est refusé (message + son d'échec, objet non consommé) si le joueur a pris des dégâts dans les 10 dernières secondes **ou** si un mob hostile dans un rayon de 32 blocs le cible (`MobEntity#getTarget() == player`). Ces objets servent à l'exploration, pas à fuir un combat.
 
-**Instabilité dimensionnelle** (effet de statut custom, `dimensional_instability`) : le lait **divise sa durée restante par `instability_milk_divisor`** (3 par défaut, mixin `MilkBucketItemMixin` ; totem et `/effect clear` l'effacent toujours) ; bloque toute téléportation pendant sa durée — ender pearl, fruit de chorus, pierres de rappel, portails jumeaux, Allumeur du Nether, portail de point de mort.
+**Instabilité dimensionnelle** (effet de statut custom, `dimensional_instability`) : le lait **divise sa durée restante par `Balance.INSTABILITY_MILK_DIVISOR`** (3 par défaut, mixin `MilkBucketItemMixin` ; totem et `/effect clear` l'effacent toujours) ; bloque toute téléportation pendant sa durée — ender pearl, fruit de chorus, pierres de rappel, portails jumeaux, Allumeur du Nether, portail de point de mort.
 
 | Objet | Ingrédients | Règles |
 |---|---|---|
@@ -186,7 +186,7 @@ D'autres objets sont validés sans règles détaillées pour l'instant : Lantern
 ### Portails jumeaux
 
 - Paire de portails reliés, d'un **modèle différent** des portails d'invasion. Ils apparaissent **de jour**, rarement, près d'un joueur en surface.
-- Le second portail est placé à **500 à 1 000 blocs** du premier (config : `twin_portal_min_distance` / `twin_portal_max_distance`, plafond dur 2 000), **dans un autre biome** que le premier.
+- Le second portail est placé à **500 à 1 000 blocs** du premier (`Balance.TWIN_PORTAL_MIN_DISTANCE` / `Balance.TWIN_PORTAL_MAX_DISTANCE`, plafond dur 2 000), **dans un autre biome** que le premier.
 - Ils restent **3 jours Minecraft** (72 000 ticks), sont **fermés et inactifs la nuit**, puis disparaissent. Ils fonctionnent dans les deux sens.
 - Au plus **2 paires actives par monde** (config).
 - Pour limiter le lag :
@@ -207,159 +207,28 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "natural_boss_chance": 0.05,
   "portal_creeper_block_damage": false,
   "portal_boss_bar_enabled": false,
-  "portal_boss_bar_radius": 48,
-  "portal_mob_target_range": 64,
-  "portal_mob_despawn_delay_seconds": 30,
   "portal_shard_drop_chance": 0.1,
-  "ritual_mob_glow_delay_seconds": 30,
   "beacon_trade_emeralds": 32,
   "beacon_trade_shards": 4,
   "recall_combat_cooldown_seconds": 10,
   "recall_combat_radius": 32,
-  "beacon_interference_radius": 10,
-  "beacon_interference_open_radius": 4,
   "cave_portals_enabled": true,
   "cave_portal_ratio": 0.3,
   "twin_portals_enabled": true,
   "twin_portal_chance_per_day": 0.05,
-  "twin_portal_min_distance": 500,
-  "twin_portal_max_distance": 1000,
-  "twin_portal_max_active_pairs": 2,
   "death_portal_time_limit_minutes": 10,
   "stabilizer_radius": 64,
   "stabilizer_fuel_interval_minutes": 10,
   "compass_max_range": 1000,
-  "instability_milk_divisor": 3,
-  "nether_igniter_cooldown_seconds": 60,
-  "nether_igniter_efficiency_step_seconds": 10,
-  "nether_igniter_close_delay_seconds": 15,
-  "nether_igniter_unused_seconds": 60,
-  "death_portal_instability_minutes": 10,
-  "death_portal_urgent_seconds": 120,
-  "death_portal_open_seconds": 60,
   "portal_mob_break_blocks": false,
   "portal_mob_breakable_blocks": ["#minecraft:dirt", "#minecraft:sand", "#minecraft:base_stone_overworld", "#minecraft:planks", "#minecraft:logs", "#minecraft:leaves", "#minecraft:wool", "minecraft:gravel", "minecraft:cobblestone", "minecraft:mossy_cobblestone", "minecraft:clay", "minecraft:glass", "minecraft:glass_pane", "minecraft:sandstone", "minecraft:netherrack"],
-  "diver_suck_min_distance": 4,
-  "diver_suck_max_distance": 10,
-  "diver_suck_cooldown_seconds": 8,
-  "diver_suck_ticks": 50,
-  "diver_suck_pull": 0.6,
-  "diver_panic_health": 0.5,
-  "diver_panic_damage": 0.75,
-  "diver_panic_attack_ticks": 12,
-  "diver_helmet_pull_resistance": 0.5,
-  "drill_damage": 1,
-  "drill_hit_interval_ticks": 5,
-  "drill_max_targets": 3,
-  "drill_slowdown": 0.5,
-  "drill_knockback": 0.1,
-  "drill_piercing_step": 0.25,
-  "drill_servos_step": 0.1,
-  "drill_range_reduction": 0.5,
-  "drill_cone_angle": 20,
-  "drill_draw_ticks": 12,
-  "drill_holster_ticks": 5,
-  "gatekeeper_door_health": 30,
-  "gatekeeper_bash_knockback": 1.0,
-  "gatekeeper_run_speed_bonus": 0.5,
-  "gatekeeper_knockback_resistance": 0.33,
-  "door_shield_bash_damage": 2.0,
-  "door_shield_bash_knockback": 0.6,
-  "door_shield_bash_cooldown_seconds": 3.0,
-  "door_shield_bash_wear": 2,
-  "door_shield_block_slowdown": 0.25,
-  "shield_knockback_step": 0.4,
-  "stun_mob_seconds": 2.0,
-  "stun_player_seconds": 1.5,
-  "stun_mob_damage_multiplier": 1.5,
-  "stun_player_damage_multiplier": 1.25,
-  "stun_immunity_seconds": 5.0,
-  "shield_stun_chance": 0.08,
-  "stunning_chance_step": 0.06,
-  "gatekeeper_stun_chance_easy": 0.1,
-  "gatekeeper_stun_chance_normal": 0.15,
-  "gatekeeper_stun_chance_hard": 0.2,
-  "stun_blur_radius": 7,
-  "stunning_mob_seconds_step": 0.5,
-  "stunning_player_seconds_step": 0.25,
-  "sap_slow_seconds": 1.5,
-  "sap_slow_amplifier": 0,
-  "deep_sap_seconds_step": 0.5,
-  "sap_dig_speed_bonus": 0.3,
-  "lunge_distance": 5.0,
-  "lunge_cooldown_seconds": 8.0,
-  "lunge_knockback": 0.8,
-  "lunge_knockback_step": 0.4,
-  "lunge_damage_step": 0.2,
-  "whirl_radius": 3.0,
-  "whirl_cooldown_seconds": 10.0,
-  "whirl_damage_multiplier": 0.75,
-  "whirl_knockback": 1.0,
-  "whirl_wear": 3,
-  "tornado_radius": 5.0,
-  "tornado_knockback": 1.6,
-  "whirl_base_turns": 2,
-  "tornado_orbit_radius": 2.5,
-  "tornado_pull_speed": 0.3,
   "tornado_particles_enabled": true,
-  "rib_damage": 3.5,
-  "rib_range": 12.0,
-  "rib_range_step": 4.0,
-  "rib_spread": 14.0,
-  "rib_spread_step": 6.0,
-  "rib_damage_step": 0.15,
-  "rib_stun_chance": 0.35,
-  "rib_cooldown_seconds": 0.6,
-  "rib_wear": 1,
-  "rib_draw_seconds": 0.75,
-  "rib_min_power": 0.3,
-  "rib_falloff_start": 6.0,
-  "rib_falloff_min": 0.4,
-  "rib_speed_bone": 3.0,
-  "rib_gravity_bone": 0.05,
-  "rib_speed_scrap": 3.0,
-  "rib_gravity_scrap": 0.05,
-  "rib_speed_coil": 3.0,
-  "rib_gravity_coil": 0.05,
-  "rib_stuck_max": 6,
-  "rib_stuck_block_seconds": 10.0,
-  "rib_stuck_player_seconds": 30.0,
-  "rib_scrap_pierce": 3,
-  "rib_mark_seconds": 5.0,
-  "rib_mark_max": 3,
-  "rib_focus_step": 4.5,
-  "rib_focus_draw_step": 0.2,
-  "rib_trail_step": 1.5,
-  "shovel_stun_chance_wood": 0.03,
-  "shovel_stun_chance_stone": 0.06,
-  "shovel_stun_chance_iron": 0.08,
-  "shovel_stun_chance_gold": 0.12,
-  "shovel_stun_chance_diamond": 0.1,
-  "shovel_stun_chance_netherite": 0.12,
-  "shovel_stun_seconds_wood": 1.0,
-  "shovel_stun_seconds_stone": 1.25,
-  "shovel_stun_seconds_iron": 1.5,
-  "shovel_stun_seconds_gold": 1.75,
-  "shovel_stun_seconds_diamond": 1.75,
-  "shovel_stun_seconds_netherite": 2.0,
-  "shovel_stun_player_factor": 0.75,
   "bonus_hit_enabled": true,
-  "bonus_hit_on_players": false,
-  "bonus_hit_min_camera_distance": 1.5,
-  "stun_helmet_seconds_iron": 0.25,
-  "stun_helmet_seconds_gold": 0.5,
-  "stun_helmet_seconds_diamond": 0.33,
-  "stun_helmet_seconds_netherite": 0.5,
-  "stun_helmet_chance_iron": 0.95,
-  "stun_helmet_chance_diamond": 0.85,
-  "stun_helmet_chance_netherite": 0.7,
-  "stun_helmet_netherite_no_bonus": true,
-  "cool_head_speed_seconds": 3.0,
-  "cool_head_speed_seconds_step": 1.5
+  "bonus_hit_on_players": false
 }
 ```
 
-Toute nouvelle option va dans ce fichier (pas de constante en dur pour un réglage d'équilibrage). Pas de bibliothèque de config propre à Fabric : ce format sera repris tel quel sur NeoForge. Écran de réglages en jeu via **Mod Menu** (facultatif, `client/screen/ModConfigScreen`, widgets vanilla) : y ajouter chaque nouvelle option qui a un effet.
+**Demander à Melvin avant d'ajouter une option** (décision du 2026-12-25) : ce fichier ne garde que ce qu'un joueur ou un serveur voudrait changer. L'équilibrage des armes, des mobs et des effets va en constantes nommées dans `config/Balance.java` (pas de nombre magique ailleurs). Pas de bibliothèque de config propre à Fabric : ce format sera repris tel quel sur NeoForge. Écran de réglages en jeu via **Mod Menu** (facultatif, `client/screen/ModConfigScreen`, widgets vanilla) : y ajouter chaque nouvelle option qui a un effet.
 
 ## Architecture cible
 
@@ -517,7 +386,7 @@ Ne pas modifier ces fichiers à la main : la source est `Documents\projet-blockb
 
 ### Général
 - Aléatoire : `world.random` / `net.minecraft.util.math.random.Random`, jamais `Math.random()` ni `java.util.Random`.
-- Pas de nombre magique : les durées vont dans le JSON du portail, les réglages d'équilibrage dans `ModConfig`, le reste dans une constante nommée (`TICKS_PER_SECOND = 20`).
+- Pas de nombre magique : les durées vont dans le JSON du portail, les réglages d'équilibrage dans `Balance`, le reste dans une constante nommée (`TICKS_PER_SECOND = 20`).
 - Pas de texte en dur dans le code : `Text.translatable("message.mob-invasion.…")` + entrée dans le provider de lang (`en_us` et `fr_fr`).
 - Pas de codes couleur `§` : utiliser `Formatting` / `Style`.
 - Pas de mixin sans nécessité réelle. Supprimer les mixins d'exemple du template.
@@ -589,7 +458,7 @@ Fichiers livrés dans `assets/mob-invasion/` :
 - plus de 10 blocs : `idle` ;
 - de 4 à 10 blocs : `interference` (ou `interference_calm` pour un jumeau, jusqu'au contact) ;
 - moins de 4 blocs, invasion ou rituel : `interference_open`.
-- Les deux distances vont dans `ModConfig` (noms proposés : `beacon_interference_radius` = 10, `beacon_interference_open_radius` = 4), avec Mod Menu et README.
+- Les deux distances sont dans `Balance` (`Balance.BEACON_INTERFERENCE_RADIUS` = 10, `Balance.BEACON_INTERFERENCE_OPEN_RADIUS` = 4).
 - Propositions : un portail d'invasion l'emporte sur un jumeau ; marge d'environ 1 bloc autour des seuils pour éviter le clignotement ; transition du controller d'environ 10 ticks (c'est elle qui donne l'ouverture progressive).
 - **Ne pas faire varier la vitesse d'animation en continu avec la distance** : dans GeckoLib 4.9.6, `AnimationController.adjustTick` calcule vitesse × (tick − offset), l'animation sauterait. L'intensification passe par les paliers.
 - Détection côté client (recherche de l'entité portail proche). Proposition simple : mesurer depuis le joueur local. À vérifier : sans identifiant d'instance GeckoLib, toutes les balises partagent le même état d'animation. Les portails jumeaux n'étant pas codés, prévoir seulement leur place.
@@ -653,7 +522,7 @@ Animations communes : `spawn`, `idle`, `walk`, `attack`, `phase_change`, `death`
 - [ ] Traductions (nom du portail, messages)
 - [ ] Testé en solo (`runClient`) et sur serveur dédié (`runServer`), de nuit, en surface et en grotte
 
-**Nouvelle option de config** : champ dans `ModConfig` avec valeur par défaut, validation, mention dans le README.
+**Nouvelle option de config** (seulement avec l'accord de Melvin) : champ dans `ModConfig` avec valeur par défaut, validation, mention dans le README.
 
 **Nouvelle entité / item / bloc** : enregistrement dans `registry/`, traduction, modèle/texture, loot table si besoin, `runDatagen`.
 

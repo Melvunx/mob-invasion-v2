@@ -1,5 +1,6 @@
 package net.melvunx.mobinvasion.item;
 
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.minecraft.entity.LivingEntity;
@@ -46,7 +47,7 @@ public final class ShovelHits {
 		double chance = chance(config, material);
 		double seconds = seconds(config, material);
 		if (target instanceof PlayerEntity) {
-			seconds *= config.shovelStunPlayerFactor();
+			seconds *= Balance.SHOVEL_STUN_PLAYER_FACTOR;
 		}
 		Stun.tryApplySeconds(target, chance, seconds, player);
 	}
@@ -54,31 +55,31 @@ public final class ShovelHits {
 	/** Chance d'étourdir selon le matériau ; un matériau d'un autre mod compte comme du fer. */
 	static double chance(ModConfig config, ToolMaterial material) {
 		if (material == ToolMaterials.WOOD) {
-			return config.shovelStunChanceWood();
+			return Balance.SHOVEL_STUN_CHANCE_WOOD;
 		} else if (material == ToolMaterials.STONE) {
-			return config.shovelStunChanceStone();
+			return Balance.SHOVEL_STUN_CHANCE_STONE;
 		} else if (material == ToolMaterials.GOLD) {
-			return config.shovelStunChanceGold();
+			return Balance.SHOVEL_STUN_CHANCE_GOLD;
 		} else if (material == ToolMaterials.DIAMOND) {
-			return config.shovelStunChanceDiamond();
+			return Balance.SHOVEL_STUN_CHANCE_DIAMOND;
 		} else if (material == ToolMaterials.NETHERITE) {
-			return config.shovelStunChanceNetherite();
+			return Balance.SHOVEL_STUN_CHANCE_NETHERITE;
 		}
-		return config.shovelStunChanceIron();
+		return Balance.SHOVEL_STUN_CHANCE_IRON;
 	}
 
 	static double seconds(ModConfig config, ToolMaterial material) {
 		if (material == ToolMaterials.WOOD) {
-			return config.shovelStunSecondsWood();
+			return Balance.SHOVEL_STUN_SECONDS_WOOD;
 		} else if (material == ToolMaterials.STONE) {
-			return config.shovelStunSecondsStone();
+			return Balance.SHOVEL_STUN_SECONDS_STONE;
 		} else if (material == ToolMaterials.GOLD) {
-			return config.shovelStunSecondsGold();
+			return Balance.SHOVEL_STUN_SECONDS_GOLD;
 		} else if (material == ToolMaterials.DIAMOND) {
-			return config.shovelStunSecondsDiamond();
+			return Balance.SHOVEL_STUN_SECONDS_DIAMOND;
 		} else if (material == ToolMaterials.NETHERITE) {
-			return config.shovelStunSecondsNetherite();
+			return Balance.SHOVEL_STUN_SECONDS_NETHERITE;
 		}
-		return config.shovelStunSecondsIron();
+		return Balance.SHOVEL_STUN_SECONDS_IRON;
 	}
 }

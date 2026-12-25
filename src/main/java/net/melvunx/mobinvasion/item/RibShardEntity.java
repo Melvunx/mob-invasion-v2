@@ -1,6 +1,6 @@
 package net.melvunx.mobinvasion.item;
 
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.registry.ModEntities;
 import net.melvunx.mobinvasion.registry.ModItems;
@@ -108,11 +108,10 @@ public class RibShardEntity extends ThrownItemEntity {
 	/** Chute par tick, en blocs : lue des deux côtés, le client prédit la même courbe que le serveur. */
 	@Override
 	protected double getGravity() {
-		ModConfig config = ModConfig.get();
 		return switch (kind()) {
-			case BONE -> config.ribGravityBone();
-			case SCRAP -> config.ribGravityScrap();
-			case COIL -> config.ribGravityCoil();
+			case BONE -> Balance.RIB_GRAVITY_BONE;
+			case SCRAP -> Balance.RIB_GRAVITY_SCRAP;
+			case COIL -> Balance.RIB_GRAVITY_COIL;
 		};
 	}
 
@@ -135,7 +134,7 @@ public class RibShardEntity extends ThrownItemEntity {
 		if (isStuck()) {
 			setVelocity(Vec3d.ZERO);
 			// Le bloc retiré emporte l'éclat
-			if (!getWorld().isClient && (++stuckTicks > ModConfig.get().rib().stuckBlockSeconds() * 20
+			if (!getWorld().isClient && (++stuckTicks > Balance.RIB_STUCK_BLOCK_SECONDS * 20
 					|| getWorld().getBlockState(stuckBlock) != stuckState)) {
 				discard();
 			}
@@ -161,7 +160,7 @@ public class RibShardEntity extends ThrownItemEntity {
 
 	/** Traînée de miettes de la munition, posées à intervalle régulier le long du trajet de ce tick. */
 	private void trail() {
-		double step = ModConfig.get().rib().trailStep();
+		double step = Balance.RIB_TRAIL_STEP;
 		Vec3d velocity = getVelocity();
 		double length = velocity.length();
 		if (step <= 0 || length == 0) {
@@ -208,7 +207,7 @@ public class RibShardEntity extends ThrownItemEntity {
 				discard();
 				return;
 			}
-			boolean passes = kind() == RibAmmoItem.Kind.SCRAP && pierced < ModConfig.get().rib().scrapPierce();
+			boolean passes = kind() == RibAmmoItem.Kind.SCRAP && pierced < Balance.RIB_SCRAP_PIERCE;
 			StuckShards.add(hit.target(), kind(), passes, hit.at(), flight);
 			if (!passes) {
 				discard();
@@ -252,7 +251,7 @@ public class RibShardEntity extends ThrownItemEntity {
 
 	/** 1 de près, puis une baisse régulière jusqu'à {@code rib_falloff_min}, où les dégâts restent. */
 	private float falloff(double distance) {
-		double min = ModConfig.get().ribFalloffMin();
+		double min = Balance.RIB_FALLOFF_MIN;
 		if (distance <= falloffStart) {
 			return 1.0F;
 		}
@@ -276,7 +275,7 @@ public class RibShardEntity extends ThrownItemEntity {
 		if (getWorld().isClient) {
 			return;
 		}
-		if (ModConfig.get().rib().stuckBlockSeconds() <= 0) {
+		if (Balance.RIB_STUCK_BLOCK_SECONDS <= 0) {
 			shatter(hit.getPos());
 			discard();
 			return;

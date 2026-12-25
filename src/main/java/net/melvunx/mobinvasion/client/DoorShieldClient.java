@@ -3,7 +3,7 @@ package net.melvunx.mobinvasion.client;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.item.DoorShieldItem;
 import net.melvunx.mobinvasion.network.DoorShieldBashPayload;
 import net.melvunx.mobinvasion.network.ShieldCooldownPayload;
@@ -63,7 +63,7 @@ public final class DoorShieldClient {
 	/** Appelée par le mixin, après la lecture des touches de déplacement. */
 	public static void slowDown(ClientPlayerEntity player) {
 		if (isRaised(player) && !player.hasVehicle()) {
-			float factor = 1.0F - (float) ModConfig.get().doorShieldBlockSlowdown();
+			float factor = 1.0F - (float) Balance.DOOR_SHIELD_BLOCK_SLOWDOWN;
 			player.input.movementForward *= factor;
 			player.input.movementSideways *= factor;
 		}

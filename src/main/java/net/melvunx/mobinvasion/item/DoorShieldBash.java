@@ -1,7 +1,7 @@
 package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
-import net.melvunx.mobinvasion.config.ModConfig;
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.mob.GatekeeperEntity;
@@ -55,7 +55,7 @@ public final class DoorShieldBash {
 			return;
 		}
 		Hand hand = player.getActiveHand();
-		int cooldown = (int) (ModConfig.get().doorShieldBashCooldownSeconds() * TICKS_PER_SECOND);
+		int cooldown = (int) (Balance.DOOR_SHIELD_BASH_COOLDOWN_SECONDS * TICKS_PER_SECOND);
 		READY_AT.put(player.getUuid(), now + cooldown);
 		// Le client n'a que ce message pour dessiner la recharge sur l'icône
 		ModNetworking.sendShieldCooldown(player, cooldown);
@@ -85,9 +85,8 @@ public final class DoorShieldBash {
 		if (target == null) {
 			return;
 		}
-		ModConfig config = ModConfig.get();
 		Vec3d velocity = target.getVelocity();
-		if (!target.damage(player.getDamageSources().playerAttack(player), (float) config.doorShieldBashDamage())) {
+		if (!target.damage(player.getDamageSources().playerAttack(player), (float) Balance.DOOR_SHIELD_BASH_DAMAGE)) {
 			return;
 		}
 		int level = ModEnchantments.level(player.getWorld(), ModEnchantments.SHIELD_KNOCKBACK, shield);
@@ -96,16 +95,16 @@ public final class DoorShieldBash {
 			// Seul « Recul de bouclier » au maximum le bouge, et pas plus qu'un coup sans enchantement
 			target.setVelocity(velocity);
 			if (level >= ModEnchantments.MAX_SHIELD_LEVEL) {
-				push(player, target, config.doorShieldBashKnockback());
+				push(player, target, Balance.DOOR_SHIELD_BASH_KNOCKBACK);
 			}
 		} else {
-			push(player, target, config.doorShieldBashKnockback() + level * config.shieldKnockbackStep());
+			push(player, target, Balance.DOOR_SHIELD_BASH_KNOCKBACK + level * Balance.SHIELD_KNOCKBACK_STEP);
 		}
 		target.velocityModified = true;
 		player.onAttacking(target);
 		int stunning = ModEnchantments.level(player.getWorld(), ModEnchantments.STUNNING, shield);
-		Stun.tryApply(target, config.shieldStunChance() + stunning * config.stunningChanceStep(), stunning, player);
-		shield.damage(config.doorShieldBashWear(), player, LivingEntity.getSlotForHand(hand));
+		Stun.tryApply(target, Balance.SHIELD_STUN_CHANCE + stunning * Balance.STUNNING_CHANCE_STEP, stunning, player);
+		shield.damage(Balance.DOOR_SHIELD_BASH_WEAR, player, LivingEntity.getSlotForHand(hand));
 		player.getWorld().playSound(null, target.getX(), target.getY(), target.getZ(),
 				SoundEvents.ITEM_SHIELD_BLOCK, SoundCategory.PLAYERS, 1.0F, 0.7F);
 	}

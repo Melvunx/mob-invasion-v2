@@ -1,5 +1,6 @@
 package net.melvunx.mobinvasion.portal;
 
+import net.melvunx.mobinvasion.config.Balance;
 import net.melvunx.mobinvasion.config.ModConfig;
 import net.minecraft.entity.boss.BossBar;
 import net.minecraft.entity.boss.ServerBossBar;
@@ -27,7 +28,7 @@ class PortalBossBar {
 				portal.getWave(), type.waves(portal.getDifficulty()).size()));
 		bar.setPercent(progress);
 		if (portal.age % PLAYER_REFRESH_TICKS == 0 || bar.getPlayers().isEmpty()) {
-			updatePlayers(portal, world, config.portalBossBarRadius());
+			updatePlayers(portal, world, Balance.PORTAL_BOSS_BAR_RADIUS);
 		}
 	}
 
