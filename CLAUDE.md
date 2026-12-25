@@ -511,6 +511,10 @@ Animations communes : `spawn`, `idle`, `walk`, `attack`, `phase_change`, `death`
 - Code visuel commun avec les items : **métal = technologie des exilés**, **vrilles et biomasse verte = parasites** (palette dans `items\_palette\`).
 - Questions ouvertes : les quatre souverains sont-ils les boss des portails (`zombie_lord`…) ou des boss distincts de la dimension ? Quelle forme a le parasite seul ?
 
+## HUD : session dédiée, en fin de mod
+
+Décision de Melvin (2026-12-25) : vers la **fin du mod**, dernière ligne droite, une session dédiée au HUD rendra toute l'interface **harmonieuse, cohérente et belle** (barres de boss custom, HUD custom, roue de munitions, etc.). D'ici là, les HUD restent simples et fonctionnels : **ne pas lancer cette refonte ni créer la session avant que Melvin le demande**.
+
 ## Checklists
 
 **Nouveau portail**
