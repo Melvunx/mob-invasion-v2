@@ -215,8 +215,8 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "bonus_hit_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche une particule quand un coup reçoit un bonus de dégâts (cible étourdie, ou ralentie avec Coup de grâce)");
 		translations.add(ModConfigScreen.PREFIX + "bonus_hit_on_players", "Particule de coup bonus sur les joueurs");
 		translations.add(ModConfigScreen.PREFIX + "bonus_hit_on_players" + ModConfigScreen.TOOLTIP_SUFFIX, "Affiche aussi la particule de coup bonus quand la cible est un joueur");
-		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance", "Particule de coup bonus : distance min.");
-		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance" + ModConfigScreen.TOOLTIP_SUFFIX, "La particule est masquée si la caméra est plus proche, en blocs (évite de cacher la vue)");
+		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance", "Particule de coup bonus : distance de réduction");
+		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance" + ModConfigScreen.TOOLTIP_SUFFIX, "La particule rétrécit si la caméra est plus proche, en blocs (évite de cacher la vue)");
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Balise dimensionnelle");
 		translations.add(ModItems.INFERNAL_BEACON, "Balise dimensionnelle infernale");
 		translations.add(ModEntities.RIB_SHARD, "Éclat de côte");

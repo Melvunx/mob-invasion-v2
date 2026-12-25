@@ -319,7 +319,7 @@ Le fichier `config/mob-invasion.json` est créé au premier lancement du serveur
 | `shovel_stun_player_factor` | `0.75` | Part de cette durée appliquée aux joueurs. |
 | `bonus_hit_enabled` | `true` | Particule affichée quand un coup reçoit un bonus de dégâts ou est critique. |
 | `bonus_hit_on_players` | `false` | Affiche aussi la particule quand la cible est un joueur. |
-| `bonus_hit_min_camera_distance` | `1.5` | Distance (blocs) sous laquelle la particule est masquée pour ne pas cacher la vue. |
+| `bonus_hit_min_camera_distance` | `1.5` | Distance (blocs) sous laquelle la particule rétrécit pour ne pas cacher la vue (0 = jamais). |
 | `stabilizer_radius` | `64` | Rayon de protection du Stabilisateur. |
 | `stabilizer_fuel_interval_minutes` | `10` | Intervalle de consommation d'un fragment par le Stabilisateur. |
 | `compass_max_range` | `1000` | Distance (en blocs) au-delà de laquelle la boussole dimensionnelle ignore les portails ; `0` = illimitée. Les portails des chunks non chargés sont connus. |

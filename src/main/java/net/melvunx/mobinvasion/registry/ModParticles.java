@@ -11,10 +11,17 @@ import net.minecraft.registry.Registry;
  * (sprites, teinte) est branché côté client dans {@code client/BonusHitParticle}.
  */
 public final class ModParticles {
-	/** Coup bonus : la couleur (jaune, bleu, rouge) voyage dans la « vitesse » de la particule, voir {@code item/ShovelHits}. */
+	/** Coup critique : images blanches, teintées par la couleur qui voyage dans la « vitesse », voir {@code item/BonusHits}. */
 	public static final SimpleParticleType BONUS_HIT = Registry.register(Registries.PARTICLE_TYPE,
 			MobInvasion.id("bonus_hit"), FabricParticleTypes.simple());
 
+	/** Coups bonus : une forme et une couleur peintes par effet, pour se lire sans compter sur la couleur seule. */
+	public static final SimpleParticleType BONUS_HIT_YELLOW = Registry.register(Registries.PARTICLE_TYPE,
+			MobInvasion.id("bonus_hit_yellow"), FabricParticleTypes.simple());
+	public static final SimpleParticleType BONUS_HIT_BLUE = Registry.register(Registries.PARTICLE_TYPE,
+			MobInvasion.id("bonus_hit_blue"), FabricParticleTypes.simple());
+	public static final SimpleParticleType BONUS_HIT_RED = Registry.register(Registries.PARTICLE_TYPE,
+			MobInvasion.id("bonus_hit_red"), FabricParticleTypes.simple());
 	/** Tornade de la Hache du déterré : volutes et poussière, voir {@code item/TornadoEffects}. */
 	public static final SimpleParticleType TORNADO_WISP = Registry.register(Registries.PARTICLE_TYPE,
 			MobInvasion.id("tornado_wisp"), FabricParticleTypes.simple());

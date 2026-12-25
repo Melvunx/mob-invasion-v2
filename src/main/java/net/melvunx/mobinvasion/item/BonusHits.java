@@ -9,14 +9,22 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.particle.SimpleParticleType;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 /**
  * Particule « coup bonus », pour <b>toute</b> source de dégâts (épée, poings, flèche, feu, explosion…), même si le
- * coup tue la cible. Elle apparaît au milieu du corps de la cible.
+ * coup tue la cible. Elle apparaît là où le coup touche : le point visé
+ * pour un coup porté par un joueur, le point d'impact pour un projectile, le milieu du corps sinon.
  * <ul>
  *   <li>jaune : la cible est étourdie, elle encaisse plus fort ;</li>
  *   <li>bleu : la cible est ralentie et le joueur frappe lui-même avec Coup de grâce en main ;</li>
@@ -30,10 +38,10 @@ import net.minecraft.util.math.Vec3d;
  * seraient {@code LivingDamageEvent.Post}, {@code LivingDeathEvent} et {@code CriticalHitEvent}.
  */
 public final class BonusHits {
-	private static final float[] YELLOW = {1.0F, 0.816F, 0.251F};
-	private static final float[] BLUE = {0.251F, 0.627F, 1.0F};
-	private static final float[] RED = {1.0F, 0.251F, 0.188F};
-	private static final float[] ORANGE = {1.0F, 0.6F, 0.15F};
+	/** Portée du rayon de visée, au-delà de l'allonge du joueur pour ne pas manquer un coup limite. */
+	private static final double AIM_RANGE = 6.0;
+	/** Recul vers l'attaquant, pour que la particule ne soit pas à moitié dans le corps. */
+	private static final double TOWARD_ATTACKER = 0.15;
 
 	private BonusHits() {
 	}
@@ -52,7 +60,7 @@ public final class BonusHits {
 	/** Appelé par le jeu pour un coup critique d'un joueur. */
 	public static void onCrit(ServerPlayerEntity player, Entity target) {
 		if (target instanceof LivingEntity living && enabledFor(living)) {
-			spawn((ServerWorld) player.getWorld(), hitPoint(living), ORANGE);
+			spawn((ServerWorld) player.getWorld(), ModParticles.BONUS_HIT, hitPoint(living, player));
 		}
 	}
 
@@ -75,26 +83,38 @@ public final class BonusHits {
 			finisher = ModEnchantments.level(world, ModEnchantments.FINISHER, stack) > 0
 					&& (stunned || target.hasStatusEffect(StatusEffects.SLOWNESS));
 		}
-		float[] color;
+		SimpleParticleType particle;
 		if (stunned && finisher) {
-			color = RED;
+			particle = ModParticles.BONUS_HIT_RED;
 		} else if (stunned) {
-			color = YELLOW;
+			particle = ModParticles.BONUS_HIT_YELLOW;
 		} else if (finisher) {
-			color = BLUE;
+			particle = ModParticles.BONUS_HIT_BLUE;
 		} else {
 			return;
 		}
-		spawn(world, hitPoint(target), color);
+		spawn(world, particle, hitPoint(target, source.getSource()));
 	}
 
-	/** Milieu du corps de la cible. */
-	private static Vec3d hitPoint(LivingEntity target) {
+	private static void spawn(ServerWorld world, SimpleParticleType particle, Vec3d pos) {
+		world.spawnParticles(particle, pos.x, pos.y, pos.z, 1, 0, 0, 0, 0);
+	}
+
+	/** @param direct ce qui a touché : le joueur au corps à corps, le projectile, ou autre chose (ou rien) */
+	private static Vec3d hitPoint(LivingEntity target, @Nullable Entity direct) {
+		Box box = target.getBoundingBox();
+		if (direct instanceof ServerPlayerEntity player) {
+			Vec3d eye = player.getEyePos();
+			Vec3d end = eye.add(player.getRotationVec(1.0F).multiply(AIM_RANGE));
+			Optional<Vec3d> aimed = box.expand(target.getTargetingMargin()).raycast(eye, end);
+			if (aimed.isPresent()) {
+				return aimed.get().add(eye.subtract(aimed.get()).normalize().multiply(TOWARD_ATTACKER));
+			}
+		} else if (direct instanceof ProjectileEntity) {
+			return new Vec3d(MathHelper.clamp(direct.getX(), box.minX, box.maxX),
+					MathHelper.clamp(direct.getY(), box.minY, box.maxY),
+					MathHelper.clamp(direct.getZ(), box.minZ, box.maxZ));
+		}
 		return new Vec3d(target.getX(), target.getBodyY(0.5), target.getZ());
-	}
-
-	private static void spawn(ServerWorld world, Vec3d pos, float[] color) {
-		// Nombre 0 : le « décalage » est lu comme la vitesse par le client, qui y trouve la couleur
-		world.spawnParticles(ModParticles.BONUS_HIT, pos.x, pos.y, pos.z, 0, color[0], color[1], color[2], 1.0);
 	}
 }

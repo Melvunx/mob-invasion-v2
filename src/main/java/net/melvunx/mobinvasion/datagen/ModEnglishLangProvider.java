@@ -215,8 +215,8 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "bonus_hit_enabled" + ModConfigScreen.TOOLTIP_SUFFIX, "Show a particle when a hit gets a damage bonus (stunned or slowed target with Finisher)");
 		translations.add(ModConfigScreen.PREFIX + "bonus_hit_on_players", "Bonus hit particle on players");
 		translations.add(ModConfigScreen.PREFIX + "bonus_hit_on_players" + ModConfigScreen.TOOLTIP_SUFFIX, "Also show the bonus hit particle when the target is a player");
-		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance", "Bonus hit particle: min distance");
-		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance" + ModConfigScreen.TOOLTIP_SUFFIX, "The particle is hidden when the camera is closer than this to it, in blocks (avoids blocking the view)");
+		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance", "Bonus hit particle: shrink distance");
+		translations.add(ModConfigScreen.PREFIX + "bonus_hit_min_camera_distance" + ModConfigScreen.TOOLTIP_SUFFIX, "The particle shrinks when the camera is closer than this to it, in blocks (avoids blocking the view)");
 		translations.add(ModItems.DIMENSIONAL_BEACON, "Dimensional Beacon");
 		translations.add(ModItems.INFERNAL_BEACON, "Infernal Dimensional Beacon");
 		translations.add(ModEntities.RIB_SHARD, "Rib Shard");

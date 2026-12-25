@@ -1,12 +1,12 @@
 {
   "textures": [
-    "mob-invasion:bonus_hit_0",
-    "mob-invasion:bonus_hit_1",
-    "mob-invasion:bonus_hit_2",
-    "mob-invasion:bonus_hit_3",
-    "mob-invasion:bonus_hit_4",
-    "mob-invasion:bonus_hit_5",
-    "mob-invasion:bonus_hit_6",
-    "mob-invasion:bonus_hit_7"
+    "mob-invasion:bonus_hit_orange_0",
+    "mob-invasion:bonus_hit_orange_1",
+    "mob-invasion:bonus_hit_orange_2",
+    "mob-invasion:bonus_hit_orange_3",
+    "mob-invasion:bonus_hit_orange_4",
+    "mob-invasion:bonus_hit_orange_5",
+    "mob-invasion:bonus_hit_orange_6",
+    "mob-invasion:bonus_hit_orange_7"
   ]
 }
