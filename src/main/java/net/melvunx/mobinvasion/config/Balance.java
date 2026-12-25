@@ -308,6 +308,21 @@ public final class Balance {
 	/** Secondes de Vitesse ajoutées par niveau supplémentaire de Tête froide. */
 	public static final double COOL_HEAD_SPEED_SECONDS_STEP = 1.5;
 
+	/** Distance devant l'attaquant à laquelle se pose la traînée d'une épée ou d'une hache, en blocs. */
+	public static final double SLASH_REACH = 1.1;
+	/** Demi-largeur de la traînée d'épée, en blocs. */
+	public static final double SLASH_SWORD_SIZE = 1.1;
+	/** Demi-largeur de la traînée de hache, en blocs. */
+	public static final double SLASH_AXE_SIZE = 1.2;
+	/** Demi-largeur de l'onde au sol de la pelle, en blocs. */
+	public static final double SLASH_SHOVEL_SIZE = 1.2;
+	/** Demi-largeur des débris de la pelle, en blocs. */
+	public static final double SLASH_DEBRIS_SIZE = 0.9;
+	/** En première personne, part de la taille gardée par ses propres traînées. */
+	public static final double SLASH_FIRST_PERSON_SIZE = 0.6;
+	/** En première personne, opacité de ses propres traînées (1 = pleine). */
+	public static final double SLASH_FIRST_PERSON_ALPHA = 0.45;
+
 	private Balance() {
 	}
 }

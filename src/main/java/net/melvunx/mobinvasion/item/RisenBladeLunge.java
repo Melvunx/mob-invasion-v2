@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.item;
 
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.config.Balance;
+import net.melvunx.mobinvasion.registry.ModParticles;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -12,7 +13,6 @@ import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
-import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -209,8 +209,7 @@ public final class RisenBladeLunge {
 				target.takeKnockback(knockback, -lunge.direction.x, -lunge.direction.z);
 				target.velocityModified = true;
 				player.onAttacking(target);
-				world.spawnParticles(ParticleTypes.SWEEP_ATTACK, target.getX(), target.getBodyY(0.5), target.getZ(),
-						1, 0, 0, 0, 0);
+				SlashTrails.swing(world, player, ModParticles.SLASH_SWORD);
 				world.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP,
 						SoundCategory.PLAYERS, 1.0F, 0.8F);
 			}

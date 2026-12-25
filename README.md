@@ -142,6 +142,8 @@ Réservées aux opérateurs :
 | **Boussole dimensionnelle** | Pointe vers le portail le plus proche, naturel ou rituel. | Établi : boussole, 3 câbles de carrière, fragment de portail. |
 | **Stabilisateur** | Bloc qui empêche les portails naturels autour de la base. | Fabrication : éclat d'améthyste, 2 fragments, 1 balise, 2 obsidiennes, 1 bloc de fer. |
 
+**Traînées de coup** : une attaque chargée à fond avec une épée, une hache ou une pelle (vanilla ou du mod) laisse une traînée posée dans le monde (arc, croissant, onde au sol) ; elle remplace la particule de balayage vanilla. La Fente et le Tourbillon ont la leur. Les mobs en ont avec une épée ou une pelle. En première personne, les siennes sont plus petites et plus transparentes.
+
 Le **Stabilisateur** consomme un fragment toutes les 10 minutes. Un signal de redstone de 8 ou plus le met en pause, et un comparateur lit son stock.
 
 Avec le mod [Enchantment Descriptions](https://modrinth.com/mod/enchantment-descriptions) (facultatif), chaque livre enchanté du mod affiche à quoi il sert.

@@ -81,6 +81,7 @@ public class MobInvasionClient implements ClientModInitializer {
 		RibWheelClient.register();
 		BonusHitParticle.register();
 		TornadoParticle.register();
+		SlashParticle.register();
 		RibLauncherClient.register();
 		// Apparence provisoire : la texture de la munition, face à la caméra
 		EntityRendererRegistry.register(ModEntities.RIB_SHARD, RibShardRenderer::new);

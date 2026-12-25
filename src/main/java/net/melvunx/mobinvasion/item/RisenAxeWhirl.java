@@ -177,7 +177,7 @@ public final class RisenAxeWhirl {
 				player.onAttacking(target);
 			}
 		}
-		world.spawnParticles(ParticleTypes.SWEEP_ATTACK, player.getX(), player.getBodyY(0.5), player.getZ(), 1, 0, 0, 0, 0);
+		SlashTrails.whirl(world, player);
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP,
 				SoundCategory.PLAYERS, 1.0F, 0.7F);
 	}

@@ -28,6 +28,21 @@ public final class ModParticles {
 	public static final SimpleParticleType TORNADO_DUST = Registry.register(Registries.PARTICLE_TYPE,
 			MobInvasion.id("tornado_dust"), FabricParticleTypes.simple());
 
+	/**
+	 * Traînées de coup : des plans posés dans le monde. L'angle du coup et son auteur voyagent dans la « vitesse »,
+	 * voir {@code item/SlashTrails}.
+	 */
+	public static final SimpleParticleType SLASH_SWORD = slash("slash_sword");
+	public static final SimpleParticleType SLASH_AXE = slash("slash_axe");
+	public static final SimpleParticleType SLASH_SHOVEL = slash("slash_shovel");
+	public static final SimpleParticleType SLASH_WHIRL = slash("slash_whirl");
+	/** Débris projetés par la pelle, en plus de son onde au sol. */
+	public static final SimpleParticleType SLASH_SHOVEL_DEBRIS = slash("slash_shovel_debris");
+
+	private static SimpleParticleType slash(String name) {
+		return Registry.register(Registries.PARTICLE_TYPE, MobInvasion.id(name), FabricParticleTypes.simple());
+	}
+
 	private ModParticles() {
 	}
 

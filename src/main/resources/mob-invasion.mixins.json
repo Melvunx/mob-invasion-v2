@@ -10,7 +10,9 @@
 		"MobEntityAccessor",
 		"LivingEntityStunMixin",
 		"EndermanStunMixin",
-		"PlayerCritMixin"
+		"PlayerCritMixin",
+		"SweepParticlesMixin",
+		"MobSlashMixin"
 	],
 	"client": [
 		"client.ClientPlayNetworkHandlerMixin",
