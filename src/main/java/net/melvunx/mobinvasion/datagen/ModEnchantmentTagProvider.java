@@ -28,6 +28,7 @@ public class ModEnchantmentTagProvider extends FabricTagProvider<Enchantment> {
 				.add(ModEnchantments.DRILL_EXCAVATION)
 				.add(ModEnchantments.SHIELD_KNOCKBACK)
 				.add(ModEnchantments.STUNNING)
+				.add(ModEnchantments.COOL_HEAD)
 				.add(ModEnchantments.DEEP_SAP)
 				.add(ModEnchantments.FINISHER)
 				.add(ModEnchantments.LUNGE_KNOCKBACK)

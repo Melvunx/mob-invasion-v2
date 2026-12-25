@@ -166,7 +166,17 @@ public record ModConfig(
 		double shovelStunPlayerFactor,
 		boolean bonusHitEnabled,
 		boolean bonusHitOnPlayers,
-		double bonusHitMinCameraDistance
+		double bonusHitMinCameraDistance,
+		double stunHelmetSecondsIron,
+		double stunHelmetSecondsGold,
+		double stunHelmetSecondsDiamond,
+		double stunHelmetSecondsNetherite,
+		double stunHelmetChanceIron,
+		double stunHelmetChanceDiamond,
+		double stunHelmetChanceNetherite,
+		boolean stunHelmetNetheriteNoBonus,
+		double coolHeadSpeedSeconds,
+		double coolHeadSpeedSecondsStep
 ) {
 	/**
 	 * Réglages des éclats du Lance-côtes, groupés à part : Java limite le constructeur d'un record à 255 places de
@@ -231,8 +241,9 @@ public record ModConfig(
 			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1, 0.75, 0.3,
 			6.0, 0.4, 3.0, 0.05, 3.0, 0.05, 3.0, 0.05,
 			new RibShards(6, 10.0, 30.0, 3, 5.0, 3, 4.5, 0.2, 1.5),
-			0.03, 0.06, 0.08, 0.12, 0.10, 0.12, 1.0, 1.25, 1.5, 1.75, 1.75, 2.0, 0.75, true, false, 1.5);
-			
+			0.03, 0.06, 0.08, 0.12, 0.10, 0.12, 1.0, 1.25, 1.5, 1.75, 1.75, 2.0, 0.75, true, false, 1.5,
+			0.25, 0.5, 0.33, 0.5, 0.95, 0.85, 0.7, true, 3.0, 1.5);
+
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	// volatile : l'écran de réglages (thread client) modifie ce que lit le serveur intégré
@@ -461,7 +472,17 @@ public record ModConfig(
 				readNumber(json, "shovel_stun_player_factor", d.shovelStunPlayerFactor, value -> value >= 0 && value <= 1),
 				readBoolean(json, "bonus_hit_enabled", d.bonusHitEnabled),
 				readBoolean(json, "bonus_hit_on_players", d.bonusHitOnPlayers),
-				readNumber(json, "bonus_hit_min_camera_distance", d.bonusHitMinCameraDistance, value -> value >= 0 && value <= 8));
+				readNumber(json, "bonus_hit_min_camera_distance", d.bonusHitMinCameraDistance, value -> value >= 0 && value <= 8),
+				readNumber(json, "stun_helmet_seconds_iron", d.stunHelmetSecondsIron, value -> value >= 0 && value <= 2),
+				readNumber(json, "stun_helmet_seconds_gold", d.stunHelmetSecondsGold, value -> value >= 0 && value <= 2),
+				readNumber(json, "stun_helmet_seconds_diamond", d.stunHelmetSecondsDiamond, value -> value >= 0 && value <= 2),
+				readNumber(json, "stun_helmet_seconds_netherite", d.stunHelmetSecondsNetherite, value -> value >= 0 && value <= 2),
+				readNumber(json, "stun_helmet_chance_iron", d.stunHelmetChanceIron, value -> value >= 0 && value <= 1),
+				readNumber(json, "stun_helmet_chance_diamond", d.stunHelmetChanceDiamond, value -> value >= 0 && value <= 1),
+				readNumber(json, "stun_helmet_chance_netherite", d.stunHelmetChanceNetherite, value -> value >= 0 && value <= 1),
+				readBoolean(json, "stun_helmet_netherite_no_bonus", d.stunHelmetNetheriteNoBonus),
+				readNumber(json, "cool_head_speed_seconds", d.coolHeadSpeedSeconds, value -> value >= 0 && value <= 30),
+				readNumber(json, "cool_head_speed_seconds_step", d.coolHeadSpeedSecondsStep, value -> value >= 0 && value <= 15));
 	}
 
 	public JsonObject toJson() {
@@ -620,6 +641,16 @@ public record ModConfig(
 		json.addProperty("bonus_hit_enabled", bonusHitEnabled);
 		json.addProperty("bonus_hit_on_players", bonusHitOnPlayers);
 		json.addProperty("bonus_hit_min_camera_distance", bonusHitMinCameraDistance);
+		json.addProperty("stun_helmet_seconds_iron", stunHelmetSecondsIron);
+		json.addProperty("stun_helmet_seconds_gold", stunHelmetSecondsGold);
+		json.addProperty("stun_helmet_seconds_diamond", stunHelmetSecondsDiamond);
+		json.addProperty("stun_helmet_seconds_netherite", stunHelmetSecondsNetherite);
+		json.addProperty("stun_helmet_chance_iron", stunHelmetChanceIron);
+		json.addProperty("stun_helmet_chance_diamond", stunHelmetChanceDiamond);
+		json.addProperty("stun_helmet_chance_netherite", stunHelmetChanceNetherite);
+		json.addProperty("stun_helmet_netherite_no_bonus", stunHelmetNetheriteNoBonus);
+		json.addProperty("cool_head_speed_seconds", coolHeadSpeedSeconds);
+		json.addProperty("cool_head_speed_seconds_step", coolHeadSpeedSecondsStep);
 		return json;
 	}
 

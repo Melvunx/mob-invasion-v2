@@ -25,6 +25,7 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.entry.RegistryEntryList;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.registry.RegistryEntryLookup;
 import net.minecraft.world.World;
@@ -54,6 +55,9 @@ public final class ModEnchantments {
 
 	/** Armes qui étourdissent : augmente la chance d'étourdir. */
 	public static final RegistryKey<Enchantment> STUNNING = key("stunning");
+
+	/** Casques : après un étourdissement, Vitesse pendant quelques secondes. */
+	public static final RegistryKey<Enchantment> COOL_HEAD = key("cool_head");
 
 	/** Pelle du déterré : la Sape ralentit plus longtemps et plus fort. */
 	public static final RegistryKey<Enchantment> DEEP_SAP = key("deep_sap");
@@ -92,7 +96,7 @@ public final class ModEnchantments {
 	/** Tous les enchantements du mod, dans l'ordre d'affichage. */
 	public static final List<RegistryKey<Enchantment>> ALL = List.of(DIMENSIONAL_PERSISTENCE, DIMENSIONAL_EFFICIENCY,
 			DIMENSIONAL_CAPACITY, DRILL_SERVOS, DRILL_PIERCING,
-			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING, DEEP_SAP, FINISHER,
+			DRILL_EXCAVATION, SHIELD_KNOCKBACK, STUNNING, COOL_HEAD, DEEP_SAP, FINISHER,
 			LUNGE_KNOCKBACK, LUNGE_DAMAGE, WHIRL_DURATION, WHIRL_TORNADO,
 			RIBCAGE_RANGE, RIBCAGE_SPREAD, RIBCAGE_FOCUS, RIBCAGE_DRUM);
 
@@ -100,6 +104,7 @@ public final class ModEnchantments {
 	public static final int MAX_PIERCING_LEVEL = 4;
 	public static final int MAX_SHIELD_LEVEL = 2;
 	public static final int MAX_STUNNING_LEVEL = 3;
+	public static final int MAX_COOL_HEAD_LEVEL = 3;
 	public static final int MAX_LUNGE_KNOCKBACK_LEVEL = 2;
 	public static final int MAX_WHIRL_DURATION_LEVEL = 2;
 	public static final int MAX_RIBCAGE_SPREAD_LEVEL = 2;
@@ -155,6 +160,11 @@ public final class ModEnchantments {
 				items.getOrThrow(ModItemTags.ENCHANTABLE_STUNNING), WEIGHT, MAX_STUNNING_LEVEL,
 				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
 				AttributeModifierSlot.HAND)));
+		// Tête froide : tous les casques enchantables (étiquette vanilla), actif seulement porté sur la tête
+		register(registerable, COOL_HEAD, Enchantment.builder(Enchantment.definition(
+				items.getOrThrow(ItemTags.HEAD_ARMOR_ENCHANTABLE), WEIGHT, MAX_COOL_HEAD_LEVEL,
+				Enchantment.leveledCost(10, 10), Enchantment.leveledCost(40, 10), ANVIL_COST,
+				AttributeModifierSlot.HEAD)));
 		bootstrapRisen(registerable, items);
 	}
 

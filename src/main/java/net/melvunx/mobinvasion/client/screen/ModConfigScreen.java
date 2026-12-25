@@ -196,7 +196,17 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("shovel_stun_player_factor"),
 				toggle("bonus_hit_enabled"),
 				toggle("bonus_hit_on_players"),
-				quarters("bonus_hit_min_camera_distance", 8)
+				quarters("bonus_hit_min_camera_distance", 8),
+				quarters("stun_helmet_seconds_iron", 8),
+				quarters("stun_helmet_seconds_gold", 8),
+				quarters("stun_helmet_seconds_diamond", 8),
+				quarters("stun_helmet_seconds_netherite", 8),
+				percent("stun_helmet_chance_iron"),
+				percent("stun_helmet_chance_diamond"),
+				percent("stun_helmet_chance_netherite"),
+				toggle("stun_helmet_netherite_no_bonus"),
+				quarters("cool_head_speed_seconds", 16),
+				quarters("cool_head_speed_seconds_step", 8)
 		});
 	}
 

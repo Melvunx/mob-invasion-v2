@@ -345,7 +345,17 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "shovel_stun_player_factor": 0.75,
   "bonus_hit_enabled": true,
   "bonus_hit_on_players": false,
-  "bonus_hit_min_camera_distance": 1.5
+  "bonus_hit_min_camera_distance": 1.5,
+  "stun_helmet_seconds_iron": 0.25,
+  "stun_helmet_seconds_gold": 0.5,
+  "stun_helmet_seconds_diamond": 0.33,
+  "stun_helmet_seconds_netherite": 0.5,
+  "stun_helmet_chance_iron": 0.95,
+  "stun_helmet_chance_diamond": 0.85,
+  "stun_helmet_chance_netherite": 0.7,
+  "stun_helmet_netherite_no_bonus": true,
+  "cool_head_speed_seconds": 3.0,
+  "cool_head_speed_seconds_step": 1.5
 }
 ```
 

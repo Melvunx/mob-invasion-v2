@@ -5,12 +5,15 @@ import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.mixin.MobEntityAccessor;
 import net.melvunx.mobinvasion.registry.ModEffects;
 import net.melvunx.mobinvasion.registry.ModNetworking;
+import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.boss.WitherEntity;
 import net.minecraft.entity.boss.dragon.EnderDragonEntity;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.mob.CreeperEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.WardenEntity;
@@ -29,6 +32,8 @@ public final class Stun {
 	/** Un peu plus que l'intervalle : les étoiles ne clignotent pas, et partent vite si l'effet est retiré. */
 	private static final int SYNC_DURATION_TICKS = 6;
 	private static final int TICKS_PER_SECOND = 20;
+	/** Durée minimale d'un étourdissement une fois les protections déduites : il garde un sens. */
+	private static final double MIN_SECONDS = 0.25;
 
 	/** Tick serveur avant lequel une entité ne peut pas être étourdie à nouveau. */
 	private static final Map<UUID, Integer> IMMUNE_UNTIL = new HashMap<>();
@@ -73,10 +78,12 @@ public final class Stun {
 
 	/** Comme {@link #tryApply}, avec une durée imposée par l'appelant (pelles vanilla : elle dépend du matériau). */
 	public static void tryApplySeconds(LivingEntity target, double chance, double seconds, @Nullable Entity source) {
-		if (!canBeStunned(target) || target.getRandom().nextDouble() >= chance) {
+		// Le casque protège : chance réduite avant le tirage, durée raccourcie après (mais jamais en dessous du plancher)
+		if (!canBeStunned(target) || target.getRandom().nextDouble() >= chance * StunHelmet.chanceFactor(target)) {
 			return;
 		}
 		ModConfig config = ModConfig.get();
+		seconds = Math.max(MIN_SECONDS, seconds - StunHelmet.secondsRemoved(target));
 		// Les boss du mod résistent : deux fois moins longtemps
 		if (target instanceof PortalBoss) {
 			seconds /= 2;
@@ -90,6 +97,21 @@ public final class Stun {
 		IMMUNE_UNTIL.put(target.getUuid(), now + ticks + (int) (config.stunImmunitySeconds() * TICKS_PER_SECOND));
 		// Sans particules : les étoiles les remplacent
 		target.addStatusEffect(new StatusEffectInstance(ModEffects.STUN, ticks, 0, false, false, true), source);
+		coolHead(target, ticks);
+	}
+
+	/**
+	 * Enchantement Tête froide sur le casque : Vitesse pendant l'étourdissement (sans effet, la cible est immobile) puis
+	 * quelques secondes après, pour reprendre l'avantage.
+	 */
+	private static void coolHead(LivingEntity target, int stunTicks) {
+		int level = ModEnchantments.level(target.getWorld(), ModEnchantments.COOL_HEAD, target.getEquippedStack(EquipmentSlot.HEAD));
+		if (level <= 0) {
+			return;
+		}
+		ModConfig config = ModConfig.get();
+		double seconds = config.coolHeadSpeedSeconds() + (level - 1) * config.coolHeadSpeedSecondsStep();
+		target.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, stunTicks + (int) Math.round(seconds * TICKS_PER_SECOND), 0));
 	}
 
 	public static void reset() {
