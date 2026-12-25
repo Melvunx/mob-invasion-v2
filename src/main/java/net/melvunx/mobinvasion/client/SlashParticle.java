@@ -80,13 +80,19 @@ public final class SlashParticle extends SpriteBillboardParticle {
 
 	public static void register() {
 		ParticleFactoryRegistry registry = ParticleFactoryRegistry.getInstance();
-		registry.register(ModParticles.SLASH_SWORD,
-				sprites -> new Factory(sprites, Balance.SLASH_SWORD_SIZE, SWORD_TILT, false));
-		registry.register(ModParticles.SLASH_AXE, sprites -> new Factory(sprites, Balance.SLASH_AXE_SIZE, 0, false));
-		registry.register(ModParticles.SLASH_SHOVEL, sprites -> new Factory(sprites, Balance.SLASH_SHOVEL_SIZE, 0, false));
-		registry.register(ModParticles.SLASH_WHIRL, sprites -> new Factory(sprites, Balance.WHIRL_RADIUS, 0, false));
-		registry.register(ModParticles.SLASH_SHOVEL_DEBRIS,
-				sprites -> new Factory(sprites, Balance.SLASH_DEBRIS_SIZE, 0, true));
+		register(registry, ModParticles.SLASH_SWORD, Balance.SLASH_SWORD_SIZE, SWORD_TILT, false);
+		register(registry, ModParticles.SLASH_AXE, Balance.SLASH_AXE_SIZE, 0, false);
+		register(registry, ModParticles.SLASH_SHOVEL, Balance.SLASH_SHOVEL_SIZE, 0, false);
+		register(registry, ModParticles.SLASH_WHIRL, Balance.WHIRL_RADIUS, 0, false);
+		register(registry, ModParticles.SLASH_SHOVEL_DEBRIS, Balance.SLASH_DEBRIS_SIZE, 0, true);
+	}
+
+	/** Le même rendu pour toutes les couleurs d'une forme. */
+	private static void register(ParticleFactoryRegistry registry, SimpleParticleType shape, double size, float tilt,
+								 boolean upright) {
+		for (SimpleParticleType type : ModParticles.slashVariants(shape)) {
+			registry.register(type, sprites -> new Factory(sprites, size, tilt, upright));
+		}
 	}
 
 	/** Les « vitesses » portent l'angle du coup et l'id de l'attaquant, voir {@code item/SlashTrails}. */

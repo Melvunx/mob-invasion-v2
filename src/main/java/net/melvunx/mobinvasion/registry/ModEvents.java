@@ -1,6 +1,7 @@
 package net.melvunx.mobinvasion.registry;
 
 import net.melvunx.mobinvasion.effect.Stun;
+import net.melvunx.mobinvasion.item.BonusHits;
 import net.melvunx.mobinvasion.item.SlashTrails;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -104,8 +105,12 @@ public final class ModEvents {
 	/** Traînée de coup d'un joueur : seulement pour une attaque chargée à fond. */
 	private static void trailChargedAttacks() {
 		AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
-			if (!world.isClient && !player.isSpectator() && player.getAttackCooldownProgress(0.5F) > CHARGED_ATTACK) {
-				SlashTrails.hit(player, entity);
+			if (!world.isClient && !player.isSpectator()) {
+				// D'abord : la traînée et la particule de coup bonus lisent ce critique
+				BonusHits.beginAttack(player, entity);
+				if (player.getAttackCooldownProgress(0.5F) > CHARGED_ATTACK) {
+					SlashTrails.hit(player, entity);
+				}
 			}
 			return ActionResult.PASS;
 		});

@@ -204,12 +204,14 @@ public final class RisenBladeLunge {
 			}
 			// Tranchant, Châtiment… comptent, comme pour un coup normal
 			float damage = EnchantmentHelper.getDamage(world, stack, target, source, base);
+			// La couleur se lit avant le coup, comme pour une attaque normale
+			HitColor color = HitColor.of(target, player, false);
 			if (target.damage(source, damage)) {
 				// Le recul suit la direction de la Fente, et la résistance au recul de la cible s'applique
 				target.takeKnockback(knockback, -lunge.direction.x, -lunge.direction.z);
 				target.velocityModified = true;
 				player.onAttacking(target);
-				SlashTrails.swing(world, player, ModParticles.SLASH_SWORD);
+				SlashTrails.swing(world, player, ModParticles.slash(ModParticles.SLASH_SWORD, color));
 				world.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ENTITY_PLAYER_ATTACK_SWEEP,
 						SoundCategory.PLAYERS, 1.0F, 0.8F);
 			}

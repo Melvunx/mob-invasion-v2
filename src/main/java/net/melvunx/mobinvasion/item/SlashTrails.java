@@ -34,22 +34,31 @@ public final class SlashTrails {
 	 * ou une pelle.
 	 */
 	public static void hit(LivingEntity attacker, Entity target) {
+		HitColor color = color(attacker, target);
 		if (!(attacker.getWorld() instanceof ServerWorld world)) {
 			return;
 		}
 		ItemStack weapon = attacker.getMainHandStack();
 		if (weapon.getItem() instanceof SwordItem) {
-			swing(world, attacker, ModParticles.SLASH_SWORD);
+			swing(world, attacker, ModParticles.slash(ModParticles.SLASH_SWORD, color));
 		} else if (weapon.getItem() instanceof AxeItem && attacker instanceof PlayerEntity) {
-			swing(world, attacker, ModParticles.SLASH_AXE);
+			swing(world, attacker, ModParticles.slash(ModParticles.SLASH_AXE, color));
 		} else if (weapon.getItem() instanceof ShovelItem) {
 			// Onde au sol sous la cible, et débris qui en jaillissent
 			Vec3d ground = new Vec3d(target.getX(), target.getY() + GROUND_OFFSET, target.getZ());
-			spawn(world, ModParticles.SLASH_SHOVEL, attacker, ground);
+			spawn(world, ModParticles.slash(ModParticles.SLASH_SHOVEL, color), attacker, ground);
 			// L'image des débris a son sol près du bas : on la remonte pour qu'il tombe au niveau du vrai
-			spawn(world, ModParticles.SLASH_SHOVEL_DEBRIS, attacker,
+			spawn(world, ModParticles.slash(ModParticles.SLASH_SHOVEL_DEBRIS, color), attacker,
 					ground.add(0, Balance.SLASH_DEBRIS_SIZE * DEBRIS_LIFT, 0));
 		}
+	}
+
+	/** Seuls les joueurs ont des traînées colorées : la couleur leur signale leurs bonus. */
+	private static HitColor color(LivingEntity attacker, Entity target) {
+		if (attacker instanceof PlayerEntity player && target instanceof LivingEntity living) {
+			return HitColor.of(living, player, BonusHits.isCritical(player, living));
+		}
+		return HitColor.WHITE;
 	}
 
 	/** Traînée devant l'attaquant, dans la direction qu'il regarde. */
