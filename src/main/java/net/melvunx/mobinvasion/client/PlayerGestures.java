@@ -3,11 +3,14 @@ package net.melvunx.mobinvasion.client;
 import com.zigythebird.playeranim.animation.PlayerAnimationController;
 import com.zigythebird.playeranim.api.PlayerAnimationAccess;
 import com.zigythebird.playeranim.api.PlayerAnimationFactory;
+import com.zigythebird.playeranimcore.animation.layered.modifier.AdjustmentModifier;
 import com.zigythebird.playeranimcore.enums.PlayState;
+import com.zigythebird.playeranimcore.math.Vec3f;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.melvunx.mobinvasion.MobInvasion;
 import net.melvunx.mobinvasion.item.DoorShieldBash;
+import net.melvunx.mobinvasion.item.RibLauncher;
 import net.melvunx.mobinvasion.item.RisenAxeWhirl;
 import net.melvunx.mobinvasion.item.RisenBladeLunge;
 import net.melvunx.mobinvasion.network.PlayerAnimationPayload;
@@ -15,6 +18,13 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.util.Arm;
 import net.minecraft.util.Identifier;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.math.MathHelper;
+
+import java.util.Collections;
+import java.util.Optional;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 /**
  * Gestes du joueur, joués par Player Animation Library quand le serveur le demande. Vue de l'extérieur
@@ -26,14 +36,22 @@ final class PlayerGestures {
 	private static final int PRIORITY = 1500;
 	private static final String LEFT_SUFFIX = "_left";
 
+	/** Les joueurs dont le geste en cours pointe une arme : leurs bras suivent le regard. */
+	private static final Set<PlayerEntity> AIMING = Collections.newSetFromMap(new WeakHashMap<>());
+
 	private PlayerGestures() {
 	}
 
 	static void register() {
 		ClientTickEvents.END_CLIENT_TICK.register(PlayerGestures::faceForward);
 		// Une « couche » d'animation par joueur, au repos tant qu'on ne lui demande rien
-		PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(LAYER, PRIORITY,
-				player -> new PlayerAnimationController(player, (controller, data, setter) -> PlayState.STOP));
+		PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(LAYER, PRIORITY, player -> {
+			PlayerAnimationController layer = new PlayerAnimationController(player,
+					(controller, data, setter) -> PlayState.STOP);
+			// Ajoute l'inclinaison du regard aux bras, comme vanilla le fait pour l'arc
+			layer.addModifierLast(new AimGazeModifier(bone -> followGaze((PlayerEntity) player, layer, bone)));
+			return layer;
+		});
 		ClientPlayNetworking.registerGlobalReceiver(PlayerAnimationPayload.ID, (payload, context) -> {
 			if (context.player().getWorld().getEntityById(payload.entityId()) instanceof AbstractClientPlayerEntity player) {
 				play(player, payload.animation(), payload.leftArm());
@@ -50,6 +68,15 @@ final class PlayerGestures {
 				}
 			}
 		});
+	}
+
+	private static Optional<AdjustmentModifier.PartModifier> followGaze(PlayerEntity player,
+			PlayerAnimationController layer, String bone) {
+		if (!layer.isActive() || !AIMING.contains(player) || !(bone.equals("right_arm") || bone.equals("left_arm"))) {
+			return Optional.empty();
+		}
+		float pitch = player.getPitch() * MathHelper.RADIANS_PER_DEGREE;
+		return Optional.of(new AdjustmentModifier.PartModifier(new Vec3f(pitch, 0, 0), new Vec3f(0, 0, 0)));
 	}
 
 	/**
@@ -76,6 +103,11 @@ final class PlayerGestures {
 	private static void play(AbstractClientPlayerEntity player, Identifier animation, boolean leftArm) {
 		if (!(PlayerAnimationAccess.getPlayerAnimationLayer(player, LAYER) instanceof PlayerAnimationController controller)) {
 			return;
+		}
+		if (animation.equals(RibLauncher.AIM) || animation.equals(RibLauncher.SHOOT)) {
+			AIMING.add(player);
+		} else {
+			AIMING.remove(player);
 		}
 		if (animation.equals(RisenAxeWhirl.STOP)) {
 			controller.stopTriggeredAnimation();

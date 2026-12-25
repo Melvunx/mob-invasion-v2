@@ -147,6 +147,10 @@ public class ModFrenchLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "rib_cooldown_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Secondes entre deux tirs");
 		translations.add(ModConfigScreen.PREFIX + "rib_wear", "Lance-côtes : usure");
 		translations.add(ModConfigScreen.PREFIX + "rib_wear" + ModConfigScreen.TOOLTIP_SUFFIX, "Durabilité perdue par tir");
+		translations.add(ModConfigScreen.PREFIX + "rib_draw_seconds", "Lance-côtes : durée d'armement");
+		translations.add(ModConfigScreen.PREFIX + "rib_draw_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Secondes de visée pour un tir à pleine puissance");
+		translations.add(ModConfigScreen.PREFIX + "rib_min_power", "Lance-côtes : puissance minimale");
+		translations.add(ModConfigScreen.PREFIX + "rib_min_power" + ModConfigScreen.TOOLTIP_SUFFIX, "Relâcher avant cette puissance ne tire pas");
 		translations.add(ModConfigScreen.PREFIX + "shovel_stun_chance_wood", "Pelle étourdissante : chance (bois)");
 		translations.add(ModConfigScreen.PREFIX + "shovel_stun_chance_wood" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance qu'un coup de pelle en bois étourdisse la cible (pelles vanilla seulement)");
 		translations.add(ModConfigScreen.PREFIX + "shovel_stun_chance_stone", "Pelle étourdissante : chance (pierre)");

@@ -147,6 +147,10 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translations.add(ModConfigScreen.PREFIX + "rib_cooldown_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Seconds between two shots");
 		translations.add(ModConfigScreen.PREFIX + "rib_wear", "Rib launcher: durability cost");
 		translations.add(ModConfigScreen.PREFIX + "rib_wear" + ModConfigScreen.TOOLTIP_SUFFIX, "Durability lost per shot");
+		translations.add(ModConfigScreen.PREFIX + "rib_draw_seconds", "Rib launcher: draw time");
+		translations.add(ModConfigScreen.PREFIX + "rib_draw_seconds" + ModConfigScreen.TOOLTIP_SUFFIX, "Seconds of aiming for a full-power shot");
+		translations.add(ModConfigScreen.PREFIX + "rib_min_power", "Rib launcher: minimum power");
+		translations.add(ModConfigScreen.PREFIX + "rib_min_power" + ModConfigScreen.TOOLTIP_SUFFIX, "Releasing below this power does not shoot");
 		translations.add(ModConfigScreen.PREFIX + "shovel_stun_chance_wood", "Shovel stun: chance (Wood)");
 		translations.add(ModConfigScreen.PREFIX + "shovel_stun_chance_wood" + ModConfigScreen.TOOLTIP_SUFFIX, "Chance that a wood shovel hit stuns the target (vanilla shovels only)");
 		translations.add(ModConfigScreen.PREFIX + "shovel_stun_chance_stone", "Shovel stun: chance (Stone)");

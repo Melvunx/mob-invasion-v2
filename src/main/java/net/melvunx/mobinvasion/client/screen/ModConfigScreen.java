@@ -162,6 +162,8 @@ public class ModConfigScreen extends GameOptionsScreen {
 				percent("rib_stun_chance"),
 				quarters("rib_cooldown_seconds", 10),
 				slider("rib_wear", 0, 20),
+				quarters("rib_draw_seconds", 5),
+				percent("rib_min_power"),
 				percent("shovel_stun_chance_wood"),
 				percent("shovel_stun_chance_stone"),
 				percent("shovel_stun_chance_iron"),

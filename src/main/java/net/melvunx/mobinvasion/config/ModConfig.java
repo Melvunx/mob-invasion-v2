@@ -140,6 +140,8 @@ public record ModConfig(
 		double ribStunChance,
 		double ribCooldownSeconds,
 		int ribWear,
+		double ribDrawSeconds,
+		double ribMinPower,
 		double shovelStunChanceWood,
 		double shovelStunChanceStone,
 		double shovelStunChanceIron,
@@ -209,7 +211,7 @@ public record ModConfig(
 			1.5, 0, 0.5, 0.3,
 			5.0, 8.0, 0.8, 0.4, 0.2,
 			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6, 2, 2.5, 0.3, true,
-			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1,
+			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1, 0.75, 0.3,
 			0.03, 0.06, 0.08, 0.12, 0.10, 0.12, 1.0, 1.25, 1.5, 1.75, 1.75, 2.0, 0.75, true, false, 1.5);
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -406,6 +408,8 @@ public record ModConfig(
 				readChance(json, "rib_stun_chance", d.ribStunChance),
 				readNumber(json, "rib_cooldown_seconds", d.ribCooldownSeconds, value -> value >= 0 && value <= 10),
 				readInt(json, "rib_wear", d.ribWear, 0, 20),
+				readNumber(json, "rib_draw_seconds", d.ribDrawSeconds, value -> value >= 0.25 && value <= 5),
+				readChance(json, "rib_min_power", d.ribMinPower),
 				readChance(json, "shovel_stun_chance_wood", d.shovelStunChanceWood),
 				readChance(json, "shovel_stun_chance_stone", d.shovelStunChanceStone),
 				readChance(json, "shovel_stun_chance_iron", d.shovelStunChanceIron),
@@ -545,6 +549,8 @@ public record ModConfig(
 		json.addProperty("rib_stun_chance", ribStunChance);
 		json.addProperty("rib_cooldown_seconds", ribCooldownSeconds);
 		json.addProperty("rib_wear", ribWear);
+		json.addProperty("rib_draw_seconds", ribDrawSeconds);
+		json.addProperty("rib_min_power", ribMinPower);
 		json.addProperty("shovel_stun_chance_wood", shovelStunChanceWood);
 		json.addProperty("shovel_stun_chance_stone", shovelStunChanceStone);
 		json.addProperty("shovel_stun_chance_iron", shovelStunChanceIron);

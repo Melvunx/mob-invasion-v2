@@ -19,6 +19,7 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
@@ -51,8 +52,6 @@ public final class RibLauncher {
 	public static final Identifier AIM = MobInvasion.id("rib_launcher_aim");
 	public static final Identifier SHOOT = MobInvasion.id("rib_launcher_shoot");
 	public static final Identifier RELOAD = MobInvasion.id("rib_launcher_reload");
-	/** Visée minimale avant que le relâchement tire : évite un tir par simple clic. */
-	private static final int MIN_AIM_TICKS = 5;
 	/** Durée de la recharge (1,8 s) : celle de l'animation. */
 	private static final int RELOAD_TICKS = 36;
 	private static final int TICKS_PER_SECOND = 20;
@@ -67,6 +66,20 @@ public final class RibLauncher {
 	}
 
 	private RibLauncher() {
+	}
+
+	/** Durée de l'armement complet, en ticks. */
+	public static int drawTicks() {
+		return Math.max(1, (int) Math.round(ModConfig.get().ribDrawSeconds() * TICKS_PER_SECOND));
+	}
+
+	/**
+	 * Puissance du tir après {@code ticks} de visée, de 0 à 1. Même courbe que l'arc vanilla
+	 * ({@code BowItem#getPullProgress}) : elle monte lentement au début, plus vite à la fin.
+	 */
+	public static float power(float ticks) {
+		float pull = Math.min(1.0F, ticks / drawTicks());
+		return (pull * pull + 2 * pull) / 3;
 	}
 
 	public static void startAim(ServerPlayerEntity player, Hand hand) {
@@ -101,6 +114,12 @@ public final class RibLauncher {
 
 	/** Chaque tick serveur : mène la recharge à terme, ou l'annule si le joueur lâche le lance-côtes. */
 	public static void tick(ServerPlayerEntity player) {
+		// Changer d'objet coupe l'usage sans passer par onStoppedUsing : sans cela, les bras resteraient en visée
+		if (AIMING.contains(player.getUuid())
+				&& !(player.isUsingItem() && player.getActiveItem().getItem() instanceof RibLauncherItem)) {
+			AIMING.remove(player.getUuid());
+			ModNetworking.playAnimation(player, RisenAxeWhirl.STOP, Hand.MAIN_HAND);
+		}
 		Reload reload = RELOADS.get(player.getUuid());
 		if (reload == null) {
 			return;
@@ -142,20 +161,33 @@ public final class RibLauncher {
 		return null;
 	}
 
-	/** Chaque tick de visée : un joueur étourdi lâche son arme. */
+	/** Chaque tick de visée : les sons de l'armement ; un joueur étourdi lâche son arme. */
 	public static void usageTick(ServerPlayerEntity player, ItemStack stack, int used) {
 		if (Stun.isStunned(player)) {
 			player.stopUsingItem();
+			return;
+		}
+		if (used == 1) {
+			sound(player, SoundEvents.ITEM_CROSSBOW_LOADING_MIDDLE.value(), 0.7F, 1.2F);
+		} else if (used == drawTicks()) {
+			// Le déclic : le tir est à pleine puissance
+			sound(player, SoundEvents.BLOCK_TRIPWIRE_CLICK_ON, 0.6F, 1.8F);
 		}
 	}
 
-	/** La main est relâchée (ou l'usage interrompu) : la visée tire si elle a duré assez, le reste s'annule. */
+	private static void sound(ServerPlayerEntity player, SoundEvent event, float volume, float pitch) {
+		player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(), event, SoundCategory.PLAYERS,
+				volume, pitch);
+	}
+
+	/** La main est relâchée (ou l'usage interrompu) : la visée tire si elle est assez armée, le reste s'annule. */
 	public static void stopped(ServerPlayerEntity player, ItemStack stack, int used) {
 		if (!AIMING.remove(player.getUuid())) {
 			return;
 		}
-		if (used >= MIN_AIM_TICKS && !Stun.isStunned(player) && !RibLauncherItem.drum(stack).isEmpty()) {
-			fire(player, stack);
+		float power = power(used);
+		if (power >= ModConfig.get().ribMinPower() && !Stun.isStunned(player) && !RibLauncherItem.drum(stack).isEmpty()) {
+			fire(player, stack, power);
 		} else {
 			ModNetworking.playAnimation(player, RisenAxeWhirl.STOP, player.getActiveHand());
 		}
@@ -183,8 +215,11 @@ public final class RibLauncher {
 				SoundEvents.ITEM_CROSSBOW_LOADING_END.value(), SoundCategory.PLAYERS, 0.8F, 1.0F);
 	}
 
-	/** Tire le premier cran du tambour : trois éclats en éventail, dans le plan horizontal du regard. */
-	private static void fire(ServerPlayerEntity player, ItemStack launcher) {
+	/**
+	 * Tire le premier cran du tambour : trois éclats en éventail, dans le plan horizontal du regard. La puissance
+	 * de l'armement réduit les dégâts, la portée et la chance d'étourdir.
+	 */
+	private static void fire(ServerPlayerEntity player, ItemStack launcher, float power) {
 		List<Integer> drum = new ArrayList<>(RibLauncherItem.drum(launcher));
 		RibAmmoItem.Kind kind = RibAmmoItem.Kind.byOrdinal(drum.remove(0));
 		launcher.set(ModComponents.RIB_DRUM, List.copyOf(drum));
@@ -194,17 +229,17 @@ public final class RibLauncher {
 		int rangeLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_RANGE, launcher);
 		int spreadLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_SPREAD, launcher);
 		int focusLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_FOCUS, launcher);
-		double range = config.ribRange() + rangeLevel * config.ribRangeStep();
+		double range = (config.ribRange() + rangeLevel * config.ribRangeStep()) * power;
 		// Éventail large : cône plus ouvert, éclats moins forts. Concentration : cône resserré (jamais moins de 2°),
 		// éclats plus forts
 		double angle = Math.max(2.0, config.ribSpread() + (spreadLevel - focusLevel) * config.ribSpreadStep());
-		double damage = config.ribDamage() * (1.0 + (focusLevel - spreadLevel) * config.ribDamageStep());
+		double damage = config.ribDamage() * (1.0 + (focusLevel - spreadLevel) * config.ribDamageStep()) * power;
 
 		DamageSource source = player.getDamageSources().playerAttack(player);
 		Vec3d eye = player.getEyePos();
 		for (int pellet = -1; pellet <= 1; pellet++) {
 			Vec3d direction = Vec3d.fromPolar(player.getPitch(), player.getHeadYaw() + (float) (pellet * angle));
-			shootRay(player, world, eye, direction, range, kind, (float) damage, source, config);
+			shootRay(player, world, eye, direction, range, kind, (float) damage, source, config.ribStunChance() * power);
 		}
 
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_SKELETON_SHOOT,
@@ -217,7 +252,7 @@ public final class RibLauncher {
 
 	/** Un éclat : il s'arrête au premier bloc ; l'os et la bobine touchent la première cible, la ferraille toutes. */
 	private static void shootRay(ServerPlayerEntity player, ServerWorld world, Vec3d eye, Vec3d direction, double range,
-								 RibAmmoItem.Kind kind, float damage, DamageSource source, ModConfig config) {
+								 RibAmmoItem.Kind kind, float damage, DamageSource source, double stunChance) {
 		Vec3d end = eye.add(direction.multiply(range));
 		var block = world.raycast(new RaycastContext(eye, end, RaycastContext.ShapeType.COLLIDER,
 				RaycastContext.FluidHandling.NONE, player));
@@ -243,7 +278,7 @@ public final class RibLauncher {
 			if (target.damage(source, damage)) {
 				player.onAttacking(target);
 				if (kind == RibAmmoItem.Kind.COIL) {
-					Stun.tryApply(target, config.ribStunChance(), 0, player);
+					Stun.tryApply(target, stunChance, 0, player);
 				}
 			}
 			if (kind != RibAmmoItem.Kind.SCRAP) {

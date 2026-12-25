@@ -1912,6 +1912,35 @@
         "mob-invasion:loaded": 0
       },
       "model": "mob-invasion:item/rib_launcher_empty"
+    },
+    {
+      "predicate": {
+        "mob-invasion:loaded": 1
+      },
+      "model": "mob-invasion:item/rib_launcher_loaded"
+    },
+    {
+      "predicate": {
+        "mob-invasion:loaded": 1,
+        "mob-invasion:pulling": 1
+      },
+      "model": "mob-invasion:item/rib_launcher_pull_0"
+    },
+    {
+      "predicate": {
+        "mob-invasion:loaded": 1,
+        "mob-invasion:pulling": 1,
+        "mob-invasion:pull": 0.5
+      },
+      "model": "mob-invasion:item/rib_launcher_pull_1"
+    },
+    {
+      "predicate": {
+        "mob-invasion:loaded": 1,
+        "mob-invasion:pulling": 1,
+        "mob-invasion:pull": 0.95
+      },
+      "model": "mob-invasion:item/rib_launcher_pull_2"
     }
   ]
 }

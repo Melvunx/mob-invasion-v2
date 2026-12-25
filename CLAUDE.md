@@ -311,6 +311,8 @@ Fichier `config/mob-invasion.json`, lu côté serveur au démarrage avec Gson (d
   "rib_stun_chance": 0.35,
   "rib_cooldown_seconds": 0.6,
   "rib_wear": 1,
+  "rib_draw_seconds": 0.75,
+  "rib_min_power": 0.3,
   "shovel_stun_chance_wood": 0.03,
   "shovel_stun_chance_stone": 0.06,
   "shovel_stun_chance_iron": 0.08,
