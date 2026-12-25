@@ -54,6 +54,9 @@ public final class RibLauncher {
 	public static final Identifier RELOAD = MobInvasion.id("rib_launcher_reload");
 	/** Durée de la recharge (1,8 s) : celle de l'animation. */
 	private static final int RELOAD_TICKS = 36;
+	/** Les bruits du tambour qui sort puis s'enclenche, calés sur l'animation. */
+	private static final int DRUM_OUT_TICK = 8;
+	private static final int DRUM_IN_TICK = 24;
 	private static final int TICKS_PER_SECOND = 20;
 	private static final double PARTICLE_STEP = 0.6;
 
@@ -103,7 +106,7 @@ public final class RibLauncher {
 			return;
 		}
 		ItemStack stack = player.getStackInHand(hand);
-		if (RibLauncherItem.drum(stack).size() >= RibLauncherItem.capacity(stack) || !hasAmmo(player)) {
+		if (RibLauncherItem.drum(stack).size() >= RibLauncherItem.capacity(stack) || !hasAmmo(player, drumKind(stack))) {
 			return;
 		}
 		RELOADS.put(player.getUuid(), new Reload(hand, player.server.getTicks()));
@@ -131,7 +134,13 @@ public final class RibLauncher {
 			ModNetworking.playAnimation(player, RisenAxeWhirl.STOP, reload.hand());
 			return;
 		}
-		if (player.server.getTicks() - reload.startTick() >= RELOAD_TICKS) {
+		int elapsed = player.server.getTicks() - reload.startTick();
+		if (elapsed == DRUM_OUT_TICK) {
+			sound(player, SoundEvents.BLOCK_IRON_TRAPDOOR_OPEN, 0.4F, 1.8F);
+		} else if (elapsed == DRUM_IN_TICK) {
+			sound(player, SoundEvents.BLOCK_IRON_TRAPDOOR_CLOSE, 0.5F, 1.6F);
+		}
+		if (elapsed >= RELOAD_TICKS) {
 			RELOADS.remove(player.getUuid());
 			reload(player, stack);
 		}
@@ -142,23 +151,43 @@ public final class RibLauncher {
 		RELOADS.remove(player);
 	}
 
-	/** Il y a de quoi recharger : une munition dans l'inventaire, ou le créatif. */
-	public static boolean hasAmmo(PlayerEntity player) {
-		return player.isCreative() || findAmmo(player) != null;
+	/** Le type des éclats déjà dans le tambour, ou null s'il est vide : un tambour n'en contient qu'un seul. */
+	private static RibAmmoItem.Kind drumKind(ItemStack launcher) {
+		List<Integer> drum = RibLauncherItem.drum(launcher);
+		return drum.isEmpty() ? null : RibAmmoItem.Kind.byOrdinal(drum.getFirst());
 	}
 
-	/** La première munition : main secondaire d'abord, puis l'inventaire dans l'ordre. */
-	private static ItemStack findAmmo(PlayerEntity player) {
-		if (player.getOffHandStack().getItem() instanceof RibAmmoItem) {
+	/** Le type qu'aura le tambour après la recharge ; le client s'en sert pour montrer le bon pendant le geste. */
+	public static RibAmmoItem.Kind nextKind(PlayerEntity player, ItemStack launcher) {
+		RibAmmoItem.Kind kind = drumKind(launcher);
+		if (kind != null) {
+			return kind;
+		}
+		ItemStack ammo = findAmmo(player, null);
+		return ammo == null ? RibAmmoItem.Kind.BONE : ((RibAmmoItem) ammo.getItem()).kind();
+	}
+
+	/** Il y a de quoi recharger : une munition du bon type ({@code null} : n'importe lequel), ou le créatif. */
+	public static boolean hasAmmo(PlayerEntity player, RibAmmoItem.Kind kind) {
+		return player.isCreative() || findAmmo(player, kind) != null;
+	}
+
+	/** La première munition du type demandé : main secondaire d'abord, puis l'inventaire dans l'ordre. */
+	private static ItemStack findAmmo(PlayerEntity player, RibAmmoItem.Kind kind) {
+		if (matches(player.getOffHandStack(), kind)) {
 			return player.getOffHandStack();
 		}
 		for (int slot = 0; slot < player.getInventory().size(); slot++) {
 			ItemStack stack = player.getInventory().getStack(slot);
-			if (stack.getItem() instanceof RibAmmoItem) {
+			if (matches(stack, kind)) {
 				return stack;
 			}
 		}
 		return null;
+	}
+
+	private static boolean matches(ItemStack stack, RibAmmoItem.Kind kind) {
+		return stack.getItem() instanceof RibAmmoItem ammo && (kind == null || ammo.kind() == kind);
 	}
 
 	/** Chaque tick de visée : les sons de l'armement ; un joueur étourdi lâche son arme. */
@@ -197,18 +226,21 @@ public final class RibLauncher {
 	private static void reload(ServerPlayerEntity player, ItemStack launcher) {
 		List<Integer> drum = new ArrayList<>(RibLauncherItem.drum(launcher));
 		int capacity = RibLauncherItem.capacity(launcher);
+		// Tambour vide : la première munition trouvée choisit le type de tout le chargeur
+		RibAmmoItem.Kind kind = drumKind(launcher);
 		while (drum.size() < capacity) {
-			ItemStack ammo = findAmmo(player);
+			ItemStack ammo = findAmmo(player, kind);
 			if (ammo != null) {
-				drum.add(((RibAmmoItem) ammo.getItem()).kind().ordinal());
+				kind = ((RibAmmoItem) ammo.getItem()).kind();
 				if (!player.isCreative()) {
 					ammo.decrement(1);
 				}
 			} else if (player.isCreative()) {
-				drum.add(RibAmmoItem.Kind.BONE.ordinal());
+				kind = kind == null ? RibAmmoItem.Kind.BONE : kind;
 			} else {
 				break;
 			}
+			drum.add(kind.ordinal());
 		}
 		launcher.set(ModComponents.RIB_DRUM, List.copyOf(drum));
 		player.getWorld().playSound(null, player.getX(), player.getY(), player.getZ(),

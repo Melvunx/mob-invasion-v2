@@ -24,9 +24,10 @@ final class AimGazeModifier extends AdjustmentModifier {
 	@Override
 	protected void transformBone(PlayerAnimBone bone, PartModifier modifier, float fade) {
 		float pitch = modifier.rotation().x() * fade;
+		float roll = modifier.rotation().z() * fade;
 
 		// Rotation finale = regard × animation (ordre ZYX des ModelPart), puis retour en angles
-		Vector3f angles = new Matrix3f().rotationX(pitch)
+		Vector3f angles = new Matrix3f().rotationZ(roll).rotateX(pitch)
 				.mul(new Matrix3f().rotationZYX(bone.getRotZ(), bone.getRotY(), bone.getRotX()))
 				.getEulerAnglesZYX(new Vector3f());
 		bone.updateRotation(angles.x, angles.y, angles.z);

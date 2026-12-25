@@ -55,6 +55,8 @@ final class PlayerGestures {
 		ClientPlayNetworking.registerGlobalReceiver(PlayerAnimationPayload.ID, (payload, context) -> {
 			if (context.player().getWorld().getEntityById(payload.entityId()) instanceof AbstractClientPlayerEntity player) {
 				play(player, payload.animation(), payload.leftArm());
+				RibStance.onGesture(player, payload.animation(), payload.leftArm() ? Arm.LEFT : Arm.RIGHT);
+				RibDrumClient.onGesture(player, payload.animation(), payload.leftArm() ? Arm.LEFT : Arm.RIGHT);
 				if (player == context.player() && payload.animation().equals(DoorShieldBash.ANIMATION)) {
 					DoorShieldFirstPerson.startBash(payload.leftArm() ? Arm.LEFT : Arm.RIGHT, player.age);
 				}
@@ -72,11 +74,23 @@ final class PlayerGestures {
 
 	private static Optional<AdjustmentModifier.PartModifier> followGaze(PlayerEntity player,
 			PlayerAnimationController layer, String bone) {
-		if (!layer.isActive() || !AIMING.contains(player) || !(bone.equals("right_arm") || bone.equals("left_arm"))) {
+		if (!layer.isActive() || !(bone.equals("right_arm") || bone.equals("left_arm"))) {
 			return Optional.empty();
 		}
-		float pitch = player.getPitch() * MathHelper.RADIANS_PER_DEGREE;
-		return Optional.of(new AdjustmentModifier.PartModifier(new Vec3f(pitch, 0, 0), new Vec3f(0, 0, 0)));
+		float pitch = AIMING.contains(player) ? player.getPitch() * MathHelper.RADIANS_PER_DEGREE : 0;
+		float roll = 0;
+		// Le bras libre passe en plus le bouclier dans le dos
+		RibStance.Stow stow = RibStance.stow(player, MinecraftClient.getInstance().getRenderTickCounter()
+				.getTickDelta(false));
+		if (stow != null && !stow.returning()
+				&& bone.equals(stow.freeArm() == Arm.LEFT ? "left_arm" : "right_arm")) {
+			pitch += stow.armPitch();
+			roll = stow.armRoll();
+		}
+		if (pitch == 0 && roll == 0) {
+			return Optional.empty();
+		}
+		return Optional.of(new AdjustmentModifier.PartModifier(new Vec3f(pitch, 0, roll), new Vec3f(0, 0, 0)));
 	}
 
 	/**

@@ -19,6 +19,7 @@
 		"client.WorldRendererAccessor",
 		"client.BipedEntityModelMixin",
 		"client.HeldItemRendererMixin",
+		"client.ItemRendererMixin",
 		"client.HeldItemFeatureRendererMixin",
 		"client.AbstractClientPlayerEntityMixin",
 		"client.ClientPlayerEntityMixin",

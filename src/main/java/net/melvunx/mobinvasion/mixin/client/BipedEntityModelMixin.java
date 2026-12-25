@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.mixin.client;
 
 import net.melvunx.mobinvasion.client.DrillFirstPerson;
 import net.melvunx.mobinvasion.client.DrillTremble;
+import net.melvunx.mobinvasion.client.RibStance;
 import net.melvunx.mobinvasion.client.StunClient;
 import net.melvunx.mobinvasion.client.StunHead;
 import net.melvunx.mobinvasion.item.DrillEquip;
@@ -136,5 +137,22 @@ public abstract class BipedEntityModelMixin {
 			support.pivotY += offset.y * TREMBLE;
 			support.pivotZ += offset.x * TREMBLE;
 		}
+	}
+
+	// Le geste du Lance-côtes est fini : le bras libre repart en arrière chercher le bouclier. Pendant le geste,
+	// c'est l'animation qui tient les bras (voir PlayerGestures).
+	@Inject(method = "setAngles(Lnet/minecraft/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
+	private void mobinvasion$takeShieldBack(LivingEntity entity, float limbAngle, float limbDistance,
+			float animationProgress, float headYaw, float headPitch, CallbackInfo ci) {
+		if (!(entity instanceof PlayerEntity player)) {
+			return;
+		}
+		RibStance.Stow stow = RibStance.stow(player, animationProgress - player.age);
+		if (stow == null || !stow.returning()) {
+			return;
+		}
+		ModelPart arm = stow.freeArm() == Arm.LEFT ? leftArm : rightArm;
+		arm.pitch += stow.armPitch();
+		arm.roll += stow.armRoll();
 	}
 }

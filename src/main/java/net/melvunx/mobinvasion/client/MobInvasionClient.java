@@ -8,6 +8,9 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.melvunx.mobinvasion.client.render.StowedShieldFeature;
+import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.loader.api.FabricLoader;
@@ -77,6 +80,12 @@ public class MobInvasionClient implements ClientModInitializer {
 		BonusHitParticle.register();
 		TornadoParticle.register();
 		RibLauncherClient.register();
+		RibDrumClient.register();
+		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+			if (renderer instanceof PlayerEntityRenderer player) {
+				helper.register(new StowedShieldFeature(player));
+			}
+		});
 		DrillClient.register();
 		DrillWalk.register();
 		CompassClient.register();

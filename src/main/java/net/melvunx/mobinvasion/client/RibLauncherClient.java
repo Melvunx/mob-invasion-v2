@@ -44,11 +44,17 @@ public final class RibLauncherClient {
 	};
 	/** Tremblement à pleine charge, en blocs. */
 	private static final float TREMBLE = 0.004F;
+	/**
+	 * Recharge : l'arme monte et bascule pour montrer le tambour, encaisse un à-coup quand il s'enclenche, puis
+	 * revient. Les temps suivent ceux de {@link RibDrumClient}.
+	 */
 	private static final float[][] RELOAD = {
-			{0.00F, 0, 0, 0, 0, 0},
-			{0.60F, -0.10F, -0.05F, -0.15F, 25, -10},
-			{1.20F, -0.10F, -0.05F, -0.15F, 25, -10},
-			{1.80F, 0, 0, 0, 0, 0}
+			{0.00F, 0, 0, 0, 0, 0, 0},
+			{0.40F, 0.10F, 0.12F, -0.05F, 15, -30, 20},
+			{1.15F, 0.10F, 0.12F, -0.05F, 15, -30, 20},
+			{1.25F, 0.10F, 0.16F, -0.05F, 8, -30, 20},
+			{1.40F, 0.10F, 0.12F, -0.05F, 15, -30, 20},
+			{1.80F, 0, 0, 0, 0, 0, 0}
 	};
 
 	private enum Phase {NONE, AIM, SHOOT, RELOAD}
