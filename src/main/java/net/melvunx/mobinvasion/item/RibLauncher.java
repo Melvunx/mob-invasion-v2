@@ -5,17 +5,12 @@ import net.melvunx.mobinvasion.config.ModConfig;
 import net.melvunx.mobinvasion.effect.Stun;
 import net.melvunx.mobinvasion.enchantment.ModEnchantments;
 import net.melvunx.mobinvasion.registry.ModComponents;
-import net.melvunx.mobinvasion.registry.ModItems;
 import net.melvunx.mobinvasion.registry.ModNetworking;
 import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.decoration.ArmorStandEntity;
 import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.particle.ItemStackParticleEffect;
-import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -23,27 +18,21 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.RaycastContext;
+import net.minecraft.world.World;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
 /**
  * Le Lance-côtes côté serveur : visée, tir et recharge.
  *
- * <p>Les éclats sont tirés en <b>hitscan</b> (un rayon par éclat, instantané) plutôt qu'avec une entité
- * projectile : à ces portées (une douzaine de blocs), la trajectoire ne se voit pas, et il n'y a ainsi ni
- * entité, ni moteur de rendu, ni synchronisation à écrire. Une traînée de particules montre le tir.
+ * <p>Chaque tir lance trois {@link RibShardEntity}, de vraies entités : elles ont un temps de vol et une chute.
  *
  * <p>Les noms d'animation sont ceux de player_animations/rib_launcher.json, et le client les reprend pour son
  * geste en première personne.
@@ -58,7 +47,6 @@ public final class RibLauncher {
 	private static final int DRUM_OUT_TICK = 8;
 	private static final int DRUM_IN_TICK = 24;
 	private static final int TICKS_PER_SECOND = 20;
-	private static final double PARTICLE_STEP = 0.6;
 
 	/** La visée en cours (clic droit maintenu). */
 	private static final Set<UUID> AIMING = new HashSet<>();
@@ -71,17 +59,20 @@ public final class RibLauncher {
 	private RibLauncher() {
 	}
 
-	/** Durée de l'armement complet, en ticks. */
-	public static int drawTicks() {
-		return Math.max(1, (int) Math.round(ModConfig.get().ribDrawSeconds() * TICKS_PER_SECOND));
+	/** Durée de l'armement complet, en ticks. Concentration l'allonge : c'est le prix de son cône serré. */
+	public static int drawTicks(World world, ItemStack launcher) {
+		ModConfig config = ModConfig.get();
+		int focus = ModEnchantments.level(world, ModEnchantments.RIBCAGE_FOCUS, launcher);
+		double seconds = config.ribDrawSeconds() + focus * config.rib().focusDrawStep();
+		return Math.max(1, (int) Math.round(seconds * TICKS_PER_SECOND));
 	}
 
 	/**
 	 * Puissance du tir après {@code ticks} de visée, de 0 à 1. Même courbe que l'arc vanilla
 	 * ({@code BowItem#getPullProgress}) : elle monte lentement au début, plus vite à la fin.
 	 */
-	public static float power(float ticks) {
-		float pull = Math.min(1.0F, ticks / drawTicks());
+	public static float power(float ticks, int drawTicks) {
+		float pull = Math.min(1.0F, ticks / drawTicks);
 		return (pull * pull + 2 * pull) / 3;
 	}
 
@@ -198,7 +189,7 @@ public final class RibLauncher {
 		}
 		if (used == 1) {
 			sound(player, SoundEvents.ITEM_CROSSBOW_LOADING_MIDDLE.value(), 0.7F, 1.2F);
-		} else if (used == drawTicks()) {
+		} else if (used == drawTicks(player.getWorld(), stack)) {
 			// Le déclic : le tir est à pleine puissance
 			sound(player, SoundEvents.BLOCK_TRIPWIRE_CLICK_ON, 0.6F, 1.8F);
 		}
@@ -214,7 +205,7 @@ public final class RibLauncher {
 		if (!AIMING.remove(player.getUuid())) {
 			return;
 		}
-		float power = power(used);
+		float power = power(used, drawTicks(player.getWorld(), stack));
 		if (power >= ModConfig.get().ribMinPower() && !Stun.isStunned(player) && !RibLauncherItem.drum(stack).isEmpty()) {
 			fire(player, stack, power);
 		} else {
@@ -261,17 +252,28 @@ public final class RibLauncher {
 		int rangeLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_RANGE, launcher);
 		int spreadLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_SPREAD, launcher);
 		int focusLevel = ModEnchantments.level(world, ModEnchantments.RIBCAGE_FOCUS, launcher);
-		double range = (config.ribRange() + rangeLevel * config.ribRangeStep()) * power;
+		// Les dégâts baissent entre ces deux distances ; Portée osseuse les repousse toutes les deux
+		double falloffStart = config.ribFalloffStart() + rangeLevel * config.ribRangeStep();
+		double falloffEnd = config.ribRange() + rangeLevel * config.ribRangeStep();
 		// Éventail large : cône plus ouvert, éclats moins forts. Concentration : cône resserré (jamais moins de 2°),
 		// éclats plus forts
-		double angle = Math.max(2.0, config.ribSpread() + (spreadLevel - focusLevel) * config.ribSpreadStep());
+		double angle = Math.max(2.0, config.ribSpread() + spreadLevel * config.ribSpreadStep()
+				- focusLevel * config.rib().focusStep());
 		double damage = config.ribDamage() * (1.0 + (focusLevel - spreadLevel) * config.ribDamageStep()) * power;
 
-		DamageSource source = player.getDamageSources().playerAttack(player);
-		Vec3d eye = player.getEyePos();
+		double speed = switch (kind) {
+			case BONE -> config.ribSpeedBone();
+			case SCRAP -> config.ribSpeedScrap();
+			case COIL -> config.ribSpeedCoil();
+		};
+		Set<LivingEntity> stunnedByVolley = new HashSet<>();
 		for (int pellet = -1; pellet <= 1; pellet++) {
 			Vec3d direction = Vec3d.fromPolar(player.getPitch(), player.getHeadYaw() + (float) (pellet * angle));
-			shootRay(player, world, eye, direction, range, kind, (float) damage, source, config.ribStunChance() * power);
+			RibShardEntity shard = new RibShardEntity(world, player, kind);
+			shard.arm((float) damage, config.ribStunChance() * power, falloffStart, falloffEnd, stunnedByVolley);
+			// Un tir peu armé part plus lentement, donc tombe plus tôt
+			shard.setVelocity(direction.multiply(speed * (0.35 + 0.65 * power)));
+			world.spawnEntity(shard);
 		}
 
 		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENTITY_SKELETON_SHOOT,
@@ -282,63 +284,7 @@ public final class RibLauncher {
 		ModNetworking.playAnimation(player, SHOOT, player.getActiveHand());
 	}
 
-	/** Un éclat : il s'arrête au premier bloc ; l'os et la bobine touchent la première cible, la ferraille toutes. */
-	private static void shootRay(ServerPlayerEntity player, ServerWorld world, Vec3d eye, Vec3d direction, double range,
-								 RibAmmoItem.Kind kind, float damage, DamageSource source, double stunChance) {
-		Vec3d end = eye.add(direction.multiply(range));
-		var block = world.raycast(new RaycastContext(eye, end, RaycastContext.ShapeType.COLLIDER,
-				RaycastContext.FluidHandling.NONE, player));
-		if (block.getType() != HitResult.Type.MISS) {
-			end = block.getPos();
-		}
-		Vec3d rayEnd = end;
-		List<LivingEntity> hits = new ArrayList<>();
-		List<Double> distances = new ArrayList<>();
-		for (LivingEntity target : world.getEntitiesByClass(LivingEntity.class,
-				new Box(eye, rayEnd).expand(1.0), candidate -> canHit(player, candidate))) {
-			Optional<Vec3d> hit = target.getBoundingBox().expand(0.15).raycast(eye, rayEnd);
-			if (hit.isPresent()) {
-				hits.add(target);
-				distances.add(hit.get().squaredDistanceTo(eye));
-			}
-		}
-		List<LivingEntity> ordered = hits.stream()
-				.sorted(Comparator.comparingDouble(target -> distances.get(hits.indexOf(target)))).toList();
-		for (LivingEntity target : ordered) {
-			// Trois éclats peuvent toucher la même cible à bout portant : l'invulnérabilité de vanilla n'en annule aucun
-			target.timeUntilRegen = 0;
-			if (target.damage(source, damage)) {
-				player.onAttacking(target);
-				if (kind == RibAmmoItem.Kind.COIL) {
-					Stun.tryApply(target, stunChance, 0, player);
-				}
-			}
-			if (kind != RibAmmoItem.Kind.SCRAP) {
-				// Seul l'éclat de ferraille continue sa route : l'os et la bobine s'arrêtent là
-				rayEnd = target.getBoundingBox().expand(0.15).raycast(eye, rayEnd).orElse(rayEnd);
-				break;
-			}
-		}
-		trail(world, eye, rayEnd, kind);
-	}
-
-	/** Traînée de petits éclats, aux couleurs de la munition. */
-	private static void trail(ServerWorld world, Vec3d from, Vec3d to, RibAmmoItem.Kind kind) {
-		Item shard = switch (kind) {
-			case BONE -> ModItems.BONE_SHARD;
-			case SCRAP -> ModItems.SCRAP_SHARD;
-			case COIL -> ModItems.COIL_SHARD;
-		};
-		ItemStackParticleEffect effect = new ItemStackParticleEffect(ParticleTypes.ITEM, new ItemStack(shard));
-		Vec3d step = to.subtract(from);
-		double length = step.length();
-		for (double d = 1.0; d < length; d += PARTICLE_STEP) {
-			Vec3d at = from.add(step.multiply(d / length));
-			world.spawnParticles(effect, at.x, at.y, at.z, 1, 0.02, 0.02, 0.02, 0.0);
-		}
-	}
-
-	private static boolean canHit(PlayerEntity player, LivingEntity target) {
+	static boolean canHit(PlayerEntity player, LivingEntity target) {
 		return target != player && target.isAlive() && !target.isSpectator() && !(target instanceof ArmorStandEntity)
 				&& target != player.getVehicle()
 				&& !(target instanceof TameableEntity pet && pet.isOwner(player))

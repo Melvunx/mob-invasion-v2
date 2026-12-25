@@ -1,6 +1,8 @@
 package net.melvunx.mobinvasion.registry;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -9,6 +11,8 @@ import net.melvunx.mobinvasion.item.DoorShieldBash;
 import net.melvunx.mobinvasion.item.RibLauncher;
 import net.melvunx.mobinvasion.item.RisenAxeWhirl;
 import net.melvunx.mobinvasion.item.RisenBladeLunge;
+import net.melvunx.mobinvasion.item.StuckShards;
+import net.melvunx.mobinvasion.network.StuckShardsPayload;
 import net.melvunx.mobinvasion.item.DrillWork;
 import net.melvunx.mobinvasion.item.compass.CompassTargets;
 import net.melvunx.mobinvasion.network.CompassTargetsPayload;
@@ -51,6 +55,13 @@ public final class ModNetworking {
 		PayloadTypeRegistry.playS2C().register(PlayerAnimationPayload.ID, PlayerAnimationPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(StunPayload.ID, StunPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(ShieldCooldownPayload.ID, ShieldCooldownPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(StuckShardsPayload.ID, StuckShardsPayload.CODEC);
+		EntityTrackingEvents.START_TRACKING.register((entity, player) -> {
+			if (entity instanceof LivingEntity living) {
+				StuckShards.onStartTracking(living, player);
+			}
+		});
+		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> StuckShards.onDeath(entity));
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Stun.reset());
 		PayloadTypeRegistry.playC2S().register(DrillInputPayload.ID, DrillInputPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(DrillInputPayload.ID,
@@ -111,6 +122,21 @@ public final class ModNetworking {
 			if (ServerPlayNetworking.canSend(viewer, StunPayload.ID)) {
 				ServerPlayNetworking.send(viewer, payload);
 			}
+		}
+	}
+
+	/** À tous ceux qui voient l'entité, elle comprise si c'est un joueur. */
+	public static void sendStuckShards(LivingEntity entity, StuckShardsPayload payload) {
+		Set<ServerPlayerEntity> viewers = new HashSet<>(PlayerLookup.tracking(entity));
+		if (entity instanceof ServerPlayerEntity self) {
+			viewers.add(self);
+		}
+		viewers.forEach(viewer -> sendStuckShards(viewer, payload));
+	}
+
+	public static void sendStuckShards(ServerPlayerEntity viewer, StuckShardsPayload payload) {
+		if (ServerPlayNetworking.canSend(viewer, StuckShardsPayload.ID)) {
+			ServerPlayNetworking.send(viewer, payload);
 		}
 	}
 

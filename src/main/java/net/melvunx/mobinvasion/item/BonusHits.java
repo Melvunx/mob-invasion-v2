@@ -67,7 +67,7 @@ public final class BonusHits {
 			return;
 		}
 		ServerWorld world = (ServerWorld) target.getWorld();
-		boolean stunned = Stun.isStunned(target);
+		boolean stunned = Stun.hasDamageBonus(target);
 		boolean finisher = false;
 		// Coup de grâce ne joue que si le joueur frappe lui-même avec l'objet enchanté
 		if (source.getAttacker() instanceof ServerPlayerEntity player && source.getSource() == player) {

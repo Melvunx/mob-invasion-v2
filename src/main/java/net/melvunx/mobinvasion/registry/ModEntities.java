@@ -2,6 +2,7 @@ package net.melvunx.mobinvasion.registry;
 
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.melvunx.mobinvasion.MobInvasion;
+import net.melvunx.mobinvasion.item.RibShardEntity;
 import net.melvunx.mobinvasion.boss.ZombieLordEntity;
 import net.melvunx.mobinvasion.boss.temp.SkeletonLordEntity;
 import net.melvunx.mobinvasion.boss.temp.CreeperLordEntity;
@@ -71,6 +72,13 @@ public final class ModEntities {
 					.disableSummon()
 					.maxTrackingRange(8)
 					.build("death_portal"));
+
+	/** Éclat du Lance-côtes en vol. Il ne vit que quelques secondes : inutile de le sauvegarder. */
+	public static final EntityType<RibShardEntity> RIB_SHARD = Registry.register(Registries.ENTITY_TYPE,
+			MobInvasion.id("rib_shard"),
+			EntityType.Builder.<RibShardEntity>create(RibShardEntity::new, SpawnGroup.MISC)
+					.dimensions(0.25F, 0.25F).maxTrackingRange(6).trackingTickInterval(10).disableSaving()
+					.build("rib_shard"));
 
 	public static final EntityType<ZombieLordEntity> ZOMBIE_LORD = Registry.register(Registries.ENTITY_TYPE,
 			MobInvasion.id("zombie_lord"),

@@ -164,6 +164,23 @@ public class ModConfigScreen extends GameOptionsScreen {
 				slider("rib_wear", 0, 20),
 				quarters("rib_draw_seconds", 5),
 				percent("rib_min_power"),
+				quarters("rib_falloff_start", 24),
+				percent("rib_falloff_min"),
+				quarters("rib_speed_bone", 5),
+				hundredths("rib_gravity_bone", 20),
+				quarters("rib_speed_scrap", 5),
+				hundredths("rib_gravity_scrap", 20),
+				quarters("rib_speed_coil", 5),
+				hundredths("rib_gravity_coil", 20),
+				slider("rib_stuck_max", 0, 20),
+				quarters("rib_stuck_block_seconds", 240),
+				quarters("rib_stuck_player_seconds", 240),
+				slider("rib_scrap_pierce", 0, 10),
+				quarters("rib_mark_seconds", 240),
+				slider("rib_mark_max", 0, 20),
+				quarters("rib_focus_step", 80),
+				hundredths("rib_focus_draw_step", 100),
+				quarters("rib_trail_step", 24),
 				percent("shovel_stun_chance_wood"),
 				percent("shovel_stun_chance_stone"),
 				percent("shovel_stun_chance_iron"),
@@ -206,6 +223,11 @@ public class ModConfigScreen extends GameOptionsScreen {
 	/** Une probabilité entre 0 et 1, réglée en pourcentage. */
 	private SimpleOption<Integer> percent(String key) {
 		return intOption(key, "percent", 0, 100, (int) Math.round(draft.get(key).getAsDouble() * 100), value -> value / 100.0);
+	}
+
+	/** Un petit nombre décimal, réglé et affiché en centièmes (0 à {@code max} centièmes). */
+	private SimpleOption<Integer> hundredths(String key, int max) {
+		return intOption(key, "value", 0, max, (int) Math.round(draft.get(key).getAsDouble() * 100), value -> value / 100.0);
 	}
 
 	/** Un nombre décimal entre 0 et {@code max}, réglé par quarts. */

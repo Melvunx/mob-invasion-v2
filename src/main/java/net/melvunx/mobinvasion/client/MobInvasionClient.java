@@ -8,6 +8,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 import net.fabricmc.api.ClientModInitializer;
+import net.melvunx.mobinvasion.client.render.RibShardRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.melvunx.mobinvasion.client.render.StowedShieldFeature;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
@@ -80,7 +81,10 @@ public class MobInvasionClient implements ClientModInitializer {
 		BonusHitParticle.register();
 		TornadoParticle.register();
 		RibLauncherClient.register();
+		EntityRendererRegistry.register(ModEntities.RIB_SHARD, RibShardRenderer::new);
+		RibShardRenderer.registerModels();
 		RibDrumClient.register();
+		StuckShardsClient.register();
 		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof PlayerEntityRenderer player) {
 				helper.register(new StowedShieldFeature(player));

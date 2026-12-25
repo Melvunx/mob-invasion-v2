@@ -21,6 +21,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 
 /** Règles de l'étourdissement, côté serveur : qui peut l'être, combien de temps et ce que ça interrompt. */
 public final class Stun {
@@ -32,7 +33,25 @@ public final class Stun {
 	/** Tick serveur avant lequel une entité ne peut pas être étourdie à nouveau. */
 	private static final Map<UUID, Integer> IMMUNE_UNTIL = new HashMap<>();
 
+	/** La cible qui, le temps d'un coup, ne subit pas le bonus de dégâts bien qu'elle soit étourdie. */
+	private static LivingEntity bonusSkipped;
+
 	private Stun() {
+	}
+
+	/** Le prochain coup sur cette cible est-il augmenté ? */
+	public static boolean hasDamageBonus(LivingEntity entity) {
+		return isStunned(entity) && entity != bonusSkipped;
+	}
+
+	/** Porte un coup qui ne profite pas de l'étourdissement de la cible. */
+	public static boolean withoutBonus(LivingEntity target, BooleanSupplier hit) {
+		bonusSkipped = target;
+		try {
+			return hit.getAsBoolean();
+		} finally {
+			bonusSkipped = null;
+		}
 	}
 
 	public static boolean isStunned(LivingEntity entity) {

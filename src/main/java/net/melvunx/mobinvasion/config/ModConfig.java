@@ -142,6 +142,15 @@ public record ModConfig(
 		int ribWear,
 		double ribDrawSeconds,
 		double ribMinPower,
+		double ribFalloffStart,
+		double ribFalloffMin,
+		double ribSpeedBone,
+		double ribGravityBone,
+		double ribSpeedScrap,
+		double ribGravityScrap,
+		double ribSpeedCoil,
+		double ribGravityCoil,
+		RibShards rib,
 		double shovelStunChanceWood,
 		double shovelStunChanceStone,
 		double shovelStunChanceIron,
@@ -159,6 +168,14 @@ public record ModConfig(
 		boolean bonusHitOnPlayers,
 		double bonusHitMinCameraDistance
 ) {
+	/**
+	 * Réglages des éclats du Lance-côtes, groupés à part : Java limite le constructeur d'un record à 255 places de
+	 * paramètres (un {@code double} en prend deux). Les clés du fichier restent à plat.
+	 */
+	public record RibShards(int stuckMax, double stuckBlockSeconds, double stuckPlayerSeconds, int scrapPierce,
+			double markSeconds, int markMax, double focusStep, double focusDrawStep, double trailStep) {
+	}
+
 	public static final String FILE_NAME = MobInvasion.MOD_ID + ".json";
 	/** Plafond dur de la distance entre deux portails jumeaux, non réglable. */
 	public static final int TWIN_PORTAL_DISTANCE_CAP = 2000;
@@ -212,8 +229,10 @@ public record ModConfig(
 			5.0, 8.0, 0.8, 0.4, 0.2,
 			3.0, 10.0, 0.75, 1.0, 3, 5.0, 1.6, 2, 2.5, 0.3, true,
 			3.5, 12.0, 4.0, 14.0, 6.0, 0.15, 0.35, 0.6, 1, 0.75, 0.3,
+			6.0, 0.4, 3.0, 0.05, 3.0, 0.05, 3.0, 0.05,
+			new RibShards(6, 10.0, 30.0, 3, 5.0, 3, 4.5, 0.2, 1.5),
 			0.03, 0.06, 0.08, 0.12, 0.10, 0.12, 1.0, 1.25, 1.5, 1.75, 1.75, 2.0, 0.75, true, false, 1.5);
-
+			
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	// volatile : l'écran de réglages (thread client) modifie ce que lit le serveur intégré
@@ -410,6 +429,23 @@ public record ModConfig(
 				readInt(json, "rib_wear", d.ribWear, 0, 20),
 				readNumber(json, "rib_draw_seconds", d.ribDrawSeconds, value -> value >= 0.25 && value <= 5),
 				readChance(json, "rib_min_power", d.ribMinPower),
+				readNumber(json, "rib_falloff_start", d.ribFalloffStart, value -> value >= 0 && value <= 48),
+				readChance(json, "rib_falloff_min", d.ribFalloffMin),
+				readNumber(json, "rib_speed_bone", d.ribSpeedBone, value -> value >= 0.25 && value <= 5),
+				readNumber(json, "rib_gravity_bone", d.ribGravityBone, value -> value >= 0 && value <= 0.5),
+				readNumber(json, "rib_speed_scrap", d.ribSpeedScrap, value -> value >= 0.25 && value <= 5),
+				readNumber(json, "rib_gravity_scrap", d.ribGravityScrap, value -> value >= 0 && value <= 0.5),
+				readNumber(json, "rib_speed_coil", d.ribSpeedCoil, value -> value >= 0.25 && value <= 5),
+				readNumber(json, "rib_gravity_coil", d.ribGravityCoil, value -> value >= 0 && value <= 0.5),
+				new RibShards(readInt(json, "rib_stuck_max", d.rib.stuckMax, 0, 20),
+				readNumber(json, "rib_stuck_block_seconds", d.rib.stuckBlockSeconds, value -> value >= 0 && value <= 60),
+				readNumber(json, "rib_stuck_player_seconds", d.rib.stuckPlayerSeconds, value -> value >= 0 && value <= 60),
+				readInt(json, "rib_scrap_pierce", d.rib.scrapPierce, 0, 10),
+				readNumber(json, "rib_mark_seconds", d.rib.markSeconds, value -> value >= 0 && value <= 60),
+				readInt(json, "rib_mark_max", d.rib.markMax, 0, 20),
+				readNumber(json, "rib_focus_step", d.rib.focusStep, value -> value >= 0 && value <= 20),
+				readNumber(json, "rib_focus_draw_step", d.rib.focusDrawStep, value -> value >= 0 && value <= 2),
+				readNumber(json, "rib_trail_step", d.rib.trailStep, value -> value >= 0 && value <= 6)),
 				readChance(json, "shovel_stun_chance_wood", d.shovelStunChanceWood),
 				readChance(json, "shovel_stun_chance_stone", d.shovelStunChanceStone),
 				readChance(json, "shovel_stun_chance_iron", d.shovelStunChanceIron),
@@ -551,6 +587,23 @@ public record ModConfig(
 		json.addProperty("rib_wear", ribWear);
 		json.addProperty("rib_draw_seconds", ribDrawSeconds);
 		json.addProperty("rib_min_power", ribMinPower);
+		json.addProperty("rib_falloff_start", ribFalloffStart);
+		json.addProperty("rib_falloff_min", ribFalloffMin);
+		json.addProperty("rib_speed_bone", ribSpeedBone);
+		json.addProperty("rib_gravity_bone", ribGravityBone);
+		json.addProperty("rib_speed_scrap", ribSpeedScrap);
+		json.addProperty("rib_gravity_scrap", ribGravityScrap);
+		json.addProperty("rib_speed_coil", ribSpeedCoil);
+		json.addProperty("rib_gravity_coil", ribGravityCoil);
+		json.addProperty("rib_stuck_max", rib.stuckMax);
+		json.addProperty("rib_stuck_block_seconds", rib.stuckBlockSeconds);
+		json.addProperty("rib_stuck_player_seconds", rib.stuckPlayerSeconds);
+		json.addProperty("rib_scrap_pierce", rib.scrapPierce);
+		json.addProperty("rib_mark_seconds", rib.markSeconds);
+		json.addProperty("rib_mark_max", rib.markMax);
+		json.addProperty("rib_focus_step", rib.focusStep);
+		json.addProperty("rib_focus_draw_step", rib.focusDrawStep);
+		json.addProperty("rib_trail_step", rib.trailStep);
 		json.addProperty("shovel_stun_chance_wood", shovelStunChanceWood);
 		json.addProperty("shovel_stun_chance_stone", shovelStunChanceStone);
 		json.addProperty("shovel_stun_chance_iron", shovelStunChanceIron);

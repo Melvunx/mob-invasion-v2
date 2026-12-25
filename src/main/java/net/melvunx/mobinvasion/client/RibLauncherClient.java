@@ -75,7 +75,7 @@ public final class RibLauncherClient {
 						? 1.0F : 0.0F);
 		ModelPredicateProviderRegistry.register(ModItems.RIB_LAUNCHER, MobInvasion.id("pull"),
 				(stack, world, entity, seed) -> entity == null || entity.getActiveItem() != stack ? 0.0F
-						: (float) entity.getItemUseTime() / RibLauncher.drawTicks());
+						: (float) entity.getItemUseTime() / RibLauncher.drawTicks(entity.getWorld(), stack));
 		// Le « predicate » loaded du JSON du modèle : 0 sans munition, ce qui montre le modèle vide
 		ModelPredicateProviderRegistry.register(ModItems.RIB_LAUNCHER, MobInvasion.id("loaded"),
 				(stack, world, entity, seed) -> RibLauncherItem.drum(stack).isEmpty() ? 0.0F : 1.0F);
@@ -89,7 +89,7 @@ public final class RibLauncherClient {
 		if (!player.isUsingItem() || !(player.getActiveItem().getItem() instanceof RibLauncherItem)) {
 			return -1;
 		}
-		return Math.min(1.0F, (player.getItemUseTime() + tickDelta) / RibLauncher.drawTicks());
+		return Math.min(1.0F, (player.getItemUseTime() + tickDelta) / RibLauncher.drawTicks(player.getWorld(), player.getActiveItem()));
 	}
 
 	/** Un geste du joueur local vient d'arriver du serveur. */

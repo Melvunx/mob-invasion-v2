@@ -33,7 +33,7 @@ public abstract class LivingEntityStunMixin {
 	@ModifyReturnValue(method = "modifyAppliedDamage", at = @At("RETURN"))
 	private float mobInvasion$hurtMore(float amount, DamageSource source, float original) {
 		LivingEntity entity = (LivingEntity) (Object) this;
-		if (!Stun.isStunned(entity)) {
+		if (!Stun.hasDamageBonus(entity)) {
 			return amount;
 		}
 		ModConfig config = ModConfig.get();
