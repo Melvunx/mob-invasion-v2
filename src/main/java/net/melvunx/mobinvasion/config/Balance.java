@@ -323,6 +323,20 @@ public final class Balance {
 	/** En première personne, opacité de ses propres traînées (1 = pleine). */
 	public static final double SLASH_FIRST_PERSON_ALPHA = 0.45;
 
+	/**
+	 * Épée en première personne : part de la taille gardée. Les lames sont réglées à part des autres traînées, qui
+	 * étaient trop peu visibles avec les mêmes valeurs.
+	 */
+	public static final double SLASH_FIRST_PERSON_BLADE_SIZE = 0.75;
+	/** Hache en première personne : part de la taille gardée (son croissant, plus plein, prend plus de place). */
+	public static final double SLASH_FIRST_PERSON_AXE_SIZE = 0.6;
+	/** Opacité des traînées d'épée, de hache et de l'anneau du Tourbillon en première personne. */
+	public static final double SLASH_FIRST_PERSON_BLADE_ALPHA = 0.85;
+	/** Inclinaison vers le joueur de ses traînées d'épée en première personne, en degrés. */
+	public static final double SLASH_FIRST_PERSON_TILT = 40;
+	/** La même pour la hache, en degrés. */
+	public static final double SLASH_FIRST_PERSON_AXE_TILT = 30;
+
 	private Balance() {
 	}
 }
